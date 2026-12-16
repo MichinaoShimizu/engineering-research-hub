@@ -33,7 +33,10 @@ Microsoft、Accenture、匿名のFortune 100企業で無作為にツール利用
 
 ## 6. 次に読むべき論文は？
 
-熟練開発者のタスク所要時間を測った対照的な実験：[関連研究の解説]({{ '/engineering-economics/2026/12/16/ai-investment-perception-gap.html' | relative_url }})。関連研究の原文はリンク先の出典欄を参照。
+- [Becker et al. (2025), Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089) — 熟練開発者の所要時間を測る対照的な実験。
+
+補足：熟練開発者のタスク所要時間を測った対照的な実験：[関連研究の解説]({{ '/engineering-economics/2026/12/16/ai-investment-perception-gap.html' | relative_url }})。
+
 
 ## Engineering Economicsへの応用
 
