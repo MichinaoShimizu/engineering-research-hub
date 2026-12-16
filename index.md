@@ -7,3 +7,11 @@ title: Engineering Research Hub
 [RSSで購読する]({{ '/feed.xml' | relative_url }})
 
 研究記事は原文と根拠を確認してから掲載します。
+
+## 研究テーマ
+
+{% for topic in site.topics %}
+{% if topic.enabled %}
+- [{{ topic.title }}]({{ topic.url | relative_url }}) — {{ topic.description }}
+{% endif %}
+{% endfor %}
