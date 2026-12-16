@@ -33,7 +33,10 @@ AIアクセスを無作為割付し、実務での利用と時間配分を観測
 
 ## 6. 次に読むべき論文は？
 
-局所的な活動改善と下流成果の乖離を扱う研究：[関連研究の解説]({{ '/engineering-economics/2026/12/16/coding-to-shipping.html' | relative_url }})。関連研究の原文はリンク先の出典欄を参照。
+- [Demirer, Musolff & Yang (2026), NBER Working Paper 35275](https://www.nber.org/papers/w35275) — 局所的な活動改善と下流成果の乖離を比較する。
+
+補足：局所的な活動改善と下流成果の乖離を扱う研究：[関連研究の解説]({{ '/engineering-economics/2026/12/16/coding-to-shipping.html' | relative_url }})。
+
 
 ## Engineering Economicsへの応用
 
