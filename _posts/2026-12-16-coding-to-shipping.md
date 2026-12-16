@@ -43,7 +43,10 @@ GitHub開発者50万人超の活動とAI利用テレメトリを結合し、マ�
 
 ## 6. 次に読むべき論文は？
 
-無作為化実験による完了タスクの効果との比較：[関連研究の解説]({{ '/engineering-economics/2026/12/16/ai-completed-tasks.html' | relative_url }})。関連研究の原文はリンク先の出典欄を参照。
+- [Cui et al. (2026), The Effects of Generative AI on High-Skilled Work](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535) — 無作為化実験による完了タスク数の効果と比較する。
+
+補足：無作為化実験による完了タスクの効果との比較：[関連研究の解説]({{ '/engineering-economics/2026/12/16/ai-completed-tasks.html' | relative_url }})。
+
 
 ## Engineering Economicsへの応用
 
