@@ -1,5 +1,5 @@
 ---
-layout: home
+layout: page
 title: Engineering Research Hub
 ---
 **研究知見を、開発組織の意思決定へ。**
