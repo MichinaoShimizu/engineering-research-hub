@@ -1,0 +1,6 @@
+---
+layout: page
+---
+{{ content }}
+<p><a href="{{ '/feed/' | append: page.slug | append: '.xml' | relative_url }}">RSS / Atom</a></p>
+<ul>{% for post in site.posts %}{% if post.categories contains page.slug or post.topics contains page.slug %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> — {{ post.date | date: "%Y-%m-%d" }}</li>{% endif %}{% endfor %}</ul>
