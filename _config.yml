@@ -7,3 +7,14 @@ timezone: Asia/Tokyo
 theme: minima
 plugins:
   - jekyll-feed
+
+collections:
+  topics:
+    output: true
+    permalink: /topics/:name/
+feed:
+  categories:
+    - engineering-economics
+header_pages:
+  - topics.md
+  - about.md
