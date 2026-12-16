@@ -1,13 +1,25 @@
 ---
-layout: page
+layout: default
 ---
-{{ content }}
-<p><a href="{{ '/feed/' | append: page.slug | append: '.xml' | relative_url }}">このテーマをRSSで購読</a></p>
-<h2>研究記事</h2>
-<ul class="post-list">
-{% for post in site.posts %}
-{% if post.categories contains page.slug or post.topics contains page.slug %}
-<li><span class="post-meta">{{ post.date | date: "%Y.%m.%d" }}</span><h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{{ post.excerpt | markdownify }}</li>
-{% endif %}
+<section class="topic-masthead">
+<nav class="research-nav"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/topics/' | relative_url }}">Topics</a></nav>
+<div class="edition-label">RESEARCH / ECONOMICS</div>
+<h1>{{ page.title | escape }}</h1>
+<p class="topic-deck">{{ page.description | escape }}</p>
+<a class="subscribe-link" href="{{ '/feed/' | append: page.slug | append: '.xml' | relative_url }}">RSSで購読する ↗</a>
+<details class="topic-scope"><summary>研究テーマについて</summary>{{ content }}</details>
+</section>
+<section aria-label="最新の研究記事">
+<div class="edition-heading"><h2>Latest research</h2><span>研究記事</span></div>
+<div class="news-grid">
+{% assign topic_posts = site.categories[page.slug] %}
+{% for post in topic_posts %}
+<article class="news-story{% if forloop.first %} news-lead{% endif %}">
+<div class="story-meta"><span>RESEARCH BRIEF</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
+<h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+<div class="story-deck">{{ post.excerpt | markdownify }}</div>
+<a class="story-read" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}を読む">記事を読む →</a>
+</article>
 {% endfor %}
-</ul>
+</div>
+</section>
