@@ -18,3 +18,5 @@ feed:
 header_pages:
   - topics.md
   - about.md
+
+show_excerpts: true
