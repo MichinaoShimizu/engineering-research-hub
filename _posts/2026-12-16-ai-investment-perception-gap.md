@@ -37,7 +37,11 @@ AIの利用者自身による生産性評価が、実際の所要時間と一致
 
 ## 6. 次に読むべき論文は？
 
-企業内の完了タスク数を測る実験との比較：[関連研究の解説]({{ '/engineering-economics/2026/12/16/ai-completed-tasks.html' | relative_url }})。関連研究の原文はリンク先の出典欄を参照。
+- [Cui et al. (2026), The Effects of Generative AI on High-Skilled Work](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535) — 企業内の完了タスク数を測る無作為化実験との比較。
+- [METR (2026), Uplift update](https://metr.org/blog/2026-02-24-uplift-update/) — 後続調査の推定上の課題を理解する。
+
+補足：企業内の完了タスク数を測る実験との比較：[関連研究の解説]({{ '/engineering-economics/2026/12/16/ai-completed-tasks.html' | relative_url }})。
+
 
 ## Engineering Economicsへの応用
 
