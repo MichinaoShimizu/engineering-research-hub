@@ -4,7 +4,9 @@ layout: default
 <link rel="stylesheet" href="{{ '/assets/research.css' | relative_url }}">
 <article class="research-article">
 <nav class="research-nav"><a href="{{ '/' | relative_url }}">Research Hub</a> / <a href="{{ '/topics/' | relative_url }}">Topics</a>{% for category in page.categories %} / <a href="{{ '/topics/' | append: category | append: '/' | relative_url }}">{{ category | replace: '-', ' ' | escape }}</a>{% endfor %}</nav>
-<header class="research-header"><div class="research-kicker">RESEARCH BRIEF</div><h1>{{ page.title | escape }}</h1><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></header>
+<header class="research-header"><div class="research-kicker">RESEARCH BRIEF</div><h1>{{ page.title | escape }}</h1><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+{% include editorial-rating.html article=page mode="detail" %}
+</header>
 {% if page.excerpt %}<aside class="research-summary"><strong>Executive Summary</strong>{{ page.excerpt | markdownify }}</aside>{% endif %}
 <div class="research-body">{{ content }}</div>
 <footer class="research-footer"><a href="{{ '/topics/' | relative_url }}">研究テーマ一覧</a> · <a href="{{ '/feed.xml' | relative_url }}">全記事を購読</a></footer>
