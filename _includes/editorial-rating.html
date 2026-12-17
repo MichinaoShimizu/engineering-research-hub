@@ -1,0 +1,62 @@
+{%- assign rated_article = include.article -%}
+{%- if rated_article.categories contains 'engineering-economics' -%}
+{%- assign rating = rated_article.editorial_rating -%}
+{%- unless rating -%}{%- assign rating = site.data.editorial_ratings[rated_article.url] -%}{%- endunless -%}
+{%- assign criteria = 'investment|経営・投資判断への有用性|25;evidence|科学的根拠・信頼性|25;measurement|指標実装可能性|20;improvement|組織改善・効果測定|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
+{%- assign valid_rating = true -%}
+{%- assign computed_score = 0 -%}
+{%- unless rating and rating.score and rating.themes and rating.reason and rating.caveat -%}{%- assign valid_rating = false -%}{%- endunless -%}
+{%- if valid_rating -%}
+  {%- for criterion in criteria -%}
+    {%- assign parts = criterion | split: '|' -%}
+    {%- assign field = parts[0] -%}
+    {%- assign maximum = parts[2] | plus: 0 -%}
+    {%- assign val = rating[field] -%}
+    {%- if val == nil -%}
+      {%- assign valid_rating = false -%}
+    {%- elsif val < 0 or val > maximum -%}
+      {%- assign valid_rating = false -%}
+    {%- else -%}
+      {%- assign computed_score = computed_score | plus: val -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if rating.score != computed_score -%}{%- assign valid_rating = false -%}{%- endif -%}
+{%- endif -%}
+{%- if valid_rating -%}
+  {%- if include.mode == 'detail' -%}
+  <details class="topic-rating topic-rating-detail">
+    <summary class="rating-summary">
+      <span class="rating-label">トピック基準合致度</span>
+      <span class="rating-numeric"><strong>{{ computed_score }}</strong><span>/100</span></span>
+      <span class="rating-expand">評価内訳・採用理由</span>
+    </summary>
+    <div class="rating-panel">
+      <p class="rating-rule">編集評価：100点満点。掲載目安は80点以上かつ必須掲載条件の充足。</p>
+      <dl class="rating-criteria">
+        {% for criterion in criteria %}
+        {% assign parts = criterion | split: '|' %}
+        {% assign field = parts[0] %}
+        {% assign maximum = parts[2] | plus: 0 %}
+        {% assign val = rating[field] %}
+        <div class="rating-criterion">
+          <dt>{{ parts[1] | escape }}</dt>
+          <dd><meter min="0" max="{{ maximum }}" value="{{ val }}" aria-label="{{ parts[1] | escape }}: {{ val }}/{{ maximum }}"></meter><span>{{ val }}/{{ maximum }}</span></dd>
+        </div>
+        {% endfor %}
+      </dl>
+      <div class="rating-theme-line"><strong>該当テーマ</strong><ul class="rating-themes">{% for theme in rating.themes %}<li>{{ theme | escape }}</li>{% endfor %}</ul></div>
+      <p class="rating-note"><strong>採用理由</strong> {{ rating.reason | escape }}</p>
+      <p class="rating-note"><strong>判断上の注意点</strong> {{ rating.caveat | escape }}</p>
+      <p class="rating-disclaimer">この点数はテーマへの適合性と実務的な参考性を含む主観的な編集評価であり、研究の科学的品質や因果関係、実証されたROIの認定ではありません。</p>
+    </div>
+  </details>
+  {%- else -%}
+  <div class="topic-rating topic-rating-compact">
+    <div class="rating-summary"><span class="rating-label">トピック基準合致度</span><span class="rating-numeric"><strong>{{ computed_score }}</strong><span>/100</span></span></div>
+    <ul class="rating-themes" aria-label="該当テーマ">{% for theme in rating.themes %}<li>{{ theme | escape }}</li>{% endfor %}</ul>
+  </div>
+  {%- endif -%}
+{%- else -%}
+  <div class="topic-rating topic-rating-unrated"><span class="rating-label">トピック基準合致度</span><span>採点記録なし</span>{% if include.mode == 'detail' %}<p>従来の記事に採点データが残っていない場合、点数は表示しません。</p>{% endif %}</div>
+{%- endif -%}
+{%- endif -%}
