@@ -1,0 +1,79 @@
+{
+  "/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html": {
+    "score": 85,
+    "investment": 23,
+    "evidence": 19,
+    "measurement": 18,
+    "improvement": 13,
+    "novelty": 8,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "モデル間の処理分担が費用と品質に与える影響を、同一課題の比較から検討できる。",
+    "caveat": "未査読のプレプリント。再現パッケージ未確認で、実際の企業ROIへの外挿には制約がある。"
+  },
+  "/engineering-economics/2026/12/18/budget-constrained-agent-selection.html": {
+    "score": 86,
+    "investment": 25,
+    "evidence": 19,
+    "measurement": 18,
+    "improvement": 13,
+    "novelty": 7,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "エージェントの選定費用と運用費用を分離し、品質差の不確実性と追加評価の価値を投資判断に接続できる。",
+    "caveat": "過去ログの再現実験・費用推定であり、将来の実運用効果は未検証。"
+  },
+  "/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html": {
+    "score": 90,
+    "investment": 24,
+    "evidence": 20,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 9,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "実行ログから原価発生要因を特定し、スキルの作成費を含めた改善投資の回収を比較できる。",
+    "caveat": "反復実験が一部に限定され、企業の経済成果への外的妥当性は未確認。"
+  },
+  "/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html": {
+    "score": 89,
+    "investment": 21,
+    "evidence": 23,
+    "measurement": 19,
+    "improvement": 15,
+    "novelty": 6,
+    "transferability": 5,
+    "themes": [
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "多組織の活動履歴に基づき、サイクルタイムの変動と比較単位を検討し、改善介入の計測設計に応用できる。",
+    "caveat": "観測研究であり、因果効果は未検証。2022年のデータで、個票の独立再分析はできない。"
+  },
+  "/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html": {
+    "score": 83,
+    "investment": 23,
+    "evidence": 18,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 5,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "静的解析指標と作業リードタイムを接続し、コンポーネント別の負債返済投資を検討する基礎になる。",
+    "caveat": "単一企業・6コンポーネントの観測研究。本文と表の有意性の記述に差があり、返済の因果効果は未検証。"
+  }
+}
