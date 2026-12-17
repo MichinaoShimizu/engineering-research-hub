@@ -16,6 +16,7 @@ title: Engineering Research Hub
 <article class="news-story{% if forloop.first %} news-lead{% endif %}">
 <div class="story-meta"><span>RESEARCH BRIEF</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
 <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+{% include editorial-rating.html article=post mode="compact" %}
 <div class="story-deck">{{ post.excerpt | markdownify }}</div>
 <a class="story-read" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}を読む">記事を読む →</a>
 </article>
