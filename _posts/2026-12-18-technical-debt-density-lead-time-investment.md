@@ -44,7 +44,7 @@ Mongooseでは順位相関が弱いにもかかわらず三次回帰の決定係
 
 ## 6. 次に読むべき論文は？
 
-- Flournoyほか（2025）, [Exploring the Variability of Software Development Cycle Time](https://arxiv.org/abs/2503.05040)（著者公開版 v4）。組織・チーム・個人などの粒度により時間指標の変動が異なることを検討している。負債以外の文脈要因を理解し、改善投資の比較単位を選ぶ際に有用である。
+- Flournoyほか（2025）, [No Silver Bullets: Why Understanding Software Cycle Time is Messy, Not Magic](https://arxiv.org/abs/2503.05040)（著者公開版 v4）。組織・チーム・個人などの粒度により時間指標の変動が異なることを検討している。負債以外の文脈要因を理解し、改善投資の比較単位を選ぶ際に有用である。
 
 ## Engineering Economicsへの応用
 
