@@ -12,7 +12,7 @@ layout: default
 <section aria-label="最新の研究記事">
 <div class="edition-heading"><h2>Latest research</h2><span>研究記事</span></div>
 <div class="news-grid">
-{% assign topic_posts = site.categories[page.slug] %}
+{% assign topic_posts = site.categories[page.slug] | sort: 'date' | reverse %}
 {% for post in topic_posts %}
 <article class="news-story{% if forloop.first %} news-lead{% endif %}">
 <div class="story-meta"><span>RESEARCH BRIEF</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
