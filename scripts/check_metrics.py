@@ -12,7 +12,11 @@
   3. 記事の指標表（1列目の見出しが「指標」「指標候補」の表）の各行が、台帳の正式名か別名に一致すること
   4. alias_allowed_until より後の日付の記事は、別名ではなく正式名を使うこと
   5. 記事の指標表に載る指標の evidence に、その記事が登録されていること
+  6. value_link（指標→事業価値）・ai_link（AI投資→指標）の class・grade が定義済みの値であること
+  7. grade が根拠記事の研究設計（research_design）から決まる上限を超えないこと
+     （「定義」は value_link の直接・構成のみ。「なし」「定義」以外は根拠記事が必要）
 """
+import json
 import re
 import sys
 from collections import Counter
@@ -23,6 +27,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "_data" / "metrics.yml"
 POSTS = ROOT / "_posts"
+CARDS = ROOT / "_data" / "article_cards.json"
+LINKS = {"value_link": "value_link_classes", "ai_link": "ai_link_classes"}
+NO_EVIDENCE = {"なし", "定義"}
 TABLE_HEADERS = {"指標", "指標候補"}
 REQUIRED = ("id", "name", "layer", "status", "definition", "unit", "cadence", "grain", "sustainability", "evidence")
 JUDGEMENTS = {True, False, "unknown"}
@@ -34,13 +41,77 @@ def load_registry(errors):
     except Exception as e:  # noqa: BLE001
         errors.append(f"{REGISTRY.relative_to(ROOT)}: YAMLとして読めません: {e}")
         return None
-    for key in ("alias_allowed_until", "layers", "statuses", "sustainability_criteria", "metrics"):
+    for key in ("alias_allowed_until", "layers", "statuses", "sustainability_criteria",
+                "value_link_classes", "ai_link_classes", "evidence_grades", "design_grade_rules", "metrics"):
         if not data.get(key):
             errors.append(f"metrics.yml: {key} がありません")
     return data
 
 
-def validate_registry(data, errors):
+def split_front_matter(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, text)
+
+
+def research_design(stem, cards):
+    fm, _ = split_front_matter(POSTS / f"{stem}.md")
+    if fm.get("research_design"):
+        return str(fm["research_design"])
+    slug, date = stem[11:], "/".join(stem[:10].split("-"))
+    for url, meta in cards.items():
+        if url.endswith(f"/{date}/{slug}.html"):
+            return str(meta.get("research_design") or "")
+    return ""
+
+
+def design_cap(stem, data, cards):
+    """記事の研究設計が支えられる grade の上限（強い順の位置。小さいほど強い）。"""
+    order = list(data.get("evidence_grades") or {})
+    design = research_design(stem, cards)
+    hits = [order.index(g) for kw, g in (data.get("design_grade_rules") or {}).items() if kw in design and g in order]
+    return (min(hits) if hits else order.index("なし")), design
+
+
+def validate_links(m, data, cards, errors):
+    mid = m.get("id", "?")
+    order = list(data.get("evidence_grades") or {})
+    for link, classes_key in LINKS.items():
+        v = m.get(link)
+        if not isinstance(v, dict):
+            errors.append(f"metrics.yml: {mid} に {link} がありません")
+            continue
+        cls, grade, ev = v.get("class"), v.get("grade"), v.get("evidence") or []
+        if cls not in (data.get(classes_key) or {}):
+            errors.append(f"metrics.yml: {mid} の {link}.class「{cls}」が {classes_key} にありません")
+        if grade not in order:
+            errors.append(f"metrics.yml: {mid} の {link}.grade「{grade}」が evidence_grades にありません")
+            continue
+        if grade == "定義" and not (link == "value_link" and cls in ("直接", "構成")):
+            errors.append(f"metrics.yml: {mid} の {link}.grade「定義」は value_link の直接・構成のときだけ使えます")
+        if grade in NO_EVIDENCE:
+            if ev:
+                errors.append(f"metrics.yml: {mid} の {link}.grade が「{grade}」なのに evidence があります → grade を根拠に合わせる")
+            continue
+        if not ev:
+            errors.append(f"metrics.yml: {mid} の {link}.grade「{grade}」に evidence（根拠記事）がありません")
+            continue
+        caps = []
+        for stem in ev:
+            if not (POSTS / f"{stem}.md").exists():
+                errors.append(f"metrics.yml: {mid} の {link}.evidence「{stem}」に対応する記事がありません")
+                continue
+            caps.append((*design_cap(stem, data, cards), stem))
+        if caps:
+            best, design, stem = min(caps)
+            if order.index(grade) < best:
+                errors.append(
+                    f"metrics.yml: {mid} の {link}.grade「{grade}」は根拠記事の研究設計の上限「{order[best]}」を超えています"
+                    f"（最も強い根拠: {stem}「{design}」）"
+                )
+
+
+def validate_registry(data, errors, cards):
     layers = data.get("layers") or {}
     statuses = data.get("statuses") or {}
     criteria = data.get("sustainability_criteria") or {}
@@ -66,6 +137,7 @@ def validate_registry(data, errors):
         for c in judged:
             if c not in criteria:
                 errors.append(f"metrics.yml: {mid} の sustainability.{c} は sustainability_criteria にありません")
+        validate_links(m, data, cards, errors)
         for c in m.get("components") or []:
             if c not in ids:
                 errors.append(f"metrics.yml: {mid} の components「{c}」が台帳にありません")
@@ -106,9 +178,7 @@ def metric_rows(body):
 
 def check_post(path, lookup, metrics_by_id, cutoff, errors):
     rel = path.relative_to(ROOT)
-    text = path.read_text(encoding="utf-8")
-    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
-    fm, body = (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, text)
+    fm, body = split_front_matter(path)
     if "announcement" in (fm.get("categories") or []):
         return
     post_date = path.stem[:10]
@@ -134,13 +204,15 @@ def mark(v):
 
 def report(data):
     criteria = list(data.get("sustainability_criteria") or {})
-    print("層 / 状態 / 根拠 / " + " ".join(criteria) + " / 正式名 (id)")
+    print("層 / 状態 / 根拠 / " + " ".join(criteria) + " / 事業価値 / AI投資 / 正式名 (id)")
     order = {k: i for i, k in enumerate(data.get("layers") or {})}
     for m in sorted(data.get("metrics") or [], key=lambda m: (order.get(m.get("layer"), 99), -len(m.get("evidence") or []))):
         judged = m.get("sustainability") or {}
         marks = " ".join(mark(judged.get(c)) for c in criteria)
         n = len(m.get("evidence") or [])
-        print(f"{m['layer']} / {m['status']} / {n}本{'' if n >= 2 else '（2本未満）'} / {marks} / {m['name']} ({m['id']})")
+        vl, al = m.get("value_link") or {}, m.get("ai_link") or {}
+        print(f"{m['layer']} / {m['status']} / {n}本{'' if n >= 2 else '（2本未満）'} / {marks} / "
+              f"{vl.get('class')}・{vl.get('grade')} / {al.get('class')}・{al.get('grade')} / {m['name']} ({m['id']})")
 
 
 def main(argv):
@@ -152,7 +224,8 @@ def main(argv):
         for e in errors:
             print(f"ERROR {e}")
         return 1
-    lookup = validate_registry(data, errors)
+    cards = json.loads(CARDS.read_text(encoding="utf-8")) if CARDS.exists() else {}
+    lookup = validate_registry(data, errors, cards)
     metrics_by_id = {m.get("id"): m for m in data.get("metrics") or []}
     cutoff = str(data.get("alias_allowed_until", ""))
 

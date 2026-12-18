@@ -9,6 +9,7 @@
 # - 記事の指標表に載せた指標は、その記事を evidence に登録する。
 # - 層（layer）・状態（status）・判定（sustainability）は編集判断であり、
 #   研究結果や実測された企業ROIではない。status の変更はオーナー判断。
+# - value_link / ai_link の区分と根拠の強さは下の「3つの軸」を参照。
 # - python3 scripts/check_metrics.py で整合性を検査する（--report で収束状況を表示）。
 
 alias_allowed_until: 2026-12-18
@@ -43,6 +44,46 @@ sustainability_labels:
   team_level: チーム単位
   decision_linked: 判断への接続
 
+# ── 3つの軸：事業価値への接続・AI投資との関係・根拠の強さ ──
+# 各指標の value_link（指標→事業価値）と ai_link（AI投資→指標）に、
+# 構造上の区分（class）と、その関係を示した根拠の強さ（grade）を別々に記録する。
+# grade は根拠記事の研究設計（research_design）から決まる上限を超えてはならない
+# （観測研究を根拠に「因果」とは書けない）。上限は scripts/check_metrics.py が自動で検査する。
+value_link_classes:
+  直接: 金額そのもの（実現便益・費用・ROIなど）。
+  構成: KGIの分子・分母の内訳となる費用や便益。
+  代理: 事業価値との経路が未検証の代わりの指標（時間・件数・率など）。
+ai_link_classes:
+  直接: AIの費用・利用・処理結果が計算式に入る。
+  間接: 計算式にAIは入らないが、AI導入が工程や品質を通じて動かし得る。
+
+# 強い順。value_link の「定義」は class が直接・構成のときだけ使える（定義上、金額である）。
+evidence_grades:
+  因果: 実地の無作為化実験で示された。
+  準実験: マッチング・イベントスタディなど、比較群を作った観測データで示された。
+  統制実験: ベンチマーク・対応比較・シミュレーションなど、統制された環境で示された。実運用への外挿に注意。
+  相関: 観測データの関連・回帰で示された。因果は言えない。
+  事例: 単一組織の事例で示された。
+  なし: 関係を測った研究がまだない。
+  定義: 定義上成り立つ（value_link の直接・構成のみ）。
+
+# research_design に含まれる語から、その記事が支えられる grade の上限を決める（複数該当なら最も強いもの）。
+design_grade_rules:
+  無作為化: 因果
+  イベントスタディ: 準実験
+  マッチング: 準実験
+  対応比較: 統制実験
+  ベンチマーク: 統制実験
+  介入比較: 統制実験
+  シミュレーション: 統制実験
+  観測研究: 相関
+  縦断: 相関
+  回帰: 相関
+  相関: 相関
+  再分析: 相関
+  実行ログ分析: 相関
+  事例研究: 事例
+
 metrics:
   - id: realized_net_benefit
     name: 開発投資の実現純便益
@@ -56,6 +97,13 @@ metrics:
     components: [realized_benefit]
     data_sources: [会計データ, 事業指標, 人件費配賦, 課金実績]
     sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: true, team_level: true, decision_linked: true}
+    value_link:
+      class: 直接
+      grade: 定義
+    ai_link:
+      class: 直接
+      grade: なし
+      note: AI投資と事業の金額成果を結んだ研究はまだない。2026-12-17-coding-to-shipping はAI導入後も市場全体の利用増加を確認できなかった（金額ではない）。
     notes: 分子は金額で確認できた便益（追加粗利・実際の費用削減・回避損失）に限り、削減時間やリードタイム短縮を金額換算して加えない。結果の確認に使い、個別施策の効果判定には使わない。施策との因果は増分ROI・余力転換率など検証専用の指標で比較設計により確かめる。
     evidence:
       - 2026-12-17-ai-capacity-conversion
@@ -73,6 +121,15 @@ metrics:
     grain: チーム・サービス×作業種別
     data_sources: [課金実績, 人件費配賦, CI費用, チケット・PRの受入記録]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 分子の費用はKGIの構成要素だが、分母の成果数が事業価値につながるかは未検証。
+    ai_link:
+      class: 直接
+      grade: 因果
+      evidence: [2026-12-17-ai-completed-tasks, 2026-12-17-coding-to-shipping]
+      note: 測られたのは分母側（完了PR数・リリース数）の変化のみ。原価そのものは未測定。
     notes: 記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は受入率・再修正率で検出する。
     evidence:
       - 2026-12-17-ai-capacity-conversion
@@ -93,6 +150,14 @@ metrics:
     grain: チーム・サービス×作業種別
     data_sources: [チケット・PRの受入記録, エージェント実行ログ]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: false, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-training-free-delegation-agent-cost-efficiency, 2026-12-18-budget-constrained-agent-selection]
+      note: 構成間の品質差は統計的に検出されなかった（同等性の証明ではない）。
     notes: 品質基準を緩めると上がるため、基準の版を固定して記録する。
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
@@ -109,6 +174,12 @@ metrics:
     grain: チーム・サービス×作業種別
     data_sources: [チケットの再オープン履歴, 修正PRの紐づけ]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
     notes: 観測期間が短いと過小になるため、受入月コホートで一定期間後に確定させる。
     evidence:
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
@@ -125,6 +196,14 @@ metrics:
     components: [acceptance_rate, rework_rate]
     data_sources: [チケット・PR, インシデント記録]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-training-free-delegation-agent-cost-efficiency]
+      note: 構成間の品質差は統計的に検出されなかった。
     notes: 単一の値に合成しない。レビュー見逃し率・重大欠陥・P95所要時間は根拠が増えたら個別エントリに分ける。
     evidence:
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
@@ -140,6 +219,12 @@ metrics:
     grain: チーム×作成月
     data_sources: [チケットの状態遷移履歴]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
     notes: 完了済みだけで所要時間を集計すると短く見える偏りを検出する。
     evidence:
       - 2026-12-18-cycle-time-heterogeneity-measurement
@@ -155,6 +240,12 @@ metrics:
     grain: チーム×作成月
     data_sources: [チケットの状態遷移履歴]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: false, team_level: true, decision_linked: unknown}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
     notes: 個人・単月の比較に使わない。未完了率と併記する。着手起点の作業リードタイムとは別指標。
     evidence:
       - 2026-12-18-cycle-time-heterogeneity-measurement
@@ -170,6 +261,12 @@ metrics:
     grain: チーム・エージェント構成
     data_sources: [課金実績]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: なし
     notes: ''
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
@@ -185,6 +282,14 @@ metrics:
     grain: エージェント構成×課題種別
     data_sources: [課金実績, エージェント実行ログ]
     sustainability: {auto_collect: true, stable_definition: false, gaming_resistant: false, team_level: true, decision_linked: true}
+    value_link:
+      class: 構成
+      grade: 定義
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-coding-agent-behavior-cost-skill-investment, 2026-12-18-training-free-delegation-agent-cost-efficiency]
+      note: スキル導入・処理の委譲で推論費用が変化した。
     notes: 料金表・キャッシュ条件の改定で値が動くため、料金表の版を記録する。単独で目標にすると失敗が増えても下がり得る。
     evidence:
       - 2026-12-18-coding-agent-behavior-cost-skill-investment
@@ -201,6 +306,12 @@ metrics:
     grain: エージェント構成
     data_sources: [課金実績, 人件費配賦]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 構成
+      grade: 定義
+    ai_link:
+      class: 直接
+      grade: なし
     notes: KPI（北極星）の分子の内訳として見る。
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
@@ -216,6 +327,14 @@ metrics:
     grain: 選定案件
     data_sources: [課金実績, 工数記録]
     sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 構成
+      grade: 定義
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-budget-constrained-agent-selection]
+      note: 過去ログを使った選定戦略の再現で、選定費用が戦略により大きく変わった。
     notes: 継続監視ではなく、選定案件ごとの初期投資として記録する。
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
@@ -231,6 +350,12 @@ metrics:
     grain: チーム×工程
     data_sources: [チケット・PRの状態遷移履歴]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: unknown}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
     notes: 労働時間とは区別する。レビュー・統合・リリースの制約の特定に使う。
     evidence:
       - 2026-12-18-cycle-time-heterogeneity-measurement
@@ -246,6 +371,12 @@ metrics:
     grain: コンポーネント×作業種別・規模
     data_sources: [チケットの状態遷移履歴]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: false, team_level: true, decision_linked: unknown}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
     notes: 作成起点のチケット完了時間とは起点が異なる。対象件数を併記する。
     evidence:
       - 2026-12-18-technical-debt-density-lead-time-investment
@@ -261,6 +392,14 @@ metrics:
     grain: エージェント構成
     data_sources: [エージェント実行ログ]
     sustainability: {auto_collect: true, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: false}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-coding-agent-behavior-cost-skill-investment]
+      note: 改善策によって実行経路が変化した。
     notes: 品質評価には使わず、改善の着手点を探すために使う。検出ルールの版を固定する。
     evidence:
       - 2026-12-18-coding-agent-behavior-cost-skill-investment
@@ -276,6 +415,12 @@ metrics:
     grain: コンポーネント
     data_sources: [静的解析ツール]
     sustainability: {auto_collect: true, stable_definition: false, gaming_resistant: false, team_level: true, decision_linked: false}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
     notes: ルール・除外設定・対象範囲の変更で値が動く。リードタイムとの関係はコンポーネントで異なるため、単独で返済予算を配分しない。
     evidence:
       - 2026-12-18-technical-debt-density-lead-time-investment
@@ -291,6 +436,13 @@ metrics:
     grain: コンポーネント
     data_sources: [作業記録, サンプルレビュー]
     sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 人時間として費用に換算できるが、負債への帰属に人手の判定が必要。
+    ai_link:
+      class: 間接
+      grade: なし
     notes: 原因の判定に人手が必要。経過時間と区別する。
     evidence:
       - 2026-12-18-technical-debt-density-lead-time-investment
@@ -306,6 +458,13 @@ metrics:
     grain: 介入
     data_sources: [比較群を持つ介入の結果, 実現便益, 費用実績]
     sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 直接
+      grade: 定義
+    ai_link:
+      class: 直接
+      grade: なし
+      note: ROIそのものを測った研究はまだない。記事内の数値は仮想データの計算例。
     notes: 比較群なしで常時算出すると因果を確かめていない値が独り歩きする。介入ごとに算出する。
     evidence:
       - 2026-12-17-ai-capacity-conversion
@@ -324,6 +483,14 @@ metrics:
     grain: 介入×チーム
     data_sources: [検証済み時間削減率, 再配分先の作業記録]
     sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: 因果
+      evidence: [2026-12-17-ai-capacity-conversion]
+      note: 時間削減は示されたが、タスク量・構成の変化は検出されなかった（転換の直接測定ではない）。
     notes: 再配分先と事業成果の定義を介入前に決める。
     evidence:
       - 2026-12-17-ai-capacity-conversion
@@ -343,6 +510,14 @@ metrics:
     grain: 介入×作業種別
     data_sources: [比較群を持つ介入の作業時間記録]
     sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: 因果
+      evidence: [2026-12-17-ai-capacity-conversion, 2026-12-17-ai-investment-perception-gap]
+      note: 研究により削減・増加の両方向の結果がある。
     notes: ''
     evidence:
       - 2026-12-17-ai-investment-perception-gap
@@ -358,6 +533,13 @@ metrics:
     grain: 介入
     data_sources: [調査票, 検証済み時間削減率]
     sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 直接
+      grade: 因果
+      evidence: [2026-12-17-ai-investment-perception-gap]
     notes: 調査票が必要。体感に基づく投資判断の補正に使う。
     evidence:
       - 2026-12-17-ai-investment-perception-gap
@@ -373,6 +555,14 @@ metrics:
     grain: 選定案件
     data_sources: [見込み利用量, 構成ごとの受入率と費用の推定]
     sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 推定額であり実現額ではない。
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-budget-constrained-agent-selection]
     notes: 仮定に強く依存する推定値。
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
@@ -388,6 +578,14 @@ metrics:
     grain: 介入
     data_sources: [増分純便益の推定, 費用実績]
     sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 直接
+      grade: 定義
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-coding-agent-behavior-cost-skill-investment]
+      note: 回収点は研究の数値を用いた編集部の概算。
     notes: 1件当たり増分純便益が正の場合のみ算出する。
     evidence:
       - 2026-12-18-coding-agent-behavior-cost-skill-investment
@@ -404,6 +602,14 @@ metrics:
     grain: 構成比較
     data_sources: [比較期間の費用実績, 受入記録]
     sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 費用差は構成要素だが、成功件数の差が事業価値につながるかは未検証。
+    ai_link:
+      class: 直接
+      grade: 統制実験
+      evidence: [2026-12-18-training-free-delegation-agent-cost-efficiency]
     notes: 受入課題数の差が0なら算出せず費用差を示す。
     evidence:
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
@@ -419,6 +625,12 @@ metrics:
     grain: 事業・プロダクト（施策別の帰属は比較設計で行う）
     data_sources: [会計データ, 事業指標]
     sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 直接
+      grade: 定義
+    ai_link:
+      class: 間接
+      grade: なし
     notes: KGI（開発投資の実現純便益）の分子。サイクルタイムや削減時間をそのまま利益に換算しない。総額の確認は継続的に行えるが、施策への帰属には比較設計が必要。
     evidence:
       - 2026-12-18-cycle-time-heterogeneity-measurement
