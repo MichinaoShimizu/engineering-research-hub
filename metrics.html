@@ -12,7 +12,7 @@ description: 記事で提案した指標を統合し、継続運用できるメ�
 
 <ul class="metrics-summary">
 {% for layer in reg.layers %}{% assign n = reg.metrics | where: "layer", layer[0] | size %}<li><a href="#layer-{{ forloop.index }}">{{ layer[0] }}</a><span>{{ n }}</span></li>{% endfor %}
-<li><a href="#aliases">合計</a><span>{{ total }}</span></li>
+<li><a href="#links">合計</a><span>{{ total }}</span></li>
 </ul>
 
 <details class="metrics-legend">
@@ -23,6 +23,34 @@ description: 記事で提案した指標を統合し、継続運用できるメ�
 </dl>
 <p>状態：{% for s in reg.statuses %}<strong>{{ s[0] }}</strong> {{ s[1] }}{% unless forloop.last %} ／ {% endunless %}{% endfor %}</p>
 </details>
+
+
+<section class="metrics-layer" id="links">
+<h2>事業価値・AI投資との関係</h2>
+<p class="metrics-layer-desc">各指標を「指標→事業価値」と「AI投資→指標」の2つの関係に分け、構造上の区分と、その関係を示した根拠の強さを別々に示します。根拠の強さは、根拠記事の研究設計から決まる上限を超えないよう機械的に検査しています。</p>
+{% assign proxy_none = 0 %}{% for m in reg.metrics %}{% if m.value_link.class == "代理" and m.value_link.grade == "なし" %}{% assign proxy_none = proxy_none | plus: 1 %}{% endif %}{% endfor %}
+<p class="metrics-gap"><strong>{{ proxy_none }} / {{ total }} 指標</strong>は、事業価値との接続を示した研究がまだない代理指標です。</p>
+<div class="metrics-table-wrap">
+<table class="metrics-link-table">
+<thead><tr><th>指標</th><th>層</th><th>事業価値への接続</th><th>AI投資との関係</th></tr></thead>
+<tbody>
+{% for layer in reg.layers %}{% assign items = reg.metrics | where: "layer", layer[0] %}{% for m in items %}<tr>
+<td><a href="#{{ m.id }}">{{ m.name }}</a></td><td>{{ m.layer }}</td>
+<td><span class="link-badge grade-{{ m.value_link.grade }}">{{ m.value_link.class }}・{{ m.value_link.grade }}</span></td>
+<td><span class="link-badge grade-{{ m.ai_link.grade }}">{{ m.ai_link.class }}・{{ m.ai_link.grade }}</span></td>
+</tr>{% endfor %}{% endfor %}
+</tbody>
+</table>
+</div>
+<details class="metrics-legend">
+<summary>区分と根拠の強さの定義</summary>
+<dl>
+{% for c in reg.value_link_classes %}<dt>事業価値：{{ c[0] }}</dt><dd>{{ c[1] }}</dd>{% endfor %}
+{% for c in reg.ai_link_classes %}<dt>AI投資：{{ c[0] }}</dt><dd>{{ c[1] }}</dd>{% endfor %}
+{% for g in reg.evidence_grades %}<dt>根拠：{{ g[0] }}</dt><dd>{{ g[1] }}</dd>{% endfor %}
+</dl>
+</details>
+</section>
 
 {% for layer in reg.layers %}
 {% assign items = reg.metrics | where: "layer", layer[0] %}
@@ -42,6 +70,12 @@ description: 記事で提案した指標を統合し、継続運用できるメ�
   <ul class="metric-criteria" aria-label="継続性の判定">
   {% for c in reg.sustainability_criteria %}{% assign key = c[0] %}{% assign v = m.sustainability[key] %}<li class="{% if v == true %}yes{% elsif v == false %}no{% else %}unknown{% endif %}">{% if v == true %}○{% elsif v == false %}×{% else %}?{% endif %} {{ reg.sustainability_labels[key] | default: key }}</li>{% endfor %}
   </ul>
+  <dl class="metric-links">
+  {% assign links = "value_link,ai_link" | split: "," %}{% for lk in links %}{% assign v = m[lk] %}
+    <dt>{% if lk == "value_link" %}事業価値への接続{% else %}AI投資との関係{% endif %}</dt>
+    <dd><span class="link-badge grade-{{ v.grade }}">{{ v.class }}・根拠：{{ v.grade }}</span>{% if v.note %} <span class="link-note">{{ v.note }}</span>{% endif %}{% if v.evidence %}<span class="link-sources">（{% for stem in v.evidence %}{% assign post = site.posts | where_exp: "p", "p.path contains stem" | first %}{% if post %}<a href="{{ post.url | relative_url }}">{{ post.title | split: " ― " | first | split: " — " | first }}</a>{% else %}{{ stem }}{% endif %}{% unless forloop.last %}、{% endunless %}{% endfor %}）</span>{% endif %}</dd>
+  {% endfor %}
+  </dl>
   {% if m.components %}<p class="metric-sub">構成：{% for cid in m.components %}{% assign cm = reg.metrics | where: "id", cid | first %}<a href="#{{ cid }}">{{ cm.name }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
   {% if m.aliases and m.aliases.size > 0 %}<p class="metric-sub">既存記事での表記：{{ m.aliases | join: "、" }}</p>{% endif %}
   {% if m.notes and m.notes != "" %}<p class="metric-sub">注意：{{ m.notes }}</p>{% endif %}
