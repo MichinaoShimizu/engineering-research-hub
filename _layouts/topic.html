@@ -10,18 +10,8 @@ layout: default
 <details class="topic-scope"><summary>研究テーマについて</summary>{{ content }}</details>
 </section>
 <section aria-label="最新の研究記事">
-<div class="edition-heading"><h2>Latest research</h2><span>研究記事</span></div>
+<div class="edition-heading"><h2>最新の研究記事</h2></div>
 {% if page.slug == "engineering-economics" %}<p class="rating-rule">トピック基準合致度は100点満点の編集評価。掲載目安80点以上（必須条件の充足が必要）。記事詳細で6項目の内訳を確認できます。</p>{% endif %}
-<div class="news-grid">
-{% assign topic_posts = site.categories[page.slug] | sort: 'date' | reverse %}
-{% for post in topic_posts %}
-<article class="news-story{% if forloop.first %} news-lead{% endif %}">
-<div class="story-meta"><span>RESEARCH BRIEF</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
-<h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-{% include editorial-rating.html article=post mode="compact" %}
-<div class="story-deck">{{ post.excerpt | markdownify }}</div>
-<a class="story-read" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}を読む">記事を読む →</a>
-</article>
-{% endfor %}
-</div>
+{% assign topic_posts = site.categories[page.slug] %}
+{% include research-catalog.html posts=topic_posts %}
 </section>
