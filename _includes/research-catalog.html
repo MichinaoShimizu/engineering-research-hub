@@ -22,7 +22,7 @@
         <div class="catalog-day-meta"><span class="today-post-label" data-day-today hidden>本日投稿</span><span class="catalog-count" data-day-count>{{ group.items.size }}件</span></div>
       </div>
       <div class="catalog-grid" data-day-grid>
-        {% for article in group.items %}{% include research-card.html article=article %}{% endfor %}
+        {% for article in group.items %}{% include research-card.html article=article show_topic=include.show_topic %}{% endfor %}
       </div>
     </section>
     {% endfor %}
