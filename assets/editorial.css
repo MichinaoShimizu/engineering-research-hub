@@ -105,3 +105,9 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
   .catalog-day{margin-bottom:22px}
 }
 @media(prefers-reduced-motion:reduce){.catalog-card{transition:none}}
+
+/* Home cards: distinguish publication topic from research type and rating themes. */
+.catalog-topics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:0;min-width:0}
+.catalog-topics li{min-width:0;max-width:100%;font-size:12px;font-weight:700;line-height:1.4;color:#27446b;background:#edf3fa;border:1px solid #c8d9ec;border-radius:4px;padding:4px 7px;overflow-wrap:anywhere}
+.catalog-topics li[data-topic="announcement"],.catalog-topics li[data-topic="uncategorized"]{color:#505963;background:#f0f2f4;border-color:#d7dce1}
+@media(max-width:640px){.catalog-topics li{font-size:11px;padding:3px 5px}}
