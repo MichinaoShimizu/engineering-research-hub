@@ -11,7 +11,7 @@ layout: default
 </section>
 <section aria-label="最新の研究記事">
 <div class="edition-heading"><h2>最新の研究記事</h2></div>
-{% if page.slug == "engineering-economics" %}<p class="rating-rule">トピック基準合致度は100点満点の編集評価。掲載目安80点以上（必須条件の充足が必要）。記事詳細で6項目の内訳を確認できます。</p>{% endif %}
+<p class="rating-rule">トピック基準合致度は100点満点の編集評価。掲載目安80点以上（必須条件の充足が必要）。記事詳細で6項目の内訳を確認できます。</p>
 {% assign topic_posts = site.categories[page.slug] %}
-{% include research-catalog.html posts=topic_posts day_limit=7 %}
+{% if topic_posts and topic_posts.size > 0 %}{% include research-catalog.html posts=topic_posts day_limit=7 topic=page %}{% else %}<p class="catalog-empty">このトピックの記事は準備中です。</p>{% endif %}
 </section>

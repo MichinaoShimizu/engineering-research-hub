@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Engineering Organization · Engineering Research Hub</title><meta name="description" content="AI時代の開発組織と人材
+"><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1797597708"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1797597708" defer></script></head>
+<body><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/">Engineering Research Hub</a><span class="brand-note">RESEARCH INTO PRACTICE</span></div><nav aria-label="メインナビゲーション"><a href="/engineering-research-hub/">Home</a><a href="/engineering-research-hub/topics/">Topics</a><a href="/engineering-research-hub/metrics/">Metrics</a><a href="/engineering-research-hub/about/">About</a><a href="/engineering-research-hub/feed.xml">RSS ↗</a></nav></div></header>
+<main id="main" class="shell main"><section class="topic-masthead">
+<nav class="research-nav"><a href="/engineering-research-hub/">Home</a> / <a href="/engineering-research-hub/topics/">Topics</a></nav>
+<div class="edition-label">RESEARCH TOPIC</div>
+<h1>Engineering Organization</h1>
+<p class="topic-deck">AI時代の開発組織と人材</p>
+<a class="subscribe-link" href="/engineering-research-hub/feed/engineering-organization.xml">RSSで購読する ↗</a>
+<details class="topic-scope"><summary>研究テーマについて</summary><p><strong>AI時代の開発組織と人材</strong></p>
+
+<p>AIエージェントが開発の担い手に加わる時代に、開発組織の人と組織がどう変わるのかを探求します。労働経済学・組織論・ソフトウェア工学のヒューマンファクター研究の知見を横断し、採用・育成・組織設計の判断に使える根拠を整理します。</p>
+
+<p>人の評価や選別ではなく、<strong>組織としての採用・育成・配置・役割設計の判断</strong>と、その効果を確かめる測定を支援することを目指します。</p>
+
+<h2 id="研究対象">研究対象</h2>
+
+<ul>
+  <li><strong>人材と労働需要</strong>：採用需要と職務の変化、スキル形成と育成、熟練の価値、若手の成長機会、キャリアと離職。</li>
+  <li><strong>組織設計と協働</strong>：チーム構成と役割分担、AIの出力を指示・評価・修正する監督型の仕事、レビューと知識共有、人とAIエージェントの分業、熟練者への負荷の集中。</li>
+  <li><strong>人と組織の測定</strong>：開発者体験、満足度・燃え尽き・離職、調査設計、組織単位の比較。指標を個人評価や選別に転用しない設計を重視する。</li>
+</ul>
+
+<p>研究と実践の双方から、開発組織の意思決定と継続的な改善に活用できる知見を届けます。</p>
+</details>
+</section>
+<section aria-label="最新の研究記事">
+<div class="edition-heading"><h2>最新の研究記事</h2></div>
+<p class="rating-rule">トピック基準合致度は100点満点の編集評価。掲載目安80点以上（必須条件の充足が必要）。記事詳細で6項目の内訳を確認できます。</p>
+
+<p class="catalog-empty">このトピックの記事は準備中です。</p>
+</section>
+</main>
+<footer class="footer"><div class="shell"><a class="footer-brand" href="/engineering-research-hub/">Engineering Research Hub</a><p>研究知見を、開発組織の意思決定へ。</p><a href="/engineering-research-hub/topics/">Topics</a> · <a href="/engineering-research-hub/metrics/">Metrics</a> · <a href="/engineering-research-hub/feed.xml">RSS</a></div><div class="shell"><a href="/engineering-research-hub/copyright/">Copyright Policy</a></div></footer><script>
+(function () {
+  'use strict';
+  function tokyoDate(ms) {
+    return new Date(ms + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  function refreshTodayLabels() {
+    var now = Date.now();
+    var today = tokyoDate(now);
+    document.querySelectorAll('.story-meta time[datetime], .research-header time[datetime]').forEach(function (time) {
+      var timestamp = Date.parse(time.getAttribute('datetime'));
+      var isToday = Number.isFinite(timestamp) && timestamp <= now && tokyoDate(timestamp) === today;
+      var next = time.nextElementSibling;
+      var badge = next && next.classList.contains('today-post-label') ? next : null;
+      if (isToday && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'today-post-label';
+        badge.textContent = '本日投稿';
+        time.insertAdjacentElement('afterend', badge);
+      } else if (!isToday && badge) {
+        badge.remove();
+      }
+    });
+  }
+  refreshTodayLabels();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshTodayLabels();
+  });
+  window.setInterval(refreshTodayLabels, 60000);
+})();
+</script>
+</body></html>

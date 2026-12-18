@@ -15,6 +15,10 @@
   6. value_link（指標→事業価値）・ai_link（AI投資→指標）の class・grade が定義済みの値であること
   7. grade が根拠記事の研究設計（research_design）から決まる上限を超えないこと
      （「定義」は value_link の直接・構成のみ。「なし」「定義」以外は根拠記事が必要）
+  8. status が廃止の指標には retired_reason があり、廃止でない指標の components に廃止の指標を含まないこと
+
+警告（終了コードに影響しない）:
+  - alias_allowed_until より後の日付の記事が、廃止した指標を指標表に載せている
 """
 import json
 import re
@@ -33,6 +37,7 @@ NO_EVIDENCE = {"なし", "定義"}
 TABLE_HEADERS = {"指標", "指標候補"}
 REQUIRED = ("id", "name", "layer", "status", "definition", "unit", "cadence", "grain", "sustainability", "evidence")
 JUDGEMENTS = {True, False, "unknown"}
+RETIRED = "廃止"
 
 
 def load_registry(errors):
@@ -138,9 +143,17 @@ def validate_registry(data, errors, cards):
             if c not in criteria:
                 errors.append(f"metrics.yml: {mid} の sustainability.{c} は sustainability_criteria にありません")
         validate_links(m, data, cards, errors)
+        retired = m.get("status") == RETIRED
+        if retired and not m.get("retired_reason"):
+            errors.append(f"metrics.yml: {mid} は廃止ですが retired_reason がありません")
+        if not retired and m.get("retired_reason"):
+            errors.append(f"metrics.yml: {mid} は廃止ではないのに retired_reason があります")
+        status_of = {x.get("id"): x.get("status") for x in metrics}
         for c in m.get("components") or []:
             if c not in ids:
                 errors.append(f"metrics.yml: {mid} の components「{c}」が台帳にありません")
+            elif not retired and status_of.get(c) == RETIRED:
+                errors.append(f"metrics.yml: {mid} の components「{c}」は廃止済みです")
         for stem in m.get("evidence") or []:
             if not (POSTS / f"{stem}.md").exists():
                 errors.append(f"metrics.yml: {mid} の evidence「{stem}」に対応する _posts/{stem}.md がありません")
@@ -176,7 +189,7 @@ def metric_rows(body):
     return rows
 
 
-def check_post(path, lookup, metrics_by_id, cutoff, errors):
+def check_post(path, lookup, metrics_by_id, cutoff, errors, warnings):
     rel = path.relative_to(ROOT)
     fm, body = split_front_matter(path)
     if "announcement" in (fm.get("categories") or []):
@@ -194,6 +207,11 @@ def check_post(path, lookup, metrics_by_id, cutoff, errors):
         metric = metrics_by_id[mid]
         if not canonical and post_date > cutoff:
             errors.append(f"{rel}: 指標「{label}」は別名です → 正式名「{metric['name']}」を使う")
+        if metric.get("status") == RETIRED and post_date > cutoff:
+            warnings.append(
+                f"{rel}: 指標「{label}」（{mid}）は廃止済みです（理由: {metric.get('retired_reason')}）\n"
+                "    → 再提案する場合は、廃止理由を覆す根拠を記事に書き、状態の変更をオーナーに提案する"
+            )
         if path.stem not in (metric.get("evidence") or []):
             errors.append(f"{rel}: 指標「{label}」（{mid}）の evidence にこの記事がありません → _data/metrics.yml に追加")
 
@@ -206,19 +224,25 @@ def report(data):
     criteria = list(data.get("sustainability_criteria") or {})
     print("層 / 状態 / 根拠 / " + " ".join(criteria) + " / 事業価値 / AI投資 / 正式名 (id)")
     order = {k: i for i, k in enumerate(data.get("layers") or {})}
-    for m in sorted(data.get("metrics") or [], key=lambda m: (order.get(m.get("layer"), 99), -len(m.get("evidence") or []))):
+    metrics = data.get("metrics") or []
+    key = lambda m: (m.get("status") == RETIRED, order.get(m.get("layer"), 99), -len(m.get("evidence") or []))
+    for m in sorted(metrics, key=key):
         judged = m.get("sustainability") or {}
         marks = " ".join(mark(judged.get(c)) for c in criteria)
         n = len(m.get("evidence") or [])
         vl, al = m.get("value_link") or {}, m.get("ai_link") or {}
         print(f"{m['layer']} / {m['status']} / {n}本{'' if n >= 2 else '（2本未満）'} / {marks} / "
               f"{vl.get('class')}・{vl.get('grade')} / {al.get('class')}・{al.get('grade')} / {m['name']} ({m['id']})")
+    active = [m for m in metrics if m.get("status") != RETIRED]
+    counts = Counter(m.get("layer") for m in active)
+    print(f"\n運用対象 {len(active)} 指標（" + "、".join(f"{k} {counts[k]}" for k in order if counts[k]) +
+          f"）／廃止 {len(metrics) - len(active)} 指標")
 
 
 def main(argv):
     show_report = "--report" in argv
     argv = [a for a in argv if a != "--report"]
-    errors = []
+    errors, warnings = [], []
     data = load_registry(errors)
     if data is None:
         for e in errors:
@@ -231,11 +255,13 @@ def main(argv):
 
     paths = [Path(a).resolve() for a in argv] or sorted(POSTS.glob("*.md"))
     for path in paths:
-        check_post(path, lookup, metrics_by_id, cutoff, errors)
+        check_post(path, lookup, metrics_by_id, cutoff, errors, warnings)
 
     if show_report:
         report(data)
         print()
+    for w in warnings:
+        print(f"WARN {w}")
     for e in errors:
         print(f"ERROR {e}")
     if errors:
