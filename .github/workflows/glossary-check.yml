@@ -1,0 +1,33 @@
+name: glossary-check
+
+on:
+  pull_request:
+    paths:
+      - "_posts/**"
+      - "_data/glossary.yml"
+      - "_data/article_cards.json"
+      - "scripts/check_glossary.py"
+      - "scripts/glossary_ignore.txt"
+  push:
+    branches: [main]
+    paths:
+      - "_posts/**"
+      - "_data/glossary.yml"
+      - "_data/article_cards.json"
+      - "scripts/check_glossary.py"
+      - "scripts/glossary_ignore.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: 用語ツールチップ辞書のチェック
+        run: python3 scripts/check_glossary.py
