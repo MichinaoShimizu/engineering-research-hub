@@ -72,6 +72,10 @@ design_grade_rules:
   無作為化: 因果
   イベントスタディ: 準実験
   マッチング: 準実験
+  操作変数: 準実験
+  差の差: 準実験
+  合成コントロール: 準実験
+  回帰不連続: 準実験
   対応比較: 統制実験
   ベンチマーク: 統制実験
   介入比較: 統制実験
@@ -81,6 +85,9 @@ design_grade_rules:
   回帰: 相関
   相関: 相関
   再分析: 相関
+  生存分析: 相関
+  パネル: 相関
+  調査: 相関
   実行ログ分析: 相関
   事例研究: 事例
 
@@ -103,13 +110,14 @@ metrics:
     ai_link:
       class: 直接
       grade: なし
-      note: AI投資と事業の金額成果を結んだ研究はまだない。2026-12-17-coding-to-shipping はAI導入後も市場全体の利用増加を確認できなかった（金額ではない）。
+      note: AI投資と純便益（利益）を結んだ研究はまだない。2026-12-18-ai-investment-firm-growth-product-innovation は売上の伸びを示したが費用も同程度に増え純便益は未測定。2026-12-18-llm-chatbots-labor-market-null-effects は賃金総額への効果がほぼゼロで利益は未測定。2026-12-17-coding-to-shipping はAI導入後も市場全体の利用増加を確認できなかった（金額ではない）。
     notes: 分子は金額で確認できた便益（追加粗利・実際の費用削減・回避損失）に限り、削減時間やリードタイム短縮を金額換算して加えない。結果の確認に使い、個別施策の効果判定には使わない。施策との因果は増分ROI・余力転換率など検証専用の指標で比較設計により確かめる。
     evidence:
       - 2026-12-17-ai-capacity-conversion
       - 2026-12-17-coding-to-shipping
       - 2026-12-18-cycle-time-heterogeneity-measurement
-
+      - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-18-llm-chatbots-labor-market-null-effects
   - id: unit_cost_per_accepted_outcome
     name: 品質調整済み成果単位原価
     aliases: [成果単位費用, 受入成功原価, 受入品質の変更原価, 品質調整済み単位原価]
@@ -130,7 +138,7 @@ metrics:
       grade: 因果
       evidence: [2026-12-17-ai-completed-tasks, 2026-12-17-coding-to-shipping]
       note: 測られたのは分母側（完了PR数・リリース数）の変化のみ。原価そのものは未測定。
-    notes: 記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は受入率・再修正率で検出する。
+    notes: 企業単位では初期のAI投資に費用削減の経路が検出されなかった（2026-12-18-ai-investment-firm-growth-product-innovation）。この指標の改善だけでAI投資を評価すると製品側の便益を見落とし得る。記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は受入率・再修正率で検出する。
     evidence:
       - 2026-12-17-ai-capacity-conversion
       - 2026-12-17-ai-completed-tasks
@@ -138,7 +146,7 @@ metrics:
       - 2026-12-18-coding-agent-behavior-cost-skill-investment
       - 2026-12-18-cycle-time-heterogeneity-measurement
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
-
+      - 2026-12-18-ai-investment-firm-growth-product-innovation
   - id: acceptance_rate
     name: 受入率
     aliases: []
@@ -193,7 +201,7 @@ metrics:
     unit: 複合
     cadence: 週次
     grain: チーム・サービス×作業種別×難易度
-    components: [acceptance_rate, rework_rate]
+    components: [acceptance_rate, rework_rate, critical_incident_rate_by_cause, server_response_time]
     data_sources: [チケット・PR, インシデント記録]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
     value_link:
@@ -421,10 +429,10 @@ metrics:
     ai_link:
       class: 間接
       grade: なし
-    notes: ルール・除外設定・対象範囲の変更で値が動く。リードタイムとの関係はコンポーネントで異なるため、単独で返済予算を配分しない。
+    notes: 2026-12-18-technical-debt-enterprise-system-reliability では同種の概念（標準・API逸脱の量）が重大障害の起きやすさと関連した（相関）。静的解析の負債密度そのものは未測定で、障害は金額ではない。ルール・除外設定・対象範囲の変更で値が動く。リードタイムとの関係はコンポーネントで異なるため、単独で返済予算を配分しない。
     evidence:
       - 2026-12-18-technical-debt-density-lead-time-investment
-
+      - 2026-12-18-technical-debt-enterprise-system-reliability
   - id: debt_interest
     name: 負債利息の近似
     aliases: []
@@ -446,7 +454,7 @@ metrics:
     notes: 原因の判定に人手が必要。経過時間と区別する。
     evidence:
       - 2026-12-18-technical-debt-density-lead-time-investment
-
+      - 2026-12-18-technical-debt-enterprise-system-reliability
   - id: incremental_roi
     name: 増分ROI
     aliases: [Incremental ROI]
@@ -464,14 +472,16 @@ metrics:
     ai_link:
       class: 直接
       grade: なし
-      note: ROIそのものを測った研究はまだない。記事内の数値は仮想データの計算例。
+      note: ROIそのものを測った研究はまだない。記事内の数値は仮想データの計算例。2026-12-18-technical-debt-enterprise-system-reliability のROIは実際の保守費とモデル推定のリスク露出額によるシナリオ計算で、観測されたROIではない。
     notes: 比較群なしで常時算出すると因果を確かめていない値が独り歩きする。介入ごとに算出する。
     evidence:
       - 2026-12-17-ai-capacity-conversion
       - 2026-12-17-ai-completed-tasks
       - 2026-12-17-ai-investment-perception-gap
       - 2026-12-17-coding-to-shipping
-
+      - 2026-12-18-latency-revenue-online-experiments
+      - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-18-technical-debt-enterprise-system-reliability
   - id: capacity_conversion_rate
     name: 余力転換率
     aliases: [Capacity Conversion Rate, 余力価値転換]
@@ -489,8 +499,8 @@ metrics:
     ai_link:
       class: 直接
       grade: 因果
-      evidence: [2026-12-17-ai-capacity-conversion]
-      note: 時間削減は示されたが、タスク量・構成の変化は検出されなかった（転換の直接測定ではない）。
+      evidence: [2026-12-17-ai-capacity-conversion, 2026-12-18-llm-chatbots-labor-market-null-effects]
+      note: 時間削減は示されたが、タスク量・構成の変化は検出されなかった（転換の直接測定ではない）。デンマークの調査では削減時間の多くを他業務へ回したと自己申告されたが、賃金・労働時間への効果は検出されなかった（2026-12-18-llm-chatbots-labor-market-null-effects）。
     notes: 再配分先と事業成果の定義を介入前に決める。
     evidence:
       - 2026-12-17-ai-capacity-conversion
@@ -498,7 +508,7 @@ metrics:
       - 2026-12-17-ai-investment-perception-gap
       - 2026-12-17-coding-to-shipping
       - 2026-12-18-technical-debt-density-lead-time-investment
-
+      - 2026-12-18-llm-chatbots-labor-market-null-effects
   - id: verified_time_saving
     name: 検証済み時間削減率
     aliases: [Verified Time Saving]
@@ -516,12 +526,12 @@ metrics:
     ai_link:
       class: 直接
       grade: 因果
-      evidence: [2026-12-17-ai-capacity-conversion, 2026-12-17-ai-investment-perception-gap]
-      note: 研究により削減・増加の両方向の結果がある。
+      evidence: [2026-12-17-ai-capacity-conversion, 2026-12-17-ai-investment-perception-gap, 2026-12-18-llm-chatbots-labor-market-null-effects]
+      note: 研究により削減・増加の両方向の結果がある。行政データ研究の時間削減は自己申告で、総労働時間に対して小さい。
     notes: ''
     evidence:
       - 2026-12-17-ai-investment-perception-gap
-
+      - 2026-12-18-llm-chatbots-labor-market-null-effects
   - id: perception_gap
     name: 体感・実測ギャップ
     aliases: [Perception Gap]
@@ -543,7 +553,7 @@ metrics:
     notes: 調査票が必要。体感に基づく投資判断の補正に使う。
     evidence:
       - 2026-12-17-ai-investment-perception-gap
-
+      - 2026-12-18-llm-chatbots-labor-market-null-effects
   - id: decision_value_of_evaluation
     name: 評価の意思決定価値
     aliases: []
@@ -630,7 +640,219 @@ metrics:
       grade: 定義
     ai_link:
       class: 間接
-      grade: なし
+      grade: 準実験
+      evidence: [2026-12-18-ai-investment-firm-growth-product-innovation, 2026-12-18-llm-chatbots-labor-market-null-effects]
+      note: 企業単位ではAI人材投資が売上・雇用・市場価値の伸びと関連（操作変数推定を含む）したが、売上原価・営業費用も同程度に増え、費用削減の経路は検出されなかった。労働者単位では賃金総額・労働時間への効果はほぼゼロ（差の差）。いずれも追加粗利や利益そのものは測っておらず、生成AI以前の期間・チャットボットに限られる。
     notes: KGI（開発投資の実現純便益）の分子。サイクルタイムや削減時間をそのまま利益に換算しない。総額の確認は継続的に行えるが、施策への帰属には比較設計が必要。
     evidence:
       - 2026-12-18-cycle-time-heterogeneity-measurement
+      - 2026-12-18-latency-revenue-online-experiments
+      - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-18-llm-chatbots-labor-market-null-effects
+
+  - id: server_response_time
+    name: サーバー応答時間
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: リクエスト受信から応答送出までのサーバー側処理時間。サービス×画面種別ごとのP50・P95。比較実験では介入群と対照群の差
+    unit: ミリ秒
+    cadence: 日次（比較実験・リリースごとに群間差）
+    grain: サービス×画面種別
+    data_sources: [APM・サーバーログ, 実験基盤]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: 因果
+      evidence: [2026-12-18-latency-revenue-online-experiments]
+      note: 検索エンジン1社でサーバー側の遅延を無作為に加えた実験で、収益・クリック率の低下を確認。一次報告は別論文で、根拠記事の論文に信頼区間・標本数の記載はない。高速化方向の効果は対称性の仮定による推定。画面の一部の遅延では影響を検出できなかった。他事業への外挿は未検証。
+    ai_link:
+      class: 間接
+      grade: なし
+      note: AI機能の組み込みで応答が延び得るが、AIと応答時間の関係を測った根拠記事はない。
+    notes: 代理指標のうち事業価値との因果の根拠を持つ唯一の指標（2026-12-18時点）。ただし自社で遅延の収益感度を測るまでは、金額への換算を前提にしない。画面の一部だけが遅い場合を捉えにくい。
+    evidence:
+      - 2026-12-18-latency-revenue-online-experiments
+
+  - id: latency_revenue_sensitivity
+    name: 遅延の収益感度
+    aliases: []
+    layer: 検証専用
+    status: 候補
+    definition: 遅延注入実験で測った、遅延100ミリ秒当たりの利用者当たり収益の変化率と信頼区間。実験時の速度水準・利用者構成を併記
+    unit: '%/100ミリ秒'
+    cadence: 年1回または大きな構成変更後
+    grain: サービス
+    data_sources: [遅延注入実験の結果, 課金・売上実績, 実験基盤]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: 因果
+      evidence: [2026-12-18-latency-revenue-online-experiments]
+      note: 収益の変化率であり金額そのものではない。根拠記事の値は検索広告事業・当時の速度水準に固有で、他事業に流用しない。
+    ai_link:
+      class: 間接
+      grade: なし
+    notes: サーバー応答時間を金額に換算するための係数。介入群の体験を意図的に悪化させるため、規模・期間・停止条件を事前承認する。
+    evidence:
+      - 2026-12-18-latency-revenue-online-experiments
+
+  - id: ai_talent_investment_ratio
+    name: AI人材投資比率
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: AIの開発・運用に固有のスキルを持つ人員数 ÷ 開発組織の総人員数（外部AIサービス費用は別に記録）
+    unit: '%'
+    cadence: 年次
+    grain: 事業・プロダクト
+    data_sources: [人事データ, 職務・スキル記録]
+    sustainability: {auto_collect: unknown, stable_definition: unknown, gaming_resistant: false, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: 準実験
+      evidence: [2026-12-18-ai-investment-firm-growth-product-innovation]
+      note: 研究が測ったのは米国上場企業の企業全体のAI関連人材比率の変化と、売上・雇用・市場価値の伸びの関係（長差分回帰・操作変数）。利益・純便益は未測定で、費用も売上と同程度に増えた。チーム単位での検証はない。
+    ai_link:
+      class: 直接
+      grade: なし
+      note: 指標そのものがAI投資の投入量（人材）を表す。
+    notes: 投入の記録であり目標値にしない（採用・肩書きの付け替えで水増しできる）。研究とは分母・粒度が異なる。利用料型のAIツール投資は捉えない。
+    evidence:
+      - 2026-12-18-ai-investment-firm-growth-product-innovation
+
+  - id: new_offerings_launched
+    name: 新製品・新機能の投入数
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 対象期間に顧客へ提供を開始し、事前に定めた利用基準を満たした新製品・新機能の数
+    unit: 件
+    cadence: 四半期
+    grain: プロダクト
+    data_sources: [リリース記録, プロダクト利用ログ]
+    sustainability: {auto_collect: true, stable_definition: unknown, gaming_resistant: false, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 研究は製品革新を成長の経路と解釈したが、製品革新の指標から売上への関係は直接推定していない。
+    ai_link:
+      class: 間接
+      grade: 相関
+      evidence: [2026-12-18-ai-investment-firm-growth-product-innovation]
+      note: 研究が測ったのは企業単位の商標数・製品特許数で、ソフトウェアの機能数ではない。通常の回帰では正の関係があったが、操作変数推定では有意でない列もあったため相関とした。
+    notes: 機能数の水増しを防ぐため利用基準を固定する。追加粗利への接続は比較設計で別途確かめる。
+    evidence:
+      - 2026-12-18-ai-investment-firm-growth-product-innovation
+
+  - id: time_saving_monetization_rate
+    name: 時間削減の金額転化率
+    aliases: []
+    layer: 検証専用
+    status: 候補
+    definition: 比較群に対する実現便益の増分 ÷（検証済み削減時間 × 標準時間単価）
+    unit: '%'
+    cadence: 介入の検証時
+    grain: 介入×チーム
+    components: [realized_benefit, verified_time_saving]
+    data_sources: [検証済み時間削減率, 実現便益, 人件費単価]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 直接
+      grade: 定義
+      note: 分子は金額で確認された実現便益。比率自体は便益の大きさを示さないため、KGIと併読する。
+    ai_link:
+      class: 直接
+      grade: 相関
+      evidence: [2026-12-18-llm-chatbots-labor-market-null-effects]
+      note: 研究が測ったのは企業便益への転化ではなく、労働者の収入への転嫁率（自己申告の時間削減と自己申告の収入効果の関係）。行政データではこの大きさを検出できないと著者が明記。
+    notes: 削減時間の金額換算を便益として計上しないための検証指標。比率が低い場合は、追加ライセンスより業務の組み替えへ投資を移す判断に使う。
+    evidence:
+      - 2026-12-18-llm-chatbots-labor-market-null-effects
+
+  - id: standard_deviation_change_rate
+    name: 標準逸脱改変率
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 利用する基盤（SaaS・フレームワーク・共通基盤・業務パッケージ）の標準や所定APIを経由しない改変を含む変更数 ÷ 対象期間の全変更数。直接アクセス箇所の件数を併記
+    unit: '%'
+    cadence: 月次
+    grain: サービス・コンポーネント
+    data_sources: [バージョン管理の変更履歴, 静的解析・独自の検出ルール, サンプルレビュー]
+    sustainability: {auto_collect: unknown, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 同種の逸脱指標が重大障害の起きやすさと関連した（相関）が、金額との関係は試算のみ。障害とのつながりは原因別重大障害率に記録する。
+    ai_link:
+      class: 間接
+      grade: なし
+    notes: 判定ルールの版を固定する。研究では人手のコード調査で判定しており、自動検出の精度は未検証。静的解析ベースの負債密度とは別の量。
+    evidence:
+      - 2026-12-18-technical-debt-enterprise-system-reliability
+
+  - id: critical_incident_rate_by_cause
+    name: 原因別重大障害率
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: 業務停止を伴う重大障害の件数 ÷ 稼働時間。自社起因・基盤（提供者）起因・不明に分けて集計
+    unit: 件/1,000稼働時間
+    cadence: 四半期
+    grain: サービス
+    data_sources: [インシデント管理の記録, 事後分析の原因分類]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 根拠記事の研究は障害確率と面談による損失見積もりから期待損失を例示したが、実現損失との照合はない。
+    ai_link:
+      class: 間接
+      grade: なし
+    notes: 件数が少ないため短期・小単位で判断しない。重大度の基準の版を記録し、原因不明の割合も併記する。負債返済の副作用（基盤起因の増加）を検出するガードレール。
+    evidence:
+      - 2026-12-18-technical-debt-enterprise-system-reliability
+
+  - id: maintenance_coverage
+    name: 保守網羅率
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 返済・保守で点検したコードの割合（モジュール内）と、点検したモジュール間インターフェースの割合（構造）
+    unit: '%'
+    cadence: 介入ごと・月次
+    grain: サービス×介入
+    data_sources: [変更履歴, レビュー記録, 保守チケット]
+    sustainability: {auto_collect: unknown, stable_definition: unknown, gaming_resistant: false, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+    ai_link:
+      class: 間接
+      grade: なし
+    notes: 介入の量の記録で、返済の成果ではない。点検範囲を広げることを目標にしない。障害後の修正で網羅率が上がる逆因果の可能性がある。
+    evidence:
+      - 2026-12-18-technical-debt-enterprise-system-reliability
+
+  - id: incident_risk_exposure
+    name: 障害リスク露出額
+    aliases: []
+    layer: 検証専用
+    status: 候補
+    definition: 原因別の重大障害発生確率の推定 × 障害1件当たりの業務損失の見積もり（業務プロセス別に合算）
+    unit: 円/年
+    cadence: 年次・返済計画の時
+    grain: サービス×業務プロセス
+    data_sources: [原因別重大障害率, 生存分析などの推定モデル, 財務・事業部門と合意した損失見積もり]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    value_link:
+      class: 代理
+      grade: なし
+      note: 推定期待損失であり実現損失ではない。根拠記事の金額は面談の損失見積もりとモデル推定の積による例示。
+    ai_link:
+      class: 間接
+      grade: なし
+    notes: 実現便益（回避損失）に加算しない。実際の障害損失と年1回照合し、見積もりの根拠を記録する。
+    evidence:
+      - 2026-12-18-technical-debt-enterprise-system-reliability
