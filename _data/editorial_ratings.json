@@ -75,5 +75,67 @@
     ],
     "reason": "静的解析指標と作業リードタイムを接続し、コンポーネント別の負債返済投資を検討する基礎になる。",
     "caveat": "単一企業・6コンポーネントの観測研究。本文と表の有意性の記述に差があり、返済の因果効果は未検証。"
+  },
+  "/engineering-economics/2026/12/17/coding-to-shipping.html": {
+    "score": 91,
+    "investment": 25,
+    "evidence": 20,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 9,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "AIの追加投資と開発工程の制約改善を比較するため、成果段階別の測定定義・大規模イベントスタディ・補完性モデルを用意している（2026年9月改訂版、Table 5–7、Appendix C–F）。",
+    "caveat": "非無作為の公開GitHub観測研究。前年対照の時点交絡、成果別の推定サンプル差、モデル校正の仮定が残る。非同期型単独のリリース効果や企業利益は未測定。"
+  },
+  "/engineering-economics/2026/12/17/ai-capacity-conversion.html": {
+    "score": 89,
+    "investment": 24,
+    "evidence": 23,
+    "measurement": 18,
+    "improvement": 14,
+    "novelty": 6,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "66社の無作為割付とITT・LATEの分離により、創出余力と実現便益を区別した投資判断に直結する（2025年11月改訂版、Table 2–3、Appendix B/D）。",
+    "caveat": "未査読、製品提供企業の共著者あり。Office内の活動・セッション推定を観測し、組織の利益や成果品質は直接測定していない。"
+  },
+  "/engineering-economics/2026/12/17/ai-completed-tasks.html": {
+    "score": 86,
+    "investment": 22,
+    "evidence": 22,
+    "measurement": 18,
+    "improvement": 13,
+    "novelty": 7,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "3社の無作為化フィールド実験と加重IV・ITT・品質代理指標を比較でき、利用者の効果と全席付与時の効果を区別できる（著者2025年6月版、Table 3–5、Appendix B/E）。",
+    "caveat": "査読誌掲載書誌と要旨は確認済みだが、全文は著者公開版を精読。出版社版全文は未取得。企業別・経験別推定は不確実であり、PR数は利益ではない。"
+  },
+  "/engineering-economics/2026/12/17/ai-investment-perception-gap.html": {
+    "score": 87,
+    "investment": 24,
+    "evidence": 20,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 7,
+    "transferability": 3,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "割付前に定義した実タスクの比較により、主観的な期待と実作業時間のズレを評価し、投資対象・対象業務別の測定設計に応用できる（arXiv v2、Figure 1、Appendix C/D）。",
+    "caveat": "未査読、開発者16人・短時間のOSSタスクに限る。主要時間は自己記録で録画による検証も実施。2025年初期の技術であり、後続調査には選択バイアスがある。"
   }
 }
