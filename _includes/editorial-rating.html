@@ -48,7 +48,7 @@
       <div class="rating-theme-line"><strong>該当テーマ</strong><ul class="rating-themes">{% for theme in rating.themes %}<li>{{ theme | escape }}</li>{% endfor %}</ul></div>
       <p class="rating-note"><strong>採用理由</strong> {{ rating.reason | escape }}</p>
       <p class="rating-note"><strong>判断上の注意点</strong> {{ rating.caveat | escape }}</p>
-      <p class="rating-disclaimer">この点数はテーマへの適合性と実務的な参考性を含む主観的な編集評価であり、研究の科学的品質や因果関係、実証されたROIの認定ではありません。</p>
+      <p class="rating-disclaimer">この点数はトピックへの適合性と実務的な参考性を含む主観的な編集評価であり、研究の科学的品質や因果関係、実証されたROIの認定ではありません。</p>
     </div>
   </details>
   {%- elsif include.mode == 'card' -%}

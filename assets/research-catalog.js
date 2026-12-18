@@ -8,6 +8,8 @@
     var toolbar = root.querySelector('[data-catalog-toolbar]');
     var buttons = Array.from(root.querySelectorAll('[data-theme-filter]'));
     var themeFilters = root.querySelector('[data-theme-filters]');
+    var themeGroups = Array.from(root.querySelectorAll('[data-theme-topic]'));
+    var optionsActive = root.querySelector('[data-options-active]');
     var select = root.querySelector('[data-sort-order]');
     var query = root.querySelector('[data-catalog-search]');
     var topic = root.querySelector('[data-topic-filter]');
@@ -53,10 +55,15 @@
       var availableThemes = items.some(function (item) { return item.themes.some(Boolean) && (!topicValue || item.topics.includes(topicValue)); });
       themeFilters.hidden = !availableThemes;
       if (!availableThemes) theme = '';
+      themeGroups.forEach(function (group) {
+        group.hidden = !!topicValue && group.dataset.themeTopic !== topicValue;
+        if (group.hidden && Array.from(group.querySelectorAll('[data-theme-filter]')).some(function (b) { return b.dataset.themeFilter === theme; })) theme = '';
+      });
       buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.themeFilter === theme)); });
       var byScore = select.value === 'score';
       var tokens = normal(query.value).trim().split(/\s+/).filter(Boolean);
       var activeFilter = !!(topicValue || kind.value || theme || tokens.length || unread.checked || byScore);
+      if (optionsActive) optionsActive.hidden = !(topicValue || kind.value || theme || unread.checked || byScore);
       var visibleDays = new Set(groups.slice(0, initialDays).map(function (group) { return group.dataset.day; }));
       root.classList.toggle('catalog-by-score', byScore);
       if (byScore) {

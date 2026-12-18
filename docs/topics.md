@@ -1,3 +1,5 @@
+用語：**トピック**は配信の単位（ページ・RSS・頻度・採点観点・タグ色・メトリクス台帳を持つ）、**テーマ**はトピックの中の分類（`themes` で定義し、記事の `editorial_rating.themes` で選ぶ）。サイト上の文言でもこの2つを混同しない。
+
 # テーマ追加
 1. _topics/ に一意な slug の Markdown を追加。既存テーマを雛形とする。front matter の themes に研究対象の区分（name：editorial_rating.themes に書く正式名、label：一覧の短い表示名）を定義する。一覧の絞り込みボタンと表示名はここから生成される。tag_color（fg：文字色、bg：背景色、border：枠線色）でカードのトピック・テーマのタグ色を定義する（既存トピックと見分けられる色にし、文字と背景のコントラストを確保する）。
 2. _config.yml の feed.categories に slug を追加（Jekyll Feed標準のカテゴリ別Atom生成）。

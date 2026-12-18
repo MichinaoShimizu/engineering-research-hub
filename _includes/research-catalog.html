@@ -3,22 +3,28 @@
 <div class="research-catalog" data-research-catalog data-initial-days="{{ include.day_limit | default: 0 }}">
   <div class="catalog-toolbar" data-catalog-toolbar hidden>
     <div class="catalog-search-row">
-      <label class="catalog-search-label">記事を検索<input type="search" data-catalog-search placeholder="タイトル・概要・テーマ" autocomplete="off"></label>
-      {% if include.show_topic %}<label>トピック<select data-topic-filter><option value="">すべて</option>{% for topic in site.topics %}{% if topic.slug %}<option value="{{ topic.slug | escape }}">{{ topic.title | escape }}</option>{% endif %}{% endfor %}</select></label>{% endif %}
-      <label>研究種別<select data-kind-filter><option value="">すべて</option></select></label>
-    </div>
-    <div class="catalog-filters" data-theme-filters role="group" aria-label="研究テーマで絞り込む">
-      <button type="button" aria-pressed="true" data-theme-filter="">全テーマ</button>
-      {%- if include.topic -%}{%- assign theme_topics = site.topics | where: "slug", include.topic.slug -%}{%- else -%}{%- assign theme_topics = site.topics -%}{%- endif -%}
-      {%- for t in theme_topics -%}{%- if t.enabled -%}{%- for th in t.themes -%}
-      <button type="button" aria-pressed="false" data-theme-filter="{{ th.name | escape }}">{{ th.label | escape }}</button>
-      {%- endfor -%}{%- endif -%}{%- endfor %}
-    </div>
-    <div class="catalog-sort-wrap">
-      <label class="catalog-unread"><input type="checkbox" data-unread-only>未読のみ</label>
-      <label class="catalog-sort-label">並び替え <select data-sort-order aria-label="記事の並び替え"><option value="date">新着順</option><option value="score">合致度順（採点済み優先）</option></select></label>
+      <label class="catalog-search-label"><span class="visually-hidden">記事を検索</span><input type="search" data-catalog-search placeholder="記事を検索（タイトル・概要）" autocomplete="off"></label>
       <span class="catalog-result-count" data-result-count aria-live="polite"></span>
     </div>
+    <details class="catalog-options" data-catalog-options>
+      <summary>絞り込み・並び替え<span class="catalog-options-active" data-options-active hidden>適用中</span></summary>
+      <div class="catalog-select-row">
+        {% if include.show_topic %}<label>トピック<select data-topic-filter><option value="">すべて</option>{% for topic in site.topics %}{% if topic.slug and topic.enabled %}<option value="{{ topic.slug | escape }}">{{ topic.title | escape }}</option>{% endif %}{% endfor %}</select></label>{% endif %}
+        <label>研究種別<select data-kind-filter><option value="">すべて</option></select></label>
+        <label class="catalog-sort-label">並び替え<select data-sort-order aria-label="記事の並び替え"><option value="date">新着順</option><option value="score">合致度順（採点済み優先）</option></select></label>
+      </div>
+      <div class="catalog-filters" data-theme-filters role="group" aria-label="テーマで絞り込む">
+        <button type="button" class="theme-all" aria-pressed="true" data-theme-filter="">全テーマ</button>
+        {%- if include.topic -%}{%- assign theme_topics = site.topics | where: "slug", include.topic.slug -%}{%- else -%}{%- assign theme_topics = site.topics -%}{%- endif -%}
+        {%- for t in theme_topics -%}{%- if t.enabled and t.themes -%}
+        <div class="theme-group" data-theme-topic="{{ t.slug | escape }}"{% if t.tag_color %} style="--tag-fg:{{ t.tag_color.fg }};--tag-bg:{{ t.tag_color.bg }};--tag-border:{{ t.tag_color.border }}"{% endif %}>
+          {% unless include.topic %}<span class="theme-group-label">{{ t.title | escape }}</span>{% endunless %}
+          {%- for th in t.themes -%}<button type="button" aria-pressed="false" data-theme-filter="{{ th.name | escape }}" title="{{ th.name | escape }}">{{ th.label | escape }}</button>{%- endfor -%}
+        </div>
+        {%- endif -%}{%- endfor %}
+      </div>
+      <label class="catalog-unread"><input type="checkbox" data-unread-only>未読のみ</label>
+    </details>
   </div>
   <div class="catalog-days" data-day-groups>
     {% for group in catalog_groups %}
