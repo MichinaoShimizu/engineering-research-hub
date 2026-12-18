@@ -35,6 +35,8 @@ layout: default
       <details class="research-toc" open><summary>記事の目次</summary><nav aria-label="記事の目次"><ol data-toc-list></ol></nav></details>
     </aside>
     <div class="research-body">{{ content }}</div>
+    {%- assign glossary = site.data.glossary -%}
+    <script type="application/json" data-glossary>{"research_type":{{ glossary.research_type | jsonify }},"research_design":{{ glossary.research_design | jsonify }},"body":{{ glossary.body | jsonify }}}</script>
   </div>
   {% if primary_topic %}
     {% assign related_posts = site.categories[primary_topic.slug] %}

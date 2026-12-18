@@ -157,3 +157,6 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .term-help-item strong{display:block;font-weight:700;color:#bfe0c8;margin-bottom:1px}
 @media(prefers-reduced-motion:reduce){.term-help-tip{transition:none}}
 @media print{.term-help{display:none}}
+.term-inline{white-space:nowrap}
+.term-inline-word{white-space:normal;text-decoration:underline dotted #8a978d;text-decoration-thickness:1px;text-underline-offset:4px}
+.term-inline .term-help{margin-left:2px;vertical-align:1px}
