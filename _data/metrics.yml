@@ -14,9 +14,10 @@
 alias_allowed_until: 2026-12-18
 
 layers:
-  北極星: 投資・撤退・配分の判断を共通の分母と分子でつなぐ、継続監視する最上位の指標。原則1つ。
-  ガードレール: 北極星の改善が品質・完了・予算を犠牲にしていないかを継続監視する指標。北極星と必ずセットで見る。
-  診断: 北極星やガードレールが動いたときに原因の工程・費用を特定するための指標。目標値にしない。
+  KGI: 開発投資が事業価値を生んだかを確認する最上位の結果指標とその構成要素。四半期・半期で確認し、個別施策の効果判定には使わない（因果の検証は検証専用の層で行う）。
+  KPI（北極星）: KGIに向けて、価値を生む成果を効率よく出せているかを共通の分母と分子で継続監視する指標。原則1つ。
+  ガードレール: KPI（北極星）の改善が品質・完了・予算を犠牲にしていないかを継続監視する指標。KPI（北極星）と必ずセットで見る。
+  診断: KPI（北極星）やガードレールが動いたときに原因の工程・費用を特定するための指標。目標値にしない。
   検証専用: 比較群・実験・事前の仮定が必要で、常時ダッシュボードに載せず、介入の検証時（四半期など）にだけ測る指標。
 
 statuses:
@@ -34,11 +35,37 @@ sustainability_criteria:
   team_level: チーム・サービス単位で意味があり、個人評価に転用しない設計にできる。
   decision_linked: 投資・撤退・配分のどの判断に使うかを書ける。
 
+# サイトの /metrics/ ページで使う判定基準の短い表示名。
+sustainability_labels:
+  auto_collect: 自動取得
+  stable_definition: 定義の安定
+  gaming_resistant: 悪用耐性
+  team_level: チーム単位
+  decision_linked: 判断への接続
+
 metrics:
+  - id: realized_net_benefit
+    name: 開発投資の実現純便益
+    aliases: []
+    layer: KGI
+    status: 候補
+    definition: 対象期間の実現便益 − 同期間の開発総費用。比率で見る場合は 実現便益 ÷ 開発総費用（開発総費用1円当たりの実現便益）
+    unit: 円（比率の場合は倍）
+    cadence: 四半期・半期
+    grain: 事業・プロダクト
+    components: [realized_benefit]
+    data_sources: [会計データ, 事業指標, 人件費配賦, 課金実績]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: true, team_level: true, decision_linked: true}
+    notes: 分子は金額で確認できた便益（追加粗利・実際の費用削減・回避損失）に限り、削減時間やリードタイム短縮を金額換算して加えない。結果の確認に使い、個別施策の効果判定には使わない。施策との因果は増分ROI・余力転換率など検証専用の指標で比較設計により確かめる。
+    evidence:
+      - 2026-12-17-ai-capacity-conversion
+      - 2026-12-17-coding-to-shipping
+      - 2026-12-18-cycle-time-heterogeneity-measurement
+
   - id: unit_cost_per_accepted_outcome
     name: 品質調整済み成果単位原価
     aliases: [成果単位費用, 受入成功原価, 受入品質の変更原価, 品質調整済み単位原価]
-    layer: 北極星
+    layer: KPI（北極星）
     status: 候補
     definition: 対象期間の総費用（人件費換算・推論・CI・基盤・レビュー・手戻り・失敗や中断した試行を含む） ÷ 品質基準を満たして受け入れられた一意の成果数
     unit: 円/件
@@ -174,7 +201,7 @@ metrics:
     grain: エージェント構成
     data_sources: [課金実績, 人件費配賦]
     sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
-    notes: 北極星の分子の内訳として見る。
+    notes: KPI（北極星）の分子の内訳として見る。
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
 
@@ -384,14 +411,14 @@ metrics:
   - id: realized_benefit
     name: 実現便益
     aliases: []
-    layer: 検証専用
+    layer: KGI
     status: 候補
     definition: 追加粗利・回避損失・実際の費用削減など、金額で確認できた便益
     unit: 円
-    cadence: 介入の検証時
-    grain: 介入
+    cadence: 四半期・半期
+    grain: 事業・プロダクト（施策別の帰属は比較設計で行う）
     data_sources: [会計データ, 事業指標]
     sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
-    notes: サイクルタイムや削減時間をそのまま利益に換算しない。介入への帰属には比較設計が必要。
+    notes: KGI（開発投資の実現純便益）の分子。サイクルタイムや削減時間をそのまま利益に換算しない。総額の確認は継続的に行えるが、施策への帰属には比較設計が必要。
     evidence:
       - 2026-12-18-cycle-time-heterogeneity-measurement

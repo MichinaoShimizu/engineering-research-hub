@@ -17,6 +17,7 @@ feed:
     - engineering-economics
 header_pages:
   - topics.md
+  - metrics.html
   - about.md
 
 show_excerpts: true
