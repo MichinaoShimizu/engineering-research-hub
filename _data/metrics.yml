@@ -118,6 +118,7 @@ metrics:
       - 2026-12-18-cycle-time-heterogeneity-measurement
       - 2026-12-18-ai-investment-firm-growth-product-innovation
       - 2026-12-18-llm-chatbots-labor-market-null-effects
+      - 2026-12-18-ai-coding-assistant-junior-hiring-pipeline
   - id: unit_cost_per_accepted_outcome
     name: 品質調整済み成果単位原価
     aliases: [成果単位費用, 受入成功原価, 受入品質の変更原価, 品質調整済み単位原価]
@@ -147,6 +148,7 @@ metrics:
       - 2026-12-18-cycle-time-heterogeneity-measurement
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
       - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-18-ai-coding-assistant-junior-hiring-pipeline
   - id: acceptance_rate
     name: 受入率
     aliases: []
@@ -215,6 +217,7 @@ metrics:
     notes: 単一の値に合成しない。レビュー見逃し率・重大欠陥・P95所要時間は根拠が増えたら個別エントリに分ける。
     evidence:
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
+      - 2026-12-18-ai-coding-assistant-junior-hiring-pipeline
 
   - id: incomplete_rate
     name: 未完了率
@@ -488,6 +491,7 @@ metrics:
       - 2026-12-18-latency-revenue-online-experiments
       - 2026-12-18-ai-investment-firm-growth-product-innovation
       - 2026-12-18-technical-debt-enterprise-system-reliability
+      - 2026-12-18-ai-coding-assistant-junior-hiring-pipeline
   - id: capacity_conversion_rate
     name: 余力転換率
     aliases: [Capacity Conversion Rate, 余力価値転換]
@@ -657,6 +661,7 @@ metrics:
       - 2026-12-18-latency-revenue-online-experiments
       - 2026-12-18-ai-investment-firm-growth-product-innovation
       - 2026-12-18-llm-chatbots-labor-market-null-effects
+      - 2026-12-18-ai-coding-assistant-junior-hiring-pipeline
 
   - id: server_response_time
     name: サーバー応答時間
@@ -754,6 +759,7 @@ metrics:
     notes: 価値側のKPI。機能の細分化による水増しを防ぐため、利用基準（例：公開後90日の利用者数・利用率）と「1件」の単位を四半期以上固定する。費用側の品質調整済み成果単位原価と並べて見て、原価を下げて投入数が減っていないか、投入数を増やして原価が膨らんでいないかを確認する。追加粗利への接続は比較設計で別途確かめる。
     evidence:
       - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-18-ai-coding-assistant-junior-hiring-pipeline
 
   - id: time_saving_monetization_rate
     name: 時間削減の金額転化率
