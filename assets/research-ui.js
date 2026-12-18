@@ -123,7 +123,7 @@
 
 (function () {
   'use strict';
-  // 本文の専門用語：_data/glossary.yml の用語の「最初の出現」に下線と ? を付ける。
+  // 本文・カード概要の専門用語：_data/glossary.yml の用語の「最初の出現」に下線と ? を付ける。
   var source = document.querySelector('script[data-glossary]');
   if (!source) return;
   var dict = Object.create(null);
@@ -141,7 +141,7 @@
   var ascii = /^[A-Za-z0-9-]+$/;
   var wordChar = /[A-Za-z0-9_]/;
   var skip = new Set(['A', 'CODE', 'PRE', 'H1', 'H2', 'H3', 'H4', 'SCRIPT', 'STYLE', 'BUTTON', 'SVG', 'SUMMARY']);
-  var seen = Object.create(null), seq = 0;
+  var seq = 0;
 
   function makeHelp(term, text) {
     var wrap = document.createElement('span'); wrap.className = 'term-inline';
@@ -159,7 +159,7 @@
     wrap.appendChild(word); wrap.appendChild(help);
     return wrap;
   }
-  function annotate(root) {
+  function annotate(root, seen) {
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         for (var el = node.parentElement; el && el !== root; el = el.parentElement) {
@@ -188,10 +188,16 @@
       node.parentNode.replaceChild(frag, node);
     });
   }
+  // 記事ページ：Executive Summary と本文で「最初の出現」を共有する。
   document.querySelectorAll('[data-research-article]').forEach(function (article) {
+    var seen = Object.create(null);
     ['.research-summary', '.research-body'].forEach(function (sel) {
       var root = article.querySelector(sel);
-      if (root) annotate(root);
+      if (root) annotate(root, seen);
     });
+  });
+  // 一覧カードの概要・関連記事の概要：要素ごとに最初の出現へ付ける。
+  document.querySelectorAll('.catalog-card-summary, .research-related li > p').forEach(function (root) {
+    annotate(root, Object.create(null));
   });
 })();
