@@ -5,14 +5,21 @@ permalink: /metrics/
 description: 記事で提案した指標を統合し、継続運用できるメトリクス体系へ収束させるための台帳。
 ---
 {% assign reg = site.data.metrics %}
-{% assign total = reg.metrics | size %}
+{% assign active = reg.metrics | where_exp: "m", "m.status != '廃止'" %}
+{% assign retired = reg.metrics | where: "status", "廃止" %}
+{% assign total = active | size %}
+{% assign kpis = active | where: "layer", "KPI（北極星）" %}
 <div class="metrics-page">
 <p class="metrics-lead">各記事の「メトリクスと改善」で提案した指標を1指標1項目に統合した台帳です。根拠記事が積み上がった指標から、継続運用するメトリクス体系へ収束させます。</p>
+<div class="metrics-system">
+<p><strong>運用する体系：</strong>KGI（開発投資の実現純便益）を四半期ごとに確認し、日常は KPI を<strong>{{ kpis.size }}本並べて</strong>見ます（{% for m in kpis %}<a href="#{{ m.id }}">{{ m.name }}</a>{% unless forloop.last %}／{% endunless %}{% endfor %}）。片方だけを改善目標にせず、ガードレールで品質・完了・予算の悪化を検出し、診断で原因を特定します。施策の効果は検証専用の指標で比較設計により確かめます。</p>
+</div>
 <p class="metrics-note">層・状態・継続性の判定は<strong>編集部の判断</strong>であり、研究結果や実測された企業ROIではありません。台帳の正本は <code>_data/metrics.yml</code> で、このページは台帳から自動生成されます。</p>
 
 <ul class="metrics-summary">
-{% for layer in reg.layers %}{% assign n = reg.metrics | where: "layer", layer[0] | size %}<li><a href="#layer-{{ forloop.index }}">{{ layer[0] }}</a><span>{{ n }}</span></li>{% endfor %}
-<li><a href="#links">合計</a><span>{{ total }}</span></li>
+{% for layer in reg.layers %}{% assign n = active | where: "layer", layer[0] | size %}<li><a href="#layer-{{ forloop.index }}">{{ layer[0] }}</a><span>{{ n }}</span></li>{% endfor %}
+<li><a href="#links">運用対象</a><span>{{ total }}</span></li>
+<li><a href="#retired">廃止</a><span>{{ retired.size }}</span></li>
 </ul>
 
 <details class="metrics-legend">
@@ -28,13 +35,13 @@ description: 記事で提案した指標を統合し、継続運用できるメ�
 <section class="metrics-layer" id="links">
 <h2>事業価値・AI投資との関係</h2>
 <p class="metrics-layer-desc">各指標を「指標→事業価値」と「AI投資→指標」の2つの関係に分け、構造上の区分と、その関係を示した根拠の強さを別々に示します。根拠の強さは、根拠記事の研究設計から決まる上限を超えないよう機械的に検査しています。</p>
-{% assign proxy_none = 0 %}{% for m in reg.metrics %}{% if m.value_link.class == "代理" and m.value_link.grade == "なし" %}{% assign proxy_none = proxy_none | plus: 1 %}{% endif %}{% endfor %}
+{% assign proxy_none = 0 %}{% for m in active %}{% if m.value_link.class == "代理" and m.value_link.grade == "なし" %}{% assign proxy_none = proxy_none | plus: 1 %}{% endif %}{% endfor %}
 <p class="metrics-gap"><strong>{{ proxy_none }} / {{ total }} 指標</strong>は、事業価値との接続を示した研究がまだない代理指標です。</p>
 <div class="metrics-table-wrap">
 <table class="metrics-link-table">
 <thead><tr><th>指標</th><th>層</th><th>事業価値への接続</th><th>AI投資との関係</th></tr></thead>
 <tbody>
-{% for layer in reg.layers %}{% assign items = reg.metrics | where: "layer", layer[0] %}{% for m in items %}<tr>
+{% for layer in reg.layers %}{% assign items = active | where: "layer", layer[0] %}{% for m in items %}<tr>
 <td><a href="#{{ m.id }}">{{ m.name }}</a></td><td>{{ m.layer }}</td>
 <td><span class="link-badge grade-{{ m.value_link.grade }}">{{ m.value_link.class }}・{{ m.value_link.grade }}</span></td>
 <td><span class="link-badge grade-{{ m.ai_link.grade }}">{{ m.ai_link.class }}・{{ m.ai_link.grade }}</span></td>
@@ -53,7 +60,7 @@ description: 記事で提案した指標を統合し、継続運用できるメ�
 </section>
 
 {% for layer in reg.layers %}
-{% assign items = reg.metrics | where: "layer", layer[0] %}
+{% assign items = active | where: "layer", layer[0] %}
 <section class="metrics-layer" id="layer-{{ forloop.index }}">
 <h2>{{ layer[0] }}</h2>
 <p class="metrics-layer-desc">{{ layer[1] }}</p>
@@ -90,13 +97,26 @@ description: 記事で提案した指標を統合し、継続運用できるメ�
 </section>
 {% endfor %}
 
+<section class="metrics-layer" id="retired">
+<h2>廃止した指標</h2>
+<p class="metrics-layer-desc">取得費用・悪用リスク・判断への接続・他指標との重複などを理由に、運用する体系から外した指標です。既存記事の指標表との対応づけのため台帳には残しています。再び提案する場合は、廃止理由を覆す根拠を記事で示します。</p>
+<div class="metrics-table-wrap">
+<table class="metrics-retired-table">
+<thead><tr><th>指標</th><th>元の層</th><th>廃止の理由</th><th>根拠記事</th></tr></thead>
+<tbody>
+{% for m in retired %}<tr id="{{ m.id }}"><td>{{ m.name }}</td><td>{{ m.layer }}</td><td>{{ m.retired_reason }}</td><td>{% for stem in m.evidence %}{% assign post = site.posts | where_exp: "p", "p.path contains stem" | first %}{% if post %}<a href="{{ post.url | relative_url }}" title="{{ post.title | escape }}">記事{{ forloop.index }}</a>{% else %}{{ stem }}{% endif %}{% unless forloop.last %}、{% endunless %}{% endfor %}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+
 <section class="metrics-layer" id="aliases">
 <h2>表記の対応表</h2>
 <p class="metrics-layer-desc">既存記事では同じ指標を別の名前で書いている場合があります。記事本文は公開時のまま残し、ここで正式名に対応づけます。</p>
 <table class="metrics-alias-table">
 <thead><tr><th>記事での表記</th><th>正式名</th></tr></thead>
 <tbody>
-{% for m in reg.metrics %}{% for a in m.aliases %}<tr><td>{{ a }}</td><td><a href="#{{ m.id }}">{{ m.name }}</a></td></tr>{% endfor %}{% endfor %}
+{% for m in reg.metrics %}{% for a in m.aliases %}<tr><td>{{ a }}</td><td><a href="#{{ m.id }}">{{ m.name }}</a>{% if m.status == "廃止" %}（廃止）{% endif %}</td></tr>{% endfor %}{% endfor %}
 </tbody>
 </table>
 </section>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Topics · Engineering Research Hub</title><meta name="description" content="研究知見を、開発組織の意思決定へ。"><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1797597708"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1797597708" defer></script></head>
+<body><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/">Engineering Research Hub</a><span class="brand-note">RESEARCH INTO PRACTICE</span></div><nav aria-label="メインナビゲーション"><a href="/engineering-research-hub/">Home</a><a href="/engineering-research-hub/topics/">Topics</a><a href="/engineering-research-hub/metrics/">Metrics</a><a href="/engineering-research-hub/about/">About</a><a href="/engineering-research-hub/feed.xml">RSS ↗</a></nav></div></header>
+<main id="main" class="shell main"><article class="standard-page"><header><div class="edition-label">RESEARCH HUB</div><h1>Topics</h1></header>
+<h3 id="engineering-economics"><a href="/engineering-research-hub/topics/engineering-economics/">Engineering Economics</a></h3>
+<p>AIエージェント時代の開発投資と価値創出</p>
+
+<p><a href="/engineering-research-hub/feed/engineering-economics.xml">RSS / Atom</a></p>
+
+<h3 id="engineering-organization"><a href="/engineering-research-hub/topics/engineering-organization/">Engineering Organization</a></h3>
+<p>AI時代の開発組織と人材</p>
+
+<p><a href="/engineering-research-hub/feed/engineering-organization.xml">RSS / Atom</a></p>
+
+</article>
+</main>
+<footer class="footer"><div class="shell"><a class="footer-brand" href="/engineering-research-hub/">Engineering Research Hub</a><p>研究知見を、開発組織の意思決定へ。</p><a href="/engineering-research-hub/topics/">Topics</a> · <a href="/engineering-research-hub/metrics/">Metrics</a> · <a href="/engineering-research-hub/feed.xml">RSS</a></div><div class="shell"><a href="/engineering-research-hub/copyright/">Copyright Policy</a></div></footer><script>
+(function () {
+  'use strict';
+  function tokyoDate(ms) {
+    return new Date(ms + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  function refreshTodayLabels() {
+    var now = Date.now();
+    var today = tokyoDate(now);
+    document.querySelectorAll('.story-meta time[datetime], .research-header time[datetime]').forEach(function (time) {
+      var timestamp = Date.parse(time.getAttribute('datetime'));
+      var isToday = Number.isFinite(timestamp) && timestamp <= now && tokyoDate(timestamp) === today;
+      var next = time.nextElementSibling;
+      var badge = next && next.classList.contains('today-post-label') ? next : null;
+      if (isToday && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'today-post-label';
+        badge.textContent = '本日投稿';
+        time.insertAdjacentElement('afterend', badge);
+      } else if (!isToday && badge) {
+        badge.remove();
+      }
+    });
+  }
+  refreshTodayLabels();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshTodayLabels();
+  });
+  window.setInterval(refreshTodayLabels, 60000);
+})();
+</script>
+</body></html>
