@@ -1,0 +1,21 @@
+# AGENTS.md — このリポジトリで作業するすべてのエージェント向け
+
+Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_posts/` に投稿する。
+
+## 編集・投稿ルールの正本
+
+- `docs/editorial-standard.md` がすべての基準の正本。投稿・再投稿・定期投稿・既存記事の修正の前に読む。
+- 権利審査（Copyright Gate）：`.claude/skills/rights-review/SKILL.md` の手順に従う（Claude 以外のエージェントも同じ手順・スクリプトを使う）。
+
+## 記事を追加・修正したら毎回必ず行うこと
+
+1. **用語ツールチップ辞書の更新**：`docs/editorial-standard.md` の「用語ツールチップ辞書の更新」に従い、
+   `_data/glossary.yml`（研究種別・研究設計・本文の専門用語）と `scripts/glossary_ignore.txt` を更新する。
+   漢字の専門用語（交絡、外挿、機会費用 など）も本文を読んで追加する。
+2. **チェックを実行して合格を確認**：
+   ```bash
+   python3 scripts/check_glossary.py            # 全記事
+   python3 scripts/check_glossary.py _posts/<記事>.md
+   ```
+   不合格のままコミット・公開しない。PR では GitHub Actions でも同じチェックが走る。
+3. 可能なら `jekyll build` で表示を確認する。

@@ -20,3 +20,15 @@ header_pages:
   - about.md
 
 show_excerpts: true
+# エージェント向け指示・チェックスクリプトはサイトに公開しない（Jekyll既定の除外も併記）
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - scripts/
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
