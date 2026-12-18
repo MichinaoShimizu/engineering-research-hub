@@ -24,6 +24,41 @@
     var more = root.querySelector('[data-catalog-more]');
     var initialDays = Number(root.dataset.initialDays) || 0;
     var showAll = initialDays === 0;
+    // 全文検索：索引（/search.json）は最初の入力時だけ読み込む
+    var indexUrl = root.dataset.searchIndex;
+    var fullText = null, indexState = 'idle';
+    function loadIndex() {
+      if (indexState !== 'idle' || !indexUrl || !window.fetch) return;
+      indexState = 'loading';
+      fetch(indexUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (rows) {
+        fullText = {};
+        rows.forEach(function (row) { fullText[row.u] = { raw: row.b, norm: normal(row.b) }; });
+        indexState = 'ready'; apply();
+      }).catch(function () { indexState = 'failed'; apply(); });
+    }
+    function bodyHit(item, tokens) {
+      var doc = fullText && fullText[item.url];
+      if (!doc) return null;
+      if (!tokens.every(function (t) { return item.searchable.includes(t) || doc.norm.includes(t); })) return null;
+      var token = tokens.find(function (t) { return doc.norm.includes(t); });
+      if (!token) return { snippet: null };
+      var text = doc.raw.length === doc.norm.length ? doc.raw : doc.norm;
+      var at = doc.norm.indexOf(token), start = Math.max(0, at - 40), end = Math.min(text.length, at + token.length + 60);
+      return { snippet: { before: (start > 0 ? '…' : '') + text.slice(start, at), hit: text.slice(at, at + token.length), after: text.slice(at + token.length, end) + (end < text.length ? '…' : '') } };
+    }
+    function setSnippet(item, snippet) {
+      var el = item.el.querySelector('[data-card-snippet]');
+      if (!snippet) { if (el) el.remove(); return; }
+      if (!el) {
+        el = document.createElement('p'); el.className = 'catalog-card-snippet'; el.setAttribute('data-card-snippet', '');
+        var summary = item.el.querySelector('.catalog-card-summary');
+        (summary || item.el.querySelector('h4')).insertAdjacentElement('afterend', el);
+      }
+      el.textContent = '';
+      var label = document.createElement('span'); label.className = 'catalog-card-snippet-label'; label.textContent = '本文';
+      var mark = document.createElement('mark'); mark.textContent = snippet.hit;
+      el.append(label, document.createTextNode(snippet.before), mark, document.createTextNode(snippet.after));
+    }
     function cardText(el) {
       var copy = el.cloneNode(true);
       copy.querySelectorAll('.term-help').forEach(function (h) { h.remove(); });
@@ -62,6 +97,7 @@
       buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.themeFilter === theme)); });
       var byScore = select.value === 'score';
       var tokens = normal(query.value).trim().split(/\s+/).filter(Boolean);
+      if (tokens.length) loadIndex();
       var activeFilter = !!(topicValue || kind.value || theme || tokens.length || unread.checked || byScore);
       if (optionsActive) optionsActive.hidden = !(topicValue || kind.value || theme || unread.checked || byScore);
       var visibleDays = new Set(groups.slice(0, initialDays).map(function (group) { return group.dataset.day; }));
@@ -73,11 +109,14 @@
       }
       var visible = 0, matched = 0;
       items.forEach(function (item) {
+        var hit = tokens.length ? bodyHit(item, tokens) : null;
+        var textMatch = !tokens.length || !!hit || tokens.every(function (token) { return item.searchable.includes(token); });
         var matches = (!theme || item.themes.includes(theme)) &&
           (!topicValue || item.topics.includes(topicValue)) &&
           (!kind.value || item.kind === kind.value) &&
-          tokens.every(function (token) { return item.searchable.includes(token); }) &&
+          textMatch &&
           (!unread.checked || !window.ResearchRead || !window.ResearchRead.isRead(item.url));
+        setSnippet(item, matches && hit ? hit.snippet : null);
         var show = matches && (showAll || activeFilter || visibleDays.has(item.day));
         item.el.hidden = !show;
         if (matches) matched++;
@@ -93,7 +132,8 @@
       ranked.hidden = !byScore || visible === 0;
       empty.hidden = visible !== 0;
       more.hidden = visible >= matched || activeFilter || showAll;
-      count.textContent = visible + ' / ' + items.length + '件';
+      count.textContent = visible + ' / ' + items.length + '件' +
+        (tokens.length ? (indexState === 'ready' ? '（本文を含む）' : indexState === 'failed' ? '（本文検索は利用できません）' : '（本文を読み込み中）') : '');
     }
     function today() {
       var now = Date.now(), date = tokyoDay(now);

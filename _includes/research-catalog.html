@@ -1,9 +1,9 @@
 {%- assign catalog_posts = include.posts | sort: 'date' | reverse -%}
 {%- assign catalog_groups = catalog_posts | group_by_exp: 'item', "item.date | date: '%Y-%m-%d'" -%}
-<div class="research-catalog" data-research-catalog data-initial-days="{{ include.day_limit | default: 0 }}">
+<div class="research-catalog" data-research-catalog data-initial-days="{{ include.day_limit | default: 0 }}" data-search-index="{{ '/search.json' | relative_url }}?v={{ site.time | date: '%s' }}">
   <div class="catalog-toolbar" data-catalog-toolbar hidden>
     <div class="catalog-search-row">
-      <label class="catalog-search-label"><span class="visually-hidden">記事を検索</span><input type="search" data-catalog-search placeholder="記事を検索（タイトル・概要）" autocomplete="off"></label>
+      <label class="catalog-search-label"><span class="visually-hidden">記事を検索</span><input type="search" data-catalog-search placeholder="記事を検索（本文も対象）" autocomplete="off"></label>
       <span class="catalog-result-count" data-result-count aria-live="polite"></span>
     </div>
     <details class="catalog-options" data-catalog-options>

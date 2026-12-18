@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- comment -%}全文検索の索引。記事一覧の検索欄に最初に入力したときだけ読み込む（assets/research-catalog.js）。{%- endcomment -%}
+[{%- for post in site.posts -%}{"u":{{ post.url | relative_url | jsonify }},"b":{{ post.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
