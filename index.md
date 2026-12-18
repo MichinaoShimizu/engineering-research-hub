@@ -12,7 +12,7 @@ title: Engineering Research Hub
 <div class="edition-heading"><h2 id="hub-topics-heading">トピック</h2><span>配信の単位。各トピックの中をテーマで分類しています</span></div>
 <div class="hub-topics">
 {% for topic in site.topics %}{% if topic.enabled %}{% assign t_posts = site.categories[topic.slug] %}{% assign t_latest = t_posts | first %}
-<article class="hub-topic"{% if topic.tag_color %} style="--tag-fg:{{ topic.tag_color.fg }};--tag-bg:{{ topic.tag_color.bg }};--tag-border:{{ topic.tag_color.border }}"{% endif %}>
+<article class="hub-topic">
   <h3><a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a></h3>
   <p class="hub-topic-desc">{{ topic.description | escape }}</p>
   <p class="hub-topic-meta"><span>{% case topic.frequency %}{% when 'daily' %}毎日更新{% when 'weekly' %}毎週更新{% else %}随時更新{% endcase %}</span><span>{{ t_posts.size | default: 0 }}本</span></p>
