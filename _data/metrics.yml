@@ -34,6 +34,14 @@ sustainability_criteria:
   team_level: チーム・サービス単位で意味があり、個人評価に転用しない設計にできる。
   decision_linked: 投資・撤退・配分のどの判断に使うかを書ける。
 
+# サイトの /metrics/ ページで使う判定基準の短い表示名。
+sustainability_labels:
+  auto_collect: 自動取得
+  stable_definition: 定義の安定
+  gaming_resistant: 悪用耐性
+  team_level: チーム単位
+  decision_linked: 判断への接続
+
 metrics:
   - id: unit_cost_per_accepted_outcome
     name: 品質調整済み成果単位原価

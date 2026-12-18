@@ -1,0 +1,69 @@
+---
+layout: page
+title: Metrics
+permalink: /metrics/
+description: 記事で提案した指標を統合し、継続運用できるメトリクス体系へ収束させるための台帳。
+---
+{% assign reg = site.data.metrics %}
+{% assign total = reg.metrics | size %}
+<div class="metrics-page">
+<p class="metrics-lead">各記事の「メトリクスと改善」で提案した指標を1指標1項目に統合した台帳です。根拠記事が積み上がった指標から、継続運用するメトリクス体系へ収束させます。</p>
+<p class="metrics-note">層・状態・継続性の判定は<strong>編集部の判断</strong>であり、研究結果や実測された企業ROIではありません。台帳の正本は <code>_data/metrics.yml</code> で、このページは台帳から自動生成されます。</p>
+
+<ul class="metrics-summary">
+{% for layer in reg.layers %}{% assign n = reg.metrics | where: "layer", layer[0] | size %}<li><a href="#layer-{{ forloop.index }}">{{ layer[0] }}</a><span>{{ n }}</span></li>{% endfor %}
+<li><a href="#aliases">合計</a><span>{{ total }}</span></li>
+</ul>
+
+<details class="metrics-legend">
+<summary>継続性の判定基準（○ 満たす ／ × 満たさない ／ ? 未判定）</summary>
+<dl>
+{% for c in reg.sustainability_criteria %}{% assign key = c[0] %}<dt>{{ reg.sustainability_labels[key] | default: key }}</dt><dd>{{ c[1] }}</dd>{% endfor %}
+<dt>根拠2本以上</dt><dd>台帳に登録された根拠記事が2本以上あること。収束の条件として自動で数える。</dd>
+</dl>
+<p>状態：{% for s in reg.statuses %}<strong>{{ s[0] }}</strong> {{ s[1] }}{% unless forloop.last %} ／ {% endunless %}{% endfor %}</p>
+</details>
+
+{% for layer in reg.layers %}
+{% assign items = reg.metrics | where: "layer", layer[0] %}
+<section class="metrics-layer" id="layer-{{ forloop.index }}">
+<h2>{{ layer[0] }}</h2>
+<p class="metrics-layer-desc">{{ layer[1] }}</p>
+{% for m in items %}
+{% assign ev = m.evidence | size %}
+<article class="metric-card" id="{{ m.id }}">
+  <header>
+    <h3>{{ m.name }}</h3>
+    <span class="metric-status">{{ m.status }}</span>
+    <span class="metric-evidence-count{% if ev < 2 %} is-thin{% endif %}">根拠 {{ ev }}本{% if ev < 2 %}（2本未満）{% endif %}</span>
+  </header>
+  <p class="metric-def">{{ m.definition }}</p>
+  <p class="metric-meta"><span>単位：{{ m.unit }}</span><span>頻度：{{ m.cadence }}</span><span>集計単位：{{ m.grain }}</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  {% for c in reg.sustainability_criteria %}{% assign key = c[0] %}{% assign v = m.sustainability[key] %}<li class="{% if v == true %}yes{% elsif v == false %}no{% else %}unknown{% endif %}">{% if v == true %}○{% elsif v == false %}×{% else %}?{% endif %} {{ reg.sustainability_labels[key] | default: key }}</li>{% endfor %}
+  </ul>
+  {% if m.components %}<p class="metric-sub">構成：{% for cid in m.components %}{% assign cm = reg.metrics | where: "id", cid | first %}<a href="#{{ cid }}">{{ cm.name }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
+  {% if m.aliases and m.aliases.size > 0 %}<p class="metric-sub">既存記事での表記：{{ m.aliases | join: "、" }}</p>{% endif %}
+  {% if m.notes and m.notes != "" %}<p class="metric-sub">注意：{{ m.notes }}</p>{% endif %}
+  <details class="metric-sources">
+    <summary>根拠記事（{{ ev }}）</summary>
+    <ul>
+    {% for stem in m.evidence %}{% assign post = site.posts | where_exp: "p", "p.path contains stem" | first %}<li>{% if post %}<a href="{{ post.url | relative_url }}">{{ post.title }}</a> <time>{{ post.date | date: "%Y-%m-%d" }}</time>{% else %}{{ stem }}{% endif %}</li>{% endfor %}
+    </ul>
+  </details>
+</article>
+{% endfor %}
+</section>
+{% endfor %}
+
+<section class="metrics-layer" id="aliases">
+<h2>表記の対応表</h2>
+<p class="metrics-layer-desc">既存記事では同じ指標を別の名前で書いている場合があります。記事本文は公開時のまま残し、ここで正式名に対応づけます。</p>
+<table class="metrics-alias-table">
+<thead><tr><th>記事での表記</th><th>正式名</th></tr></thead>
+<tbody>
+{% for m in reg.metrics %}{% for a in m.aliases %}<tr><td>{{ a }}</td><td><a href="#{{ m.id }}">{{ m.name }}</a></td></tr>{% endfor %}{% endfor %}
+</tbody>
+</table>
+</section>
+</div>
