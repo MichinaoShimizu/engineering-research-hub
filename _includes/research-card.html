@@ -7,8 +7,28 @@
 {%- assign summary = item.list_summary | default: meta.list_summary -%}
 {%- unless summary -%}{%- assign summary = item.excerpt | markdownify | strip_html | strip_newlines | truncate: 100 -%}{%- endunless -%}
 <article class="catalog-card" data-article-day="{{ item.date | date: '%Y-%m-%d' }}" data-article-date="{{ item.date | date_to_xmlschema }}" data-themes="{{ themes | join: '|' | escape }}">
+  {% if include.show_topic %}
+    {%- assign matched_topic = false -%}
+    <ul class="catalog-topics" aria-label="トピック">
+      {% for topic in site.topics %}
+        {% if topic.slug and item.categories contains topic.slug %}
+          <li data-topic="{{ topic.slug | escape }}">{{ topic.title | escape }}</li>
+          {%- assign matched_topic = true -%}
+        {% endif %}
+      {% endfor %}
+      {% unless matched_topic %}
+        {% if item.categories contains 'announcement' %}
+          <li data-topic="announcement">お知らせ</li>
+        {% elsif item.categories.size > 0 %}
+          {% for category in item.categories %}<li data-topic="{{ category | escape }}">{{ category | replace: '-', ' ' | escape }}</li>{% endfor %}
+        {% else %}
+          <li data-topic="uncategorized">未分類</li>
+        {% endif %}
+      {% endunless %}
+    </ul>
+  {% endif %}
   <div class="catalog-card-meta">
-    <div class="catalog-kind"><span>{{ kind | escape }}</span></div>
+    <div class="catalog-kind">{% unless include.show_topic and kind == "お知らせ" and item.categories contains "announcement" %}<span>{{ kind | escape }}</span>{% endunless %}</div>
     {% include editorial-rating.html article=item mode="card" %}
   </div>
   <div class="catalog-card-date"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><span class="today-post-label" data-card-today hidden>本日投稿</span></div>
