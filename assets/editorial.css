@@ -220,3 +220,8 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 }
 .catalog-select-row .catalog-sort-label{align-items:stretch;justify-content:flex-start;text-align:left;margin:0;width:auto}
 .hub-topic-section .edition-heading{flex-wrap:wrap;gap:4px 12px;align-items:baseline}.hub-topic-section .edition-heading h2{white-space:nowrap}
+/* トップのトピックカードは配色なし（トピック色はタグのみに使う） */
+.hub-topic{border:1px solid var(--line);border-top-width:1px}
+.hub-topic h3 a{color:#111}
+.hub-topic-themes li{color:#3d443f;background:#f3f3f3}
+.hub-topic-links a{color:#171717}
