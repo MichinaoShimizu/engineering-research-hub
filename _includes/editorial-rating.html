@@ -50,12 +50,16 @@
       <p class="rating-disclaimer">この点数はテーマへの適合性と実務的な参考性を含む主観的な編集評価であり、研究の科学的品質や因果関係、実証されたROIの認定ではありません。</p>
     </div>
   </details>
+  {%- elsif include.mode == 'card' -%}
+  <div class="catalog-score" aria-label="トピック基準合致度 {{ computed_score }}/100" data-rating-value="{{ computed_score }}"><span class="catalog-score-label">合致度</span><span class="catalog-score-value"><strong>{{ computed_score }}</strong><small>/100</small></span></div>
   {%- else -%}
   <div class="topic-rating topic-rating-compact">
     <div class="rating-summary"><span class="rating-label">トピック基準合致度</span><span class="rating-numeric"><strong>{{ computed_score }}</strong><span>/100</span></span></div>
     <ul class="rating-themes" aria-label="該当テーマ">{% for theme in rating.themes %}<li>{{ theme | escape }}</li>{% endfor %}</ul>
   </div>
   {%- endif -%}
+{%- elsif include.mode == 'card' -%}
+  <div class="catalog-score catalog-score-unrated" data-rating-value="" aria-label="トピック基準合致度：採点記録なし"><span class="catalog-score-label">合致度</span><span>採点記録なし</span></div>
 {%- else -%}
   <div class="topic-rating topic-rating-unrated"><span class="rating-label">トピック基準合致度</span><span>採点記録なし</span>{% if include.mode == 'detail' %}<p>従来の記事に採点データが残っていない場合、点数は表示しません。</p>{% endif %}</div>
 {%- endif -%}
