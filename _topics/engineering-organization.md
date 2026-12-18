@@ -5,6 +5,10 @@ description: AI時代の開発組織と人材
 enabled: true
 frequency: weekly
 layout: topic
+tag_color:
+  fg: "#7a3b12"
+  bg: "#fcf0e6"
+  border: "#efd3bc"
 themes:
   - name: 人材と労働需要
     label: 人材
