@@ -5,12 +5,14 @@ on:
     paths:
       - "_posts/**"
       - "_data/metrics.yml"
+      - "_data/article_cards.json"
       - "scripts/check_metrics.py"
   push:
     branches: [main]
     paths:
       - "_posts/**"
       - "_data/metrics.yml"
+      - "_data/article_cards.json"
       - "scripts/check_metrics.py"
 
 permissions:
