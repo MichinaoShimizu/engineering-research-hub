@@ -1,14 +1,50 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/research.css' | relative_url }}">
-<article class="research-article">
-<nav class="research-nav"><a href="{{ '/' | relative_url }}">Research Hub</a> / <a href="{{ '/topics/' | relative_url }}">Topics</a>{% for category in page.categories %} / <a href="{{ '/topics/' | append: category | append: '/' | relative_url }}">{{ category | replace: '-', ' ' | escape }}</a>{% endfor %}</nav>
-<header class="research-header"><div class="research-kicker">RESEARCH BRIEF</div><h1>{{ page.title | escape }}</h1><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
-{% assign card_meta = site.data.article_cards[page.url] %}{% assign research_kind = page.research_type | default: card_meta.research_type %}{% if research_kind %}<span class="research-kind" style="margin-left:8px;font-size:12px;color:#59635a">{{ research_kind | escape }}</span>{% endif %}
-{% include editorial-rating.html article=page mode="detail" %}
-</header>
-{% if page.excerpt %}<aside class="research-summary"><strong>Executive Summary</strong>{{ page.excerpt | markdownify }}</aside>{% endif %}
-<div class="research-body">{{ content }}</div>
-<footer class="research-footer"><a href="{{ '/topics/' | relative_url }}">研究テーマ一覧</a> · <a href="{{ '/feed.xml' | relative_url }}">全記事を購読</a></footer>
+<link rel="stylesheet" href="{{ '/assets/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% assign card_meta = site.data.article_cards[page.url] %}
+{% assign research_kind = page.research_type | default: card_meta.research_type %}
+{% assign research_design = page.research_design | default: card_meta.research_design %}
+{% assign primary_topic = nil %}
+<article class="research-article" data-research-article>
+  <nav class="research-nav" aria-label="パンくずリスト"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/topics/' | relative_url }}">Topics</a>{% for topic in site.topics %}{% if page.categories contains topic.slug %}{% unless primary_topic %}{% assign primary_topic = topic %}{% endunless %} / <a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a>{% endif %}{% endfor %}{% if page.categories contains 'announcement' %} / お知らせ{% endif %}</nav>
+  <header class="research-header">
+    <ul class="catalog-topics research-topics" aria-label="トピック">
+      {% for topic in site.topics %}{% if page.categories contains topic.slug %}<li data-topic="{{ topic.slug | escape }}">{{ topic.title | escape }}</li>{% endif %}{% endfor %}
+      {% unless primary_topic %}{% if page.categories contains 'announcement' %}<li data-topic="announcement">お知らせ</li>{% else %}{% for category in page.categories %}<li data-topic="{{ category | escape }}">{{ category | replace: '-', ' ' | escape }}</li>{% endfor %}{% endif %}{% endunless %}
+    </ul>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="research-header-meta">
+      <div class="research-published"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></div>
+      <button type="button" class="read-toggle" data-read-toggle data-read-url="{{ page.url | relative_url | escape }}" aria-pressed="false" hidden>未読</button>
+    </div>
+  </header>
+  {% if page.excerpt %}<aside class="research-summary" aria-label="Executive Summary"><strong>Executive Summary</strong>{{ page.excerpt | markdownify }}</aside>{% endif %}
+  {% unless page.categories contains 'announcement' %}
+  <section class="research-evaluation" aria-label="研究種別と編集評価">
+    <dl class="research-facts">
+      <div><dt>公開・査読状況</dt><dd>{{ research_kind | default: '種別未記録・本文参照' | escape }}</dd></div>
+      <div><dt>研究設計</dt><dd>{{ research_design | default: '研究方法は本文参照' | escape }}</dd></div>
+    </dl>
+    {% include editorial-rating.html article=page mode="detail" %}
+  </section>
+  {% endunless %}
+  <nav class="research-quick-links" data-quick-links aria-label="主要セクションへの移動" hidden></nav>
+  <div class="research-reading">
+    <aside class="research-contents" data-research-contents hidden>
+      <details class="research-toc" open><summary>記事の目次</summary><nav aria-label="記事の目次"><ol data-toc-list></ol></nav></details>
+    </aside>
+    <div class="research-body">{{ content }}</div>
+  </div>
+  {% if primary_topic %}
+    {% assign related_posts = site.categories[primary_topic.slug] %}
+    {% if related_posts.size > 1 %}
+    <section class="research-related" aria-label="同じトピックの記事">
+      <h2>同じトピックの記事</h2>
+      <ul>{% assign related_count = 0 %}{% for item in related_posts %}{% if item.url != page.url %}{% assign related_meta = site.data.article_cards[item.url] %}<li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% if related_meta.list_summary %}<p>{{ related_meta.list_summary | escape }}</p>{% endif %}</li>{% assign related_count = related_count | plus: 1 %}{% if related_count >= 3 %}{% break %}{% endif %}{% endif %}{% endfor %}</ul>
+      <a href="{{ primary_topic.url | relative_url }}">このトピックの全記事を見る →</a>
+    </section>
+    {% endif %}
+  {% endif %}
+  <footer class="research-footer"><a href="{{ '/topics/' | relative_url }}">研究テーマ一覧</a> · {% if primary_topic %}<a href="{{ '/feed/' | append: primary_topic.slug | append: '.xml' | relative_url }}">このトピックを購読</a> · {% endif %}<a href="{{ '/feed.xml' | relative_url }}">全記事を購読</a></footer>
 </article>

@@ -1,51 +1,87 @@
 (function () {
   'use strict';
   function tokyoDay(ms) { return new Date(ms + 9 * 3600000).toISOString().slice(0, 10); }
+  function normal(value) { return String(value || '').normalize('NFKC').toLowerCase(); }
   function setup(root) {
     if (root.dataset.ready) return;
     root.dataset.ready = 'true';
     var toolbar = root.querySelector('[data-catalog-toolbar]');
     var buttons = Array.from(root.querySelectorAll('[data-theme-filter]'));
+    var themeFilters = root.querySelector('[data-theme-filters]');
     var select = root.querySelector('[data-sort-order]');
+    var query = root.querySelector('[data-catalog-search]');
+    var topic = root.querySelector('[data-topic-filter]');
+    var kind = root.querySelector('[data-kind-filter]');
+    var unread = root.querySelector('[data-unread-only]');
     var count = root.querySelector('[data-result-count]');
     var dayGroups = root.querySelector('[data-day-groups]');
     var groups = Array.from(root.querySelectorAll('[data-day]'));
     var ranked = root.querySelector('[data-ranked]');
     var rankedGrid = root.querySelector('[data-ranked-grid]');
     var empty = root.querySelector('[data-empty]');
+    var more = root.querySelector('[data-catalog-more]');
+    var initialDays = Number(root.dataset.initialDays) || 0;
+    var showAll = initialDays === 0;
     var items = Array.from(root.querySelectorAll('[data-article-day]')).map(function (el) {
       var score = el.querySelector('[data-rating-value]');
       var val = score ? score.getAttribute('data-rating-value') : '';
-      return { el: el, home: el.parentElement, themes: (el.dataset.themes || '').split('|'),
+      return { el: el, home: el.parentElement, themes: (el.dataset.themes || '').split('|'), topics: (el.dataset.topics || '').split('|').filter(Boolean),
+        kind: el.dataset.kind || '', url: el.dataset.articleUrl, searchable: normal(el.textContent + ' ' + el.dataset.themes + ' ' + el.dataset.topics),
         score: val !== '' && Number.isFinite(Number(val)) ? Number(val) : -1,
         timestamp: Date.parse(el.dataset.articleDate), day: el.dataset.articleDay };
     });
+    function addOption(select, value, label) {
+      if (!select || !value || Array.from(select.options).some(function (o) { return o.value === value; })) return;
+      var option = document.createElement('option');
+      option.value = value; option.textContent = label; select.add(option);
+    }
+    items.forEach(function (item) {
+      addOption(kind, item.kind, item.kind);
+      item.topics.forEach(function (slug) {
+        var badge = Array.from(item.el.querySelectorAll('[data-topic]')).find(function (el) { return el.dataset.topic === slug; });
+        addOption(topic, slug, badge ? badge.textContent : slug.replace(/-/g, ' '));
+      });
+    });
     var theme = '';
     function apply() {
+      var topicValue = topic ? topic.value : '';
+      var availableThemes = items.some(function (item) { return item.themes.some(Boolean) && (!topicValue || item.topics.includes(topicValue)); });
+      themeFilters.hidden = !availableThemes;
+      if (!availableThemes) theme = '';
+      buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.themeFilter === theme)); });
       var byScore = select.value === 'score';
+      var tokens = normal(query.value).trim().split(/\s+/).filter(Boolean);
+      var activeFilter = !!(topicValue || kind.value || theme || tokens.length || unread.checked || byScore);
+      var visibleDays = new Set(groups.slice(0, initialDays).map(function (group) { return group.dataset.day; }));
       root.classList.toggle('catalog-by-score', byScore);
       if (byScore) {
-        var sorted = items.slice().sort(function (a, b) { return b.score - a.score || b.timestamp - a.timestamp; });
-        sorted.forEach(function (item) { rankedGrid.appendChild(item.el); });
+        items.slice().sort(function (a, b) { return b.score - a.score || b.timestamp - a.timestamp; }).forEach(function (item) { rankedGrid.appendChild(item.el); });
       } else {
         items.forEach(function (item) { item.home.appendChild(item.el); });
       }
-      var visible = 0;
+      var visible = 0, matched = 0;
       items.forEach(function (item) {
-        var match = !theme || item.themes.indexOf(theme) !== -1;
-        item.el.hidden = !match;
-        if (match) visible++;
+        var matches = (!theme || item.themes.includes(theme)) &&
+          (!topicValue || item.topics.includes(topicValue)) &&
+          (!kind.value || item.kind === kind.value) &&
+          tokens.every(function (token) { return item.searchable.includes(token); }) &&
+          (!unread.checked || !window.ResearchRead || !window.ResearchRead.isRead(item.url));
+        var show = matches && (showAll || activeFilter || visibleDays.has(item.day));
+        item.el.hidden = !show;
+        if (matches) matched++;
+        if (show) visible++;
       });
       groups.forEach(function (group) {
         var members = items.filter(function (item) { return item.day === group.dataset.day; });
         var shown = members.filter(function (item) { return !item.el.hidden; }).length;
         group.hidden = shown === 0;
-        group.querySelector('[data-day-count]').textContent = theme ? shown + '/' + members.length + '件' : members.length + '件';
+        group.querySelector('[data-day-count]').textContent = shown + '件';
       });
       dayGroups.hidden = byScore || visible === 0;
       ranked.hidden = !byScore || visible === 0;
       empty.hidden = visible !== 0;
-      count.textContent = visible + '件表示';
+      more.hidden = visible >= matched || activeFilter || showAll;
+      count.textContent = visible + ' / ' + items.length + '件';
     }
     function today() {
       var now = Date.now(), date = tokyoDay(now);
@@ -57,14 +93,12 @@
         item.el.querySelector('[data-card-today]').hidden = item.day !== date || !(item.timestamp <= now);
       });
     }
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        theme = button.dataset.themeFilter;
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-        apply();
-      });
-    });
-    select.addEventListener('change', apply);
+    buttons.forEach(function (button) { button.addEventListener('click', function () { theme = button.dataset.themeFilter; apply(); }); });
+    [select, topic, kind, unread].filter(Boolean).forEach(function (control) { control.addEventListener('change', apply); });
+    query.addEventListener('input', apply);
+    more.querySelector('[data-show-all]').addEventListener('click', function () { showAll = true; apply(); });
+    document.addEventListener('research-read-change', apply);
+    if (!window.ResearchRead) unread.closest('label').hidden = true;
     toolbar.hidden = false;
     apply();
     today();

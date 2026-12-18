@@ -11,7 +11,7 @@ title: Engineering Research Hub
 <section aria-label="最新の研究記事">
 <div class="edition-heading"><h2>最新の研究記事</h2></div>
 {% include research-catalog.html posts=site.posts day_limit=3 show_topic=true %}
-<p class="catalog-home-more"><a href="{{ '/topics/engineering-economics/' | relative_url }}">Engineering Economics の全記事を見る →</a></p>
+
 </section>
 
 <section>

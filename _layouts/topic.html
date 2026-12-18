@@ -3,7 +3,7 @@ layout: default
 ---
 <section class="topic-masthead">
 <nav class="research-nav"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/topics/' | relative_url }}">Topics</a></nav>
-<div class="edition-label">RESEARCH / ECONOMICS</div>
+<div class="edition-label">RESEARCH TOPIC</div>
 <h1>{{ page.title | escape }}</h1>
 <p class="topic-deck">{{ page.description | escape }}</p>
 <a class="subscribe-link" href="{{ '/feed/' | append: page.slug | append: '.xml' | relative_url }}">RSSで購読する ↗</a>
@@ -13,5 +13,5 @@ layout: default
 <div class="edition-heading"><h2>最新の研究記事</h2></div>
 {% if page.slug == "engineering-economics" %}<p class="rating-rule">トピック基準合致度は100点満点の編集評価。掲載目安80点以上（必須条件の充足が必要）。記事詳細で6項目の内訳を確認できます。</p>{% endif %}
 {% assign topic_posts = site.categories[page.slug] %}
-{% include research-catalog.html posts=topic_posts %}
+{% include research-catalog.html posts=topic_posts day_limit=7 %}
 </section>

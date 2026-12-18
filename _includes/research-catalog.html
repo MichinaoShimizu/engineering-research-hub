@@ -1,16 +1,21 @@
 {%- assign catalog_posts = include.posts | sort: 'date' | reverse -%}
 {%- assign catalog_groups = catalog_posts | group_by_exp: 'item', "item.date | date: '%Y-%m-%d'" -%}
-{%- if include.day_limit -%}{%- assign catalog_groups = catalog_groups | slice: 0, include.day_limit -%}{%- endif -%}
-<div class="research-catalog" data-research-catalog>
+<div class="research-catalog" data-research-catalog data-initial-days="{{ include.day_limit | default: 0 }}">
   <div class="catalog-toolbar" data-catalog-toolbar hidden>
-    <div class="catalog-filters" role="group" aria-label="研究テーマで絞り込む">
-      <button type="button" aria-pressed="true" data-theme-filter="">すべて</button>
+    <div class="catalog-search-row">
+      <label class="catalog-search-label">記事を検索<input type="search" data-catalog-search placeholder="タイトル・概要・テーマ" autocomplete="off"></label>
+      {% if include.show_topic %}<label>トピック<select data-topic-filter><option value="">すべて</option>{% for topic in site.topics %}{% if topic.slug %}<option value="{{ topic.slug | escape }}">{{ topic.title | escape }}</option>{% endif %}{% endfor %}</select></label>{% endif %}
+      <label>研究種別<select data-kind-filter><option value="">すべて</option></select></label>
+    </div>
+    <div class="catalog-filters" data-theme-filters role="group" aria-label="研究テーマで絞り込む">
+      <button type="button" aria-pressed="true" data-theme-filter="">全テーマ</button>
       <button type="button" aria-pressed="false" data-theme-filter="開発投資の経済性">投資判断</button>
       <button type="button" aria-pressed="false" data-theme-filter="科学的な効果検証">効果検証</button>
       <button type="button" aria-pressed="false" data-theme-filter="メトリクスの実践">メトリクス</button>
     </div>
     <div class="catalog-sort-wrap">
-      <label class="catalog-sort-label">並び替え <select data-sort-order aria-label="記事の並び替え"><option value="date">新着順</option><option value="score">合致度順</option></select></label>
+      <label class="catalog-unread"><input type="checkbox" data-unread-only>未読のみ</label>
+      <label class="catalog-sort-label">並び替え <select data-sort-order aria-label="記事の並び替え"><option value="date">新着順</option><option value="score">合致度順（採点済み優先）</option></select></label>
       <span class="catalog-result-count" data-result-count aria-live="polite"></span>
     </div>
   </div>
@@ -28,9 +33,10 @@
     {% endfor %}
   </div>
   <div class="catalog-ranked" data-ranked hidden>
-    <h3 class="catalog-ranked-note">合致度順（表示中の全記事・採点記録のない記事は末尾）</h3>
+    <h3 class="catalog-ranked-note">合致度順（トピックの編集評価。研究の科学的品質の順位ではありません）</h3>
     <div class="catalog-grid" data-ranked-grid></div>
   </div>
-  <p class="catalog-empty" data-empty hidden>このテーマに該当する記事はありません。別のテーマを選択してください。</p>
+  <p class="catalog-empty" data-empty hidden>条件に該当する記事はありません。検索条件・絞り込みを見直してください。</p>
+  <div class="catalog-more" data-catalog-more hidden><button type="button" data-show-all>過去の記事もすべて表示</button></div>
 </div>
 <script src="{{ '/assets/research-catalog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

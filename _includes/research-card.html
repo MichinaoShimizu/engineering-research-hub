@@ -6,7 +6,7 @@
 {%- unless kind -%}{%- if item.categories contains 'announcement' -%}{%- assign kind = 'お知らせ' -%}{%- else -%}{%- assign kind = '種別未記録' -%}{%- endif -%}{%- endunless -%}
 {%- assign summary = item.list_summary | default: meta.list_summary -%}
 {%- unless summary -%}{%- assign summary = item.excerpt | markdownify | strip_html | strip_newlines | truncate: 100 -%}{%- endunless -%}
-<article class="catalog-card" data-article-day="{{ item.date | date: '%Y-%m-%d' }}" data-article-date="{{ item.date | date_to_xmlschema }}" data-themes="{{ themes | join: '|' | escape }}">
+<article class="catalog-card" data-article-day="{{ item.date | date: '%Y-%m-%d' }}" data-article-date="{{ item.date | date_to_xmlschema }}" data-themes="{{ themes | join: '|' | escape }}" data-topics="{{ item.categories | join: '|' | escape }}" data-kind="{{ kind | escape }}" data-article-url="{{ item.url | relative_url | escape }}">
   {% if include.show_topic %}
     {%- assign matched_topic = false -%}
     <ul class="catalog-topics" aria-label="トピック">
@@ -44,4 +44,5 @@
       {% endcase %}{% endfor %}
     </ul>
   {% endif %}
+  <button class="read-toggle card-read-toggle" type="button" data-read-toggle data-read-url="{{ item.url | relative_url | escape }}" aria-pressed="false" hidden>未読</button>
 </article>

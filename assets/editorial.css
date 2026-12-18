@@ -111,3 +111,34 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-topics li{min-width:0;max-width:100%;font-size:12px;font-weight:700;line-height:1.4;color:#27446b;background:#edf3fa;border:1px solid #c8d9ec;border-radius:4px;padding:4px 7px;overflow-wrap:anywhere}
 .catalog-topics li[data-topic="announcement"],.catalog-topics li[data-topic="uncategorized"]{color:#505963;background:#f0f2f4;border-color:#d7dce1}
 @media(max-width:640px){.catalog-topics li{font-size:11px;padding:3px 5px}}
+
+/* Discovery controls: accessible labels, compact two-column cards, no colour-only status. */
+.catalog-toolbar{display:block;padding:0 0 16px}
+.catalog-search-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
+.catalog-search-row label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:600;color:#535b56}
+.catalog-search-row input,.catalog-search-row select{width:100%;min-width:0;min-height:40px;border:1px solid #cfd7d0;border-radius:6px;background:#fff;color:#202622;padding:8px 10px;font:inherit;font-size:13px;box-sizing:border-box}
+.catalog-search-row input:focus-visible,.catalog-search-row select:focus-visible,.read-toggle:focus-visible,.catalog-more button:focus-visible{outline:2px solid #245b38;outline-offset:2px}
+.catalog-sort-wrap{margin-top:12px;justify-content:space-between}
+.catalog-unread{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;cursor:pointer}
+.catalog-unread input{width:16px;height:16px;accent-color:#245b38;margin:0}
+.catalog-filters button{border-radius:6px}
+.catalog-card{gap:9px}
+.catalog-card.is-read{background:#f7f8f7}
+.read-toggle{appearance:none;font:inherit;font-size:12px;font-weight:600;line-height:1.4;color:#515e54;background:#fff;border:1px solid #d1dbd2;cursor:pointer;padding:6px 10px;border-radius:5px;min-height:32px}
+.read-toggle[aria-pressed="true"]{background:#edf3ee;color:#245b38;border-color:#b9cfbd}
+.read-toggle:hover{border-color:#70987b}
+.card-read-toggle{position:relative;z-index:1;align-self:flex-end;margin-top:auto;min-height:30px}
+.catalog-topics li[data-topic="engineering-economics"]{color:#27446b;background:#edf3fa;border-color:#c8d9ec}
+.catalog-more{text-align:center;margin:12px 0 24px}
+.catalog-more button{font:inherit;font-size:13px;background:#fff;color:#245b38;border:1px solid #cdd8ce;padding:10px 22px;border-radius:6px;cursor:pointer}
+@media(max-width:640px){
+  .catalog-search-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .catalog-search-label{grid-column:1/-1}
+  .catalog-search-row input,.catalog-search-row select{font-size:16px;padding:7px 8px}
+  .catalog-sort-wrap{column-gap:7px;row-gap:7px;justify-content:flex-start}
+  .catalog-sort-label{max-width:100%;white-space:normal}
+  .catalog-sort-label select{max-width:100%;min-width:0}
+  .catalog-result-count{margin-left:auto}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-read-toggle{font-size:11px;min-height:32px;padding:5px 9px}
+}

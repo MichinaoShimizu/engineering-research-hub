@@ -1,23 +1,28 @@
 {
   "/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html": {
     "research_type": "プレプリント",
-    "list_summary": "AIの処理分担でAPI費用を削減。品質の同等性は未証明。"
+    "list_summary": "AIの処理分担でAPI費用を削減。品質の同等性は未証明。",
+    "research_design": "同一課題の対応比較実験（ベンチマーク）"
   },
   "/engineering-economics/2026/12/18/budget-constrained-agent-selection.html": {
     "research_type": "プレプリント",
-    "list_summary": "評価予算と運用予算を分離し、費用制約下で候補を選ぶ。"
+    "list_summary": "評価予算と運用予算を分離し、費用制約下で候補を選ぶ。",
+    "research_design": "公開評価ログの再分析・選定シミュレーション"
   },
   "/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html": {
     "research_type": "プレプリント",
-    "list_summary": "開発者設計のスキルは一部条件で推論費用を削減。作成・保守費も考慮。"
+    "list_summary": "開発者設計のスキルは一部条件で推論費用を削減。作成・保守費も考慮。",
+    "research_design": "実行ログ分析・ベンチマーク介入比較"
   },
   "/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html": {
     "research_type": "査読誌掲載",
-    "list_summary": "216組織の観測データによる指標の変動分析。個人評価でなく組織改善へ。"
+    "list_summary": "216組織の観測データによる指標の変動分析。個人評価でなく組織改善へ。",
+    "research_design": "多組織の縦断観測研究・ベイズ階層モデル"
   },
   "/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html": {
     "research_type": "査読会議論文",
-    "list_summary": "6コンポーネントの負債密度とリードタイムを比較。返済の因果効果は未検証。"
+    "list_summary": "6コンポーネントの負債密度とリードタイムを比較。返済の因果効果は未検証。",
+    "research_design": "単一企業の事例研究・相関／回帰分析"
   },
   "/engineering-economics/2026/12/17/ai-capacity-conversion.html": {
     "research_type": "ワーキングペーパー",
@@ -25,7 +30,8 @@
     "themes": [
       "開発投資の経済性",
       "科学的な効果検証"
-    ]
+    ],
+    "research_design": "無作為化フィールド実験（66社）"
   },
   "/engineering-economics/2026/12/17/coding-to-shipping.html": {
     "research_type": "ワーキングペーパー",
@@ -34,7 +40,8 @@
       "開発投資の経済性",
       "科学的な効果検証",
       "メトリクスの実践"
-    ]
+    ],
+    "research_design": "観測研究・マッチング付きイベントスタディ"
   },
   "/engineering-economics/2026/12/17/ai-completed-tasks.html": {
     "research_type": "査読誌掲載",
@@ -42,7 +49,8 @@
     "themes": [
       "開発投資の経済性",
       "科学的な効果検証"
-    ]
+    ],
+    "research_design": "無作為化フィールド実験（3社）の統合推定"
   },
   "/engineering-economics/2026/12/17/ai-investment-perception-gap.html": {
     "research_type": "プレプリント",
@@ -51,7 +59,8 @@
       "開発投資の経済性",
       "科学的な効果検証",
       "メトリクスの実践"
-    ]
+    ],
+    "research_design": "無作為化フィールド実験（タスク単位）"
   },
   "/announcement/2026/12/17/welcome.html": {
     "research_type": "お知らせ",
