@@ -1,0 +1,60 @@
+{
+  "/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html": {
+    "research_type": "プレプリント",
+    "list_summary": "AIの処理分担でAPI費用を削減。品質の同等性は未証明。"
+  },
+  "/engineering-economics/2026/12/18/budget-constrained-agent-selection.html": {
+    "research_type": "プレプリント",
+    "list_summary": "評価予算と運用予算を分離し、費用制約下で候補を選ぶ。"
+  },
+  "/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html": {
+    "research_type": "プレプリント",
+    "list_summary": "開発者設計のスキルは一部条件で推論費用を削減。作成・保守費も考慮。"
+  },
+  "/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html": {
+    "research_type": "査読誌掲載",
+    "list_summary": "216組織の観測データによる指標の変動分析。個人評価でなく組織改善へ。"
+  },
+  "/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html": {
+    "research_type": "査読会議論文",
+    "list_summary": "6コンポーネントの負債密度とリードタイムを比較。返済の因果効果は未検証。"
+  },
+  "/engineering-economics/2026/12/17/ai-capacity-conversion.html": {
+    "research_type": "ワーキングペーパー",
+    "list_summary": "66社の実験。時間の削減は、必ずしも追加成果を意味しない。",
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ]
+  },
+  "/engineering-economics/2026/12/17/coding-to-shipping.html": {
+    "research_type": "ワーキングペーパー",
+    "list_summary": "コード生成の活動増加に比べ、リリース・市場利用への波及は限定的。",
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ]
+  },
+  "/engineering-economics/2026/12/17/ai-completed-tasks.html": {
+    "research_type": "査読誌掲載",
+    "list_summary": "3社の実験で完了タスク増加を推定。件数と経済価値は区別する。",
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ]
+  },
+  "/engineering-economics/2026/12/17/ai-investment-perception-gap.html": {
+    "research_type": "プレプリント",
+    "list_summary": "熟練OSS開発者の比較実験。体感と実測の生産性に乖離。",
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ]
+  },
+  "/announcement/2026/12/17/welcome.html": {
+    "research_type": "お知らせ",
+    "list_summary": "研究知見と実務への応用を継続的に紹介するサイトの開設案内。"
+  }
+}
