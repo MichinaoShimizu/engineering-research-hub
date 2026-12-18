@@ -1,0 +1,27 @@
+{%- assign item = include.article -%}
+{%- assign meta = site.data.article_cards[item.url] -%}
+{%- assign card_rating = item.editorial_rating | default: site.data.editorial_ratings[item.url] -%}
+{%- assign themes = card_rating.themes | default: meta.themes -%}
+{%- assign kind = item.research_type | default: meta.research_type -%}
+{%- unless kind -%}{%- if item.categories contains 'announcement' -%}{%- assign kind = 'お知らせ' -%}{%- else -%}{%- assign kind = '種別未記録' -%}{%- endif -%}{%- endunless -%}
+{%- assign summary = item.list_summary | default: meta.list_summary -%}
+{%- unless summary -%}{%- assign summary = item.excerpt | markdownify | strip_html | strip_newlines | truncate: 100 -%}{%- endunless -%}
+<article class="catalog-card" data-article-day="{{ item.date | date: '%Y-%m-%d' }}" data-article-date="{{ item.date | date_to_xmlschema }}" data-themes="{{ themes | join: '|' | escape }}">
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>{{ kind | escape }}</span></div>
+    {% include editorial-rating.html article=item mode="card" %}
+  </div>
+  <div class="catalog-card-date"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><span class="today-post-label" data-card-today hidden>本日投稿</span></div>
+  <h4><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h4>
+  <p class="catalog-card-summary">{{ summary | escape }}</p>
+  {% if themes and themes.size > 0 %}
+    <ul class="catalog-themes" aria-label="該当テーマ">
+      {% for theme in themes %}{% case theme %}
+      {% when '開発投資の経済性' %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">投資判断</li>
+      {% when '科学的な効果検証' %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">効果検証</li>
+      {% when 'メトリクスの実践' %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">メトリクス</li>
+      {% else %}<li>{{ theme | escape }}</li>
+      {% endcase %}{% endfor %}
+    </ul>
+  {% endif %}
+</article>
