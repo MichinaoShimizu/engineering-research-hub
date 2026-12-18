@@ -12,7 +12,7 @@
     <ul class="catalog-topics" aria-label="トピック">
       {% for topic in site.topics %}
         {% if topic.slug and item.categories contains topic.slug %}
-          <li data-topic="{{ topic.slug | escape }}">{{ topic.title | escape }}</li>
+          <li data-topic="{{ topic.slug | escape }}"{% if topic.tag_color %} style="--tag-fg:{{ topic.tag_color.fg }};--tag-bg:{{ topic.tag_color.bg }};--tag-border:{{ topic.tag_color.border }}"{% endif %}>{{ topic.title | escape }}</li>
           {%- assign matched_topic = true -%}
         {% endif %}
       {% endfor %}
@@ -36,8 +36,8 @@
   <p class="catalog-card-summary">{{ summary | escape }}</p>
   {% if themes and themes.size > 0 %}
     <ul class="catalog-themes" aria-label="該当テーマ">
-      {% for theme in themes %}{%- assign theme_label = nil -%}{%- for t in site.topics -%}{%- for th in t.themes -%}{%- if th.name == theme -%}{%- assign theme_label = th.label -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
-      {% if theme_label %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">{{ theme_label | escape }}</li>{% else %}<li>{{ theme | escape }}</li>{% endif %}{% endfor %}
+      {% for theme in themes %}{%- assign theme_label = nil -%}{%- assign theme_color = nil -%}{%- for t in site.topics -%}{%- for th in t.themes -%}{%- if th.name == theme -%}{%- assign theme_label = th.label -%}{%- assign theme_color = t.tag_color -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+      {% if theme_label %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}"{% if theme_color %} style="--tag-fg:{{ theme_color.fg }};--tag-bg:{{ theme_color.bg }}"{% endif %}>{{ theme_label | escape }}</li>{% else %}<li>{{ theme | escape }}</li>{% endif %}{% endfor %}
     </ul>
   {% endif %}
   <button class="read-toggle card-read-toggle" type="button" data-read-toggle data-read-url="{{ item.url | relative_url | escape }}" aria-pressed="false" hidden>未読</button>

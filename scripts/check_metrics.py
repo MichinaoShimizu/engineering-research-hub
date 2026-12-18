@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""メトリクス台帳（_data/metrics.yml）と記事の指標表の整合性を検査する。
+"""トピック別のメトリクス台帳（_data/metrics/<トピックslug>.yml）と記事の指標表の整合性を検査する。
+
+台帳はトピックごとに置く。台帳のあるトピックの記事（categories にそのslugを含む記事）だけを
+そのトピックの台帳で検査し、台帳のないトピックの記事は検査しない。
 
 新規投稿・記事修正のたびに、どのエージェント・人でも実行する。
   python3 scripts/check_metrics.py                 # 全記事
   python3 scripts/check_metrics.py _posts/xxx.md   # 指定記事のみ（台帳自体の検査は常に行う）
-  python3 scripts/check_metrics.py --report        # 層・状態・根拠記事数・判定の一覧を表示
+  python3 scripts/check_metrics.py --report        # 台帳ごとに層・状態・根拠記事数・判定の一覧を表示
 
 検査内容（いずれか不合格なら終了コード1）:
   1. 台帳が読めて、id・正式名・別名が重複せず、layer・status・判定基準が定義済みの値であること
@@ -15,7 +18,8 @@
   6. value_link（指標→事業価値）・ai_link（AI投資→指標）の class・grade が定義済みの値であること
   7. grade が根拠記事の研究設計（research_design）から決まる上限を超えないこと
      （「定義」は value_link の直接・構成のみ。「なし」「定義」以外は根拠記事が必要）
-  8. status が廃止の指標には retired_reason があり、廃止でない指標の components に廃止の指標を含まないこと
+  8. 台帳の根拠記事（evidence）は、その台帳のトピックの記事であること
+  9. status が廃止の指標には retired_reason があり、廃止でない指標の components に廃止の指標を含まないこと
 
 警告（終了コードに影響しない）:
   - alias_allowed_until より後の日付の記事が、廃止した指標を指標表に載せている
@@ -29,7 +33,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-REGISTRY = ROOT / "_data" / "metrics.yml"
+REGISTRY_DIR = ROOT / "_data" / "metrics"
 POSTS = ROOT / "_posts"
 CARDS = ROOT / "_data" / "article_cards.json"
 LINKS = {"value_link": "value_link_classes", "ai_link": "ai_link_classes"}
@@ -40,11 +44,11 @@ JUDGEMENTS = {True, False, "unknown"}
 RETIRED = "廃止"
 
 
-def load_registry(errors):
+def load_registry(path, errors):
     try:
-        data = yaml.safe_load(REGISTRY.read_text(encoding="utf-8")) or {}
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     except Exception as e:  # noqa: BLE001
-        errors.append(f"{REGISTRY.relative_to(ROOT)}: YAMLとして読めません: {e}")
+        errors.append(f"{path.relative_to(ROOT)}: YAMLとして読めません: {e}")
         return None
     for key in ("alias_allowed_until", "layers", "statuses", "sustainability_criteria",
                 "value_link_classes", "ai_link_classes", "evidence_grades", "design_grade_rules", "metrics"):
@@ -200,7 +204,7 @@ def check_post(path, lookup, metrics_by_id, cutoff, errors, warnings):
         if not hit:
             errors.append(
                 f"{rel}: 指標「{label}」が台帳にありません\n"
-                "    → 既存指標と同じ概念なら正式名に直す。新しい指標なら _data/metrics.yml に status: 候補 で追加"
+                "    → 既存指標と同じ概念なら正式名に直す。新しい指標なら台帳（metrics.yml）に status: 候補 で追加"
             )
             continue
         mid, canonical = hit
@@ -239,27 +243,57 @@ def report(data):
           f"）／廃止 {len(metrics) - len(active)} 指標")
 
 
+def categories(path):
+    fm, _ = split_front_matter(path)
+    cats = fm.get("categories") or []
+    return [cats] if isinstance(cats, str) else list(cats)
+
+
+def evidence_stems(data):
+    for m in data.get("metrics") or []:
+        yield m.get("id", "?"), list(m.get("evidence") or [])
+        for link in LINKS:
+            yield m.get("id", "?"), list((m.get(link) or {}).get("evidence") or [])
+
+
 def main(argv):
     show_report = "--report" in argv
     argv = [a for a in argv if a != "--report"]
     errors, warnings = [], []
-    data = load_registry(errors)
-    if data is None:
-        for e in errors:
-            print(f"ERROR {e}")
-        return 1
     cards = json.loads(CARDS.read_text(encoding="utf-8")) if CARDS.exists() else {}
-    lookup = validate_registry(data, errors, cards)
-    metrics_by_id = {m.get("id"): m for m in data.get("metrics") or []}
-    cutoff = str(data.get("alias_allowed_until", ""))
-
+    registries = sorted(REGISTRY_DIR.glob("*.yml"))
+    if not registries:
+        errors.append(f"{REGISTRY_DIR.relative_to(ROOT)}/ に台帳がありません")
+    topics = {p.stem for p in (ROOT / "_topics").glob("*.md")}
     paths = [Path(a).resolve() for a in argv] or sorted(POSTS.glob("*.md"))
-    for path in paths:
-        check_post(path, lookup, metrics_by_id, cutoff, errors, warnings)
+    checked, total_metrics = set(), 0
 
-    if show_report:
-        report(data)
-        print()
+    for reg in registries:
+        slug, label = reg.stem, str(reg.relative_to(ROOT))
+        if slug not in topics:
+            errors.append(f"{label}: トピック「{slug}」が _topics/ にありません（台帳のファイル名はトピックのslugにする）")
+        reg_errors = []
+        data = load_registry(reg, reg_errors)
+        if data is not None:
+            lookup = validate_registry(data, reg_errors, cards)
+            metrics_by_id = {m.get("id"): m for m in data.get("metrics") or []}
+            total_metrics += len(metrics_by_id)
+            cutoff = str(data.get("alias_allowed_until", ""))
+            for mid, stems in evidence_stems(data):
+                for stem in stems:
+                    post = POSTS / f"{stem}.md"
+                    if post.exists() and slug not in categories(post):
+                        reg_errors.append(f"metrics.yml: {mid} の根拠記事「{stem}」は {slug} トピックの記事ではありません")
+            for path in paths:
+                if slug in categories(path):
+                    checked.add(path)
+                    check_post(path, lookup, metrics_by_id, cutoff, reg_errors, warnings)
+            if show_report:
+                print(f"== {label}")
+                report(data)
+                print()
+        errors.extend(e.replace("metrics.yml:", f"{label}:", 1) for e in reg_errors)
+
     for w in warnings:
         print(f"WARN {w}")
     for e in errors:
@@ -267,7 +301,8 @@ def main(argv):
     if errors:
         print(f"\nメトリクス台帳チェック: 不合格（{len(errors)} 件）。docs/editorial-standard.md「メトリクス台帳」を参照。")
         return 1
-    print(f"メトリクス台帳チェック: 合格（{len(paths)} 記事、台帳 {len(metrics_by_id)} 指標）")
+    print(f"メトリクス台帳チェック: 合格（台帳 {len(registries)} トピック・{total_metrics} 指標、"
+          f"検査対象 {len(checked)} 記事／{len(paths)} 記事）")
     return 0
 
 

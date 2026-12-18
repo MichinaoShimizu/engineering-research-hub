@@ -80,7 +80,7 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-card h4 a:focus-visible{outline:2px solid #245b38;outline-offset:4px}
 .catalog-card-summary{font-size:13px;color:#525e55;line-height:1.65;margin:0;overflow-wrap:anywhere}
 .catalog-themes{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:auto 0 0;gap:4px;align-items:center}
-.catalog-themes li{font-size:10px;line-height:1.4;white-space:nowrap;color:#385642;background:#edf3ee;border-radius:3px;padding:3px 5px}
+.catalog-themes li{font-size:10px;line-height:1.4;white-space:nowrap;color:var(--tag-fg,#385642);background:var(--tag-bg,#edf3ee);border-radius:3px;padding:3px 5px}
 .catalog-card-date{display:none;align-items:center;flex-wrap:wrap;gap:4px 6px;color:#66736a;font-size:11px;line-height:1.4}
 .catalog-by-score .catalog-card-date{display:flex}
 .catalog-ranked-note,.catalog-empty{color:#59635a;font-size:13px;font-weight:500;margin:0 0 14px}
@@ -108,7 +108,7 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 
 /* Home cards: distinguish publication topic from research type and rating themes. */
 .catalog-topics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;list-style:none;padding:0;margin:0;min-width:0}
-.catalog-topics li{min-width:0;max-width:100%;font-size:12px;font-weight:700;line-height:1.4;color:#27446b;background:#edf3fa;border:1px solid #c8d9ec;border-radius:4px;padding:4px 7px;overflow-wrap:anywhere}
+.catalog-topics li{min-width:0;max-width:100%;font-size:12px;font-weight:700;line-height:1.4;color:var(--tag-fg,#27446b);background:var(--tag-bg,#edf3fa);border:1px solid var(--tag-border,#c8d9ec);border-radius:4px;padding:4px 7px;overflow-wrap:anywhere}
 .catalog-topics li[data-topic="announcement"],.catalog-topics li[data-topic="uncategorized"]{color:#505963;background:#f0f2f4;border-color:#d7dce1}
 @media(max-width:640px){.catalog-topics li{font-size:11px;padding:3px 5px}}
 
@@ -128,7 +128,6 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .read-toggle[aria-pressed="true"]{background:#edf3ee;color:#245b38;border-color:#b9cfbd}
 .read-toggle:hover{border-color:#70987b}
 .card-read-toggle{position:relative;z-index:1;align-self:flex-end;margin-top:auto;min-height:30px}
-.catalog-topics li[data-topic="engineering-economics"]{color:#27446b;background:#edf3fa;border-color:#c8d9ec}
 .catalog-more{text-align:center;margin:12px 0 24px}
 .catalog-more button{font:inherit;font-size:13px;background:#fff;color:#245b38;border:1px solid #cdd8ce;padding:10px 22px;border-radius:6px;cursor:pointer}
 @media(max-width:640px){
@@ -182,3 +181,4 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 @media(max-width:640px){.metric-links{grid-template-columns:1fr}.metric-links dd{margin-bottom:6px}}
 .metrics-system{border:1px solid var(--line);border-left:3px solid #2f6f4f;background:#f4faf6;padding:12px 16px;border-radius:0 6px 6px 0;font-size:14px;margin:16px 0}.metrics-system p{margin:0}
 .metrics-retired-table{border-collapse:collapse;font-size:13px;width:100%}.metrics-retired-table th,.metrics-retired-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.metrics-retired-table th{background:#fafafa}.metrics-retired-table td:nth-child(2),.metrics-retired-table td:nth-child(4){white-space:nowrap}
+.metrics-topic-list{list-style:none;padding:0;margin:20px 0}.metrics-topic-list li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid var(--line);padding:14px 0}.metrics-topic-list li>span{color:#666;font-size:14px}.metrics-topic-list .metrics-topic-count{margin-left:auto;font-size:13px}

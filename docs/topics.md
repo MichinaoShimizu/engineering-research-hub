@@ -1,10 +1,11 @@
 # テーマ追加
-1. _topics/ に一意な slug の Markdown を追加。既存テーマを雛形とする。front matter の themes に研究対象の区分（name：editorial_rating.themes に書く正式名、label：一覧の短い表示名）を定義する。一覧の絞り込みボタンと表示名はここから生成される。
+1. _topics/ に一意な slug の Markdown を追加。既存テーマを雛形とする。front matter の themes に研究対象の区分（name：editorial_rating.themes に書く正式名、label：一覧の短い表示名）を定義する。一覧の絞り込みボタンと表示名はここから生成される。tag_color（fg：文字色、bg：背景色、border：枠線色）でカードのトピック・テーマのタグ色を定義する（既存トピックと見分けられる色にし、文字と背景のコントラストを確保する）。
 2. _config.yml の feed.categories に slug を追加（Jekyll Feed標準のカテゴリ別Atom生成）。
 3. 記事の categories に slug を設定。複数テーマに所属可能。
 4. 定期収集タスクに対象テーマ・頻度・選定基準を反映する。enabled はサイト一覧の表示制御であり、定期タスクの自動起動設定ではない。
 5. docs/editorial-standard.md にトピックの範囲・頻度・選定上の注意を追記する。
-6. Pagesのビルドとフィードを確認する。
+6. （任意）メトリクス台帳を置く場合は、オーナーの判断で `_data/metrics/<slug>.yml` と `metrics/<slug>.html`（`layout: topic-metrics`、`topic: <slug>`、`permalink: /topics/<slug>/metrics/`）を追加する。層・判定基準はそのトピックの意思決定に合わせて定義する。台帳がなければ、そのトピックの記事は台帳検査の対象外になる。
+7. Pagesのビルドとフィードを確認する。
 全体フィード: /feed.xml
 テーマ別: /feed/<slug>.xml
 公開情報のみ掲載し、原文リンク・限界・因果推論の妥当性を明示する。

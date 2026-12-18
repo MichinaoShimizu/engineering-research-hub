@@ -5,6 +5,10 @@ description: AIエージェント時代の開発投資と価値創出
 enabled: true
 frequency: daily
 layout: topic
+tag_color:
+  fg: "#27446b"
+  bg: "#edf3fa"
+  border: "#c8d9ec"
 themes:
   - name: 開発投資の経済性
     label: 投資判断
