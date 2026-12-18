@@ -1,5 +1,5 @@
 {%- assign rated_article = include.article -%}
-{%- if rated_article.categories contains 'engineering-economics' -%}
+{%- unless rated_article.categories contains 'announcement' -%}
 {%- assign rating = rated_article.editorial_rating -%}
 {%- unless rating -%}{%- assign rating = site.data.editorial_ratings[rated_article.url] -%}{%- endunless -%}
 {%- assign criteria = 'investment|経営・投資判断への有用性|25;evidence|科学的根拠・信頼性|25;measurement|指標実装可能性|20;improvement|組織改善・効果測定|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
@@ -64,4 +64,4 @@
 {%- else -%}
   <div class="topic-rating topic-rating-unrated"><span class="rating-label">トピック基準合致度</span><span>採点記録なし</span>{% if include.mode == 'detail' %}<p>従来の記事に採点データが残っていない場合、点数は表示しません。</p>{% endif %}</div>
 {%- endif -%}
-{%- endif -%}
+{%- endunless -%}

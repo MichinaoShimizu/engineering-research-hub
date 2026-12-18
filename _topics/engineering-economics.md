@@ -5,6 +5,13 @@ description: AIエージェント時代の開発投資と価値創出
 enabled: true
 frequency: daily
 layout: topic
+themes:
+  - name: 開発投資の経済性
+    label: 投資判断
+  - name: 科学的な効果検証
+    label: 効果検証
+  - name: メトリクスの実践
+    label: メトリクス
 ---
 **AIエージェント時代の開発投資と価値創出**
 

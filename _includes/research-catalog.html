@@ -9,9 +9,10 @@
     </div>
     <div class="catalog-filters" data-theme-filters role="group" aria-label="研究テーマで絞り込む">
       <button type="button" aria-pressed="true" data-theme-filter="">全テーマ</button>
-      <button type="button" aria-pressed="false" data-theme-filter="開発投資の経済性">投資判断</button>
-      <button type="button" aria-pressed="false" data-theme-filter="科学的な効果検証">効果検証</button>
-      <button type="button" aria-pressed="false" data-theme-filter="メトリクスの実践">メトリクス</button>
+      {%- if include.topic -%}{%- assign theme_topics = site.topics | where: "slug", include.topic.slug -%}{%- else -%}{%- assign theme_topics = site.topics -%}{%- endif -%}
+      {%- for t in theme_topics -%}{%- if t.enabled -%}{%- for th in t.themes -%}
+      <button type="button" aria-pressed="false" data-theme-filter="{{ th.name | escape }}">{{ th.label | escape }}</button>
+      {%- endfor -%}{%- endif -%}{%- endfor %}
     </div>
     <div class="catalog-sort-wrap">
       <label class="catalog-unread"><input type="checkbox" data-unread-only>未読のみ</label>

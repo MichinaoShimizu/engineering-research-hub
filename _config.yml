@@ -15,6 +15,7 @@ collections:
 feed:
   categories:
     - engineering-economics
+    - engineering-organization
 header_pages:
   - topics.md
   - metrics.html

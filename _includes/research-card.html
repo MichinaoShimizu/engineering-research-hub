@@ -36,12 +36,8 @@
   <p class="catalog-card-summary">{{ summary | escape }}</p>
   {% if themes and themes.size > 0 %}
     <ul class="catalog-themes" aria-label="該当テーマ">
-      {% for theme in themes %}{% case theme %}
-      {% when '開発投資の経済性' %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">投資判断</li>
-      {% when '科学的な効果検証' %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">効果検証</li>
-      {% when 'メトリクスの実践' %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">メトリクス</li>
-      {% else %}<li>{{ theme | escape }}</li>
-      {% endcase %}{% endfor %}
+      {% for theme in themes %}{%- assign theme_label = nil -%}{%- for t in site.topics -%}{%- for th in t.themes -%}{%- if th.name == theme -%}{%- assign theme_label = th.label -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+      {% if theme_label %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}">{{ theme_label | escape }}</li>{% else %}<li>{{ theme | escape }}</li>{% endif %}{% endfor %}
     </ul>
   {% endif %}
   <button class="read-toggle card-read-toggle" type="button" data-read-toggle data-read-url="{{ item.url | relative_url | escape }}" aria-pressed="false" hidden>未読</button>
