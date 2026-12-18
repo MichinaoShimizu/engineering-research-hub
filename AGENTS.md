@@ -18,8 +18,9 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
    python3 scripts/check_glossary.py _posts/<記事>.md
    ```
    不合格のままコミット・公開しない。PR では GitHub Actions でも同じチェックが走る。
-3. **メトリクス台帳の更新**：`docs/editorial-standard.md` の「メトリクス台帳」に従い、
-   記事の指標表に載せた指標を `_data/metrics.yml` に登録・根拠記事を追加する。
+3. **メトリクス台帳の更新（台帳のあるトピックの記事のみ）**：`docs/editorial-standard.md` の「メトリクス台帳」に従い、
+   記事の指標表に載せた指標を、そのトピックの台帳 `_data/metrics/<トピックslug>.yml` に登録・根拠記事を追加する。
+   現在台帳があるのは Engineering Economics（`_data/metrics/engineering-economics.yml`）だけ。台帳のないトピックの記事は登録しない。
    新規記事の指標表には台帳の正式名を使う。既存記事の本文は書き換えず、表記揺れは台帳の別名で吸収する。
    ```bash
    python3 scripts/check_metrics.py             # 全記事

@@ -4,7 +4,8 @@
 3. 記事の categories に slug を設定。複数テーマに所属可能。
 4. 定期収集タスクに対象テーマ・頻度・選定基準を反映する。enabled はサイト一覧の表示制御であり、定期タスクの自動起動設定ではない。
 5. docs/editorial-standard.md にトピックの範囲・頻度・選定上の注意を追記する。
-6. Pagesのビルドとフィードを確認する。
+6. （任意）メトリクス台帳を置く場合は、オーナーの判断で `_data/metrics/<slug>.yml` と `metrics/<slug>.html`（`layout: topic-metrics`、`topic: <slug>`、`permalink: /topics/<slug>/metrics/`）を追加する。層・判定基準はそのトピックの意思決定に合わせて定義する。台帳がなければ、そのトピックの記事は台帳検査の対象外になる。
+7. Pagesのビルドとフィードを確認する。
 全体フィード: /feed.xml
 テーマ別: /feed/<slug>.xml
 公開情報のみ掲載し、原文リンク・限界・因果推論の妥当性を明示する。
