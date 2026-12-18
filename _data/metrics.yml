@@ -1,0 +1,397 @@
+# メトリクス台帳（正本）
+#
+# 記事の「メトリクスと改善」で提案した指標を1指標1エントリに統合し、
+# 継続運用できる指標体系へ収束させるための台帳。運用ルールは
+# docs/editorial-standard.md「メトリクス台帳」を参照。
+#
+# - 記事本文は書き換えない。既存記事での表記揺れは aliases で吸収する。
+# - alias_allowed_until より後の日付の記事は、指標表に正式名（name）を使う。
+# - 記事の指標表に載せた指標は、その記事を evidence に登録する。
+# - 層（layer）・状態（status）・判定（sustainability）は編集判断であり、
+#   研究結果や実測された企業ROIではない。status の変更はオーナー判断。
+# - python3 scripts/check_metrics.py で整合性を検査する（--report で収束状況を表示）。
+
+alias_allowed_until: 2026-12-18
+
+layers:
+  北極星: 投資・撤退・配分の判断を共通の分母と分子でつなぐ、継続監視する最上位の指標。原則1つ。
+  ガードレール: 北極星の改善が品質・完了・予算を犠牲にしていないかを継続監視する指標。北極星と必ずセットで見る。
+  診断: 北極星やガードレールが動いたときに原因の工程・費用を特定するための指標。目標値にしない。
+  検証専用: 比較群・実験・事前の仮定が必要で、常時ダッシュボードに載せず、介入の検証時（四半期など）にだけ測る指標。
+
+statuses:
+  候補: 記事で提案され台帳に登録された段階。
+  検証中: 根拠が2本以上あり、判定基準を満たす見込みがあるため、定義の固定と試行運用を検討する段階。
+  採用: 定義・データ源・集計単位を固定し、継続運用する指標体系に含めた段階。
+  廃止: 根拠の反証、取得費用、悪用リスクなどにより体系から外した段階。理由を notes に残す。
+
+# 継続可能性の判定基準。各指標で true / false / unknown を記録する。
+# 根拠記事数（2本以上）はスクリプトが evidence から自動で数える。
+sustainability_criteria:
+  auto_collect: 既存のログ・課金・チケット履歴から自動取得でき、手入力や調査票に頼らない。
+  stable_definition: 分子・分母・集計単位を四半期以上変えずに運用できる。
+  gaming_resistant: 目標にされても壊れにくい。または壊れ方をガードレールで検出できる。
+  team_level: チーム・サービス単位で意味があり、個人評価に転用しない設計にできる。
+  decision_linked: 投資・撤退・配分のどの判断に使うかを書ける。
+
+metrics:
+  - id: unit_cost_per_accepted_outcome
+    name: 品質調整済み成果単位原価
+    aliases: [成果単位費用, 受入成功原価, 受入品質の変更原価, 品質調整済み単位原価]
+    layer: 北極星
+    status: 候補
+    definition: 対象期間の総費用（人件費換算・推論・CI・基盤・レビュー・手戻り・失敗や中断した試行を含む） ÷ 品質基準を満たして受け入れられた一意の成果数
+    unit: 円/件
+    cadence: 週次または月次
+    grain: チーム・サービス×作業種別
+    data_sources: [課金実績, 人件費配賦, CI費用, チケット・PRの受入記録]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は受入率・再修正率で検出する。
+    evidence:
+      - 2026-12-17-ai-capacity-conversion
+      - 2026-12-17-ai-completed-tasks
+      - 2026-12-17-coding-to-shipping
+      - 2026-12-18-coding-agent-behavior-cost-skill-investment
+      - 2026-12-18-cycle-time-heterogeneity-measurement
+      - 2026-12-18-training-free-delegation-agent-cost-efficiency
+
+  - id: acceptance_rate
+    name: 受入率
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: 品質基準に合格した一意の課題数 ÷ 処理を開始した一意の課題数
+    unit: '%'
+    cadence: 週次
+    grain: チーム・サービス×作業種別
+    data_sources: [チケット・PRの受入記録, エージェント実行ログ]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: false, team_level: true, decision_linked: true}
+    notes: 品質基準を緩めると上がるため、基準の版を固定して記録する。
+    evidence:
+      - 2026-12-18-budget-constrained-agent-selection
+      - 2026-12-18-training-free-delegation-agent-cost-efficiency
+
+  - id: rework_rate
+    name: 再修正率
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: 受入後に再修正・再オープンが発生した課題数 ÷ 受入済み課題数
+    unit: '%'
+    cadence: 月次
+    grain: チーム・サービス×作業種別
+    data_sources: [チケットの再オープン履歴, 修正PRの紐づけ]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 観測期間が短いと過小になるため、受入月コホートで一定期間後に確定させる。
+    evidence:
+      - 2026-12-18-training-free-delegation-agent-cost-efficiency
+
+  - id: quality_guardrails
+    name: 品質ガードレール
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: 受入率、再修正率、レビュー見逃し率、重大欠陥、P95所要時間を課題種別・難易度別に並べた指標群
+    unit: 複合
+    cadence: 週次
+    grain: チーム・サービス×作業種別×難易度
+    components: [acceptance_rate, rework_rate]
+    data_sources: [チケット・PR, インシデント記録]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    notes: 単一の値に合成しない。レビュー見逃し率・重大欠陥・P95所要時間は根拠が増えたら個別エントリに分ける。
+    evidence:
+      - 2026-12-18-training-free-delegation-agent-cost-efficiency
+
+  - id: incomplete_rate
+    name: 未完了率
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: 作成コホートのうち観測締切時点で未完了の件数 ÷ 作成件数
+    unit: '%'
+    cadence: 月次
+    grain: チーム×作成月
+    data_sources: [チケットの状態遷移履歴]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    notes: 完了済みだけで所要時間を集計すると短く見える偏りを検出する。
+    evidence:
+      - 2026-12-18-cycle-time-heterogeneity-measurement
+
+  - id: ticket_completion_time
+    name: チケット完了時間
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: チケット作成から完了までの暦日。作成月別・チーム別の中央値とP90
+    unit: 日
+    cadence: 月次
+    grain: チーム×作成月
+    data_sources: [チケットの状態遷移履歴]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: false, team_level: true, decision_linked: unknown}
+    notes: 個人・単月の比較に使わない。未完了率と併記する。着手起点の作業リードタイムとは別指標。
+    evidence:
+      - 2026-12-18-cycle-time-heterogeneity-measurement
+
+  - id: budget_overrun_rate
+    name: 運用予算超過率
+    aliases: []
+    layer: ガードレール
+    status: 候補
+    definition: 費用上限を超えた評価期間数 ÷ 全評価期間数。課題ごとのP95費用も併記
+    unit: '%'
+    cadence: 月次
+    grain: チーム・エージェント構成
+    data_sources: [課金実績]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    notes: ''
+    evidence:
+      - 2026-12-18-budget-constrained-agent-selection
+
+  - id: inference_cost_per_task
+    name: 課題当たり推論原価
+    aliases: [推論原価, 課題1件当たりAPI費用]
+    layer: 診断
+    status: 候補
+    definition: 対象期間の全試行（主担当・委譲先・再試行を含む）のモデル課金合計 ÷ 開始した一意の課題数
+    unit: 円/件
+    cadence: 週次
+    grain: エージェント構成×課題種別
+    data_sources: [課金実績, エージェント実行ログ]
+    sustainability: {auto_collect: true, stable_definition: false, gaming_resistant: false, team_level: true, decision_linked: true}
+    notes: 料金表・キャッシュ条件の改定で値が動くため、料金表の版を記録する。単独で目標にすると失敗が増えても下がり得る。
+    evidence:
+      - 2026-12-18-coding-agent-behavior-cost-skill-investment
+      - 2026-12-18-training-free-delegation-agent-cost-efficiency
+
+  - id: operating_cost
+    name: 運用費用
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 課金実績・ツール・人間の監督・再実行などを含む月間の運用費用
+    unit: 円/月
+    cadence: 月次
+    grain: エージェント構成
+    data_sources: [課金実績, 人件費配賦]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 北極星の分子の内訳として見る。
+    evidence:
+      - 2026-12-18-budget-constrained-agent-selection
+
+  - id: selection_cost
+    name: 選定費用
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 候補調査・評価用API・CI・評価者工数の費用合計（評価期間）
+    unit: 円
+    cadence: 評価のたび
+    grain: 選定案件
+    data_sources: [課金実績, 工数記録]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 継続監視ではなく、選定案件ごとの初期投資として記録する。
+    evidence:
+      - 2026-12-18-budget-constrained-agent-selection
+
+  - id: wait_time_by_state
+    name: 実作業・待ち時間
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 状態遷移履歴から求めた状態別の経過時間（暦時間）
+    unit: 時間
+    cadence: 月次
+    grain: チーム×工程
+    data_sources: [チケット・PRの状態遷移履歴]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: unknown}
+    notes: 労働時間とは区別する。レビュー・統合・リリースの制約の特定に使う。
+    evidence:
+      - 2026-12-18-cycle-time-heterogeneity-measurement
+
+  - id: work_lead_time
+    name: 作業リードタイム
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 着手から完了までの経過時間の中央値とP90
+    unit: 日
+    cadence: 週次または月次
+    grain: コンポーネント×作業種別・規模
+    data_sources: [チケットの状態遷移履歴]
+    sustainability: {auto_collect: true, stable_definition: true, gaming_resistant: false, team_level: true, decision_linked: unknown}
+    notes: 作成起点のチケット完了時間とは起点が異なる。対象件数を併記する。
+    evidence:
+      - 2026-12-18-technical-debt-density-lead-time-investment
+
+  - id: repetitive_behavior_ratio
+    name: 反復行動比率
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 検出した反復行動を含む課題数 ÷ 実行した課題数
+    unit: '%'
+    cadence: 週次
+    grain: エージェント構成
+    data_sources: [エージェント実行ログ]
+    sustainability: {auto_collect: true, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: false}
+    notes: 品質評価には使わず、改善の着手点を探すために使う。検出ルールの版を固定する。
+    evidence:
+      - 2026-12-18-coding-agent-behavior-cost-skill-investment
+
+  - id: debt_density
+    name: 負債密度
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 未解消の静的解析指摘の推定修正分 ÷ 対象コード量（1,000行単位）
+    unit: 推定修正分/1,000行
+    cadence: 月次スナップショット
+    grain: コンポーネント
+    data_sources: [静的解析ツール]
+    sustainability: {auto_collect: true, stable_definition: false, gaming_resistant: false, team_level: true, decision_linked: false}
+    notes: ルール・除外設定・対象範囲の変更で値が動く。リードタイムとの関係はコンポーネントで異なるため、単独で返済予算を配分しない。
+    evidence:
+      - 2026-12-18-technical-debt-density-lead-time-investment
+
+  - id: debt_interest
+    name: 負債利息の近似
+    aliases: []
+    layer: 診断
+    status: 候補
+    definition: 負債に起因する追加調査・修正・再作業の人時間
+    unit: 人時間
+    cadence: 月次
+    grain: コンポーネント
+    data_sources: [作業記録, サンプルレビュー]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 原因の判定に人手が必要。経過時間と区別する。
+    evidence:
+      - 2026-12-18-technical-debt-density-lead-time-investment
+
+  - id: incremental_roi
+    name: 増分ROI
+    aliases: [Incremental ROI]
+    layer: 検証専用
+    status: 候補
+    definition: （増分経済便益 − 増分費用） ÷ 増分費用
+    unit: '%'
+    cadence: 介入の検証時
+    grain: 介入
+    data_sources: [比較群を持つ介入の結果, 実現便益, 費用実績]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 比較群なしで常時算出すると因果を確かめていない値が独り歩きする。介入ごとに算出する。
+    evidence:
+      - 2026-12-17-ai-capacity-conversion
+      - 2026-12-17-ai-completed-tasks
+      - 2026-12-17-ai-investment-perception-gap
+      - 2026-12-17-coding-to-shipping
+
+  - id: capacity_conversion_rate
+    name: 余力転換率
+    aliases: [Capacity Conversion Rate, 余力価値転換]
+    layer: 検証専用
+    status: 候補
+    definition: 価値ある活動へ実際に再配分された時間 ÷ 検証済みの削減時間
+    unit: '%'
+    cadence: 介入の検証時
+    grain: 介入×チーム
+    data_sources: [検証済み時間削減率, 再配分先の作業記録]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 再配分先と事業成果の定義を介入前に決める。
+    evidence:
+      - 2026-12-17-ai-capacity-conversion
+      - 2026-12-17-ai-completed-tasks
+      - 2026-12-17-ai-investment-perception-gap
+      - 2026-12-17-coding-to-shipping
+      - 2026-12-18-technical-debt-density-lead-time-investment
+
+  - id: verified_time_saving
+    name: 検証済み時間削減率
+    aliases: [Verified Time Saving]
+    layer: 検証専用
+    status: 候補
+    definition: 比較対象に対する実測の時間削減率
+    unit: '%'
+    cadence: 介入の検証時
+    grain: 介入×作業種別
+    data_sources: [比較群を持つ介入の作業時間記録]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: ''
+    evidence:
+      - 2026-12-17-ai-investment-perception-gap
+
+  - id: perception_gap
+    name: 体感・実測ギャップ
+    aliases: [Perception Gap]
+    layer: 検証専用
+    status: 候補
+    definition: 体感の削減率 − 実測の削減率
+    unit: ポイント
+    cadence: 介入の検証時
+    grain: 介入
+    data_sources: [調査票, 検証済み時間削減率]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: true, team_level: true, decision_linked: true}
+    notes: 調査票が必要。体感に基づく投資判断の補正に使う。
+    evidence:
+      - 2026-12-17-ai-investment-perception-gap
+
+  - id: decision_value_of_evaluation
+    name: 評価の意思決定価値
+    aliases: []
+    layer: 検証専用
+    status: 候補
+    definition: 追加情報を得た場合と得ない場合の期待経済損失の差（推定）。評価費用を上回るかを判断する
+    unit: 円
+    cadence: 評価の計画時
+    grain: 選定案件
+    data_sources: [見込み利用量, 構成ごとの受入率と費用の推定]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 仮定に強く依存する推定値。
+    evidence:
+      - 2026-12-18-budget-constrained-agent-selection
+
+  - id: payback_point
+    name: 投資回収点
+    aliases: [改善投資回収件数, 投資回収]
+    layer: 検証専用
+    status: 候補
+    definition: 累積増分純便益が初期費用（作成・返済・検証・移行・運用費用）を上回るまでの件数または期間
+    unit: 件または月
+    cadence: 介入の検証時
+    grain: 介入
+    data_sources: [増分純便益の推定, 費用実績]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 1件当たり増分純便益が正の場合のみ算出する。
+    evidence:
+      - 2026-12-18-coding-agent-behavior-cost-skill-investment
+      - 2026-12-18-technical-debt-density-lead-time-investment
+
+  - id: incremental_cost_per_additional_success
+    name: 追加成功1件当たり増分費用
+    aliases: []
+    layer: 検証専用
+    status: 候補
+    definition: 新構成と比較構成の総費用差 ÷ 受入課題数の差（比較期間）
+    unit: 円/件
+    cadence: 構成比較の時
+    grain: 構成比較
+    data_sources: [比較期間の費用実績, 受入記録]
+    sustainability: {auto_collect: false, stable_definition: true, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: 受入課題数の差が0なら算出せず費用差を示す。
+    evidence:
+      - 2026-12-18-training-free-delegation-agent-cost-efficiency
+
+  - id: realized_benefit
+    name: 実現便益
+    aliases: []
+    layer: 検証専用
+    status: 候補
+    definition: 追加粗利・回避損失・実際の費用削減など、金額で確認できた便益
+    unit: 円
+    cadence: 介入の検証時
+    grain: 介入
+    data_sources: [会計データ, 事業指標]
+    sustainability: {auto_collect: false, stable_definition: unknown, gaming_resistant: unknown, team_level: true, decision_linked: true}
+    notes: サイクルタイムや削減時間をそのまま利益に換算しない。介入への帰属には比較設計が必要。
+    evidence:
+      - 2026-12-18-cycle-time-heterogeneity-measurement

@@ -12,10 +12,17 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
 1. **用語ツールチップ辞書の更新**：`docs/editorial-standard.md` の「用語ツールチップ辞書の更新」に従い、
    `_data/glossary.yml`（研究種別・研究設計・本文の専門用語）と `scripts/glossary_ignore.txt` を更新する。
    漢字の専門用語（交絡、外挿、機会費用 など）も本文を読んで追加する。
-2. **チェックを実行して合格を確認**：
+2. **用語チェックを実行して合格を確認**：
    ```bash
    python3 scripts/check_glossary.py            # 全記事
    python3 scripts/check_glossary.py _posts/<記事>.md
    ```
    不合格のままコミット・公開しない。PR では GitHub Actions でも同じチェックが走る。
-3. 可能なら `jekyll build` で表示を確認する。
+3. **メトリクス台帳の更新**：`docs/editorial-standard.md` の「メトリクス台帳」に従い、
+   記事の指標表に載せた指標を `_data/metrics.yml` に登録・根拠記事を追加する。
+   新規記事の指標表には台帳の正式名を使う。既存記事の本文は書き換えず、表記揺れは台帳の別名で吸収する。
+   ```bash
+   python3 scripts/check_metrics.py             # 全記事
+   python3 scripts/check_metrics.py --report    # 層・状態・根拠記事数の一覧
+   ```
+4. 可能なら `jekyll build` で表示を確認する。
