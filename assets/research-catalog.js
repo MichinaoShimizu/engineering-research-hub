@@ -22,11 +22,16 @@
     var more = root.querySelector('[data-catalog-more]');
     var initialDays = Number(root.dataset.initialDays) || 0;
     var showAll = initialDays === 0;
+    function cardText(el) {
+      var copy = el.cloneNode(true);
+      copy.querySelectorAll('.term-help').forEach(function (h) { h.remove(); });
+      return copy.textContent;
+    }
     var items = Array.from(root.querySelectorAll('[data-article-day]')).map(function (el) {
       var score = el.querySelector('[data-rating-value]');
       var val = score ? score.getAttribute('data-rating-value') : '';
       return { el: el, home: el.parentElement, themes: (el.dataset.themes || '').split('|'), topics: (el.dataset.topics || '').split('|').filter(Boolean),
-        kind: el.dataset.kind || '', url: el.dataset.articleUrl, searchable: normal(el.textContent + ' ' + el.dataset.themes + ' ' + el.dataset.topics),
+        kind: el.dataset.kind || '', url: el.dataset.articleUrl, searchable: normal(cardText(el) + ' ' + el.dataset.themes + ' ' + el.dataset.topics),
         score: val !== '' && Number.isFinite(Number(val)) ? Number(val) : -1,
         timestamp: Date.parse(el.dataset.articleDate), day: el.dataset.articleDay };
     });

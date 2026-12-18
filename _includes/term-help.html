@@ -1,0 +1,30 @@
+{%- comment -%}
+用語の横に「?」マークを出し、ホバー／フォーカス／タップで説明ツールチップを表示する。
+  term:  説明対象のテキスト
+  group: _data/glossary.yml のグループ（research_type / research_design / label）
+  match: "contains" のとき、term に含まれる用語をすべて拾って説明を並べる（既定は完全一致）
+{%- endcomment -%}
+{%- assign help_dict = site.data.glossary[include.group] -%}
+{%- assign help_text = "" -%}
+{%- if help_dict -%}
+  {%- if include.match == "contains" -%}
+    {%- assign help_seen = "" -%}
+    {%- for entry in help_dict -%}
+      {%- assign help_key = entry[0] -%}
+      {%- if include.term contains help_key -%}
+        {%- assign help_marker = "|" | append: help_key -%}
+        {%- unless help_seen contains help_marker -%}
+          {%- assign help_seen = help_seen | append: help_marker -%}
+          {%- capture help_text -%}{{ help_text }}<span class="term-help-item"><strong>{{ help_key | escape }}</strong>{{ entry[1] | escape }}</span>{%- endcapture -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign help_desc = help_dict[include.term] -%}
+    {%- if help_desc -%}{%- capture help_text -%}<span class="term-help-item"><strong>{{ include.term | escape }}</strong>{{ help_desc | escape }}</span>{%- endcapture -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if help_text != "" -%}
+{%- capture help_id -%}term-help-{% increment term_help_seq %}{%- endcapture -%}
+<span class="term-help" data-term-help><button type="button" class="term-help-btn" aria-label="「{{ include.term | escape }}」の説明" aria-describedby="{{ help_id }}" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="{{ help_id }}">{{ help_text }}</span></span>
+{%- endif -%}

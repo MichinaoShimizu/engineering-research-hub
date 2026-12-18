@@ -78,3 +78,45 @@
     if (window.matchMedia('(max-width: 960px)').matches) wrapper.querySelector('details').open = false;
   });
 })();
+
+(function () {
+  'use strict';
+  // 用語ツールチップ：ビューポート内に収まるよう fixed 配置し、タップ／Esc で開閉する。
+  var open = null;
+  function place(help) {
+    var btn = help.querySelector('.term-help-btn'), tip = help.querySelector('.term-help-tip');
+    if (!btn || !tip) return;
+    tip.classList.add('is-placed');
+    var b = btn.getBoundingClientRect(), t = tip.getBoundingClientRect(), gap = 8, pad = 12;
+    var left = Math.min(Math.max(b.left + b.width / 2 - t.width / 2, pad), window.innerWidth - t.width - pad);
+    var top = b.top - t.height - gap;
+    if (top < pad) top = b.bottom + gap;
+    tip.style.left = Math.max(left, pad) + 'px';
+    tip.style.top = top + 'px';
+  }
+  function show(help) { place(help); }
+  function setOpen(help) {
+    if (open && open !== help) { open.classList.remove('is-open'); open.querySelector('.term-help-btn').setAttribute('aria-expanded', 'false'); }
+    open = help;
+    if (help) { help.classList.add('is-open'); help.querySelector('.term-help-btn').setAttribute('aria-expanded', 'true'); place(help); }
+  }
+  document.addEventListener('mouseover', function (e) { var h = e.target.closest && e.target.closest('[data-term-help]'); if (h) show(h); });
+  document.addEventListener('focusin', function (e) { var h = e.target.closest && e.target.closest('[data-term-help]'); if (h) show(h); });
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.term-help-btn');
+    if (btn) {
+      e.preventDefault(); e.stopPropagation();
+      var h = btn.closest('[data-term-help]');
+      setOpen(open === h ? null : h);
+      if (open === null) { h.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+      return;
+    }
+    if (open && !e.target.closest('[data-term-help]')) setOpen(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) { var b = open.querySelector('.term-help-btn'); setOpen(null); b.blur(); }
+  });
+  function reflow() { if (open) place(open); }
+  window.addEventListener('scroll', reflow, { passive: true });
+  window.addEventListener('resize', reflow);
+})();
