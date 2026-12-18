@@ -1,0 +1,3 @@
+{%- comment -%}本文・カード概要の用語ツールチップ用辞書（assets/research-ui.js が読む）。1ページに1回だけ含める。{%- endcomment -%}
+{%- assign glossary = site.data.glossary -%}
+    <script type="application/json" data-glossary>{"research_type":{{ glossary.research_type | jsonify }},"research_design":{{ glossary.research_design | jsonify }},"body":{{ glossary.body | jsonify }}}</script>
