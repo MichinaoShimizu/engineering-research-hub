@@ -9,19 +9,9 @@ title: Engineering Research Hub
 <a class="subscribe-link" href="{{ '/feed.xml' | relative_url }}">RSSで購読する ↗</a>
 </section>
 <section aria-label="最新の研究記事">
-<div class="edition-heading"><h2>Latest research</h2><span>研究記事</span></div>
-<div class="news-grid">
-{% assign topic_posts = site.posts | sort: 'date' | reverse %}
-{% for post in topic_posts limit: 12 %}
-<article class="news-story{% if forloop.first %} news-lead{% endif %}">
-<div class="story-meta"><span>RESEARCH BRIEF</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
-<h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-{% include editorial-rating.html article=post mode="compact" %}
-<div class="story-deck">{{ post.excerpt | markdownify }}</div>
-<a class="story-read" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}を読む">記事を読む →</a>
-</article>
-{% endfor %}
-</div>
+<div class="edition-heading"><h2>最新の研究記事</h2></div>
+{% include research-catalog.html posts=site.posts day_limit=3 %}
+<p class="catalog-home-more"><a href="{{ '/topics/engineering-economics/' | relative_url }}">Engineering Economics の全記事を見る →</a></p>
 </section>
 
 <section>
