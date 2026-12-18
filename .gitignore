@@ -1,3 +1,7 @@
 # 権利審査の作業領域（原文・審査メモ）。公開リポジトリに含めない
 .rights-review/
 __pycache__/
+
+# Jekyll のビルド出力（GitHub Actions でソースからビルドする）
+_site/
+.jekyll-cache/
