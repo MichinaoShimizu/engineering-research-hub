@@ -120,3 +120,78 @@
   window.addEventListener('scroll', reflow, { passive: true });
   window.addEventListener('resize', reflow);
 })();
+
+(function () {
+  'use strict';
+  // 本文の専門用語：_data/glossary.yml の用語の「最初の出現」に下線と ? を付ける。
+  var source = document.querySelector('script[data-glossary]');
+  if (!source) return;
+  var dict = Object.create(null);
+  try {
+    var groups = JSON.parse(source.textContent);
+    ['research_type', 'research_design', 'body'].forEach(function (g) {
+      var group = groups[g] || {};
+      Object.keys(group).forEach(function (k) { if (k !== 'お知らせ' && !dict[k]) dict[k] = group[k]; });
+    });
+  } catch (_) { return; }
+  var terms = Object.keys(dict).sort(function (a, b) { return b.length - a.length; });
+  if (!terms.length) return;
+  var escape = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var pattern = new RegExp(terms.map(escape).join('|'), 'g');
+  var ascii = /^[A-Za-z0-9-]+$/;
+  var wordChar = /[A-Za-z0-9_]/;
+  var skip = new Set(['A', 'CODE', 'PRE', 'H1', 'H2', 'H3', 'H4', 'SCRIPT', 'STYLE', 'BUTTON', 'SVG', 'SUMMARY']);
+  var seen = Object.create(null), seq = 0;
+
+  function makeHelp(term, text) {
+    var wrap = document.createElement('span'); wrap.className = 'term-inline';
+    var word = document.createElement('span'); word.className = 'term-inline-word'; word.textContent = text;
+    var help = document.createElement('span'); help.className = 'term-help'; help.setAttribute('data-term-help', '');
+    var id = 'term-body-' + (++seq);
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'term-help-btn'; btn.textContent = '?';
+    btn.setAttribute('aria-label', '「' + term + '」の説明'); btn.setAttribute('aria-describedby', id); btn.setAttribute('aria-expanded', 'false');
+    var tip = document.createElement('span'); tip.className = 'term-help-tip'; tip.setAttribute('role', 'tooltip'); tip.id = id;
+    var item = document.createElement('span'); item.className = 'term-help-item';
+    var strong = document.createElement('strong'); strong.textContent = term;
+    item.appendChild(strong); item.appendChild(document.createTextNode(dict[term]));
+    tip.appendChild(item); help.appendChild(btn); help.appendChild(tip);
+    wrap.appendChild(word); wrap.appendChild(help);
+    return wrap;
+  }
+  function annotate(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        for (var el = node.parentElement; el && el !== root; el = el.parentElement) {
+          if (skip.has(el.tagName.toUpperCase()) || el.classList.contains('term-help') || el.classList.contains('term-inline')) return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, last = 0, frag = null, m;
+      pattern.lastIndex = 0;
+      while ((m = pattern.exec(text))) {
+        var term = m[0], start = m.index, end = start + term.length;
+        if (seen[term]) continue;
+        if (ascii.test(term) && ((start > 0 && wordChar.test(text[start - 1])) || (end < text.length && wordChar.test(text[end])))) continue;
+        seen[term] = true;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, start)));
+        frag.appendChild(makeHelp(term, term));
+        last = end;
+      }
+      if (!frag) return;
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  document.querySelectorAll('[data-research-article]').forEach(function (article) {
+    ['.research-summary', '.research-body'].forEach(function (sel) {
+      var root = article.querySelector(sel);
+      if (root) annotate(root);
+    });
+  });
+})();
