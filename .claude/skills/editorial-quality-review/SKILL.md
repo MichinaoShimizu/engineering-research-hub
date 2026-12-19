@@ -16,4 +16,4 @@ description: 独立編集審査
 
 組織規程は `docs/publishing-organization.md`、記事の基準は `docs/editorial-standard.md` を参照する。
 
-読者目線の確認には `trial-reading`（VPoE・CTO・計測実務者・新任EMの4立場の試読）を推奨工程として併用できる。試読はAIが立場を演じたもので実読者の評価ではなく、本審査の合否判断を置き換えない。
+本審査の後に `trial-reading`（VPoE・CTO・計測実務者・新任EMの立場別の試読）を必須工程として実施する。試読はAIが立場を演じたもので実読者の評価ではなく、本審査の合否判断を置き換えない。

@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-GATES = {"facts", "editorial", "rights", "ratings", "glossary", "metrics", "display", "rss", "change_review"}
+GATES = {"facts", "editorial", "rights", "ratings", "glossary", "metrics", "display", "rss", "change_review", "trial_reading"}
 def validate(receipt, base, tree):
     if not isinstance(receipt, dict) or set(receipt) != {"version","base_sha","tree_sha","mode","change_kind","gates"}:
         raise ValueError("invalid receipt fields")

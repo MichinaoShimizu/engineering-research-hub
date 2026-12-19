@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"version", "work_id", "rules_sha", "mode", "completed", "pending_gates", "next_skill"}
 MODES = {"dry-run", "review", "implementation"}
-GATES = {"source", "fact-check", "editorial-quality", "rights", "glossary", "metrics", "ratings", "web-quality", "approval", "conflict", "publication-verification"}
+GATES = {"source", "fact-check", "editorial-quality", "trial-reading", "rights", "glossary", "metrics", "ratings", "web-quality", "approval", "conflict", "publication-verification"}
 
 def validate(data):
     if not isinstance(data, dict) or set(data) != FIELDS:

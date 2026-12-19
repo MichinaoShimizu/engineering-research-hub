@@ -32,7 +32,9 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
    python3 scripts/check_writing.py             # 全記事
    python3 scripts/check_writing.py _posts/<記事>.md
    ```
-6. 可能なら `jekyll build` で表示を確認する。
+6. **立場別の試読（必須）**：`.claude/skills/trial-reading/SKILL.md` に従い、VPoE・CTO・計測実務者・新任EM（意味の変わらない修正は VPoE・新任EM）の立場で試読し、
+   区分「ブロック」をすべて解消してから公開する（`docs/editorial-standard.md` の「立場別の試読」）。試読の結果を実読者の評価として扱わない。
+7. 可能なら `jekyll build` で表示を確認する。
 
 ## 日次編集の実行手順
 
