@@ -13,6 +13,9 @@ import tempfile
 from pathlib import Path
 
 CHECKERS = ("check_article_change.py", "check_ratings.py")
+# Publication-time rating ledgers: history is preserved, see check_article_change.
+LEDGERS = {"_data/editorial_ratings.json": "ratings",
+           "_data/editorial_reassessments.json": "reassessments"}
 
 
 def git(*args):
@@ -78,6 +81,19 @@ def main(base):
             else:
                 subprocess.run([sys.executable, str(checkers / "check_ratings.py"), name],
                                cwd=tree, check=True)
+        for name, kind in LEDGERS.items():
+            if not git("diff", "--name-only", base, "HEAD", "--", name).strip():
+                continue
+            try:
+                previous = git("show", f"{base}:{name}")
+            except subprocess.CalledProcessError:
+                continue  # newly created ledger: no published history to protect
+            if not (tree / name).is_file() or (tree / name).is_symlink():
+                raise ValueError("rating ledger removed or replaced: " + name)
+            old = Path(tmp) / ("ledger-" + kind + ".json")
+            old.write_bytes(previous)
+            subprocess.run([sys.executable, str(checkers / "check_article_change.py"),
+                            "--ledger", kind, str(old), name], cwd=tree, check=True)
     print("Diff checks passed; independent semantic and rights reviews still required.")
 
 
