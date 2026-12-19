@@ -8,3 +8,5 @@ description: 公開前検査と原子的投稿
 rights-review の機械検査と7項目審査を実施済みであることを確認する。最新正本に従い glossary、ratings、該当時 metrics の対象・全件検査を実行し、失敗時は公開しない。mainを再取得し、変更時は関連ルール・台帳・重複・日時を再確認して必要な再審査を行う。実際のJST日時を確定し、記事と関連データを原子的にコミットする。非fast-forwardや競合時は再取得・再検査し、強制上書きしない。公開後はコミット・CI・RSSを確認し未確認を報告する。候補台帳は補助であり実記事を正本とする。
 
 共通の編集・品質基準は docs/editorial-standard.md と AGENTS.md を参照し、本スキルで上書きしない。
+
+公開前に `article-preflight` を必須実行する。既存記事の変更は `article-change-review` も必須。audit/dry-run では公開しない。詳細は `docs/article-preflight.md`。

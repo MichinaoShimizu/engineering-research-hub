@@ -29,6 +29,8 @@ divisions:
       - publication-correction
       - web-quality-review
       - organizational-change-review
+      - article-preflight
+      - article-change-review
   organization-development:
     label: 組織開発本部
     skills:

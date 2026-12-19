@@ -35,6 +35,7 @@ exclude:
   - docs/product-quality-standard.md
   - docs/organization-performance.md
   - docs/organization-development.md
+  - docs/article-preflight.md
   - .kiro/
   - tests/
   - .sass-cache/

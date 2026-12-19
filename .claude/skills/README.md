@@ -3,14 +3,14 @@
 全実行環境で [AGENTS.md](../../AGENTS.md) と [共通運用契約](../../docs/agent-runtime-contract.md) を参照する。
 
 <!-- BEGIN GENERATED ORGANIZATION -->
-**4本部・26スキル**
+**4本部・28スキル**
 
 ```mermaid
 flowchart TD
     owner[発行責任者]
     owner --> d0["編集本部（5）"]
     owner --> d1["プロダクト本部（6）"]
-    owner --> d2["品質・統治本部（9）"]
+    owner --> d2["品質・統治本部（11）"]
     owner --> d3["組織開発本部（6）"]
 ```
 
@@ -42,6 +42,8 @@ flowchart TD
 - [publication-correction](publication-correction/SKILL.md)
 - [web-quality-review](web-quality-review/SKILL.md)
 - [organizational-change-review](organizational-change-review/SKILL.md)
+- [article-preflight](article-preflight/SKILL.md)
+- [article-change-review](article-change-review/SKILL.md)
 
 ### 組織開発本部
 
@@ -64,7 +66,8 @@ flowchart TD
  D --> E[fact-checking]
  E --> F[editorial-quality-review]
  F --> G[rights-review]
- G --> H[article-publishing]
+ G --> P[article-preflight]
+ P --> H[article-publishing]
 ```
 
 ## プロダクト業務

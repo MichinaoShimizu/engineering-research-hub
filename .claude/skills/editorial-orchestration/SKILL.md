@@ -10,3 +10,5 @@ description: 日次編集の実行制御
 共通の編集・品質基準は docs/editorial-standard.md と AGENTS.md を参照し、本スキルで上書きしない。
 
 執筆後、権利審査・公開前に `fact-checking` と `editorial-quality-review` を別工程として実施する。組織規程に従い、重要な不一致・未確認の必須条件があれば公開しない。
+
+公開前に `article-preflight` を必須実行する。既存記事の変更は `article-change-review` も必須。audit/dry-run では公開しない。詳細は `docs/article-preflight.md`。
