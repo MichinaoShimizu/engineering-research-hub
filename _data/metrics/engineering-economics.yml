@@ -245,7 +245,7 @@ metrics:
     aliases: []
     layer: ガードレール
     status: 廃止
-    retired_reason: 悪用耐性が低く、判断への接続が書けない。滞留の把握は実作業・待ち時間、完了の偏りは未完了率で代替する。
+    retired_reason: 数字を良く見せる操作（チケットの分割・早期クローズなど）がしやすく、何を決めるのに使うかを示せない。滞留の把握は実作業・待ち時間、完了の偏りは未完了率で代わりに見る。
     definition: チケット作成から完了までの暦日。作成月別・チーム別の中央値とP90
     unit: 日
     cadence: 月次
@@ -380,7 +380,7 @@ metrics:
     aliases: []
     layer: 診断
     status: 廃止
-    retired_reason: 悪用耐性が低い。実作業・待ち時間（状態別）と目的が重なるため一本化する。
+    retired_reason: 着手・完了の記録を操作して数字を良く見せやすい。目的が「実作業・待ち時間」と重なるため、そちらに一本化する（着手から完了までの合計時間を、作業中・レビュー待ちなどの状態ごとに分けて見る指標）。
     definition: 着手から完了までの経過時間の中央値とP90
     unit: 日
     cadence: 週次または月次
@@ -402,7 +402,7 @@ metrics:
     aliases: []
     layer: 診断
     status: 廃止
-    retired_reason: 判断への接続が書けず、検出ルールの定義も固まっていない。改善の着手点を探す分析では引き続き使ってよい。
+    retired_reason: 何を決めるのに使うかを示せず、検出ルールの定義も固まっていない。改善の着手点を探す分析では引き続き使ってよい。
     definition: 検出した反復行動を含む課題数 ÷ 実行した課題数
     unit: '%'
     cadence: 週次
@@ -426,7 +426,7 @@ metrics:
     aliases: []
     layer: 診断
     status: 廃止
-    retired_reason: 静的解析ルールの変更で定義が揺れ、目標にすると壊れやすく、判断への接続も書けない。負債の影響は原因別重大障害率で見る。
+    retired_reason: 静的解析ルールの変更で定義が揺れ、目標にすると数字だけを良くする対応を招きやすく、何を決めるのに使うかも示せない。負債の影響は原因別重大障害率で見る。
     definition: 未解消の静的解析指摘の推定修正分 ÷ 対象コード量（1,000行単位）
     unit: 推定修正分/1,000行
     cadence: 月次スナップショット
@@ -448,7 +448,7 @@ metrics:
     aliases: []
     layer: 診断
     status: 廃止
-    retired_reason: 原因判定に人手が要り継続取得できない。負債の影響は原因別重大障害率で見る。
+    retired_reason: 原因の判定に人手が要り、継続して集め続けられない。負債の影響は原因別重大障害率で見る。
     definition: 負債に起因する追加調査・修正・再作業の人時間
     unit: 人時間
     cadence: 月次
@@ -515,9 +515,7 @@ metrics:
     notes: 再配分先と事業成果の定義を介入前に決める。
     evidence:
       - 2026-12-17-ai-capacity-conversion
-      - 2026-12-17-ai-completed-tasks
       - 2026-12-17-ai-investment-perception-gap
-      - 2026-12-17-coding-to-shipping
       - 2026-12-18-technical-debt-density-lead-time-investment
       - 2026-12-18-llm-chatbots-labor-market-null-effects
   - id: verified_time_saving
@@ -859,7 +857,7 @@ metrics:
     aliases: []
     layer: 検証専用
     status: 廃止
-    retired_reason: 確率と損失の見積もりに仮定が多く、継続取得できない。原因別重大障害率で代替する。
+    retired_reason: 確率と損失の見積もりに仮定が多く、継続して集め続けられない。原因別重大障害率で代替する。
     definition: 原因別の重大障害発生確率の推定 × 障害1件当たりの業務損失の見積もり（業務プロセス別に合算）
     unit: 円/年
     cadence: 年次・返済計画の時
