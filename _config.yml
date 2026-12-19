@@ -32,6 +32,8 @@ exclude:
   - docs/publishing-organization.md
   - docs/product-roadmap.md
   - docs/agent-runtime-contract.md
+  - docs/product-quality-standard.md
+  - docs/organization-performance.md
   - .kiro/
   - tests/
   - .sass-cache/

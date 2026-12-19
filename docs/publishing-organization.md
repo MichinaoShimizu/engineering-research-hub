@@ -44,3 +44,6 @@ flowchart TD
 実行ログと公開成果物から課題を特定し、改善案・根拠・検証条件を記録する。重要な方針変更は発行責任者の承認を得る。実行環境が不足する場合は未検証と報告し、成功を装わない。
 
 実行環境の共通契約は `docs/agent-runtime-contract.md` に従う。
+
+## 共通評価規程
+サイト改善は `docs/product-quality-standard.md`、組織の業績・改善評価は `docs/organization-performance.md` に従う。

@@ -15,3 +15,5 @@ description: UIデザイン
 根拠、判断、成果物または提案、未確認事項、次の担当を明記する。必須検査の未実施を合格としない。
 
 組織規程は `docs/publishing-organization.md`、記事の基準は `docs/editorial-standard.md` を参照する。
+
+デザインと受入条件は `docs/product-quality-standard.md` を参照する。
