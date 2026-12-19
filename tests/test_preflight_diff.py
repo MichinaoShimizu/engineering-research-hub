@@ -54,6 +54,18 @@ class PreflightDiffTests(unittest.TestCase):
     def test_new_missing_rating(self):
         self.post.with_name("2026-01-02-new.md").write_text(self.header+"new")
         self.run_check(False)
+    def test_post_url_without_baseurl(self):
+        self.post.write_text(self.header+"[x]({% post_url 2026-01-01-fixture %})")
+        self.run_check(False)
+    def test_post_url_with_baseurl(self):
+        self.post.write_text(self.header+"[x]({{ site.baseurl }}{% post_url 2026-01-01-fixture %})")
+        self.run_check(True)
+    def test_root_relative_link(self):
+        self.post.write_text(self.header+"[x](/engineering-security/2026/01/01/fixture.html)")
+        self.run_check(False)
+    def test_relative_url_filter_and_external_links(self):
+        self.post.write_text(self.header+"[x]({{ '/a.html' | relative_url }}) [y](https://example.com/) [z](//cdn.example/)")
+        self.run_check(True)
     def test_non_article_change(self):
         (self.root/"README.md").write_text("fixture")
         self.run_check(True)
