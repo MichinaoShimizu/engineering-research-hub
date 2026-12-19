@@ -1,6 +1,7 @@
 version: 1
 divisions:
   editorial:
+    label: 編集本部
     skills:
       - editorial-orchestration
       - research-discovery
@@ -8,6 +9,7 @@ divisions:
       - article-writing
       - editorial-strategy
   product:
+    label: プロダクト本部
     skills:
       - product-strategy
       - information-architecture
@@ -16,6 +18,7 @@ divisions:
       - web-engineering
       - product-improvement
   quality-governance:
+    label: 品質・統治本部
     skills:
       - rights-review
       - article-publishing
@@ -27,6 +30,7 @@ divisions:
       - web-quality-review
       - organizational-change-review
   organization-development:
+    label: 組織開発本部
     skills:
       - organization-design
       - capability-discovery
