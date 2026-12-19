@@ -284,3 +284,5 @@ html{scroll-padding-top:var(--header-h)}
 /* Short viewports (landscape phones, 400% zoom): do not pin the header (keep a pinned header <= ~15% of the viewport height) */
 @media(max-height:539px){:root{--header-h:0px}.masthead{position:static}}
 @media print{.masthead{position:static}}
+/* Standard-page section headings use the same sans family as the h1 (the Georgia h2 from the first theme layer was never overridden) */
+.standard-page h2{font:650 22px/1.4 Arial,"Hiragino Sans",sans-serif;letter-spacing:-.025em}.standard-page h2~h3{font-size:18px;line-height:1.5}
