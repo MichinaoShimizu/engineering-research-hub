@@ -30,16 +30,19 @@ layout: default
     {% for evaluation_topic in site.topics %}{% if page.categories contains evaluation_topic.slug %}{% include editorial-rating.html article=page topic=evaluation_topic mode="detail" %}{% endif %}{% endfor %}
   </section>
   {% endunless %}
-  {%- comment %}主要セクションへの移動・目次の枠はビルド時に出力し、JS の実行後に枠が現れて本文が動く（layout shift）のを防ぐ。リンクの対応は _data/research_quick_links.yml。{% endcomment %}
-  {%- assign heading_parts = content | split: '<h' %}
-  {%- capture quick_links %}{% for entry in site.data.research_quick_links %}{% assign entry_patterns = entry.patterns | split: '|' %}{% for part in heading_parts offset: 1 %}{% assign heading_level = part | slice: 0, 1 %}{% unless heading_level == '2' or heading_level == '3' %}{% continue %}{% endunless %}{% assign heading_open = part | split: '>' | first %}{% unless heading_open contains 'id="' %}{% continue %}{% endunless %}{% assign heading_text = part | split: '</h' | first | prepend: '<h' | strip_html %}{% assign heading_hit = false %}{% for pattern in entry_patterns %}{% if heading_text contains pattern %}{% assign heading_hit = true %}{% break %}{% endif %}{% endfor %}{% if heading_hit %}{% assign heading_id = heading_open | split: 'id="' | last | split: '"' | first %}<a href="#{{ heading_id }}">{{ entry.label | escape }}</a>{% break %}{% endif %}{% endfor %}{% endfor %}{% endcapture -%}
+  {%- comment %}目次・主要セクションへの移動はビルド時に出力する（JS の実行を待たずに表示し、JS が無効・読み込み失敗でも使える。本文も動かさない）。
+  対象は本文の h2/h3 のうち id を持つ見出し（kramdown は自動で付ける。id の無い生 HTML 見出しは対象外）。HTML コメント内は除く。移動リンクの対応は _data/research_quick_links.yml。{% endcomment %}
+  {%- assign comment_parts = content | split: '<!--' %}
+  {%- capture heading_source %}{% for piece in comment_parts %}{% if forloop.first %}{{ piece }}{% elsif piece contains '-->' %}{% assign comment_body = piece | split: '-->' | first %}{{ piece | remove_first: comment_body | remove_first: '-->' }}{% endif %}{% endfor %}{% endcapture %}
+  {%- assign heading_parts = heading_source | split: '<h' %}
+  {%- capture toc_items %}{% for part in heading_parts offset: 1 %}{% assign heading_level = part | slice: 0, 1 %}{% unless heading_level == '2' or heading_level == '3' %}{% continue %}{% endunless %}{% assign heading_open = part | split: '>' | first %}{% unless heading_open contains ' id="' %}{% continue %}{% endunless %}{% assign heading_id = heading_open | split: ' id="' | last | split: '"' | first %}{% if heading_id == '' %}{% continue %}{% endif %}{% assign heading_text = part | split: '</h' | first | prepend: '<h' | strip_html | strip %}<li{% if heading_level == '3' %} class="toc-subsection"{% endif %}><a href="#{{ heading_id }}">{{ heading_text }}</a></li>{% endfor %}{% endcapture %}
+  {%- capture quick_links %}{% for entry in site.data.research_quick_links %}{% assign entry_patterns = entry.patterns | split: '|' %}{% for part in heading_parts offset: 1 %}{% assign heading_level = part | slice: 0, 1 %}{% unless heading_level == '2' or heading_level == '3' %}{% continue %}{% endunless %}{% assign heading_open = part | split: '>' | first %}{% unless heading_open contains ' id="' %}{% continue %}{% endunless %}{% assign heading_id = heading_open | split: ' id="' | last | split: '"' | first %}{% if heading_id == '' %}{% continue %}{% endif %}{% assign heading_text = part | split: '</h' | first | prepend: '<h' | strip_html %}{% assign heading_hit = false %}{% for pattern in entry_patterns %}{% if heading_text contains pattern %}{% assign heading_hit = true %}{% break %}{% endif %}{% endfor %}{% if heading_hit %}<a href="#{{ heading_id }}">{{ entry.label | escape }}</a>{% break %}{% endif %}{% endfor %}{% endfor %}{% endcapture -%}
+  {%- assign toc_items = toc_items | strip %}
   {%- assign quick_links = quick_links | strip %}
   <nav class="research-quick-links" data-quick-links aria-label="主要セクションへの移動"{% if quick_links == '' %} hidden{% endif %}>{{ quick_links }}</nav>
-  {%- assign has_headings = false %}{% if content contains '<h2' or content contains '<h3' %}{% assign has_headings = true %}{% endif %}
   <div class="research-reading">
-    <aside class="research-contents" data-research-contents{% unless has_headings %} hidden{% endunless %}>
-      <noscript><style>.research-contents{display:none}</style></noscript>
-      <details class="research-toc"><summary>記事の目次</summary><nav aria-label="記事の目次"><ol data-toc-list></ol></nav></details>
+    <aside class="research-contents" data-research-contents{% if toc_items == '' %} hidden{% endif %}>
+      <details class="research-toc"><summary>記事の目次</summary><nav aria-label="記事の目次"><ol data-toc-list>{{ toc_items }}</ol></nav></details>
     </aside>
     <div class="research-body">{{ content }}</div>
     {% include glossary-data.html %}

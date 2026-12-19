@@ -36,36 +36,11 @@
   window.addEventListener('storage', function (e) { if (e.key === key || e.key === null) { restore(); render(); document.dispatchEvent(new Event('research-read-change')); } });
   render();
 
-  document.querySelectorAll('[data-research-article]').forEach(function (article) {
-    var body = article.querySelector('.research-body');
-    var wrapper = article.querySelector('[data-research-contents]');
-    var list = article.querySelector('[data-toc-list]');
-    var quick = article.querySelector('[data-quick-links]');
-    if (!body || !list || !wrapper) return;
-    var headings = Array.from(body.querySelectorAll('h2, h3'));
-    if (!headings.length) return;
-    var used = new Set(Array.from(document.querySelectorAll('[id]')).map(function (el) { return el.id; }));
-    function anchor(heading, i) {
-      if (!heading.id) {
-        var id = 'section-' + (i + 1), suffix = 1;
-        while (used.has(id)) id = 'section-' + (i + 1) + '-' + suffix++;
-        used.add(id); heading.id = id;
-      }
-      return '#' + encodeURIComponent(heading.id);
-    }
-    headings.forEach(function (h, i) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      if (h.tagName === 'H3') li.className = 'toc-subsection';
-      a.href = anchor(h, i);
-      a.textContent = h.textContent.trim();
-      li.appendChild(a); list.appendChild(li);
-    });
-    // 主要セクションへの移動リンクは _layouts/post.html がビルド時に出力する（_data/research_quick_links.yml）。
-    if (quick) quick.hidden = !quick.children.length;
-    wrapper.hidden = false;
-    // 目次は閉じた状態で出力し、広い画面（横の目次欄）でだけ開く。狭い画面で閉じ直すと本文が動くため。
-    if (!window.matchMedia('(max-width: 960px)').matches) wrapper.querySelector('details').open = true;
-  });
+  // 目次と主要セクションへの移動リンクは _layouts/post.html がビルド時に出力する（JS 無効・読み込み失敗時も使える）。
+  // 目次は閉じた状態で出力し、広い画面（横の目次欄）でだけ開く。狭い画面で閉じ直すと本文が動くため。
+  if (!window.matchMedia('(max-width: 960px)').matches) {
+    document.querySelectorAll('[data-research-contents]:not([hidden]) details').forEach(function (toc) { toc.open = true; });
+  }
 })();
 
 (function () {
