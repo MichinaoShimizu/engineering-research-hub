@@ -176,6 +176,34 @@ class QueueTests(unittest.TestCase):
             self.queue._finish(rid, token, "applied", "a" * 40)
         self.assertEqual(self.queue.status(req.request_id).state, "needs_review")
 
+    def test_premature_stop_confirmation_reconciled_from_history(self):
+        _, req = self.approve()
+        real_apply = CentralPublisher.apply
+
+        def apply_after_mistaken_recovery(publisher, package, scope):
+            self.assertEqual(self.queue.recover(self.b, confirmed_stopped=True).state, "needs_review")
+            return real_apply(publisher, package, scope)
+
+        with patch.object(CentralPublisher, "apply", apply_after_mistaken_recovery):
+            with self.assertRaises(Conflict):
+                self.queue.process_next(self.b)
+        published = self.b.main()
+        self.assertNotEqual(published, self.base)
+        self.assertEqual(self.queue.status(req.request_id).state, "needs_review")
+        result = self.queue.recover(self.b)
+        self.assertEqual((result.state, result.commit_sha), ("applied", published))
+        self.assertEqual(self.queue.status(req.request_id), result)
+        self.assertIsNone(self.queue.recover(self.b))
+        self.assertEqual(self.b.main(), published)
+
+    def test_unpublished_review_stays_needs_review(self):
+        _, req = self.approve()
+        self.queue._claim()
+        self.queue.recover(self.b, confirmed_stopped=True)
+        self.assertIsNone(self.queue.recover(self.b))
+        self.assertEqual(self.queue.status(req.request_id).state, "needs_review")
+        self.assertEqual(self.b.main(), self.base)
+
     def test_stored_evidence_tampering_blocks_publish(self):
         _, req = self.approve()
         with self.queue.tx() as conn:

@@ -323,9 +323,10 @@ class PrivateQueue:
         outside_publisher(self.root, publisher)
         with self.tx() as conn:
             row = conn.execute("SELECT * FROM requests WHERE state='processing'").fetchone()
-            if row is None:
-                return None
-            request_id, token = row["request_id"], row["token"]
+            if row is not None:
+                request_id, token = row["request_id"], row["token"]
+        if row is None:
+            return self._reconcile_reviews(publisher)
         request, approval, data = self._processing(request_id, token)
         with self._materialize(data) as package:
             verified_request(package, approval)
@@ -335,3 +336,26 @@ class PrivateQueue:
         if confirmed_stopped is not True:
             return Item(request_id, "processing", None)
         return self._finish(request_id, token, "needs_review")
+
+    def _reconcile_reviews(self, publisher):
+        """Read-only history check: a needs_review request already in main is applied.
+
+        Covers a mistaken operator stop confirmation while an attempt was still
+        pushing. Never pushes; absent requests stay needs_review.
+        """
+        with self.tx() as conn:
+            rows = conn.execute("SELECT request_id,request FROM requests "
+                                "WHERE state='needs_review' ORDER BY seq").fetchall()
+        main = publisher.main()
+        for row in rows:
+            commit = publisher.find(Request.parse(row["request"]), main)
+            if commit:
+                with self.tx() as conn:
+                    cursor = conn.execute(
+                        "UPDATE requests SET state='applied',commit_sha=? "
+                        "WHERE request_id=? AND state='needs_review'",
+                        (commit, row["request_id"]))
+                    if cursor.rowcount != 1:
+                        raise Conflict("review state changed during reconciliation")
+                return Item(row["request_id"], "applied", commit)
+        return None
