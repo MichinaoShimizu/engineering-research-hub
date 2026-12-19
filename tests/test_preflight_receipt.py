@@ -33,6 +33,14 @@ class ReceiptTests(unittest.TestCase):
         self.r["change_kind"]="new"
         self.r["gates"]["change_review"]["status"]="not_applicable"
         self.check()
+    def test_trial_reading_required(self):
+        del self.r["gates"]["trial_reading"]
+        with self.assertRaises(ValueError): self.check()
+    def test_trial_reading_not_optional_for_new(self):
+        self.r["change_kind"]="new"
+        self.r["gates"]["change_review"]["status"]="not_applicable"
+        self.r["gates"]["trial_reading"]["status"]="not_applicable"
+        with self.assertRaises(ValueError): self.check()
     def test_private_field_rejected(self):
         self.r["private_notes"]="fixture"
         with self.assertRaises(ValueError): self.check()

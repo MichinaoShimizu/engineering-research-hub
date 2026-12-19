@@ -31,6 +31,7 @@ divisions:
       - organizational-change-review
       - article-preflight
       - article-change-review
+      - trial-reading
   organization-development:
     label: 組織開発本部
     skills:
