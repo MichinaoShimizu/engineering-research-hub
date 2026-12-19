@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% assign card_meta = site.data.article_cards[page.url] %}
 {% assign research_kind = page.research_type | default: card_meta.research_type %}
 {% assign research_design = page.research_design | default: card_meta.research_design %}
