@@ -111,7 +111,7 @@ metrics:
     ai_link:
       class: 直接
       grade: なし
-      note: AI投資と純便益（利益）を結んだ研究はまだない。2026-12-18-ai-investment-firm-growth-product-innovation は売上の伸びを示したが費用も同程度に増え純便益は未測定。2026-12-18-llm-chatbots-labor-market-null-effects は賃金総額への効果がほぼゼロで利益は未測定。2026-12-17-coding-to-shipping はAI導入後も市場全体の利用増加を確認できなかった（金額ではない）。
+      note: AI投資と純便益（利益）を結んだ研究はまだない。2026-12-18-ai-investment-firm-growth-product-innovation は売上の伸びを示したが費用も同程度に増え純便益は未測定。2026-12-18-llm-chatbots-labor-market-null-effects は賃金総額への効果がほぼゼロで利益は未測定。2026-12-17-coding-to-shipping は、主要市場で新規アプリ数の増加に見合う新規コホートの利用増加が観測されなかったことを示した（公開後3か月の評価件数・ダウンロード数で、金額ではない）。
     notes: 分子は金額で確認できた便益（追加粗利・実際の費用削減・回避損失）に限り、削減時間やリードタイム短縮を金額換算して加えない。結果の確認に使い、個別施策の効果判定には使わない。施策との因果は増分ROI・余力転換率など検証専用の指標で比較設計により確かめる。
     evidence:
       - 2026-12-17-ai-capacity-conversion
