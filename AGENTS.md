@@ -28,3 +28,7 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
    ```
 4. **トピック別の編集評価を検査**：単一トピックは従来の `editorial_rating`、複数は `editorial_ratings_by_topic` に全所属トピックの独立評価を記録する。公開前に `python3 scripts/check_ratings.py` と、対象を指定した `python3 scripts/check_ratings.py _posts/<記事>.md` が合格することを確認する。既存の評価・投稿日・URL・RSS IDを無断で変えない。
 5. 可能なら `jekyll build` で表示を確認する。
+
+## 日次編集の実行手順
+
+日次調査・再試行は `.claude/skills/editorial-orchestration/SKILL.md` を入口とする。編集基準・権利審査・既存の必須検査を変更しない。候補台帳は補助情報であり、公開済み記事の正本は `_posts/` とする。
