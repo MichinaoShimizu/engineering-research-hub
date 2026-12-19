@@ -8,3 +8,7 @@
   min-width: 24px;
   min-height: 24px;
 }
+
+/* Ensure fixture text meets WCAG AA contrast on the Minima background. */
+.post-meta, .footer-col-wrapper { color: #595959; }
+a, a:visited { color: #1859a8; }
