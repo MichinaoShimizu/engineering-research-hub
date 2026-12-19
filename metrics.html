@@ -9,7 +9,7 @@ description: トピックごとのメトリクス台帳の一覧。
 <ul class="metrics-topic-list">
 {% for t in site.topics %}{% if t.enabled %}{% assign reg = site.data.metrics[t.slug] %}<li>
 {% if reg %}{% assign active = reg.metrics | where_exp: "m", "m.status != '廃止'" %}<a href="{{ '/topics/' | append: t.slug | append: '/metrics/' | relative_url }}">{{ t.title }}</a><span>{{ t.description }}</span><span class="metrics-topic-count">運用対象 {{ active.size }} 指標</span>
-{% else %}<strong>{{ t.title }}</strong><span>{{ t.description }}</span><span class="metrics-topic-count">台帳なし</span>{% endif %}
+{% else %}<strong>{{ t.title }}</strong><span>{{ t.description }}</span>{% endif %}
 </li>{% endif %}{% endfor %}
 </ul>
 </div>
