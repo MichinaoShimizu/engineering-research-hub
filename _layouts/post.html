@@ -29,6 +29,7 @@ layout: default
     {% if page.security_priority %}<p><strong>対応優先度：</strong>{{ page.security_priority | escape }}</p>{% endif %}
     {% for evaluation_topic in site.topics %}{% if page.categories contains evaluation_topic.slug %}{% include editorial-rating.html article=page topic=evaluation_topic mode="detail" %}{% endif %}{% endfor %}
   </section>
+  {% include retired-metrics-notice.html %}
   {% endunless %}
   {%- comment %}目次・主要セクションへの移動はビルド時に出力する（JS の実行を待たずに表示し、JS が無効・読み込み失敗でも使える。本文も動かさない）。
   対象は本文の h2/h3 のうち id を持つ見出し（kramdown は自動で付ける。id の無い生 HTML 見出しは対象外）。HTML コメント内は除く。移動リンクの対応は _data/research_quick_links.yml。{% endcomment %}
