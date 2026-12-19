@@ -8,14 +8,14 @@ html,body{margin:0}
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#171717;position:relative}
 /* topic band = .hub-topic border-top (var(--tag-fg)), scaled */
 .og::before{content:"";position:absolute;left:-2px;right:-2px;top:0;height:16px;background:var(--fg)}
-.mark{width:176px;height:176px;display:block;margin-top:8px}
-.topic{font:700 112px/1 "OG Latin",sans-serif;letter-spacing:-.04em;color:var(--fg);text-align:center}.topic small{display:block;font-size:36px;letter-spacing:-.02em;color:#171717;margin-bottom:6px}
-.desc{font:400 32px/1.4 "OG LatinR","OG JP",sans-serif;color:#666;margin-top:20px;letter-spacing:.02em}
-.site{display:none}
+.mark{width:160px;height:160px;display:block;margin-top:8px}
+.topic{font:700 104px/1 "OG Latin",sans-serif;letter-spacing:-.04em;color:var(--fg);text-align:center}.topic small{display:block;font-size:44px;letter-spacing:-.025em;color:inherit;margin-bottom:4px}
+.desc{font:400 30px/1.4 "OG LatinR","OG JP",sans-serif;color:#666;margin-top:14px;letter-spacing:.02em}
+.site{font:700 24px/1 "OG Latin",sans-serif;letter-spacing:-.02em;color:#171717;margin-top:24px;padding-top:18px;border-top:2px solid #e5e5e5}
 </style></head><body><div class="og" id="og">
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20h16v16h16v16H12Z M36 12h16v16H36Z" fill="#171717"/></svg>
 <div class="topic" id="t"></div><div class="desc" id="d"></div><div class="site">Engineering Research Hub</div>
 </div><script>
-const q=new URLSearchParams(location.search);const [a,...r]=q.get('t').split(' ');const t=document.getElementById('t');t.innerHTML='';const sm=document.createElement('small');sm.textContent=a==='Engineering'?'Engineering Research Hub':a;t.append(sm,document.createTextNode(r.join(' ')));
+const q=new URLSearchParams(location.search);const [a,...r]=q.get('t').split(' ');const t=document.getElementById('t');t.innerHTML='';const sm=document.createElement('small');sm.textContent=a;t.append(sm,document.createTextNode(r.join(' ')));
 document.getElementById('d').textContent=q.get('d');document.getElementById('og').style.setProperty('--fg',q.get('fg'));
 </script></body></html>
