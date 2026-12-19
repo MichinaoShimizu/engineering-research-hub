@@ -17,3 +17,7 @@ Run `python -m unittest discover -s tests -v` with PyYAML installed. All candida
 ## Private publication queue sandbox
 
 `python -m unittest discover -s tests -p test_private_publication_queue.py -v` uses a private temporary SQLite directory and local synthetic Git repositories. It exercises transactional queue state, independent supplied approval scope, exact payload restoration into a new Git client, competing OS processes, forced process exits before/after Git publication, history-based recovery, tampering rejection and aggregate-only counts. It makes no production writes and does not prove multi-host security, approval authenticity, or a private network transport.
+
+## Private editorial timing
+
+`python -m unittest discover -s tests -p test_editorial_timing.py -v` uses synthetic clocks and a real local CLI in temporary private directories, with no posts, network, or Git writes. Tests cover complete/partial traces, rejection, separate post-commit checks, repeat attempts, clock discontinuity, missing denominators, access modes and aggregate distributions. These are timing instrumentation tests, not actual live editorial performance or proof of publication.

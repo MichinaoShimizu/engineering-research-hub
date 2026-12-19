@@ -12,3 +12,7 @@ description: 日次編集の実行制御
 執筆後、権利審査・公開前に `fact-checking` と `editorial-quality-review` を別工程として実施する。組織規程に従い、重要な不一致・未確認の必須条件があれば公開しない。
 
 公開前に `article-preflight` を必須実行する。既存記事の変更は `article-change-review` も必須。audit/dry-run では公開しない。詳細は `docs/article-preflight.md`。
+
+## 実行の観測と振り返り（毎回）
+
+調査開始時から editorial-observability を使用し、可能な環境では実時間の観測を記録する。成功、0件、阻害、audit/dry-runを含む終了時に集計し、editorial-improvement を呼んで最重要の改善機会（なければなし）を評価・報告する。公開権限内の合格記事は先に既存の公開手順で処理し、振り返りで待たせない。中断で完了できなければ次回冒頭で確認可能な状態のみ点検する。計測失敗は未計測として報告し、必須品質ゲートを省かない。根拠・受入条件・復旧方法・次回評価を明記し、既存の承認範囲を超える変更は行わない。詳細は docs/organization-performance.md と docs/organization-development.md。

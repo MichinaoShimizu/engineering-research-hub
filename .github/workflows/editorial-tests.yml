@@ -4,6 +4,7 @@ on:
     paths:
       - 'tests/**'
       - 'scripts/check_candidates.py'
+      - 'scripts/editorial_timing.py'
       - 'scripts/check_handoff.py'
       - 'scripts/runtime_coordination.py'
       - 'scripts/central_publication.py'
@@ -36,6 +37,7 @@ on:
     paths:
       - 'tests/**'
       - 'scripts/check_candidates.py'
+      - 'scripts/editorial_timing.py'
       - 'scripts/check_handoff.py'
       - 'scripts/runtime_coordination.py'
       - 'scripts/central_publication.py'

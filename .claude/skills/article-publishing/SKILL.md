@@ -14,3 +14,5 @@ rights-review の機械検査と7項目審査を実施済みであることを�
 公開前に docs/article-preflight.md の証跡を隔離環境で作成し、`check_preflight_receipt.py` で最新mainと公開予定treeを照合する。失敗時は停止し、コミットのparent/treeも照合する。証跡を公開リポジトリに保存しない。
 
 Git CLI利用時は `prepare_publication.py create` と `verify` を使用する。非CLI環境は同等の検証を行う。コマンドは公開権限を付与せず、pushしない。
+
+発行権限内の通常記事は別工程のAI審査で運用し、都度の人間承認を追加しない。既存の必須品質ゲート・公開不可の指示・権限を維持する。計測可能な場合は実際にGitの意図したコミット到達を確認してから editorial-observability に反映確認を伝える。CI、Pages、RSSは別工程の確認結果とし、未確認を成功としない。観測未実施は報告するが、計測だけを理由に合格記事を待たせない。
