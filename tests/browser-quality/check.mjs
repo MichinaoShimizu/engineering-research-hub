@@ -36,5 +36,19 @@ try {
       assert(res.ok(),'broken internal link '+target.href);
     }
   }
+  // Exercise the actual fixture reader journey, not just direct navigation.
+  for(const width of [320,390,768,1280]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto(urls[0]);
+    const article=page.getByRole('link',{name:'Synthetic fixture',exact:true});
+    assert.equal(await article.count(),1,'fixture article must be discoverable');
+    await article.click();
+    assert.equal(page.url(),urls[1]);
+    assert(await page.getByRole('heading',{name:'Synthetic fixture',exact:true}).isVisible());
+    assert(await page.getByText('Synthetic test content only.',{exact:true}).isVisible());
+    await page.goBack();
+    assert(await article.isVisible(),'article must remain discoverable after back');
+    console.log('Fixture discovery journey passed at '+width+'px');
+  }
   console.log('Browser checks passed; desktop grid '+(process.env.GRID_SELECTOR?'checked':'not evaluated'));
 } finally { await browser.close(); }
