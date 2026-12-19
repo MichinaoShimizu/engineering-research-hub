@@ -17,7 +17,7 @@ try {
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
       assert(!overflow,'horizontal overflow '+url+' '+width);
       const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
-      assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(v=>({id:v.id,impact:v.impact}))));
+      assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
       if(width===1280 && process.env.GRID_SELECTOR && url===urls[0]) {
         const grid=page.locator(process.env.GRID_SELECTOR);
         assert.equal(await grid.count(),1);

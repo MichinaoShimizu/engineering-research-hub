@@ -1,0 +1,10 @@
+---
+---
+@import "minima";
+/* Fixture-only accessible control sizing; production CSS is unchanged. */
+.site-header a, .site-footer a, .post-list a, .site-nav label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
