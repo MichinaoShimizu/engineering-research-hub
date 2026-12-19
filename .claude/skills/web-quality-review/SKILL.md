@@ -17,3 +17,5 @@ description: Web品質審査
 組織規程は `docs/publishing-organization.md`、記事の基準は `docs/editorial-standard.md` を参照する。
 
 評価方法・公開阻止条件は `docs/product-quality-standard.md` を参照する。
+
+隔離ビルドに `tests/browser-quality/check.mjs` を適用する。合成サイトでの成功と実サイトでの成功を区別し、一覧二カラムは実サイトのセレクタ指定で確認する。

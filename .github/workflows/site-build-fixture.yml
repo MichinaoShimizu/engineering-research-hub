@@ -5,11 +5,13 @@ on:
       - '.github/workflows/site-build-fixture.yml'
       - 'scripts/check_rendered_site.py'
       - 'tests/site-fixture/**'
+      - 'tests/browser-quality/**'
   pull_request:
     paths:
       - '.github/workflows/site-build-fixture.yml'
       - 'scripts/check_rendered_site.py'
       - 'tests/site-fixture/**'
+      - 'tests/browser-quality/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,3 +32,18 @@ jobs:
           bundler-cache: true
       - run: bundle exec jekyll build --destination "$RUNNER_TEMP/fixture-site"
       - run: python ../../scripts/check_rendered_site.py "$RUNNER_TEMP/fixture-site" --article-url https://michinaoshimizu.github.io/engineering-research-hub/engineering-security/2020/01/01/fixture.html --topic engineering-security
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: tests/browser-quality
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests/browser-quality
+      - run: |
+          mkdir -p "$RUNNER_TEMP/served"
+          ln -s "$RUNNER_TEMP/fixture-site" "$RUNNER_TEMP/served/engineering-research-hub"
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/served" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node check.mjs http://127.0.0.1:8765/engineering-research-hub/ http://127.0.0.1:8765/engineering-research-hub/engineering-security/2020/01/01/fixture.html
+        working-directory: tests/browser-quality

@@ -1,0 +1,39 @@
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+const urls=process.argv.slice(2);
+assert(urls.length,'supply local page URLs');
+for(const url of urls) assert.equal(new URL(url).hostname,'127.0.0.1');
+const browser=await chromium.launch();
+try {
+  const page=await browser.newPage();
+  const checked=new Set();
+  for(const url of urls) {
+    for(const width of [320,390,768,1280]) {
+      await page.setViewportSize({width,height:900});
+      const response=await page.goto(url,{waitUntil:'load'});
+      assert(response?.ok(),url);
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+      assert(!overflow,'horizontal overflow '+url+' '+width);
+      const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(v=>({id:v.id,impact:v.impact}))));
+      if(width===1280 && process.env.GRID_SELECTOR && url===urls[0]) {
+        const grid=page.locator(process.env.GRID_SELECTOR);
+        assert.equal(await grid.count(),1);
+        const columns=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+        assert.equal(columns,2,'desktop grid must have two columns');
+      }
+    }
+    const links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(n=>n.href));
+    for(const href of links) {
+      const target=new URL(href);
+      if(target.origin!==new URL(url).origin) continue;
+      target.hash='';
+      if(checked.has(target.href)) continue;
+      checked.add(target.href);
+      const res=await page.request.get(target.href);
+      assert(res.ok(),'broken internal link '+target.href);
+    }
+  }
+  console.log('Browser checks passed; desktop grid '+(process.env.GRID_SELECTOR?'checked':'not evaluated'));
+} finally { await browser.close(); }
