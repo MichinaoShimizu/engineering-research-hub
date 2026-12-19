@@ -1,0 +1,36 @@
+version: 1
+divisions:
+  editorial:
+    skills:
+      - editorial-orchestration
+      - research-discovery
+      - research-review
+      - article-writing
+      - editorial-strategy
+  product:
+    skills:
+      - product-strategy
+      - information-architecture
+      - ui-design
+      - ux-research
+      - web-engineering
+      - product-improvement
+  quality-governance:
+    skills:
+      - rights-review
+      - article-publishing
+      - editorial-quality-review
+      - fact-checking
+      - editorial-observability
+      - editorial-improvement
+      - publication-correction
+      - web-quality-review
+      - organizational-change-review
+  organization-development:
+    skills:
+      - organization-design
+      - capability-discovery
+      - skill-development
+      - skill-lifecycle
+      - topic-discovery
+      - topic-development

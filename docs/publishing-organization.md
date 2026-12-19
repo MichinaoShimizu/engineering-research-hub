@@ -9,6 +9,10 @@ flowchart TD
     A[発行責任者] --> B[編集本部]
     A --> C[プロダクト本部]
     A --> D[品質・統治本部]
+    A --> E[組織開発本部]
+    E --> E1[能力発見・組織設計]
+    E --> E2[スキル・研究領域開発]
+    D --> D4[組織変更審査]
     B --> B1[専門編集・研究調査]
     B --> B2[執筆・編集]
     C --> C1[企画・情報設計]
@@ -47,3 +51,6 @@ flowchart TD
 
 ## 共通評価規程
 サイト改善は `docs/product-quality-standard.md`、組織の業績・改善評価は `docs/organization-performance.md` に従う。
+
+## 組織開発
+組織開発本部は `docs/organization-development.md` に従う。所属の機械検査用台帳は `editorial/organization.yml`。組織変更審査は品質・統治本部が担う。

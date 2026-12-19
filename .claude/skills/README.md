@@ -93,3 +93,26 @@ flowchart TD
 ## 実行環境の共通化
 
 [共通エージェント運用契約](../../docs/agent-runtime-contract.md) に従う。Codex、Claude Code、Kiro、ChatGPTは同じ19スキルを明示参照する。スキルの自動発見は必須としない。
+
+## 組織開発と変更審査
+
+- [organization-design](organization-design/SKILL.md)：責任分界・組織再編案を設計し、組織図と所属台帳の差分を提示する。
+- [capability-discovery](capability-discovery/SKILL.md)：実行ログ・障害・未達から能力不足を特定し、既存スキル改善との比較を行う。
+- [skill-development](skill-development/SKILL.md)：承認済みの能力要件を入力・手順・出力・完了条件・失敗時処理を持つSKILL.mdとテストに変換する。
+- [skill-lifecycle](skill-lifecycle/SKILL.md)：重複、利用実績、保守負荷を評価し、改善・統合・廃止案と移行計画を作る。
+- [topic-discovery](topic-discovery/SKILL.md)：読者課題、研究供給、既存領域との重複を一次資料に基づき調査する。
+- [topic-development](topic-development/SKILL.md)：承認済み領域の定義、独立採点、テーマ、編集責任、サイト導線、RSS、検査、運用設定の変更案を作る。
+- [organizational-change-review](organizational-change-review/SKILL.md)：品質・統治本部として変更案の必要性、権限、重複、互換性、テスト、復旧を別工程で審査する。自ら承認しない。
+
+[組織開発規程](../../docs/organization-development.md)
+
+```mermaid
+flowchart TD
+ A[能力不足] --> B[組織開発本部]
+ B --> C[変更提案]
+ C --> D[品質・統治本部の審査]
+ D --> E[発行責任者承認]
+ E --> F[実装・検証]
+ F --> G[効果評価]
+ G --> A
+```
