@@ -6,3 +6,6 @@ PR検査は補助。未審査原稿や原文を公開ブランチに送らない
 
 ## PR機械検査
 Article preflight は main 向けPRで実行し、変更記事の識別子、削除・改名、新規記事の採点形式と最低点、隔離回帰試験、組織文書の整合性を検査する。既存 glossary-check / metrics-check と併用する。原文・未審査原稿を公開PRに送らない。PRの成功は事実・権利・承認の証明ではない。必須ステータス設定を行うまで直接pushの防止は保証されない。既存の公開済み79点記事には新規採用閾値を遡及適用しない。
+
+## 審査証跡と公開対象の固定
+隔離環境で公開予定の全変更をステージし、git write-tree の tree SHA と最新main SHAを固定する。実際の公開日時も確定してから審査する。証跡JSONは作業環境外（公開リポジトリ外）に置く。version=1, base_sha, tree_sha, mode, change_kind, gates のみを許容する。各ゲートは status と evidence_sha256 を持つ。証拠の実体は隔離環境で確認し、原文や私的メモを公開しない。check_preflight_receipt.py で公開予定treeと最新mainを照合し、全ゲート合格（新規のchange_reviewのみnot_applicable可）を確認する。treeまたはbase変更時は証跡を無効化し再審査する。publish時のみ通過可能。実際に作成するコミットのtreeとparentを照合し、expected SHA付き更新を行う。証跡は自己申告であり、独立審査や権限の暗号学的証明ではない。公開ログには許可された集計のみを残す。ブランチ保護は変更しない。

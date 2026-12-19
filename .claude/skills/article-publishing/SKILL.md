@@ -10,3 +10,5 @@ rights-review の機械検査と7項目審査を実施済みであることを�
 共通の編集・品質基準は docs/editorial-standard.md と AGENTS.md を参照し、本スキルで上書きしない。
 
 公開前に `article-preflight` を必須実行する。既存記事の変更は `article-change-review` も必須。audit/dry-run では公開しない。詳細は `docs/article-preflight.md`。
+
+公開前に docs/article-preflight.md の証跡を隔離環境で作成し、`check_preflight_receipt.py` で最新mainと公開予定treeを照合する。失敗時は停止し、コミットのparent/treeも照合する。証跡を公開リポジトリに保存しない。

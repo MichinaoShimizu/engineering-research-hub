@@ -7,3 +7,5 @@ description: 公開前の総合審査を制御し、各必須ゲートの結果�
 入力: 最新SHA、実行モード、承認範囲、対象差分、審査根拠。
 手順: docs/article-preflight.md と編集基準に従う。既存記事差分は check_article_change.py を実行する。必須検査未確認なら停止。
 出力: 合否、対象SHA、根拠、未確認事項。公開権限を付与しない。
+
+公開前に docs/article-preflight.md の証跡を隔離環境で作成し、`check_preflight_receipt.py` で最新mainと公開予定treeを照合する。失敗時は停止し、コミットのparent/treeも照合する。証跡を公開リポジトリに保存しない。
