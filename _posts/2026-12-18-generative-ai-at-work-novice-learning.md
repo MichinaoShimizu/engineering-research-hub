@@ -33,7 +33,7 @@ editorial_rating:
 
 新人の立ち上がりにも同じ側面が表れる。在籍1か月未満で導入した層では1時間あたり解決件数が0.7件増え、1年を超える層では効果が見られなかった（§V.B）。入社時からAIを使えた担当者は2か月ほどで1時間あたり約2.5件に達したが、使わなかった担当者は8〜10か月かかった（Figure V）。**「独り立ちまでの期間」が縮む可能性**を示すが、同じ人をAIあり・なしで育てた比較ではない。
 
-開発組織にとって最も示唆が大きいのは、**熟練者の側に起きたこと**かもしれない。社内の成績指標で上位5分の1の層では解決件数に有意な変化がなく、解決率と顧客満足度はわずかだが統計的に有意に下がった（§V.B、Figure III）。それでも上位層も同じ速さで提案を採用するようになった（§VI.A）。上位者の対応記録こそがAIの学習データの源であるため、著者らは**上位者の独自の工夫が減れば将来のモデルが新しい問題に弱くなりうる**と指摘し、**モデルの学習に貢献する動機を与える報酬設計**の重要性を挙げている（§VI.A、§VIII）。開発組織にもそのまま当てはまる。
+開発組織にとって最も示唆が大きいのは、**熟練者の側に起きたこと**かもしれない。社内の成績指標で上位5分の1の層では解決件数に有意な変化がなく、解決率と顧客満足度はわずかだが統計的に有意に下がった（§V.B、Figure III）。それでも上位層も同じ速さで提案を採用するようになった（§VI.A）。上位者の対応記録こそがAIの学習データの源であるため、著者らは**上位者の独自の工夫が減れば将来の学習に使われる解決策の質や多様性が下がりうる**と指摘し、**モデルの学習に貢献する動機を与える報酬設計**の重要性を挙げている（§VI.A、§VIII）。開発組織にもそのまま当てはまる。
 
 なお「成績上位・下位」は**会社の業績評価指標上の相対的な位置**であって個人の能力そのものではない（§V.B）。
 
@@ -76,7 +76,7 @@ GPT-3ベースの対話支援AIを、Fortune 500企業の顧客サポート担�
 - Cui, Demirer, Jaffe, Musolff, Peng & Salz, [The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers](https://doi.org/10.1287/mnsc.2025.00535)（Management Science）— 開発者での無作為化実験（[完了タスクの解説記事]({{ '/engineering-economics/2026/12/17/ai-completed-tasks.html' | relative_url }})）。
 - Vaccaro, Almaatouq & Malone (2024), [When Combinations of Humans and AI Are Useful: A Systematic Review and Meta-Analysis](https://doi.org/10.1038/s41562-024-02024-1)（Nature Human Behaviour 8）— 人とAIの組み合わせが有効な条件。
 - Sun & Abraham (2021), [Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects](https://doi.org/10.1016/j.jeconom.2020.09.006)（Journal of Econometrics 225）— 本研究が使った推定量。
-- 同じ共著者による採用需要の研究は[若手採用の解説記事]({{ '/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html' | relative_url }})を参照。
+- 共著者の一人（Raymond）による採用需要の研究は[若手採用の解説記事]({{ '/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html' | relative_url }})を参照。
 
 上記は一次公開ページで書誌情報を確認した関連研究である。
 
@@ -123,3 +123,6 @@ GPT-3ベースの対話支援AIを、Fortune 500企業の顧客サポート担�
 - 著作物の利用：原文の文章・図表・表・対話例の転載や翻訳は行っていない。数値は該当節・図表を示して事実として参照した。測定項目の表は編集部の独自提案である。
 - 編集評価：81/100（意思決定への有用性22/25、科学的根拠・信頼性21/25、実装・測定可能性15/20、改善・効果検証12/15、新規性8/10、他組織への適用可能性3/5。2026-12-18 改定後の共通基準で確認）。主観的な編集判断であり、研究の確実性や組織のROIを示すものではない。
 - 改稿：2026-12-18、分量基準の導入に伴い重複を削って圧縮した（内容の追加・数値の変更なし）。
+
+## 訂正記録
+- 2026年12月19日：著者らの指摘を原文（§VI.A）どおり「学習に使われる解決策の質や多様性が下がりうる」に修正（「新しい問題に弱くなりうる」は原文にない推論だった）。関連研究の紹介を「同じ共著者」から「共著者の一人（Raymond）」に訂正。

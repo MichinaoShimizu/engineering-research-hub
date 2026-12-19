@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AI導入で完了タスクは26%増加 ― 投資効果をどう測るか"
+title: "AI利用開始者の完了PRは推定26%増 ― 投資効果をどう測るか"
 date: 2026-12-17 08:43:00 +0900
 categories: [engineering-economics]
 excerpt: "3社・4,867人のランダム化フィールド実験を統合した推定では、AI利用者の週あたり完了PR数が26.08%増加した（標準誤差10.3ポイント）。経験の浅い層で効果が大きい傾向があるが、層間差の推定は不確実。"
@@ -68,6 +68,11 @@ Microsoft、Accenture、匿名のFortune 100企業で無作為にツール利用
 
 ## 出典・参考文献・確認範囲
 
-- [Cui, Demirer, Jaffe, Musolff, Peng & Salz (2026), Management Science](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535) — 2026年2月27日オンライン公開、査読誌掲載。[著者公開版・2025年6月、38頁](https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf) の全文（§1–6、Table 1–5、Figure 2・6、Appendix A–F）を確認し、掲載版の公開書誌・要旨と主要結果を照合。査読後の出版社版全文および別途掲載の補足資料は未取得のため、詳細の参照は著者版に限定。Microsoft所属共著者、MIT GenAI Initiativeからの資金支援、事後登録を確認。出版社版は© INFORMS、著者PDFの再利用許諾は確認できないため転載なし。
+- [Cui, Demirer, Jaffe, Musolff, Peng & Salz (2026), Management Science](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535) — 72巻11号、9408–9420頁。2026年2月27日オンライン公開、査読誌掲載。[著者公開版・2025年6月、38頁](https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf) の全文（§1–6、Table 1–5、Figure 2・6、Appendix A–F）を確認し、掲載版の公開書誌・要旨と主要結果を照合。査読後の出版社版全文および別途掲載の補足資料は未取得のため、詳細の参照は著者版に限定。Microsoft所属共著者、MIT GenAI Initiativeからの資金支援、事後登録を確認。出版社版は© INFORMS、著者PDFの再利用許諾は確認できないため転載なし。
+- 確認範囲：上記文献の項に記載した節・表・図・付録。
 
 2026年12月18日再評価。評価は主観的な編集判断であり、組織の実績値や研究の確実性の百分率ではない。
+
+## 訂正記録
+- 2026年12月19日：タイトルを「AI導入で完了タスクは26%増加」から「AI利用開始者の完了PRは推定26%増」に修正。26.08%は利用を始めた人についての加重IV推定で指標は完了PR数であり、利用権を付与した全員への効果（ITT、+4.66%、標準誤差3.56）は有意でないため、導入全体の確定効果と読める表現を改めた（URLは変更なし）。書誌に巻・号・頁を追記。
+- 2026年12月19日：出典欄に確認範囲の明示的な記載を追加（権利審査の表記要件への対応）。

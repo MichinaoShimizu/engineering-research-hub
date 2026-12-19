@@ -37,8 +37,8 @@ AIの利用者自身による生産性評価が、実際の所要時間と一致
 
 16人が246件のタスクを実施。タスクごとにAI利用可否を無作為割付。**事前予測−24%、事後認識−20%、時間記録に基づく推定+19%（95%信頼区間+2〜+39%）**。
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" width="100%" role="img" aria-label="事前予測マイナス24%、事後認識マイナス20%、実測プラス19%">
-<g font-size="11" fill="currentColor"><text x="4" y="30">事前予測</text><text x="4" y="70">事後認識</text><text x="4" y="110">実測</text><text x="112" y="30">−24%</text><text x="128" y="70">−20%</text><text x="302" y="110">+19%</text><text x="218" y="145">0%</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" width="100%" role="img" aria-label="事前予測マイナス24%、事後認識マイナス20%、時間記録に基づく推定プラス19%">
+<g font-size="11" fill="currentColor"><text x="4" y="30">事前予測</text><text x="4" y="70">事後認識</text><text x="4" y="110">推定</text><text x="112" y="30">−24%</text><text x="128" y="70">−20%</text><text x="302" y="110">+19%</text><text x="218" y="145">0%</text></g>
 <path d="M225 5V130" stroke="currentColor" stroke-dasharray="3 3"/><rect x="153" y="16" width="72" height="20" fill="#429b8b"/><rect x="165" y="56" width="60" height="20" fill="#429b8b"/><rect x="225" y="96" width="57" height="20" fill="#d66a60"/></svg>
 
 出典: [Becker et al. (2025), Figure 1](https://arxiv.org/abs/2507.09089) の点推定値から独自作図。図中は点推定値のみ。主推定の95%信頼区間は本文参照。
@@ -77,5 +77,10 @@ AIの利用者自身による生産性評価が、実際の所要時間と一致
 - [Becker, Rush, Barnes & Rein (2025), Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089v2) — arXiv初版2025年7月12日、v2は7月25日。[v2全文・付録](https://arxiv.org/html/2507.09089v2)（§1–5、Figure 1・4–6、Appendix A–G、特にC/D/E/G）。プレプリント。著者はMETR所属。研究対象製品提供者の出資・個別の利益相反に関する明示的開示は本文で確認できず、存在しないとは判断しない。CC BY 4.0の表示を確認。図は数値からの独自作図、原図の転載なし。
 - [METR研究報告（2025年7月10日）](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
 - [METR追跡報告（2026年2月24日）](https://metr.org/blog/2026-02-24-uplift-update/) — 比較条件の変化と選択バイアス、初回推定の95%信頼区間。
+- 確認範囲：上記各文献の項に記載した範囲。
 
 2026年12月18日再評価。評価は主観的な編集判断であり、組織の実績値や研究の確実性の百分率ではない。
+
+## 訂正記録
+- 2026年12月19日：図の「実測 +19%」を「推定 +19%」に修正。+19%は自己記録時間を用いた回帰推定値であり、直接の実測値ではないため。
+- 2026年12月19日：出典欄に確認範囲の明示的な記載を追加（権利審査の表記要件への対応）。
