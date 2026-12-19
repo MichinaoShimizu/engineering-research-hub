@@ -6,12 +6,14 @@ on:
       - 'scripts/check_rendered_site.py'
       - 'tests/site-fixture/**'
       - 'tests/browser-quality/**'
+      - 'assets/research-catalog.js'
   pull_request:
     paths:
       - '.github/workflows/site-build-fixture.yml'
       - 'scripts/check_rendered_site.py'
       - 'tests/site-fixture/**'
       - 'tests/browser-quality/**'
+      - 'assets/research-catalog.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,4 +48,7 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           node check.mjs http://127.0.0.1:8765/engineering-research-hub/ http://127.0.0.1:8765/engineering-research-hub/engineering-security/2020/01/01/fixture.html
+        working-directory: tests/browser-quality
+
+      - run: node catalog.mjs
         working-directory: tests/browser-quality
