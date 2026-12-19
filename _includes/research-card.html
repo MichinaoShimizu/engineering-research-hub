@@ -31,7 +31,7 @@
     <div class="catalog-kind">{% unless include.show_topic and kind == "お知らせ" and item.categories contains "announcement" %}<span>{{ kind | escape }}</span>{% include term-help.html term=kind group="research_type" %}{% endunless %}</div>
     {% include editorial-rating.html article=item mode="card" %}
   </div>
-  <div class="catalog-card-date"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><span class="today-post-label" data-card-today hidden>本日投稿</span></div>
+  <div class="catalog-card-date">{% if item.security_priority %}<span class="catalog-kind">対応優先度：{{ item.security_priority | escape }}</span>{% endif %}<time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><span class="today-post-label" data-card-today hidden>本日投稿</span></div>
   <h4><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h4>
   <p class="catalog-card-summary">{{ summary | escape }}</p>
   {% if themes and themes.size > 0 %}

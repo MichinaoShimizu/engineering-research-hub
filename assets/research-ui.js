@@ -62,6 +62,8 @@
     });
     var destinations = [
       { label: '研究解説・分析', pattern: /研究解説|研究の詳細解説/ },
+      { label: 'セキュリティ解説・分析', pattern: /セキュリティ解説・分析/ },
+      { label: '対応チェックリスト', pattern: /対応チェックリスト/ },
       { label: '実務への応用', pattern: /Engineering Economicsへの応用|実務への応用/ },
       { label: '出典・参考文献', pattern: /出典|参考文献/ }
     ];

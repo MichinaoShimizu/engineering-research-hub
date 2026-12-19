@@ -10,7 +10,7 @@ layout: default
   <nav class="research-nav" aria-label="パンくずリスト"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/topics/' | relative_url }}">Topics</a>{% for topic in site.topics %}{% if page.categories contains topic.slug %}{% unless primary_topic %}{% assign primary_topic = topic %}{% endunless %} / <a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a>{% endif %}{% endfor %}{% if page.categories contains 'announcement' %} / お知らせ{% endif %}</nav>
   <header class="research-header">
     <ul class="catalog-topics research-topics" aria-label="トピック">
-      {% for topic in site.topics %}{% if page.categories contains topic.slug %}<li data-topic="{{ topic.slug | escape }}">{{ topic.title | escape }}</li>{% endif %}{% endfor %}
+      {% for topic in site.topics %}{% if page.categories contains topic.slug %}<li data-topic="{{ topic.slug | escape }}"{% if topic.tag_color %} style="--tag-fg:{{ topic.tag_color.fg }};--tag-bg:{{ topic.tag_color.bg }};--tag-border:{{ topic.tag_color.border }}"{% endif %}>{{ topic.title | escape }}</li>{% endif %}{% endfor %}
       {% unless primary_topic %}{% if page.categories contains 'announcement' %}<li data-topic="announcement">お知らせ</li>{% else %}{% for category in page.categories %}<li data-topic="{{ category | escape }}">{{ category | replace: '-', ' ' | escape }}</li>{% endfor %}{% endif %}{% endunless %}
     </ul>
     <h1>{{ page.title | escape }}</h1>
@@ -23,9 +23,10 @@ layout: default
   {% unless page.categories contains 'announcement' %}
   <section class="research-evaluation" aria-label="研究種別と編集評価">
     <dl class="research-facts">
-      <div><dt>公開・査読状況{% include term-help.html term="公開・査読状況" group="label" %}</dt><dd>{{ research_kind | default: '種別未記録・本文参照' | escape }}{% if research_kind %}{% include term-help.html term=research_kind group="research_type" %}{% endif %}</dd></div>
-      <div><dt>研究設計{% include term-help.html term="研究設計" group="label" %}</dt><dd>{{ research_design | default: '研究方法は本文参照' | escape }}{% if research_design %}{% include term-help.html term=research_design group="research_design" match="contains" %}{% endif %}</dd></div>
+      <div><dt>{% if page.categories contains "engineering-security" %}情報種別{% else %}公開・査読状況{% include term-help.html term="公開・査読状況" group="label" %}{% endif %}</dt><dd>{{ research_kind | default: '種別未記録・本文参照' | escape }}{% if research_kind %}{% include term-help.html term=research_kind group="research_type" %}{% endif %}</dd></div>
+      <div><dt>{% if page.categories contains "engineering-security" %}確認方法{% else %}研究設計{% include term-help.html term="研究設計" group="label" %}{% endif %}</dt><dd>{{ research_design | default: '研究方法は本文参照' | escape }}{% if research_design %}{% include term-help.html term=research_design group="research_design" match="contains" %}{% endif %}</dd></div>
     </dl>
+    {% if page.security_priority %}<p><strong>対応優先度：</strong>{{ page.security_priority | escape }}</p>{% endif %}
     {% include editorial-rating.html article=page mode="detail" %}
   </section>
   {% endunless %}

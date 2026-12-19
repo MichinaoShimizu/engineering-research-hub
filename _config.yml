@@ -16,6 +16,7 @@ feed:
   categories:
     - engineering-economics
     - engineering-organization
+    - engineering-security
 header_pages:
   - topics.md
   - metrics.html
