@@ -146,17 +146,19 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 }
 
 /* 用語ツールチップ（? マーク） */
-.term-help{position:relative;z-index:2;display:inline-flex;vertical-align:baseline;margin-left:4px}
+.term-help{position:relative;z-index:2;display:inline-flex;vertical-align:middle;margin-left:4px}
 /* The button is a 24px target (WCAG 2.5.8) around the 15px circle. Horizontal
    negative margins keep the text flow; the full height stays in the line box,
-   so buttons on adjacent lines can never overlap. The top padding moves the
-   "?" down so its ink, not its text box (which includes descender space),
-   sits at the circle's centre. */
-.term-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;margin:0 -4.5px;padding:2.5px 0 0;border:0;border-radius:50%;background:transparent;color:#4d5a51;font:700 10px/1 Arial,sans-serif;cursor:help;position:relative;isolation:isolate}
+   so buttons on adjacent lines can never overlap. The "?" is drawn as SVG, not
+   as text, so it stays centred whatever font, text zoom or font boosting the
+   phone applies; the text "?" stays in the DOM at font-size 0. vertical-align:
+   middle centres the circle on the surrounding text without depending on a
+   glyph baseline. */
+.term-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;margin:0 -4.5px;padding:0;border:0;border-radius:50%;background:transparent;color:transparent;font:700 0/1 Arial,sans-serif;-webkit-text-size-adjust:none;text-size-adjust:none;cursor:help;position:relative;isolation:isolate}
 .term-help-btn::before{content:"";position:absolute;inset:-4px}
-.term-help-btn::after{content:"";position:absolute;inset:4.5px;z-index:-1;box-sizing:border-box;border:1px solid #9aa79d;border-radius:50%;background:white}
+.term-help-btn::after{content:"";position:absolute;inset:4.5px;z-index:-1;box-sizing:border-box;border:1px solid #9aa79d;border-radius:50%;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M5.8 6.1a1.7 1.7 0 1 1 2.55 1.47Q7.5 8.1 7.5 8.85' fill='none' stroke='%234d5a51' stroke-width='1.45' stroke-linecap='round'/%3E%3Ccircle cx='7.5' cy='10.55' r='.82' fill='%234d5a51'/%3E%3C/svg%3E") center/15px 15px no-repeat border-box}
 .term-help-btn:hover,.term-help-btn[aria-expanded="true"]{color:#fff}
-.term-help-btn:hover::after,.term-help-btn[aria-expanded="true"]::after{border-color:#245b38;background:#245b38}
+.term-help-btn:hover::after,.term-help-btn[aria-expanded="true"]::after{border-color:#245b38;background:#245b38 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M5.8 6.1a1.7 1.7 0 1 1 2.55 1.47Q7.5 8.1 7.5 8.85' fill='none' stroke='%23ffffff' stroke-width='1.45' stroke-linecap='round'/%3E%3Ccircle cx='7.5' cy='10.55' r='.82' fill='%23ffffff'/%3E%3C/svg%3E") center/15px 15px no-repeat border-box}
 .term-help-btn:focus-visible{outline:2px solid #245b38;outline-offset:2px}
 .term-help-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:min(300px,calc(100vw - 24px));padding:10px 12px;border-radius:6px;background:#202620;color:#f4f6f2;font-size:12px;font-weight:400;line-height:1.65;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 6px 20px rgba(0,0,0,.18);visibility:hidden;opacity:0;transition:opacity .12s;pointer-events:none;z-index:50}
 .term-help:hover .term-help-tip,.term-help:focus-within .term-help-tip,.term-help.is-open .term-help-tip{visibility:visible;opacity:1}
@@ -170,7 +172,7 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 @media print{.term-help{display:none}}
 .term-inline{white-space:nowrap}
 .term-inline-word{white-space:normal;text-decoration:underline dotted #8a978d;text-decoration-thickness:1px;text-underline-offset:4px}
-.term-inline .term-help{margin-left:2px;vertical-align:1px}
+.term-inline .term-help{margin-left:2px}
 /* /metrics/ ページ（_data/metrics.yml から生成） */
 .metrics-page{max-width:800px}.metrics-lead{font-size:16px}.metrics-note{font-size:13px;color:#666}.metrics-page code{font-size:12px;background:#f2f2f2;padding:1px 5px;border-radius:4px}
 .metrics-summary{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:24px 0}.metrics-summary li{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;display:flex;gap:10px;align-items:baseline;background:#fff}.metrics-summary a{color:#171717;text-decoration:none;font-size:13px}.metrics-summary span{font-weight:650}
