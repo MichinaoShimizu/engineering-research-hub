@@ -69,8 +69,11 @@
     <div class="rating-panel">
       <p class="rating-rule">編集評価：100点満点。掲載目安は80点以上かつ必須掲載条件の充足。</p>
       {% if reassessment %}
+      {%- comment %}点数が公開時と同じ再評価（文言だけの見直し）は表示しない。{% endcomment %}
+      {% if reassessment.original_score != computed_score %}
       <p class="rating-note"><strong>再評価（{{ reassessment.reassessed_on | escape }}）</strong> 公開時 {{ reassessment.original_score }}/100 → 現在 {{ computed_score }}/100。全社開発統括部門への有用性を既存記事と採点記録から見直した編集評価であり、原著全文の再精読・再審査ではありません。</p>
       <p class="rating-note"><strong>再評価の理由</strong> {{ reassessment.reassessment_reason | escape }}</p>
+      {% endif %}
       {% if computed_score < 80 %}<p class="rating-note"><strong>現行の新規掲載基準（80点）未満</strong>。公開時の採用記録は保存しています。</p>{% endif %}
       {% endif %}
       <dl class="rating-criteria">
