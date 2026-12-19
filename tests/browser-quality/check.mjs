@@ -6,7 +6,8 @@ assert(urls.length,'supply local page URLs');
 for(const url of urls) assert.equal(new URL(url).hostname,'127.0.0.1');
 const browser=await chromium.launch();
 try {
-  const page=await browser.newPage();
+  const context=await browser.newContext();
+  const page=await context.newPage();
   const checked=new Set();
   for(const url of urls) {
     for(const width of [320,390,768,1280]) {
