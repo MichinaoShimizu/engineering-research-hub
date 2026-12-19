@@ -9,3 +9,7 @@ Run `python -m unittest discover -s tests -v` with PyYAML installed. All candida
 ## Runtime readiness records
 
 `python -m unittest discover -s tests -p test_runtime_readiness.py -v` validates historical synthetic conformance report schemas and fail-closed readiness behavior. Historical incomplete reports are valid records, not activation grants. To evaluate prerequisites, use an independently fetched current main SHA and `--require-ready`. No GitHub writes are made by the tests.
+
+## Central publication sandbox
+
+`python -m unittest discover -s tests -p test_central_publication.py -v` tests a private synthetic request bound to an existing preflight receipt, independently supplied scope, exact tree, and single-ref update. It checks evidence tampering, duplicate source and request identity, competing pushes, lost responses, and replay. All repositories and packages are temporary and local; no production adapter, credentials, actual articles or notifications are used. It does not attest to independent approval, semantic research review, or production authority.
