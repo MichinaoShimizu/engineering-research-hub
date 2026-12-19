@@ -5,6 +5,7 @@ description: AI時代の開発組織と人材
 enabled: true
 frequency: daily
 layout: topic
+social_image: /assets/og/engineering-organization.png
 tag_color:
   fg: "#7a3b12"
   bg: "#fcf0e6"

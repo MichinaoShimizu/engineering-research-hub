@@ -6,6 +6,7 @@ enabled: true
 frequency: daily
 publish_policy: important_changes_only
 layout: topic
+social_image: /assets/og/engineering-security.png
 tag_color:
   fg: "#135b49"
   bg: "#e8f5ef"

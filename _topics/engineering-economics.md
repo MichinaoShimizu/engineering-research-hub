@@ -5,6 +5,7 @@ description: AIエージェント時代の開発投資と価値創出
 enabled: true
 frequency: daily
 layout: topic
+social_image: /assets/og/engineering-economics.png
 tag_color:
   fg: "#27446b"
   bg: "#edf3fa"
