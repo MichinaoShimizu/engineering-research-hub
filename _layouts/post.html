@@ -27,7 +27,7 @@ layout: default
       <div><dt>{% if page.categories contains "engineering-security" %}確認方法{% else %}研究設計{% include term-help.html term="研究設計" group="label" %}{% endif %}</dt><dd>{{ research_design | default: '研究方法は本文参照' | escape }}{% if research_design %}{% include term-help.html term=research_design group="research_design" match="contains" %}{% endif %}</dd></div>
     </dl>
     {% if page.security_priority %}<p><strong>対応優先度：</strong>{{ page.security_priority | escape }}</p>{% endif %}
-    {% include editorial-rating.html article=page mode="detail" %}
+    {% for evaluation_topic in site.topics %}{% if page.categories contains evaluation_topic.slug %}{% include editorial-rating.html article=page topic=evaluation_topic mode="detail" %}{% endif %}{% endfor %}
   </section>
   {% endunless %}
   <nav class="research-quick-links" data-quick-links aria-label="主要セクションへの移動" hidden></nav>

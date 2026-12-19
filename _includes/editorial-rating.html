@@ -1,12 +1,34 @@
 {%- assign rated_article = include.article -%}
 {%- unless rated_article.categories contains 'announcement' -%}
-{%- assign rating = rated_article.editorial_rating -%}
-{%- unless rating -%}{%- assign rating = site.data.editorial_ratings[rated_article.url] -%}{%- endunless -%}
-{%- assign reassessment = site.data.editorial_reassessments[rated_article.url] -%}
-{%- if reassessment -%}{%- assign rating = reassessment -%}{%- endif -%}
+{%- assign rating_topic = include.topic -%}
+{%- assign rating_slug = rating_topic.slug -%}
+{%- assign rating_title = rating_topic.title -%}
+{%- assign rating_short = rating_title | remove_first: 'Engineering ' -%}
+{%- assign rating_topic_count = 0 -%}
+{%- for candidate_topic in site.topics -%}
+  {%- if rated_article.categories contains candidate_topic.slug -%}
+    {%- assign rating_topic_count = rating_topic_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rating = nil -%}
+{%- assign reassessment = nil -%}
+{%- if rating_slug and rated_article.categories contains rating_slug -%}
+  {%- assign rating = rated_article.editorial_ratings_by_topic[rating_slug] -%}
+  {%- assign saved_rating = site.data.editorial_ratings[rated_article.url] -%}
+  {%- assign saved_reassessment = site.data.editorial_reassessments[rated_article.url] -%}
+  {%- unless rating -%}{%- assign rating = saved_rating.by_topic[rating_slug] -%}{%- endunless -%}
+  {%- assign reassessment = saved_reassessment.by_topic[rating_slug] -%}
+  {%- if rating_topic_count == 1 -%}
+    {%- unless rating -%}{%- assign rating = rated_article.editorial_rating | default: saved_rating -%}{%- endunless -%}
+    {%- unless reassessment -%}{%- if saved_reassessment.score -%}{%- assign reassessment = saved_reassessment -%}{%- endif -%}{%- endunless -%}
+  {%- endif -%}
+  {%- if reassessment -%}{%- assign rating = reassessment -%}{%- endif -%}
+{%- endif -%}
 {%- assign criteria = 'investment|経営・投資判断への有用性|25;evidence|科学的根拠・信頼性|25;measurement|指標実装可能性|20;improvement|組織改善・効果測定|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
 {%- assign evidence_label = '科学的根拠・信頼性' -%}
-{%- if rated_article.categories contains 'engineering-security' -%}
+{%- if rating_slug == 'engineering-organization' -%}
+  {%- assign criteria = 'investment|人材・組織設計の判断への有用性|25;evidence|科学的根拠・信頼性|25;measurement|人材・組織の測定可能性|20;improvement|育成・組織施策の効果検証|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
+{%- elsif rating_slug == 'engineering-security' -%}
   {%- assign criteria = 'investment|対応判断への有用性|25;evidence|一次情報・信頼性|25;measurement|影響調査可能性|20;improvement|対策・再発防止|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
   {%- assign evidence_label = '一次情報・信頼性' -%}
 {%- endif -%}
@@ -30,10 +52,19 @@
   {%- if rating.score != computed_score -%}{%- assign valid_rating = false -%}{%- endif -%}
 {%- endif -%}
 {%- if valid_rating -%}
+  {%- assign allowed_themes = rating_topic.themes | map: 'name' -%}
+  {%- if rating.themes.size == 0 -%}{%- assign valid_rating = false -%}{%- endif -%}
+  {%- for rating_theme in rating.themes -%}
+    {%- unless allowed_themes contains rating_theme -%}{%- assign valid_rating = false -%}{%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if include.mode == 'themes' -%}
+  {%- if valid_rating -%}{{- rating.themes | join: '|' -}}{%- endif -%}
+{%- elsif valid_rating -%}
   {%- if include.mode == 'detail' -%}
   <details class="topic-rating topic-rating-detail">
     <summary class="rating-summary">
-      <span class="rating-label">トピック基準合致度</span>
+      <span class="rating-label">{% if rating_topic_count > 1 %}{{ rating_title | escape }} · {% endif %}トピック基準合致度</span>
       <span class="rating-numeric"><strong>{{ computed_score }}</strong><span>/100</span></span>
       <span class="rating-evidence">{{ evidence_label }} <strong>{{ rating.evidence }}/25</strong><small>（編集評価の一項目）</small></span>
       <span class="rating-expand">評価内訳・採用理由</span>
@@ -60,11 +91,11 @@
       <div class="rating-theme-line"><strong>該当テーマ</strong><ul class="rating-themes">{% for theme in rating.themes %}<li>{{ theme | escape }}</li>{% endfor %}</ul></div>
       <p class="rating-note"><strong>採用理由</strong> {{ rating.reason | escape }}</p>
       <p class="rating-note"><strong>判断上の注意点</strong> {{ rating.caveat | escape }}</p>
-      <p class="rating-disclaimer">この点数はトピックへの適合性と実務的な参考性を含む主観的な編集評価であり、{% if rated_article.categories contains "engineering-security" %}脆弱性の重大度や実悪用、個別組織での被害を認定するものではありません。{% else %}研究の科学的品質や因果関係、実証されたROIの認定ではありません。{% endif %}</p>
+      <p class="rating-disclaimer">この点数はトピックへの適合性と実務的な参考性を含む主観的な編集評価であり、{% if rating_slug == "engineering-security" %}脆弱性の重大度や実悪用、個別組織での被害を認定するものではありません。{% else %}研究の科学的品質や因果関係{% if rating_slug == "engineering-economics" %}、実証されたROI{% endif %}の認定ではありません。{% endif %}</p>
     </div>
   </details>
   {%- elsif include.mode == 'card' -%}
-  <div class="catalog-score" aria-label="トピック基準合致度 {{ computed_score }}/100" data-rating-value="{{ computed_score }}"><span class="catalog-score-label">合致度{% if reassessment %}<span class="visually-hidden">（再評価）</span>{% endif %}{% include term-help.html term="合致度" group="label" %}</span><span class="catalog-score-value"><strong>{{ computed_score }}</strong><small>/100</small></span></div>
+  <div class="catalog-score" aria-label="{{ rating_title | escape }} 合致度 {{ computed_score }}/100" data-rating-topic="{{ rating_slug | escape }}" data-rating-value="{{ computed_score }}"><span class="catalog-score-label">{% if include.show_topic_label %}{{ rating_short | escape }}{% else %}合致度{% endif %}{% if reassessment %}<span class="visually-hidden">（再評価）</span>{% endif %}{% include term-help.html term="合致度" group="label" %}</span><span class="catalog-score-value"><strong>{{ computed_score }}</strong><small>/100</small></span></div>
   {%- else -%}
   <div class="topic-rating topic-rating-compact">
     <div class="rating-summary"><span class="rating-label">トピック基準合致度</span><span class="rating-numeric"><strong>{{ computed_score }}</strong><span>/100</span></span></div>
@@ -72,8 +103,8 @@
   </div>
   {%- endif -%}
 {%- elsif include.mode == 'card' -%}
-  <div class="catalog-score catalog-score-unrated" data-rating-value="" aria-label="トピック基準合致度：採点記録なし"><span class="catalog-score-label">合致度{% include term-help.html term="合致度" group="label" %}</span><span>採点記録なし</span></div>
+  <div class="catalog-score catalog-score-unrated" data-rating-topic="{{ rating_slug | escape }}" data-rating-value="" aria-label="{{ rating_title | escape }} 合致度：採点記録なし"><span class="catalog-score-label">{% if include.show_topic_label %}{{ rating_short | escape }}{% else %}合致度{% endif %}{% include term-help.html term="合致度" group="label" %}</span><span>採点記録なし</span></div>
 {%- else -%}
-  <div class="topic-rating topic-rating-unrated"><span class="rating-label">トピック基準合致度</span><span>採点記録なし</span>{% if include.mode == 'detail' %}<p>従来の記事に採点データが残っていない場合、点数は表示しません。</p>{% endif %}</div>
+  <div class="topic-rating topic-rating-unrated"><span class="rating-label">{% if rating_topic_count > 1 %}{{ rating_title | escape }} · {% endif %}トピック基準合致度</span><span>採点記録なし</span>{% if include.mode == 'detail' %}<p>従来の記事に採点データが残っていない場合、点数は表示しません。</p>{% endif %}</div>
 {%- endif -%}
 {%- endunless -%}

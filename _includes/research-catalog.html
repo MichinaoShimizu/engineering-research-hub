@@ -34,13 +34,13 @@
         <div class="catalog-day-meta"><span class="today-post-label" data-day-today hidden>本日投稿</span><span class="catalog-count" data-day-count>{{ group.items.size }}件</span></div>
       </div>
       <div class="catalog-grid" data-day-grid>
-        {% for article in group.items %}{% include research-card.html article=article show_topic=include.show_topic %}{% endfor %}
+        {% for article in group.items %}{% include research-card.html article=article show_topic=include.show_topic topic=include.topic %}{% endfor %}
       </div>
     </section>
     {% endfor %}
   </div>
   <div class="catalog-ranked" data-ranked hidden>
-    <h3 class="catalog-ranked-note">合致度順（トピックの編集評価。研究の科学的品質の順位ではありません）</h3>
+    <h3 class="catalog-ranked-note">合致度順（選択トピックの点数。全トピック表示時は各記事の最高点。科学的品質の順位ではありません）</h3>
     <div class="catalog-grid" data-ranked-grid></div>
   </div>
   <p class="catalog-empty" data-empty hidden>条件に該当する記事はありません。検索条件・絞り込みを見直してください。</p>

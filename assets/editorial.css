@@ -229,3 +229,9 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-card-snippet{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:#3d443f;background:#fafafa;border-left:2px solid var(--line);padding:4px 8px}
 .catalog-card-snippet-label{font-size:10.5px;font-weight:700;color:var(--muted);margin-right:6px}
 .catalog-card-snippet mark{background:#fff1a8;color:inherit;padding:0 1px}
+
+/* Keep topic scores distinct without widening the two-column cards. */
+.catalog-scores{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.catalog-scores-multiple .catalog-score-label{white-space:normal;overflow-wrap:anywhere;text-align:right}
+.catalog-scores-multiple .catalog-score-value strong{font-size:17px}
+.catalog-score[hidden],.catalog-themes li[hidden]{display:none!important}

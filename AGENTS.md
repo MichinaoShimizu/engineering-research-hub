@@ -26,4 +26,5 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
    python3 scripts/check_metrics.py             # 全記事
    python3 scripts/check_metrics.py --report    # 層・状態・根拠記事数の一覧
    ```
-4. 可能なら `jekyll build` で表示を確認する。
+4. **トピック別の編集評価を検査**：単一トピックは従来の `editorial_rating`、複数は `editorial_ratings_by_topic` に全所属トピックの独立評価を記録する。公開前に `python3 scripts/check_ratings.py` と、対象を指定した `python3 scripts/check_ratings.py _posts/<記事>.md` が合格することを確認する。既存の評価・投稿日・URL・RSS IDを無断で変えない。
+5. 可能なら `jekyll build` で表示を確認する。

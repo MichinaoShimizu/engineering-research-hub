@@ -65,11 +65,13 @@
       return copy.textContent;
     }
     var items = Array.from(root.querySelectorAll('[data-article-day]')).map(function (el) {
-      var score = el.querySelector('[data-rating-value]');
-      var val = score ? score.getAttribute('data-rating-value') : '';
+      var scores = Array.from(el.querySelectorAll('[data-rating-value]')).map(function (score) {
+        var val = score.getAttribute('data-rating-value');
+        return { el: score, topic: score.dataset.ratingTopic, value: val !== '' && Number.isFinite(Number(val)) ? Number(val) : -1 };
+      });
       return { el: el, home: el.parentElement, themes: (el.dataset.themes || '').split('|'), topics: (el.dataset.topics || '').split('|').filter(Boolean),
         kind: el.dataset.kind || '', url: el.dataset.articleUrl, searchable: normal(cardText(el) + ' ' + el.dataset.themes + ' ' + el.dataset.topics),
-        score: val !== '' && Number.isFinite(Number(val)) ? Number(val) : -1,
+        scores: scores,
         timestamp: Date.parse(el.dataset.articleDate), day: el.dataset.articleDay };
     });
     function addOption(select, value, label) {
@@ -85,8 +87,19 @@
       });
     });
     var theme = '';
+    function scoreFor(item, slug) {
+      return item.scores.reduce(function (max, score) {
+        return !slug || score.topic === slug ? Math.max(max, score.value) : max;
+      }, -1);
+    }
     function apply() {
       var topicValue = topic ? topic.value : '';
+      items.forEach(function (item) {
+        item.scores.forEach(function (score) { score.el.hidden = !!topicValue && score.topic !== topicValue; });
+        item.el.querySelectorAll('[data-card-theme-topic]').forEach(function (tag) {
+          tag.hidden = !!topicValue && tag.dataset.cardThemeTopic !== topicValue;
+        });
+      });
       var availableThemes = items.some(function (item) { return item.themes.some(Boolean) && (!topicValue || item.topics.includes(topicValue)); });
       themeFilters.hidden = !availableThemes;
       if (!availableThemes) theme = '';
@@ -103,7 +116,7 @@
       var visibleDays = new Set(groups.slice(0, initialDays).map(function (group) { return group.dataset.day; }));
       root.classList.toggle('catalog-by-score', byScore);
       if (byScore) {
-        items.slice().sort(function (a, b) { return b.score - a.score || b.timestamp - a.timestamp; }).forEach(function (item) { rankedGrid.appendChild(item.el); });
+        items.slice().sort(function (a, b) { return scoreFor(b, topicValue) - scoreFor(a, topicValue) || b.timestamp - a.timestamp; }).forEach(function (item) { rankedGrid.appendChild(item.el); });
       } else {
         items.forEach(function (item) { item.home.appendChild(item.el); });
       }

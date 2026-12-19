@@ -1,7 +1,16 @@
 {%- assign item = include.article -%}
 {%- assign meta = site.data.article_cards[item.url] -%}
-{%- assign card_rating = site.data.editorial_reassessments[item.url] | default: item.editorial_rating | default: site.data.editorial_ratings[item.url] -%}
-{%- assign themes = card_rating.themes | default: meta.themes -%}
+{%- assign card_topics = site.topics | where_exp: 't', 'item.categories contains t.slug' -%}
+{%- assign multi_topic = false -%}
+{%- if card_topics.size > 1 and include.topic == nil -%}{%- assign multi_topic = true -%}{%- endif -%}
+{%- if include.topic -%}{%- assign card_topics = card_topics | where: 'slug', include.topic.slug -%}{%- endif -%}
+{%- capture theme_tokens -%}
+  {%- for card_topic in card_topics -%}
+    {%- include editorial-rating.html article=item topic=card_topic mode="themes" -%}{%- unless forloop.last -%}|{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign themes = theme_tokens | strip | split: '|' | uniq -%}
+{%- if themes.size == 0 and item.categories.size == 1 -%}{%- assign themes = meta.themes -%}{%- endif -%}
 {%- assign kind = item.research_type | default: meta.research_type -%}
 {%- unless kind -%}{%- if item.categories contains 'announcement' -%}{%- assign kind = 'お知らせ' -%}{%- else -%}{%- assign kind = '種別未記録' -%}{%- endif -%}{%- endunless -%}
 {%- assign summary = item.list_summary | default: meta.list_summary -%}
@@ -29,15 +38,17 @@
   {% endif %}
   <div class="catalog-card-meta">
     <div class="catalog-kind">{% unless include.show_topic and kind == "お知らせ" and item.categories contains "announcement" %}<span>{{ kind | escape }}</span>{% include term-help.html term=kind group="research_type" %}{% endunless %}</div>
-    {% include editorial-rating.html article=item mode="card" %}
+    <div class="catalog-scores{% if multi_topic %} catalog-scores-multiple{% endif %}">
+      {% for card_topic in card_topics %}{% include editorial-rating.html article=item topic=card_topic mode="card" show_topic_label=multi_topic %}{% endfor %}
+    </div>
   </div>
   <div class="catalog-card-date">{% if item.security_priority %}<span class="catalog-kind">対応優先度：{{ item.security_priority | escape }}</span>{% endif %}<time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><span class="today-post-label" data-card-today hidden>本日投稿</span></div>
   <h4><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h4>
   <p class="catalog-card-summary">{{ summary | escape }}</p>
   {% if themes and themes.size > 0 %}
     <ul class="catalog-themes" aria-label="該当テーマ">
-      {% for theme in themes %}{%- assign theme_label = nil -%}{%- assign theme_color = nil -%}{%- for t in site.topics -%}{%- for th in t.themes -%}{%- if th.name == theme -%}{%- assign theme_label = th.label -%}{%- assign theme_color = t.tag_color -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
-      {% if theme_label %}<li aria-label="{{ theme | escape }}" title="{{ theme | escape }}"{% if theme_color %} style="--tag-fg:{{ theme_color.fg }};--tag-bg:{{ theme_color.bg }}"{% endif %}>{{ theme_label | escape }}</li>{% else %}<li>{{ theme | escape }}</li>{% endif %}{% endfor %}
+      {% for theme in themes %}{% if theme != '' %}{%- assign theme_label = nil -%}{%- assign theme_color = nil -%}{%- assign theme_slug = nil -%}{%- for t in site.topics -%}{%- for th in t.themes -%}{%- if th.name == theme -%}{%- assign theme_label = th.label -%}{%- assign theme_color = t.tag_color -%}{%- assign theme_slug = t.slug -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+      {% if theme_label %}<li data-card-theme-topic="{{ theme_slug | escape }}" aria-label="{{ theme | escape }}" title="{{ theme | escape }}"{% if theme_color %} style="--tag-fg:{{ theme_color.fg }};--tag-bg:{{ theme_color.bg }}"{% endif %}>{{ theme_label | escape }}</li>{% else %}<li>{{ theme | escape }}</li>{% endif %}{% endif %}{% endfor %}
     </ul>
   {% endif %}
   <button class="read-toggle card-read-toggle" type="button" data-read-toggle data-read-url="{{ item.url | relative_url | escape }}" aria-pressed="false" hidden>未読</button>
