@@ -21,9 +21,9 @@ class PreflightDiffTests(unittest.TestCase):
             shutil.copy(ROOT/"scripts"/name, self.root/"scripts"/name)
         (self.root/"_posts").mkdir()
         (self.root/"_topics").mkdir()
-        (self.root/"_topics"/"engineering-security.md").write_text("---\nslug: engineering-security\nthemes:\n  - name: fixture\n---\n")
+        (self.root/"_topics"/"engineering-organization.md").write_text("---\nslug: engineering-organization\nthemes:\n  - name: fixture\n---\n")
         self.post = self.root/"_posts"/"2026-01-01-fixture.md"
-        self.header = "---\ndate: 2026-01-01\ncategories: engineering-security\n---\n"
+        self.header = "---\ndate: 2026-01-01\ncategories: engineering-organization\n---\n"
         self.post.write_text(self.header+"synthetic")
         self.commit()
         self.base = self.git("rev-parse", "HEAD").strip()
@@ -43,7 +43,7 @@ class PreflightDiffTests(unittest.TestCase):
         self.post.write_text(self.header.replace("2026-01-01","2026-01-02")+"changed")
         self.run_check(False)
     def test_category_change(self):
-        self.post.write_text(self.header.replace("engineering-security","engineering-organization")+"changed")
+        self.post.write_text(self.header.replace("engineering-organization","engineering-economics")+"changed")
         self.run_check(False)
     def test_delete(self):
         self.post.unlink()
@@ -61,7 +61,7 @@ class PreflightDiffTests(unittest.TestCase):
         self.post.write_text(self.header+"[x]({{ site.baseurl }}{% post_url 2026-01-01-fixture %})")
         self.run_check(True)
     def test_root_relative_link(self):
-        self.post.write_text(self.header+"[x](/engineering-security/2026/01/01/fixture.html)")
+        self.post.write_text(self.header+"[x](/engineering-organization/2026/01/01/fixture.html)")
         self.run_check(False)
     def test_relative_url_filter_and_external_links(self):
         self.post.write_text(self.header+"[x]({{ '/a.html' | relative_url }}) [y](https://example.com/) [z](//cdn.example/)")
@@ -87,13 +87,13 @@ class PreflightDiffTests(unittest.TestCase):
 
 class RatingHistoryTests(PreflightDiffTests):
     """Re-evaluation is recorded as a reassessment; publication-time ratings stay."""
-    URL = "/engineering-security/2026/01/01/fixture.html"
+    URL = "/engineering-organization/2026/01/01/fixture.html"
 
     def setUp(self):
         super().setUp()
         (self.root/"_data").mkdir()
         self.rating = "editorial_rating:\n  score: 80\n  reason: fixture\n"
-        self.header = "---\ndate: 2026-01-01\ncategories: engineering-security\n" + self.rating + "---\n"
+        self.header = "---\ndate: 2026-01-01\ncategories: engineering-organization\n" + self.rating + "---\n"
         self.post.write_text(self.header+"synthetic")
         self.ledgers({self.URL: {"score": 85}}, {self.URL: {"score": 86, "original_score": 85,
                                                             "reassessed_on": "2026-01-02"}})
@@ -135,7 +135,7 @@ class RatingHistoryTests(PreflightDiffTests):
     def test_new_reassessment_of_older_article_allowed(self):
         self.ledgers(reassessments={self.URL: {"score": 86, "original_score": 85},
                                     "/older.html": {"score": 70, "original_score": 82,
-                                                    "by_topic": {"engineering-security":
+                                                    "by_topic": {"engineering-organization":
                                                                  {"score": 70, "original_score": 82}}}})
         self.run_check(True)
 

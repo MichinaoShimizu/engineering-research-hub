@@ -95,9 +95,9 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(Conflict):
             self.queue.submit(self.a, package)
 
-    def test_duplicate_source_across_topics_refused_in_queue(self):
+    def test_duplicate_source_with_new_request_refused_in_queue(self):
         self.submit()
-        package, _ = self.package(topic="engineering-security")
+        package, _ = self.package()
         with self.assertRaises(Conflict):
             self.queue.submit(self.a, package)
 

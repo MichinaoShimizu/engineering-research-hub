@@ -40,9 +40,6 @@ class WritingCheckTests(unittest.TestCase):
     def test_length_not_applied_to_existing_posts(self):
         self.assertEqual(self.check(post(research_body(6000, 9000), date=BEFORE), "2026-12-18-fixture.md"), [])
 
-    def test_length_not_applied_to_security_reports(self):
-        self.assertEqual(self.check(post(research_body(6000, 9000), cats="[engineering-security]")), [])
-
     def test_self_research_phrase_fails(self):
         body = research_body(2500, 4500).replace("Wuらは", "216組織のデータを調べたところ差が大きかった。")
         self.assertTrue(any("調べたところ" in e for e in self.check(post(body))))

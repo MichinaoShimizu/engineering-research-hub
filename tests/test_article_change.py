@@ -11,7 +11,7 @@ class ArticleChangeTests(unittest.TestCase):
             a, b = Path(tmp)/"old", Path(tmp)/"new"
             a.mkdir(); b.mkdir()
             old, new = a/"2026-01-01-fixture.md", b/"2026-01-01-fixture.md"
-            header = "---\ndate: 2026-01-01\ncategories: engineering-security\n---\n"
+            header = "---\ndate: 2026-01-01\ncategories: engineering-organization\n---\n"
             old.write_text(header+"old")
             new.write_text(header+"new")
             validate(old,new)

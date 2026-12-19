@@ -10,7 +10,7 @@ layout: default
 <details class="topic-scope"><summary>このトピックについて</summary>{{ content }}</details>
 </section>
 <section aria-label="最新の記事">
-<div class="edition-heading"><h2>{% if page.slug == "engineering-security" %}重要変化レポート{% else %}最新の研究記事{% endif %}</h2></div>
+<div class="edition-heading"><h2>最新の研究記事</h2></div>
 <p class="rating-rule">トピック基準合致度は100点満点の編集評価。掲載目安80点以上（必須条件の充足が必要）。記事詳細で6項目の内訳を確認できます。</p>
 {% assign topic_posts = site.categories[page.slug] %}
 {% if topic_posts and topic_posts.size > 0 %}{% include research-catalog.html posts=topic_posts day_limit=7 topic=page %}{% else %}<p class="catalog-empty">このトピックの記事は準備中です。</p>{% endif %}

@@ -89,7 +89,7 @@ pre{overflow:auto}
   .news-story{border-right:0;padding:20px}
   .hub-hero h1{font-size:30px}
 }
-/* Publication day badge: calculated from each post timestamp in Japan time. */
+/* Story meta row: allow wrapping on narrow screens. */
 .story-meta{flex-wrap:wrap;column-gap:10px;row-gap:4px}
 /* Topic selection ratings */
 .topic-rating{color:#202b23;font-size:12px;line-height:1.55;text-align:left}
@@ -235,6 +235,9 @@ pre{overflow:auto}
    middle centres the circle on the surrounding text without depending on a
    glyph baseline. */
 .term-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;margin:0 -4.5px;padding:0;border:0;border-radius:50%;background:transparent;color:transparent;font:700 0/1 Arial,sans-serif;-webkit-text-size-adjust:none;text-size-adjust:none;cursor:help;position:relative;isolation:isolate}
+/* 一覧カード概要は行高（約20px）が 24px より低く、research-ui.js が「?」を差し込んだ時にその行が伸びてカードが押し下げられる（layout shift）。
+   カード概要の印は1つまで（隣の行のボタンと重ならない）なので、ここだけ縦の負マージンで行ボックスへの寄与を円（15px）に抑える。押せる範囲は 24px のまま。 */
+.catalog-card-summary .term-help-btn{margin-block:-4.5px}
 .term-help-btn::before{content:"";position:absolute;inset:-4px}
 .term-help-btn::after{content:"";position:absolute;inset:4.5px;z-index:-1;box-sizing:border-box;border:1px solid #9aa79d;border-radius:50%;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M5.8 6.1a1.7 1.7 0 1 1 2.55 1.47Q7.5 8.1 7.5 8.85' fill='none' stroke='%234d5a51' stroke-width='1.45' stroke-linecap='round'/%3E%3Ccircle cx='7.5' cy='10.55' r='.82' fill='%234d5a51'/%3E%3C/svg%3E") center/15px 15px no-repeat border-box}
 .term-help-btn:hover,.term-help-btn[aria-expanded="true"]{color:#fff}
@@ -350,6 +353,9 @@ pre{overflow:auto}
 .catalog-options{border:1px solid #d4dbd4;border-radius:6px;background:#fff}
 .catalog-options>summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:#37443c}
 .catalog-options[open]>summary{border-bottom:1px solid #e3e7e1}
+/* research-catalog.js の読み込み失敗時（onerror で data-unavailable を付与）：操作欄を閉じたまま無効に見せる。寸法は変えない。 */
+.catalog-toolbar[data-unavailable] input,.catalog-toolbar[data-unavailable] .catalog-options{background:#f1f2ee}
+.catalog-toolbar[data-unavailable] .catalog-options>summary{color:var(--muted);cursor:default}
 .catalog-options-active{margin-left:8px;font-size:11px;font-weight:700;color:#fff;background:#245b38;border-radius:10px;padding:1px 8px}
 .catalog-options>*:not(summary){margin:12px}
 .catalog-select-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -451,6 +457,11 @@ html{scroll-padding-top:var(--header-h)}
 .research-summary p{margin:0}
 .research-summary p+p{margin-top:12px}
 .research-evaluation{margin-bottom:22px}
+.retired-metrics-notice{border:1px solid #e2d6bd;border-left:4px solid #8a6a1f;background:#fbf8f1;border-radius:7px;padding:14px 18px;margin:0 0 22px;font-size:14px;line-height:1.8}
+.retired-metrics-notice>strong{display:block;color:#6e5418;font:650 13px/1.5 Arial,sans-serif;margin-bottom:4px}
+.retired-metrics-notice p{margin:0}
+.retired-metrics-notice ul{margin:6px 0 0;padding-left:1.2em}
+.retired-metric-badge{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #c9b78f;border-radius:4px;background:#fbf8f1;color:#6e5418;font:600 11px/1.7 Arial,sans-serif;text-decoration:none;white-space:nowrap}
 .research-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;margin:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .research-facts>div{padding:12px 16px;min-width:0}
 .research-facts>div+div{border-left:1px solid var(--line)}

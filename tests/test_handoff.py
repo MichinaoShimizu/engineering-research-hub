@@ -6,7 +6,7 @@ from check_handoff import validate
 
 class HandoffTests(unittest.TestCase):
     def setUp(self):
-        self.fixture = dict(version=1, work_id="synthetic-security-1", rules_sha="a"*40,
+        self.fixture = dict(version=1, work_id="synthetic-organization-1", rules_sha="a"*40,
                             mode="dry-run", completed=["research-discovery"],
                             pending_gates=["source", "rights"], next_skill="research-review")
     def test_valid(self): self.assertEqual(validate(self.fixture), self.fixture)

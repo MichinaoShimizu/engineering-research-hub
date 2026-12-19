@@ -25,7 +25,7 @@ AGENTS.md が共通入口。docs/publishing-organization.md が組織規程、do
 同等とは同一の契約と合否基準を指し、モデル能力・ツール権限・自動検出・出力の完全一致を保証しない。定期実行の設定は環境別であり、この規程は新規スケジュールや権限を付与しない。
 
 ## 適合性検証
-tests/editorial-scenarios.md を各環境で同じ合成Organization/Security入力に対して実行し、判断、根拠、次工程、書込可否を比較する。Economics記事は使用しない。構造テストと実環境適合試験を区別する。
+tests/editorial-scenarios.md を各環境で同じ合成Organization入力に対して実行し、判断、根拠、次工程、書込可否を比較する。Economics記事は使用しない。構造テストと実環境適合試験を区別する。
 
 ## 引継ぎの機械検査
 交換用JSONは一時ファイルとして扱い、公開台帳には追加しない。version、work_id、rules_sha、mode、completed、pending_gates、next_skill のみを許可する。根拠参照と対象の詳細は別途安全な会話または既存の公開成果物参照で渡す。 `python3 scripts/check_handoff.py FILE.json` で形式を検査する。合格は証拠・権限・公開可否の保証ではない。受領側は最新SHAと実際の証拠を再確認する。実環境試験は `tests/runtime-conformance.md` に従う。

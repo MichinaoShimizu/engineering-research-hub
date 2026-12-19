@@ -39,7 +39,7 @@ Python CLIと同一の継続実行環境が利用できる場合、単一の実�
 
 ~~~bash
 # 実投稿作業では --dataset live --mode publish。以下は隔離試験。
-T=$(python scripts/editorial_timing.py start --topic engineering-security --dataset synthetic --mode sandbox)
+T=$(python scripts/editorial_timing.py start --topic engineering-organization --dataset synthetic --mode sandbox)
 C=$(python scripts/editorial_timing.py candidate "$T")
 python scripts/editorial_timing.py begin "$T" "$C" preflight
 # 実際に工程を行い、結果を確認してから記録する。以下は失敗の合成例。
