@@ -1,0 +1,19 @@
+---
+layout: null
+---
+{
+  "name": {{ site.title | jsonify }},
+  "short_name": "ERH",
+  "description": {{ site.description | jsonify }},
+  "lang": "ja",
+  "start_url": {{ '/' | relative_url | jsonify }},
+  "scope": {{ '/' | relative_url | jsonify }},
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [
+    { "src": {{ '/assets/icon-192.png' | relative_url | jsonify }}, "sizes": "192x192", "type": "image/png" },
+    { "src": {{ '/assets/icon-512.png' | relative_url | jsonify }}, "sizes": "512x512", "type": "image/png" },
+    { "src": {{ '/assets/favicon.svg' | relative_url | jsonify }}, "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
