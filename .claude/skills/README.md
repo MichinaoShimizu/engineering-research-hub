@@ -1,4 +1,4 @@
-# Editorial agent skills
+# Research Hub agent skills
 
 ChatGPT・Claude・Codex が共通の編集手順を参照するためのスキル群。入口は `editorial-orchestration/SKILL.md`。編集基準の正本は `docs/editorial-standard.md` と `AGENTS.md`。
 
@@ -71,3 +71,21 @@ flowchart TD
 - 中断後は最新ルールと原文を再確認する。台帳の状態は品質審査の代替にならない。
 - 合格記事は速やかに公開し、件数目標によって品質基準を緩和しない。
 - 競合時は最新 main を取得し再検査する。強制上書きしない。
+
+## 出版組織と専門スキル
+
+[組織規程・組織図・プロダクト開発フロー](../../docs/publishing-organization.md)
+
+- [editorial-strategy](editorial-strategy/SKILL.md)：編集戦略
+- [editorial-quality-review](editorial-quality-review/SKILL.md)：独立編集審査
+- [fact-checking](fact-checking/SKILL.md)：事実検証
+- [editorial-observability](editorial-observability/SKILL.md)：編集工程計測
+- [editorial-improvement](editorial-improvement/SKILL.md)：編集組織改善
+- [publication-correction](publication-correction/SKILL.md)：訂正・撤回管理
+- [product-strategy](product-strategy/SKILL.md)：プロダクト企画
+- [information-architecture](information-architecture/SKILL.md)：情報設計
+- [ui-design](ui-design/SKILL.md)：UIデザイン
+- [ux-research](ux-research/SKILL.md)：UX評価
+- [web-engineering](web-engineering/SKILL.md)：Web開発
+- [web-quality-review](web-quality-review/SKILL.md)：Web品質審査
+- [product-improvement](product-improvement/SKILL.md)：プロダクト改善

@@ -32,3 +32,7 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
 ## 日次編集の実行手順
 
 日次調査・再試行は `.claude/skills/editorial-orchestration/SKILL.md` を入口とする。編集基準・権利審査・既存の必須検査を変更しない。候補台帳は補助情報であり、公開済み記事の正本は `_posts/` とする。
+
+## 出版組織・サイト改善
+
+組織の責任分界とサイト改善は `docs/publishing-organization.md` を参照する。記事の編集基準は従来どおり `docs/editorial-standard.md` を正本とする。サイト変更は承認範囲内で行い、Web品質審査を実施する。
