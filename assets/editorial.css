@@ -255,3 +255,24 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-options>summary::after,.research-toc>summary::after,.topic-scope>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.rating-expand::after{--icon:url("icons/chevron-down.svg");width:.8em;height:.8em;margin-left:.35em;vertical-align:-.05em;transition:transform .15s}
 details[open]>summary::after,.topic-rating-detail[open] .rating-expand::after{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.catalog-options>summary::after,.research-toc>summary::after,.topic-scope>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.rating-expand::after{transition:none}}
+/* Sticky compact header (proposal A). Header height: 58px (>=641px) / 80px (<=640px) */
+:root{--header-h:58px}
+html{scroll-padding-top:var(--header-h)}
+.masthead{position:sticky;top:0;z-index:20;background:#fff}
+.masthead-inner{flex-direction:row;align-items:center;gap:16px;padding:10px 0}
+.masthead nav{gap:2px;flex-wrap:nowrap}
+.masthead nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 8px;border-radius:6px;line-height:1}
+.masthead nav a:hover{color:#171717;text-decoration:underline}
+.skip:focus{z-index:30}
+.term-help:hover,.term-help:focus-within,.term-help.is-open{z-index:30}
+.metric-card{scroll-margin-top:calc(var(--header-h) + 16px)}
+@media(max-width:640px){
+  :root{--header-h:80px}
+  .masthead-inner{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 0 4px}
+  .brand{font-size:17px;gap:8px}
+  .brand .brand-mark{width:24px;height:24px}
+  .masthead nav{margin-left:-8px}
+}
+/* Short viewports (landscape phones, 400% zoom): do not pin the header (keep a pinned header <= ~15% of the viewport height) */
+@media(max-height:539px){:root{--header-h:0px}.masthead{position:static}}
+@media print{.masthead{position:static}}

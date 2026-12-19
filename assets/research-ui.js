@@ -92,7 +92,10 @@
     var b = btn.getBoundingClientRect(), t = tip.getBoundingClientRect(), gap = 8, pad = 12;
     var left = Math.min(Math.max(b.left + b.width / 2 - t.width / 2, pad), window.innerWidth - t.width - pad);
     var top = b.top - t.height - gap;
-    if (top < pad) top = b.bottom + gap;
+    // 固定ヘッダーの下端より上には出さない（ヘッダーが固定でない場合は 0 以下になる）
+    var head = document.querySelector('.masthead');
+    var minTop = Math.max(pad, head ? head.getBoundingClientRect().bottom + gap : pad);
+    if (top < minTop) top = b.bottom + gap;
     tip.style.left = Math.max(left, pad) + 'px';
     tip.style.top = top + 'px';
   }
