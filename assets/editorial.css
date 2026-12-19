@@ -247,11 +247,11 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-score[hidden],.catalog-themes li[hidden]{display:none!important}
 .brand,.footer-brand{display:inline-flex;align-items:center;gap:10px}.brand-mark{flex:none;display:block}
 /* UI icons (16px grid, currentColor via mask). Icons are decorative: the link/summary text carries the name. */
-.feed-link::before,.research-body a[href^="http"]:not([href*="michinaoshimizu.github.io/engineering-research-hub"])::after,.catalog-options>summary::after,.research-toc>summary::after,.topic-scope>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.rating-expand::after{content:"";display:inline-block;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.feed-link::before,.catalog-options>summary::after,.research-toc>summary::after,.topic-scope>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.rating-expand::after{content:"";display:inline-block;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
 .feed-link::before{--icon:url("icons/feed.svg");width:.85em;height:.85em;margin-right:.3em;vertical-align:-.05em}
-.research-body a[href^="http"]:not([href*="michinaoshimizu.github.io/engineering-research-hub"])::after{--icon:url("icons/external.svg");width:12px;height:12px;margin-left:.2em;vertical-align:-1px;background:#666}
+.research-body a[href^="http"]:not([href*="michinaoshimizu.github.io/engineering-research-hub"])::after{content:"\00a0";display:inline;padding-right:12px;background:#666;-webkit-mask:url("icons/external.svg") right center/12px 12px no-repeat;mask:url("icons/external.svg") right center/12px 12px no-repeat}
 .catalog-options>summary,.research-toc>summary,.topic-scope>summary,.metrics-legend>summary,.metric-sources>summary{list-style:none}
 .catalog-options>summary::-webkit-details-marker,.research-toc>summary::-webkit-details-marker,.topic-scope>summary::-webkit-details-marker,.metrics-legend>summary::-webkit-details-marker,.metric-sources>summary::-webkit-details-marker{display:none}
 .catalog-options>summary::after,.research-toc>summary::after,.topic-scope>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.rating-expand::after{--icon:url("icons/chevron-down.svg");width:.8em;height:.8em;margin-left:.35em;vertical-align:-.05em;transition:transform .15s}
 details[open]>summary::after,.topic-rating-detail[open] .rating-expand::after{transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){details>summary::after,.rating-expand::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.catalog-options>summary::after,.research-toc>summary::after,.topic-scope>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.rating-expand::after{transition:none}}
