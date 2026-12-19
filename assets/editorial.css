@@ -266,8 +266,8 @@ html{scroll-padding-top:var(--header-h)}
 .masthead nav a:hover{color:#171717;text-decoration:underline}
 .skip:focus{z-index:30}
 .term-help:hover,.term-help:focus-within,.term-help.is-open{z-index:30}
-/* Anchor targets on the metrics page stop 24px below the header, like article headings (scroll-padding-top already adds the header height) */
-.metrics-page [id]{scroll-margin-top:24px}
+/* Anchor targets on the metrics page and standard pages (About) stop 24px below the header, like article headings (scroll-padding-top already adds the header height) */
+.metrics-page [id],.standard-page [id]{scroll-margin-top:24px}
 @media(max-width:640px){
   :root{--header-h:53px}
   .masthead-inner{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;padding:10px 0}
