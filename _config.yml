@@ -29,6 +29,7 @@ exclude:
   - CLAUDE.md
   - scripts/
   - editorial/
+  - tests/
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/
