@@ -9,3 +9,7 @@ Article preflight は main 向けPRで実行し、変更記事の識別子、削
 
 ## 審査証跡と公開対象の固定
 隔離環境で公開予定の全変更をステージし、git write-tree の tree SHA と最新main SHAを固定する。実際の公開日時も確定してから審査する。証跡JSONは作業環境外（公開リポジトリ外）に置く。version=1, base_sha, tree_sha, mode, change_kind, gates のみを許容する。各ゲートは status と evidence_sha256 を持つ。証拠の実体は隔離環境で確認し、原文や私的メモを公開しない。check_preflight_receipt.py で公開予定treeと最新mainを照合し、全ゲート合格（新規のchange_reviewのみnot_applicable可）を確認する。treeまたはbase変更時は証跡を無効化し再審査する。publish時のみ通過可能。実際に作成するコミットのtreeとparentを照合し、expected SHA付き更新を行う。証跡は自己申告であり、独立審査や権限の暗号学的証明ではない。公開ログには許可された集計のみを残す。ブランチ保護は変更しない。
+
+## ローカルGit公開準備コマンド
+`python scripts/prepare_publication.py create --base BASE --evidence PRIVATE_DIR --receipt PRIVATE_JSON` はステージ済みtree、変更種別、各ゲートの証拠ファイルを読み、証跡を生成する。各証拠は {gate}.json とし、status, base_sha, tree_sha を必須とする。証拠は審査担当が実際の審査後に作成する。create は合格を自動判定しない。
+`python scripts/prepare_publication.py verify --base BASE --evidence PRIVATE_DIR --receipt PRIVATE_JSON` は証拠の実体とハッシュ、ステージ済みtree、変更種別、HEADを再照合する。BASEは直前に取得した最新mainを渡す。verify成功後もコミットparent/treeとリモートexpected SHAを照合する。コマンド自体はコミット・pushしない。Git CLIが使えない実行環境では同等のGit tree/parent/証拠照合を行い、不可能なら公開停止。証拠と証跡はリポジトリ外のみ。
