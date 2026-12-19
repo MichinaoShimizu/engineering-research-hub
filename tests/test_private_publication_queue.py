@@ -116,7 +116,7 @@ class QueueTests(unittest.TestCase):
     def test_claim_blocks_other_publishers_until_reconciled(self):
         _, req = self.approve()
         _, other = self.approve(source="synthetic-other")
-        claim = self.queue._claim()
+        claim = self.queue._claim(self.b)
         self.assertEqual(claim[0], req.request_id)
         with self.assertRaises(Conflict):
             PrivateQueue(self.queue.root).process_next(self.b)
@@ -127,7 +127,8 @@ class QueueTests(unittest.TestCase):
         _, req = self.approve()
         proc = self.worker(
             "import os,sys; from private_publication_queue import PrivateQueue; "
-            "q=PrivateQueue(sys.argv[1]); q._claim(); os._exit(71)")
+            "from central_publication import CentralPublisher; "
+            "q=PrivateQueue(sys.argv[1]); q._claim(CentralPublisher(sys.argv[2],sys.argv[3])); os._exit(71)")
         self.assertEqual(proc.returncode, 71, proc.stderr)
         reopened = PrivateQueue(self.queue.root)
         self.assertEqual(reopened.status(req.request_id).state, "processing")
@@ -162,7 +163,7 @@ class QueueTests(unittest.TestCase):
 
     def test_failed_git_read_during_recovery_never_assumes_absence(self):
         _, req = self.approve()
-        self.queue._claim()
+        self.queue._claim(self.b)
         with patch.object(self.b, "main", side_effect=Conflict("unreachable sandbox")):
             with self.assertRaises(Conflict):
                 self.queue.recover(self.b, confirmed_stopped=True)
@@ -170,11 +171,61 @@ class QueueTests(unittest.TestCase):
 
     def test_old_attempt_cannot_overwrite_recovered_state(self):
         _, req = self.approve()
-        rid, token = self.queue._claim()
+        rid, token = self.queue._claim(self.b)
         self.queue.recover(self.b, confirmed_stopped=True)
         with self.assertRaises(Conflict):
             self.queue._finish(rid, token, "applied", "a" * 40)
         self.assertEqual(self.queue.status(req.request_id).state, "needs_review")
+
+    def test_premature_stop_confirmation_fences_old_attempt_in_git(self):
+        _, req = self.approve()
+        real_apply = CentralPublisher.apply
+
+        def apply_after_mistaken_recovery(publisher, package, scope, fence=None):
+            # Operator wrongly confirms "stopped" after the attempt passed the
+            # queue's own token check: only Git can still stop this push.
+            self.assertEqual(self.queue.recover(self.b, confirmed_stopped=True).state, "needs_review")
+            return real_apply(publisher, package, scope, fence)
+
+        with patch.object(CentralPublisher, "apply", apply_after_mistaken_recovery):
+            with self.assertRaises(Conflict):
+                self.queue.process_next(self.b)
+        self.assertEqual(self.b.main(), self.base)
+        self.assertEqual(self.queue.status(req.request_id).state, "needs_review")
+        self.assertIsNone(self.queue.recover(self.b))
+
+    def test_stale_fence_rejected_by_git_even_without_queue_check(self):
+        package, req = self.approve()
+        from central_publication import Fence
+        # The submitter client holds the reviewed tree; only the fence differs.
+        claimed = Fence(self.a.fence())
+        self.b.advance_fence()
+        with self.assertRaises(Conflict) as stale:
+            self.a.apply(package, req, claimed)
+        self.assertIn("not confirmed", str(stale.exception))
+        self.assertIn("publication-fence", str(stale.exception.__cause__))
+        self.assertEqual(self.a.main(), self.base)
+        result = self.a.apply(package, req, Fence(self.a.fence()))
+        self.assertEqual((result.status, self.a.main()), ("applied", result.commit_sha))
+
+    def test_publication_outside_queue_reconciled_from_history(self):
+        package, req = self.approve()
+        self.queue._claim(self.b)
+        self.assertEqual(self.queue.recover(self.b, confirmed_stopped=True).state, "needs_review")
+        # e.g. a manual or legacy unfenced publication of the same package
+        published = self.a.apply(package, req).commit_sha
+        result = self.queue.recover(self.b)
+        self.assertEqual((result.state, result.commit_sha), ("applied", published))
+        self.assertEqual(self.queue.status(req.request_id), result)
+        self.assertIsNone(self.queue.recover(self.b))
+
+    def test_unpublished_review_stays_needs_review(self):
+        _, req = self.approve()
+        self.queue._claim(self.b)
+        self.queue.recover(self.b, confirmed_stopped=True)
+        self.assertIsNone(self.queue.recover(self.b))
+        self.assertEqual(self.queue.status(req.request_id).state, "needs_review")
+        self.assertEqual(self.b.main(), self.base)
 
     def test_stored_evidence_tampering_blocks_publish(self):
         _, req = self.approve()
@@ -217,11 +268,13 @@ class QueueTests(unittest.TestCase):
         _, first = self.approve()
         self.approve(source="synthetic-other")
         code = ("import sys; from private_publication_queue import PrivateQueue; "
-                "q=PrivateQueue(sys.argv[1]); print(q._claim())")
+                "from central_publication import CentralPublisher; "
+                "q=PrivateQueue(sys.argv[1]); print(q._claim(CentralPublisher(sys.argv[2],sys.argv[3])))")
         env = dict(os.environ, PYTHONPATH=str(ROOT / "scripts"))
-        cmd = [sys.executable, "-c", code, str(self.queue.root)]
+        cmds = [[sys.executable, "-c", code, str(self.queue.root), str(self.remote),
+                 str(self.root / f"claimer-{i}")] for i in range(2)]
         workers = [subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE,
-                                    stderr=subprocess.PIPE, text=True) for _ in range(2)]
+                                    stderr=subprocess.PIPE, text=True) for cmd in cmds]
         outputs = [worker.communicate(timeout=10) for worker in workers]
         self.assertEqual(sorted(w.returncode for w in workers), [0, 1])
         self.assertIn("processing request must be reconciled", outputs[[w.returncode for w in workers].index(1)][1])

@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from central_publication import Request, verified_request, decode
+from central_publication import Fence, Request, verified_request, decode
 from check_preflight_receipt import GATES
 from runtime_coordination import Conflict, sha
 
@@ -18,6 +18,8 @@ PACKAGE_FILES = {"request.json", "receipt.json"} | {f"evidence/{gate}.json" for 
 BLOB = "fixture.blob"
 MAX_FILE = 128 * 1024
 STATES = {"submitted", "approved", "processing", "applied", "needs_review"}
+SCHEMA = 2
+ABSENT_FENCE = "absent"
 
 
 def canonical(value):
@@ -71,7 +73,7 @@ class PrivateQueue:
                     or stat.S_IMODE(path.stat().st_mode) & 0o077):
                 raise Conflict("queue requires a private directory and database")
         with self.tx() as conn:
-            if conn.execute("PRAGMA user_version").fetchone()[0] != 1:
+            if conn.execute("PRAGMA user_version").fetchone()[0] != SCHEMA:
                 raise Conflict("unsupported queue schema")
 
     @classmethod
@@ -96,7 +98,9 @@ class PrivateQueue:
                         ('submitted','approved','processing','applied','needs_review')),
                     token TEXT,
                     commit_sha TEXT,
+                    fence TEXT,
                     CHECK((state='processing') = (token IS NOT NULL)),
+                    CHECK((state='processing') = (fence IS NOT NULL)),
                     CHECK((state='applied') = (commit_sha IS NOT NULL)),
                     CHECK((state='submitted') = (approval IS NULL))
                 );
@@ -110,7 +114,7 @@ class PrivateQueue:
                     content BLOB NOT NULL,
                     PRIMARY KEY(request_id,name)
                 );
-                PRAGMA user_version=1;
+                PRAGMA user_version=2;
             """)
             conn.commit()
         finally:
@@ -248,16 +252,20 @@ class PrivateQueue:
                          (canonical(asdict(approved_scope)), request_id))
             return Item(request_id, "approved", None)
 
-    def _claim(self):
+    def _claim(self, publisher):
+        outside_publisher(self.root, publisher)
         with self.tx() as conn:
             if conn.execute("SELECT 1 FROM requests WHERE state='processing'").fetchone():
                 raise Conflict("processing request must be reconciled before next publication")
             row = conn.execute("SELECT * FROM requests WHERE state='approved' ORDER BY seq LIMIT 1").fetchone()
             if row is None:
                 return None
+            # Read inside the claim transaction: recovery can only see this
+            # attempt after commit, so any fence it advances is strictly newer.
+            fence = publisher.fence()
             token = uuid.uuid4().hex
-            conn.execute("UPDATE requests SET state='processing',token=? WHERE request_id=?",
-                         (token, row["request_id"]))
+            conn.execute("UPDATE requests SET state='processing',token=?,fence=? WHERE request_id=?",
+                         (token, fence or ABSENT_FENCE, row["request_id"]))
             return row["request_id"], token
 
     def _processing(self, request_id, token):
@@ -272,14 +280,15 @@ class PrivateQueue:
             data = self._payloads(conn, request_id)
             if approval != request or Request.parse(data["request.json"]) != request:
                 raise Conflict("stored approval or payload mismatch")
-            return request, approval, data
+            fence = Fence(None if row["fence"] == ABSENT_FENCE else row["fence"])
+            return request, approval, data, fence
 
     def _finish(self, request_id, token, state, commit=None):
         if state not in {"applied", "needs_review"} or (state == "applied" and not sha(commit)):
             raise Conflict("invalid completion state")
         with self.tx() as conn:
             cursor = conn.execute(
-                "UPDATE requests SET state=?,token=NULL,commit_sha=? WHERE request_id=? AND state='processing' AND token=?",
+                "UPDATE requests SET state=?,token=NULL,fence=NULL,commit_sha=? WHERE request_id=? AND state='processing' AND token=?",
                 (state, commit, request_id, token))
             if cursor.rowcount != 1:
                 raise Conflict("processing attempt fenced")
@@ -302,18 +311,18 @@ class PrivateQueue:
 
     def process_next(self, publisher):
         outside_publisher(self.root, publisher)
-        claim = self._claim()
+        claim = self._claim(publisher)
         if claim is None:
             return None
         request_id, token = claim
-        request, approval, data = self._processing(request_id, token)
+        request, approval, data, fence = self._processing(request_id, token)
         # Deliberately leave processing on exceptions/interruption; never reset
         # automatically to approved or issue another update after uncertainty.
         with self._materialize(data) as package:
             verified_request(package, approval)
             self._restore_tree(publisher, request, data[BLOB])
             self._processing(request_id, token)  # reject a fenced attempt before apply
-            result = publisher.apply(package, approval)
+            result = publisher.apply(package, approval, fence)
         if publisher.find(request, publisher.main()) != result.commit_sha:
             raise Conflict("publication result not observed")
         return self._finish(request_id, token, "applied", result.commit_sha)
@@ -323,10 +332,11 @@ class PrivateQueue:
         outside_publisher(self.root, publisher)
         with self.tx() as conn:
             row = conn.execute("SELECT * FROM requests WHERE state='processing'").fetchone()
-            if row is None:
-                return None
-            request_id, token = row["request_id"], row["token"]
-        request, approval, data = self._processing(request_id, token)
+            if row is not None:
+                request_id, token = row["request_id"], row["token"]
+        if row is None:
+            return self._reconcile_reviews(publisher)
+        request, approval, data, _ = self._processing(request_id, token)
         with self._materialize(data) as package:
             verified_request(package, approval)
         commit = publisher.find(request, publisher.main())
@@ -334,4 +344,33 @@ class PrivateQueue:
             return self._finish(request_id, token, "applied", commit)
         if confirmed_stopped is not True:
             return Item(request_id, "processing", None)
+        # Fence first, then observe: an attempt that has not pushed yet can no
+        # longer push; one that already pushed is visible in main below.
+        publisher.advance_fence()
+        commit = publisher.find(request, publisher.main())
+        if commit:
+            return self._finish(request_id, token, "applied", commit)
         return self._finish(request_id, token, "needs_review")
+
+    def _reconcile_reviews(self, publisher):
+        """Read-only history check: a needs_review request already in main is applied.
+
+        Covers a mistaken operator stop confirmation while an attempt was still
+        pushing. Never pushes; absent requests stay needs_review.
+        """
+        with self.tx() as conn:
+            rows = conn.execute("SELECT request_id,request FROM requests "
+                                "WHERE state='needs_review' ORDER BY seq").fetchall()
+        main = publisher.main()
+        for row in rows:
+            commit = publisher.find(Request.parse(row["request"]), main)
+            if commit:
+                with self.tx() as conn:
+                    cursor = conn.execute(
+                        "UPDATE requests SET state='applied',commit_sha=? "
+                        "WHERE request_id=? AND state='needs_review'",
+                        (commit, row["request_id"]))
+                    if cursor.rowcount != 1:
+                        raise Conflict("review state changed during reconciliation")
+                return Item(row["request_id"], "applied", commit)
+        return None

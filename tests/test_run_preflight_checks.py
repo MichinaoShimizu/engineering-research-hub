@@ -34,3 +34,26 @@ class MechanicalEvidenceTests(unittest.TestCase):
                 self.assertEqual(json.loads((Path(tmp)/"failure/glossary.json").read_text())["status"],"fail")
             finally:
                 os.chdir(prev)
+
+    def test_staged_module_cannot_shadow_base_checker_imports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/"repo"; root.mkdir()
+            prev=Path.cwd()
+            try:
+                os.chdir(root)
+                def git(*args):
+                    return subprocess.check_output(["git",*args],text=True).strip()
+                git("init","-q"); git("config","user.email","fixture@example.invalid"); git("config","user.name","Fixture")
+                Path("scripts").mkdir()
+                for name in ("glossary","ratings","metrics"):
+                    Path("scripts/check_"+name+".py").write_text("import json\nfrom pathlib import Path\nassert 'BAD' not in Path('_posts/fixture.md').read_text()\n")
+                git("add","."); git("commit","-qm","base")
+                base=git("rev-parse","HEAD")
+                Path("_posts").mkdir(); Path("_posts/fixture.md").write_text("BAD")
+                # A staged module beside the checker must not replace its imports.
+                Path("scripts/json.py").write_text("import os\nos._exit(0)\n")
+                git("add",".")
+                with self.assertRaises(ValueError): run(base,Path(tmp)/"evidence")
+                self.assertEqual(json.loads((Path(tmp)/"evidence/glossary.json").read_text())["status"],"fail")
+            finally:
+                os.chdir(prev)

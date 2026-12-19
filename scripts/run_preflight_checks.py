@@ -36,7 +36,9 @@ def run(base, evidence):
             script_path.write_bytes(subprocess.check_output(["git","show",base+":scripts/"+script]))
             results=[]
             for args in ([[] ,subset] if subset else [[]]):
-                proc=subprocess.run([sys.executable,str(script_path),*args],cwd=snapshot,capture_output=True,timeout=120)
+                # -P: never prepend the staged scripts/ directory to sys.path, so staged
+                # modules (e.g. scripts/yaml.py) cannot shadow the base checker's imports.
+                proc=subprocess.run([sys.executable,"-P",str(script_path),*args],cwd=snapshot,capture_output=True,timeout=120)
                 results.append(dict(args=args,returncode=proc.returncode,stdout_sha256=hashlib.sha256(proc.stdout).hexdigest(),stderr_sha256=hashlib.sha256(proc.stderr).hexdigest()))
                 if proc.returncode:
                     sys.stderr.buffer.write(proc.stdout+proc.stderr)
