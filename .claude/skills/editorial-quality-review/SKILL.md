@@ -15,3 +15,5 @@ description: 独立編集審査
 根拠、判断、成果物または提案、未確認事項、次の担当を明記する。必須検査の未実施を合格としない。
 
 組織規程は `docs/publishing-organization.md`、記事の基準は `docs/editorial-standard.md` を参照する。
+
+読者目線の確認には `trial-reading`（VPoE・CTO・計測実務者・新任EMの4立場の試読）を推奨工程として併用できる。試読はAIが立場を演じたもので実読者の評価ではなく、本審査の合否判断を置き換えない。

@@ -42,7 +42,7 @@ flowchart TD
 現状と変更後を比較し、ビルド・表示・アクセシビリティ・リンク・性能・RSSの適用範囲を検証する。テストは隔離し、Economics記事をテスト素材にしない。読者データがない場合は仮説として扱う。記事、採点、URL、RSS IDの無断変更は禁止。外部DB、追跡サービス、追加権限は承認なしに導入しない。
 
 ## 編集業務
-既存の editorial-orchestration を入口とし、research-review と article-writing の後に fact-checking と editorial-quality-review を別工程として実施し、rights-review と article-publishing の既存ゲートを維持する。全記事の採用条件は編集基準の正本に従う。計測・軽量振り返りは実行ごとに editorial-observability と editorial-improvement を使用する。訂正は必要時に担当スキルを参照する。既存の定期タスクの頻度や配信先は変更しない。
+既存の editorial-orchestration を入口とし、research-review と article-writing の後に fact-checking と editorial-quality-review を別工程として実施し、rights-review と article-publishing の既存ゲートを維持する。読者目線の確認には推奨工程として trial-reading（立場別の試読）を併用できる。必須ゲートではなく、結果を実読者の評価や需要の証拠として扱わない。全記事の採用条件は編集基準の正本に従う。計測・軽量振り返りは実行ごとに editorial-observability と editorial-improvement を使用する。訂正は必要時に担当スキルを参照する。既存の定期タスクの頻度や配信先は変更しない。
 
 ## 改善と統治
 実行ログと公開成果物から課題を特定し、改善案・根拠・検証条件を記録する。重要な方針変更は発行責任者の承認を得る。実行環境が不足する場合は未検証と報告し、成功を装わない。

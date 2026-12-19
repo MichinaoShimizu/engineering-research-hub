@@ -13,14 +13,14 @@
 ## 出版組織
 
 <!-- BEGIN GENERATED ORGANIZATION -->
-**4本部・28スキル**
+**4本部・29スキル**
 
 ```mermaid
 flowchart TD
     owner[発行責任者]
     owner --> d0["編集本部（5）"]
     owner --> d1["プロダクト本部（6）"]
-    owner --> d2["品質・統治本部（11）"]
+    owner --> d2["品質・統治本部（12）"]
     owner --> d3["組織開発本部（6）"]
 ```
 
@@ -54,6 +54,7 @@ flowchart TD
 - [organizational-change-review](.claude/skills/organizational-change-review/SKILL.md)
 - [article-preflight](.claude/skills/article-preflight/SKILL.md)
 - [article-change-review](.claude/skills/article-change-review/SKILL.md)
+- [trial-reading](.claude/skills/trial-reading/SKILL.md)
 
 ### 組織開発本部
 
