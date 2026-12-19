@@ -149,8 +149,10 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .term-help{position:relative;z-index:2;display:inline-flex;vertical-align:baseline;margin-left:4px}
 /* The button is a 24px target (WCAG 2.5.8) around the 15px circle. Horizontal
    negative margins keep the text flow; the full height stays in the line box,
-   so buttons on adjacent lines can never overlap. */
-.term-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;margin:0 -4.5px;padding:0;border:0;border-radius:50%;background:transparent;color:#4d5a51;font:700 10px/1 Arial,sans-serif;cursor:help;position:relative;isolation:isolate}
+   so buttons on adjacent lines can never overlap. The top padding moves the
+   "?" down so its ink, not its text box (which includes descender space),
+   sits at the circle's centre. */
+.term-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;margin:0 -4.5px;padding:1.5px 0 0;border:0;border-radius:50%;background:transparent;color:#4d5a51;font:700 10px/1 Arial,sans-serif;cursor:help;position:relative;isolation:isolate}
 .term-help-btn::before{content:"";position:absolute;inset:-4px}
 .term-help-btn::after{content:"";position:absolute;inset:4.5px;z-index:-1;box-sizing:border-box;border:1px solid #9aa79d;border-radius:50%;background:white}
 .term-help-btn:hover,.term-help-btn[aria-expanded="true"]{color:#fff}
