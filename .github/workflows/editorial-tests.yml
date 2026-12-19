@@ -4,6 +4,11 @@ on:
     paths:
       - 'tests/**'
       - 'scripts/check_candidates.py'
+      - 'scripts/check_handoff.py'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.kiro/**'
+      - 'docs/agent-runtime-contract.md'
       - '.claude/skills/**'
       - '_config.yml'
       - '.github/workflows/editorial-tests.yml'
@@ -11,6 +16,11 @@ on:
     paths:
       - 'tests/**'
       - 'scripts/check_candidates.py'
+      - 'scripts/check_handoff.py'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.kiro/**'
+      - 'docs/agent-runtime-contract.md'
       - '.claude/skills/**'
       - '_config.yml'
       - '.github/workflows/editorial-tests.yml'
