@@ -37,7 +37,7 @@ jobs:
           working-directory: tests/site-fixture
           bundler-cache: true
       - run: bundle exec jekyll build --destination "$RUNNER_TEMP/fixture-site"
-      - run: python ../../scripts/check_rendered_site.py "$RUNNER_TEMP/fixture-site" --article-url https://michinaoshimizu.github.io/engineering-research-hub/engineering-security/2020/01/01/fixture.html --topic engineering-security
+      - run: python ../../scripts/check_rendered_site.py "$RUNNER_TEMP/fixture-site" --article-url https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2020/01/01/fixture.html --topic engineering-organization
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -51,7 +51,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/served" &
           server=$!
           trap 'kill "$server"' EXIT
-          node check.mjs http://127.0.0.1:8765/engineering-research-hub/ http://127.0.0.1:8765/engineering-research-hub/engineering-security/2020/01/01/fixture.html
+          node check.mjs http://127.0.0.1:8765/engineering-research-hub/ http://127.0.0.1:8765/engineering-research-hub/engineering-organization/2020/01/01/fixture.html
         working-directory: tests/browser-quality
 
       - run: node catalog.mjs

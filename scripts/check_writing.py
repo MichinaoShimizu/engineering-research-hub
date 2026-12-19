@@ -14,7 +14,7 @@
        属性は「論文の著者」。共著者・第一著者・著者版などの複合語は可）
      出典・確認範囲、訂正記録のセクションは対象外（原文照合の記録のため）。
   2. 分量（WRITING_EFFECTIVE より後に公開する研究記事のみ）：本文 6,000〜9,000字、
-     「研究解説・分析」2,000〜3,500字。既存記事には遡及適用しない。Security の監視レポートと
+     「研究解説・分析」2,000〜3,500字。既存記事には遡及適用しない。
      研究解説を持たない記事（お知らせ等）は対象外。
 
 機械検査は表現の一部しか検出できない。主語の欠落などは docs/editorial-standard.md に従い、
@@ -34,7 +34,6 @@ WRITING_EFFECTIVE = datetime.fromisoformat("2026-12-19T15:39:47+09:00")
 BODY_RANGE = (6000, 9000)
 RESEARCH_RANGE = (2000, 3500)
 RESEARCH_HEADING = "研究解説・分析"
-EXEMPT_CATEGORIES = {"engineering-security"}
 
 # 書き手自身が調査・分析したと読める表現（主語の有無を問わず使わない）
 SELF_RESEARCH = [
@@ -125,9 +124,8 @@ def post_date(fm, path):
 
 
 def check_length(fm, body, path):
-    cats = set(fm.get("categories") or [])
     secs = sections(body)
-    if post_date(fm, path) <= WRITING_EFFECTIVE or cats & EXEMPT_CATEGORIES or RESEARCH_HEADING not in secs:
+    if post_date(fm, path) <= WRITING_EFFECTIVE or RESEARCH_HEADING not in secs:
         return []
     errors = []
     total = visible_chars(body)
