@@ -28,9 +28,6 @@
 {%- assign evidence_label = '科学的根拠・信頼性' -%}
 {%- if rating_slug == 'engineering-organization' -%}
   {%- assign criteria = 'investment|人材・組織設計の判断への有用性|25;evidence|科学的根拠・信頼性|25;measurement|人材・組織の測定可能性|20;improvement|育成・組織施策の効果検証|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
-{%- elsif rating_slug == 'engineering-security' -%}
-  {%- assign criteria = 'investment|対応判断への有用性|25;evidence|一次情報・信頼性|25;measurement|影響調査可能性|20;improvement|対策・再発防止|15;novelty|新規性|10;transferability|他組織への適用可能性|5' | split: ';' -%}
-  {%- assign evidence_label = '一次情報・信頼性' -%}
 {%- endif -%}
 {%- assign valid_rating = true -%}
 {%- assign computed_score = 0 -%}
@@ -91,7 +88,7 @@
       <div class="rating-theme-line"><strong>該当テーマ</strong><ul class="rating-themes">{% for theme in rating.themes %}<li>{{ theme | escape }}</li>{% endfor %}</ul></div>
       <p class="rating-note"><strong>採用理由</strong> {{ rating.reason | escape }}</p>
       <p class="rating-note"><strong>判断上の注意点</strong> {{ rating.caveat | escape }}</p>
-      <p class="rating-disclaimer">この点数はトピックへの適合性と実務的な参考性を含む主観的な編集評価であり、{% if rating_slug == "engineering-security" %}脆弱性の重大度や実悪用、個別組織での被害を認定するものではありません。{% else %}研究の科学的品質や因果関係{% if rating_slug == "engineering-economics" %}、実証されたROI{% endif %}の認定ではありません。{% endif %}</p>
+      <p class="rating-disclaimer">この点数はトピックへの適合性と実務的な参考性を含む主観的な編集評価であり、研究の科学的品質や因果関係{% if rating_slug == "engineering-economics" %}、実証されたROI{% endif %}の認定ではありません。</p>
     </div>
   </details>
   {%- elsif include.mode == 'card' -%}

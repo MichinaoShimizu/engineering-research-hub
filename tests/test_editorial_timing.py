@@ -126,7 +126,7 @@ class TimingTests(unittest.TestCase):
     def test_modes_are_distinct_and_nonpublishing_is_fail_closed(self):
         for dataset, mode in (("live", "audit"), ("live", "dry-run"),
                               ("synthetic", "audit"), ("synthetic", "dry-run")):
-            directory = timing.init("engineering-security", dataset, mode)
+            directory = timing.init("engineering-organization", dataset, mode)
             self.addCleanup(shutil.rmtree, directory)
             trace = timing.load(directory)
             candidate = timing.observe(trace, "candidate")
@@ -153,7 +153,7 @@ class TimingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             timing.init("unknown", "live", "publish")
         with self.assertRaises(ValueError):
-            timing.init("engineering-security", "guess", "publish")
+            timing.init("engineering-organization", "guess", "publish")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ class CandidateTests(unittest.TestCase):
         for p in ("scripts", "editorial", "_topics", "_posts"):
             (self.root / p).mkdir()
         shutil.copy(ROOT / "scripts/check_candidates.py", self.root / "scripts")
-        for topic in ("engineering-organization", "engineering-security"):
+        for topic in ("engineering-organization", "engineering-economics"):
             (self.root / "_topics" / (topic + ".md")).touch()
         self.c = dict(id="fixture-1", title="Synthetic research fixture",
                       source_url="https://example.invalid/fixture-1",
@@ -38,7 +38,7 @@ class CandidateTests(unittest.TestCase):
     def test_duplicate_id(self): self.check([self.c, dict(self.c, source_url="https://example.invalid/2")], False)
     def test_duplicate_url(self): self.check([self.c, dict(self.c, id="fixture-2")], False)
     def test_unknown_topic(self): self.check([dict(self.c, topics=["unknown"])], False)
-    def test_multiple_topics(self): self.check([dict(self.c, topics=["engineering-organization", "engineering-security"])])
+    def test_multiple_topics(self): self.check([dict(self.c, topics=["engineering-organization", "engineering-economics"])])
     def test_invalid_status(self): self.check([dict(self.c, status="accepted")], False)
     def test_negative_attempts(self): self.check([dict(self.c, attempts=-1)], False)
     def test_private_field(self): self.check([dict(self.c, source_text="synthetic")], False)
@@ -49,7 +49,7 @@ class CandidateTests(unittest.TestCase):
         self.check([dict(self.c, status="published", published_path="_posts/fixture.md")])
     def test_traversal(self): self.check([dict(self.c, status="published", published_path="_posts/../editorial/candidates.yml")], False)
     def test_valid_log(self):
-        self.log = json.dumps({"topic":"engineering-security","count":0}) + "\n"
+        self.log = json.dumps({"topic":"engineering-organization","count":0}) + "\n"
         self.check([])
     def test_invalid_log(self):
         self.log = "{invalid"

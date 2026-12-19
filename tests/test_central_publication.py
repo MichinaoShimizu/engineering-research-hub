@@ -73,7 +73,7 @@ class CentralTests(unittest.TestCase):
         result = self.a.apply(package, approval)
         self.assertEqual(result.status, "applied")
         self.assertEqual(self.b.main(), result.commit_sha)
-        other, other_approval = self.package(self.b, "synthetic-later", "engineering-security")
+        other, other_approval = self.package(self.b, "synthetic-later")
         later = self.b.apply(other, other_approval)
         replay = self.a.apply(package, approval)
         self.assertEqual((replay.status, replay.commit_sha), ("already_applied", result.commit_sha))
@@ -81,7 +81,7 @@ class CentralTests(unittest.TestCase):
 
     def test_separate_approval_required_and_bound(self):
         package, approval = self.package()
-        for scope in (None, replace(approval, topic="engineering-security"),
+        for scope in (None, replace(approval, topic="engineering-unknown"),
                       replace(approval, tree_sha="a" * 40),
                       replace(approval, receipt_sha256="b" * 64)):
             with self.assertRaises(Conflict):
@@ -140,7 +140,7 @@ class CentralTests(unittest.TestCase):
 
     def test_unapproved_tree_paths_rejected(self):
         for kwargs in ({"extra": True}, {"file_mode": "100755"},
-                       {"fixture_topic": "engineering-security"}):
+                       {"fixture_topic": "engineering-unknown"}):
             package, approval = self.package(**kwargs)
             with self.assertRaises(Conflict):
                 self.a.apply(package, approval)
@@ -177,10 +177,10 @@ class CentralTests(unittest.TestCase):
             self.b.apply(other, altered)
         self.assertEqual(self.b.main(), head)
 
-    def test_duplicate_source_across_topics_rejected(self):
+    def test_duplicate_source_with_new_request_rejected(self):
         package, approval = self.package()
         self.a.apply(package, approval)
-        other, second = self.package(self.b, topic="engineering-security")
+        other, second = self.package(self.b)
         with self.assertRaises(Conflict):
             self.b.apply(other, second)
 

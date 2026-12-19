@@ -29,7 +29,7 @@ class PrepareTests(unittest.TestCase):
                 git("add","."); git("commit","-qm","base")
                 base=git("rev-parse","HEAD")
                 Path("_posts").mkdir()
-                post=Path("_posts/2026-01-01-security-fixture.md")
+                post=Path("_posts/2026-01-01-organization-fixture.md")
                 post.write_text("synthetic")
                 git("add",".")
                 tree=git("write-tree")

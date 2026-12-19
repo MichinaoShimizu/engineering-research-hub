@@ -2,7 +2,7 @@
 audit は読取のみ、dry-run は隔離作業のみ、publish は明示された公開権限内のみ。指定なしは audit。既存の日次投稿権限を拡張しない。
 最新main SHAの規程を読み、候補差分に対して事実・編集品質・立場別の試読・権利・用語・採点・該当メトリクス・表示・RSSを確認する。必須検査不能は停止。既存記事では変更目的、意味の変化、出典、公開日時、カテゴリ、URLを比較する。識別子変更・削除・改名は通常更新では禁止し、別途承認された移行手順を要する。既存の79点記事を自動削除しない。
 機械検査は意味・権利・承認を証明しない。公開前に差分と審査対象SHAを照合し、変更時は再審査。公開後CIは事前審査の代替ではない。
-PR検査は補助。未審査原稿や原文を公開ブランチに送らない。ブランチ保護の変更は別途承認。テストは合成Organization/Securityのみ。本番記事の投稿・変更をテストで行わない。
+PR検査は補助。未審査原稿や原文を公開ブランチに送らない。ブランチ保護の変更は別途承認。テストは合成Organizationのみ。本番記事の投稿・変更をテストで行わない。
 
 ## PR機械検査
 Article preflight は main 向けPRで実行し、変更記事の識別子、削除・改名、新規記事の採点形式と最低点、隔離回帰試験、組織文書の整合性を検査する。既存 glossary-check / metrics-check と併用する。識別子と採点の検査（`check_article_change.py`・`check_ratings.py`）は、PRの版ではなくbase側の版を、HEADを一時展開したツリー上で実行する。そのためPRは自分を判定する検査器を書き換えられない。ただし `check_preflight_diff.py` 自身とワークフローはPRの版で動くので、これらの変更は独立した審査を要する。既存記事の更新では、公開時点の評価（front matter の `editorial_rating`・`editorial_ratings_by_topic`、`_data/editorial_ratings.json` の既存項目、`_data/editorial_reassessments.json` の `original_score`）の変更と削除を拒否する。評価の見直し（現行ハーネス以前の記事を含む）は、再評価ファイルへの追記・更新として行う。新しい項目の追加は許可する。あわせて全記事の評価と再評価の整合性（`check_ratings.py`）も検査する。新規・更新記事の内部リンクは、baseurl（`/engineering-research-hub`）を含む必要がある。`{{ site.baseurl }}` を前に付けない `{% post_url %}` と、`](/...)` で始まるルート相対リンクは、本番で404になるため拒否する。日次公開は main への直接pushで行うため、Article preflight は main へのpushでも起動し、push前のコミット（`github.event.before`）と比較する。この実行はpushを阻止できず、違反を事後に検出して赤で示す。原文・未審査原稿を公開PRに送らない。PRの成功は事実・権利・承認の証明ではない。必須ステータス設定を行うまで直接pushの防止は保証されない。既存の公開済み79点記事には新規採用閾値を遡及適用しない。
@@ -21,7 +21,7 @@ Article preflight は main 向けPRで実行し、変更記事の識別子、削
 `python scripts/check_rendered_site.py SITE_DIR --article-url URL --topic SLUG` は生成済みサイトの対象HTML、Atomフィードと対象記事の掲載を検査する。URLは設定済み公開URL（baseurl込み）を渡す。フィード掲載対象外の古い更新記事は `--historical` を明示し、掲載を強制しない。これは構造検査であり、視覚品質や公開後RSS配信の証明ではない。GitHub Pages互換のJekyll環境を別途用意し、隔離された審査済みtreeからビルドする。依存環境が未確定の場合は合格扱いにしない。公開やデプロイは行わない。
 
 ## 隔離ビルド環境の検証
-Site build fixture ワークフローは合成Security記事のみを含む一時サイトを GitHub Pages gem 232 / Ruby 3.1 でビルドし、HTMLとAtomの構造検査を実行する。依存のトップレベル固定であり、推移依存のlockおよび本番Pagesとの完全一致は未保証。実記事をビルド・公開しない。実際の公開前は審査対象treeを別途隔離ビルドし、視覚審査も行う。
+Site build fixture ワークフローは合成Organization記事のみを含む一時サイトを GitHub Pages gem 232 / Ruby 3.1 でビルドし、HTMLとAtomの構造検査を実行する。依存のトップレベル固定であり、推移依存のlockおよび本番Pagesとの完全一致は未保証。実記事をビルド・公開しない。実際の公開前は審査対象treeを別途隔離ビルドし、視覚審査も行う。
 
 ## 中央発行経路の設計・隔離試験（未有効化）
 
@@ -52,7 +52,7 @@ flowchart TD
 
 `scripts/central_publication.py` は既存の `check_preflight_receipt.py` を再利用し、一時bare Gitリポジトリ内の合成新規fixture専用で次を検証する。
 
-- 依頼JSONはversion、mode=sandbox、request_id、base_sha、tree_sha、receipt_sha256、topic、source_keyのみ。対象は合成Organization/Securityに限る。
+- 依頼JSONはversion、mode=sandbox、request_id、base_sha、tree_sha、receipt_sha256、topic、source_keyのみ。対象は合成Organizationに限る。
 - 依頼とは別に中央発行側の承認範囲を渡し、全フィールド一致を要求する。依頼内の自己申告承認は認めない。承認値を渡す試作インターフェースであり、認証や独立審査を証明するものではない。
 - 隔離したrequest.json、receipt.json、evidence/{gate}.jsonを読み、既存全ゲートの状態、証跡ハッシュ、対象treeとbaseを照合する。証跡が欠損・変更・不合格なら拒否。証跡はGit管理・公開リポジトリ外に置く。
 - 合成source_keyでトピック横断重複を拒否し、承認された単一fixtureの追加だけを許可する。対象外ファイル、実行可能ファイル、合成内容の不一致、既存fixture更新を拒否。

@@ -27,12 +27,12 @@ class EditorialWorkflowSmoke(unittest.TestCase):
         self.local = Path(self.fixture.temp.name)
         self.base = self.fixture.base
         # Keep the checker's repository-relative topic and data lookups inside
-        # a fixture root. Only canonical Organization/Security topic rules are copied.
+        # a fixture root. Only the canonical Organization topic rules are copied.
         self.checker_root = self.local / "rating-fixture"
         (self.checker_root / "scripts").mkdir(parents=True)
         (self.checker_root / "_topics").mkdir()
         shutil.copy(ROOT / "scripts/check_ratings.py", self.checker_root / "scripts")
-        for topic in ("engineering-organization", "engineering-security"):
+        for topic in ("engineering-organization",):
             shutil.copy(ROOT / "_topics" / (topic + ".md"), self.checker_root / "_topics")
 
     def cli(self, *args, expected=0):

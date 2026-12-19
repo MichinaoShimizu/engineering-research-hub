@@ -172,7 +172,7 @@ class SandboxGit:
         (remote / MARKER).touch()
         with tempfile.TemporaryDirectory() as d:
             adapter = cls(remote, d)
-            base = adapter.commit("fixture.txt", "synthetic Organization/Security\n",
+            base = adapter.commit("fixture.txt", "synthetic Organization\n",
                                   None, "fixture base")
             adapter.run("push", "--", str(remote), f"{base}:{MAIN}")
         return remote
@@ -238,7 +238,7 @@ class SandboxGit:
     def prepare_fixture(self, token, now):
         snap = self.snapshot()
         # Synthetic change only. No article or caller-controlled document.
-        intent = self.commit("fixture.txt", "synthetic Security fixture " + token + "\n",
+        intent = self.commit("fixture.txt", "synthetic Organization fixture " + token + "\n",
                              snap.main, "synthetic intent")
         evidence = hashlib.sha256(("synthetic-only:" + intent).encode()).hexdigest()
         lease = transition(snap.lease, token, "prepare", snap.main, now,

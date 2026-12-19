@@ -13,7 +13,7 @@ from pathlib import Path
 from check_preflight_receipt import GATES, validate as validate_receipt
 from runtime_coordination import Conflict, MAIN, SandboxGit, sha
 
-TOPICS = {"engineering-organization", "engineering-security"}
+TOPICS = {"engineering-organization"}
 PREFIX = "Synthetic publication request "
 FENCE = "refs/heads/publication-fence"
 

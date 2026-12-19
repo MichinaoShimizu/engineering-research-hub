@@ -6,4 +6,4 @@ plugins:
   - jekyll-feed
 feed:
   categories:
-    - engineering-security
+    - engineering-organization

@@ -11,7 +11,7 @@ import statistics
 import tempfile
 import time
 
-TOPICS = ("engineering-economics", "engineering-organization", "engineering-security")
+TOPICS = ("engineering-economics", "engineering-organization")
 STAGES = ("discovery", "review", "writing", "fact_check", "quality_review",
           "rights_review", "preflight", "publishing")
 POST_STAGES = ("ci", "pages", "rss")
