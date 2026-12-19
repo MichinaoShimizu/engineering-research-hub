@@ -26,8 +26,8 @@
       <label class="catalog-unread"><input type="checkbox" data-unread-only>未読のみ</label>
     </details>
   </div>
-  {%- comment %}JS が有効なら検索欄を最初の描画から表示し、research-catalog.js（defer）の実行後に記事一覧が押し下げられる（layout shift）のを防ぐ。JS 無効時は hidden のまま。{% endcomment %}
-  <script>document.currentScript.previousElementSibling.hidden = false;</script>
+  {%- comment %}JS が有効なら検索欄を最初の描画から表示し、research-catalog.js（defer）の実行後に記事一覧が押し下げられる（layout shift）のを防ぐ。JS 無効時は hidden のまま。要素の並び順に依存せず、このカタログ（script の親）の中の操作欄だけを対象にする。{% endcomment %}
+  <script>document.currentScript.parentNode.querySelector('[data-catalog-toolbar]').hidden = false;</script>
   <div class="catalog-days" data-day-groups>
     {% for group in catalog_groups %}
     <section class="catalog-day" data-day="{{ group.name }}">
@@ -48,5 +48,5 @@
   <p class="catalog-empty" data-empty hidden>条件に該当する記事はありません。検索条件・絞り込みを見直してください。</p>
   <div class="catalog-more" data-catalog-more hidden><button type="button" data-show-all>過去の記事もすべて表示</button></div>
 </div>
-<script src="{{ '/assets/research-catalog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer onerror="document.querySelectorAll('[data-catalog-toolbar]').forEach(function(t){t.querySelectorAll('input,select,button').forEach(function(c){c.disabled=true});var q=t.querySelector('[data-catalog-search]');if(q)q.placeholder='検索を読み込めませんでした'})"></script>
+<script src="{{ '/assets/research-catalog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer onerror="document.querySelectorAll('[data-catalog-toolbar]').forEach(function(t){t.setAttribute('data-unavailable','');t.querySelectorAll('input,select,button').forEach(function(c){c.disabled=true});var q=t.querySelector('[data-catalog-search]');if(q)q.placeholder='検索・絞り込みを読み込めませんでした';var d=t.querySelector('[data-catalog-options]');if(d){d.open=false;d.inert=true}var n=t.querySelector('[data-result-count]');if(n)n.innerHTML='<span class=&quot;visually-hidden&quot;>検索・絞り込みを読み込めませんでした。記事一覧はそのまま読めます。</span>'})"></script>
 {% include glossary-data.html %}
