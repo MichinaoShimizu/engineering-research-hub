@@ -82,3 +82,27 @@
   .research-quick-links{gap:5px}
   .research-quick-links a{font-size:12px;padding:7px 9px}
 }
+/* 読みやすさの調整（2026-12-19）：行長を和文で約40〜44字に収め、段落の区切りを行間より明確にする。
+   和欧間の自動スペース（text-autospace）と禁則の厳格化（line-break:strict）は対応ブラウザでのみ効き、非対応でも表示は崩れない。 */
+.research-body{font-size:17px;line-height:1.9;line-break:strict;text-autospace:normal;font-kerning:normal}
+.research-body p{margin:0 0 1.45em}
+.research-body li{margin:.45em 0;line-height:1.8}
+.research-body li>p{margin-bottom:.5em}
+.research-body h3{margin-top:2em}
+/* 見出しは文節で折り返す（word-break:auto-phrase、対応ブラウザのみ）。 */
+.research-body h2,.research-body h3,.research-header h1{font-feature-settings:"palt";word-break:auto-phrase}
+.research-header h1{font-size:clamp(26px,3.2vw,34px)!important;line-height:1.5}
+.research-summary{font-size:16px;line-height:1.85;text-autospace:normal;line-break:strict}
+.research-body table{font-size:14px}
+@media(min-width:961px){
+  .research-reading{justify-content:space-between}
+  .research-article>.research-header,.research-article>.research-nav,.research-article>.research-summary,.research-article>.research-quick-links,.research-article>.research-evaluation,.research-article>.research-related,.research-article>.research-footer{max-width:740px}
+  .research-body{max-width:740px}
+}
+@media(max-width:640px){
+  .research-header h1{font-size:25px!important;line-height:1.5}
+  .research-body{font-size:16px;line-height:1.85}
+  .research-body p{margin-bottom:1.35em}
+  .research-summary{font-size:15px}
+  .research-body table{font-size:13px}
+}
