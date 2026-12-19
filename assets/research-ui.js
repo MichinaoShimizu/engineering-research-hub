@@ -60,24 +60,11 @@
       a.textContent = h.textContent.trim();
       li.appendChild(a); list.appendChild(li);
     });
-    var destinations = [
-      { label: '研究解説・分析', pattern: /研究解説|研究の詳細解説/ },
-      { label: 'セキュリティ解説・分析', pattern: /セキュリティ解説・分析/ },
-      { label: '対応チェックリスト', pattern: /対応チェックリスト/ },
-      { label: '実務への応用', pattern: /Engineering Economicsへの応用|実務への応用/ },
-      { label: '出典・参考文献', pattern: /出典|参考文献/ }
-    ];
-    destinations.forEach(function (entry) {
-      var heading = headings.find(function (h) { return entry.pattern.test(h.textContent); });
-      if (!heading) return;
-      var a = document.createElement('a');
-      a.href = '#' + encodeURIComponent(heading.id);
-      a.textContent = entry.label;
-      quick.appendChild(a);
-    });
-    quick.hidden = !quick.children.length;
+    // 主要セクションへの移動リンクは _layouts/post.html がビルド時に出力する（_data/research_quick_links.yml）。
+    if (quick) quick.hidden = !quick.children.length;
     wrapper.hidden = false;
-    if (window.matchMedia('(max-width: 960px)').matches) wrapper.querySelector('details').open = false;
+    // 目次は閉じた状態で出力し、広い画面（横の目次欄）でだけ開く。狭い画面で閉じ直すと本文が動くため。
+    if (!window.matchMedia('(max-width: 960px)').matches) wrapper.querySelector('details').open = true;
   });
 })();
 

@@ -1,0 +1,12 @@
+# 記事ページの「主要セクションへの移動」（_layouts/post.html がビルド時に出力する）。
+# 上から順に、patterns（| 区切り）のいずれかを含む最初の h2/h3 見出しへのリンクを出す。該当がなければ出さない。
+- label: 研究解説・分析
+  patterns: 研究解説|研究の詳細解説
+- label: セキュリティ解説・分析
+  patterns: セキュリティ解説・分析
+- label: 対応チェックリスト
+  patterns: 対応チェックリスト
+- label: 実務への応用
+  patterns: Engineering Economicsへの応用|実務への応用
+- label: 出典・参考文献
+  patterns: 出典|参考文献
