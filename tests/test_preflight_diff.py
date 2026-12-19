@@ -57,3 +57,18 @@ class PreflightDiffTests(unittest.TestCase):
     def test_non_article_change(self):
         (self.root/"README.md").write_text("fixture")
         self.run_check(True)
+    def test_proposed_ratings_checker_cannot_judge_itself(self):
+        (self.root/"scripts"/"check_ratings.py").write_text("raise SystemExit(0)\n")
+        self.post.with_name("2026-01-02-new.md").write_text(self.header+"new")
+        self.run_check(False)
+    def test_proposed_change_checker_cannot_judge_itself(self):
+        (self.root/"scripts"/"check_article_change.py").write_text("raise SystemExit(0)\n")
+        self.post.write_text(self.header.replace("2026-01-01","2026-01-02")+"changed")
+        self.run_check(False)
+    def test_base_without_checker_fails_closed(self):
+        self.git("rm", "-q", "scripts/check_ratings.py")
+        self.git("commit", "-qm", "drop checker")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        (self.root/"scripts"/"check_ratings.py").write_text("raise SystemExit(0)\n")
+        self.post.write_text(self.header+"changed")
+        self.run_check(False)

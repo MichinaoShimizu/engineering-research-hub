@@ -15,6 +15,7 @@ from runtime_coordination import Conflict, MAIN, SandboxGit, sha
 
 TOPICS = {"engineering-organization", "engineering-security"}
 PREFIX = "Synthetic publication request "
+FENCE = "refs/heads/publication-fence"
 
 
 def digest(raw):
@@ -72,6 +73,21 @@ class Request:
 
     def fixture(self):
         return {"request_id": self.request_id, "topic": self.topic, "source_key": self.source_key}
+
+
+@dataclass(frozen=True)
+class Fence:
+    """Fence value observed when an attempt was claimed (None: ref absent).
+
+    An attempt pushes main together with a child of this value, atomically and
+    without force. Once recovery advances the fence, Git itself rejects the old
+    attempt's push, whatever the attempt believes about its own state.
+    """
+    expected: str | None
+
+    def __post_init__(self):
+        if self.expected is not None and not sha(self.expected):
+            raise Conflict("invalid fence value")
 
 
 @dataclass(frozen=True)
@@ -134,6 +150,32 @@ class CentralPublisher:
     def main(self):
         return self.git.snapshot().main
 
+    def fence(self):
+        """Read the remote fence ref; fetch it so children can be built."""
+        line = self.git.run("ls-remote", "--", str(self.git.remote), FENCE)
+        if not line:
+            return None
+        value, ref = line.split("\t")
+        if ref != FENCE or not sha(value):
+            raise Conflict("invalid fence ref")
+        self.git.run("fetch", "--no-tags", "--", str(self.git.remote),
+                     f"+{FENCE}:refs/remotes/sandbox/publication-fence")
+        if self.git.run("rev-parse", "refs/remotes/sandbox/publication-fence") != value:
+            raise Conflict("fence changed during read")
+        return value
+
+    def _fence_child(self, parent, purpose):
+        content = json.dumps({"purpose": purpose, "nonce": uuid.uuid4().hex}) + "\n"
+        return self.git.commit("fence.json", content, parent, "publication fence")
+
+    def advance_fence(self):
+        """Move the fence so every earlier claimed attempt can no longer push."""
+        current = self.fence()
+        child = self._fence_child(current, "recovery")
+        # No force: a concurrent fence move makes this a rejected non-fast-forward.
+        self.git.run("push", "--", str(self.git.remote), f"{child}:{FENCE}")
+        return child
+
     def find(self, request, main):
         subject = PREFIX + request.request_id
         lines = self.git.run("log", "--format=%H%x09%s", main).splitlines()
@@ -165,7 +207,7 @@ class CentralPublisher:
         if actual != request.fixture():
             raise Conflict("fixture content differs from approved request")
 
-    def apply(self, package, approved_scope=None):
+    def apply(self, package, approved_scope=None, fence=None):
         package = Path(package)
         if package.is_symlink():
             raise Conflict("private package symlink refused")
@@ -192,8 +234,16 @@ class CentralPublisher:
         # Never refresh/rebase the reviewed tree automatically.
         if self.main() != request.base_sha:
             raise Conflict("main changed before update; re-review")
+        spec = [f"{commit}:{MAIN}"]
+        if fence is not None:
+            if not isinstance(fence, Fence):
+                raise Conflict("invalid fence")
+            if fence.expected is not None:
+                self.fence()  # make the expected parent available locally
+            spec.append(f"{self._fence_child(fence.expected, 'publication')}:{FENCE}")
         try:
-            self.git.run("push", "--", str(self.git.remote), f"{commit}:{MAIN}")
+            # Atomic: main advances only if the fence still extends the claimed value.
+            self.git.run("push", "--atomic", "--", str(self.git.remote), *spec)
         except Conflict as exc:
             # A lost response can mean the push succeeded. Inspect actual main
             # before reporting; never blindly issue a second push.
