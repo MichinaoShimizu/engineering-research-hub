@@ -6,6 +6,7 @@ checks that judge it. This script and the workflow that calls it still run
 from the proposed change: changes to them need independent review.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,21 @@ LEDGERS = {"_data/editorial_ratings.json": "ratings",
 
 def git(*args):
     return subprocess.check_output(["git", *args])
+
+
+# The site is served under site.baseurl (/engineering-research-hub). On the
+# Jekyll version GitHub Pages uses, post_url does not add it, and a
+# root-relative Markdown link bypasses it: both 404 in production.
+BARE_POST_URL = re.compile(r"(?<!\{\{ site\.baseurl \}\})\{%-?\s*post_url\b")
+ROOT_RELATIVE_LINK = re.compile(r"\]\(/(?!/)")
+
+
+def internal_links(path):
+    text = Path(path).read_text(encoding="utf-8")
+    if BARE_POST_URL.search(text):
+        raise ValueError(f"{path}: post_url needs a {{{{ site.baseurl }}}} prefix")
+    if ROOT_RELATIVE_LINK.search(text):
+        raise ValueError(f"{path}: root-relative link misses baseurl; use relative_url")
 
 
 def changes(base):
@@ -70,6 +86,7 @@ def main(base):
                 raise ValueError("unsupported change: " + status)
             if not path.is_file() or path.is_symlink():
                 raise ValueError("invalid post file: " + name)
+            internal_links(path)
             if status == "M":
                 old_dir = Path(tmp) / "old"
                 old_dir.mkdir(exist_ok=True)
