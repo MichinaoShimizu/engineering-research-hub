@@ -272,3 +272,17 @@
     annotate(root, Object.create(null), 1);
   });
 })();
+(function () {
+  'use strict';
+  // 固定ヘッダーの実際の高さを --header-h に反映する（折り返しはフォントや文字サイズで変わるため、CSS の固定値は JS なしの既定値として使う）。
+  var head = document.querySelector('.masthead');
+  if (!head) return;
+  var root = document.documentElement;
+  function sync() {
+    var pinned = getComputedStyle(head).position === 'sticky';
+    root.style.setProperty('--header-h', (pinned ? Math.ceil(head.getBoundingClientRect().height) : 0) + 'px');
+  }
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(head);
+  window.addEventListener('resize', sync);
+  sync();
+})();
