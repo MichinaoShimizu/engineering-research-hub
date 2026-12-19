@@ -139,7 +139,7 @@ metrics:
       grade: 因果
       evidence: [2026-12-17-ai-completed-tasks, 2026-12-17-coding-to-shipping]
       note: 測られたのは分母側（完了PR数・リリース数）の変化のみ。原価そのものは未測定。
-    notes: 企業単位では初期のAI投資に費用削減の経路が検出されなかった（2026-12-18-ai-investment-firm-growth-product-innovation）。この指標の改善だけでAI投資を評価すると製品側の便益を見落とし得る。記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は受入率・再修正率で検出する。
+    notes: 企業単位では初期のAI投資に費用削減の経路が検出されなかった（2026-12-18-ai-investment-firm-growth-product-innovation）。この指標の改善だけでAI投資を評価すると製品側の便益を見落とし得る。記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は受入率・再修正率で検出する。 2026-12-19の利用量観測研究は、トークンとコミットの対応が弱いことを示した。総原価・品質・受入成果は未測定であり、両者の課題単位の接続を設計する参考根拠として登録。因果gradeの追加根拠ではない。
     evidence:
       - 2026-12-17-ai-capacity-conversion
       - 2026-12-17-ai-completed-tasks
@@ -148,6 +148,7 @@ metrics:
       - 2026-12-18-cycle-time-heterogeneity-measurement
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
       - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-19-ai-token-spend-investment-measurement
   - id: acceptance_rate
     name: 受入率
     aliases: []
@@ -213,9 +214,10 @@ metrics:
       grade: 統制実験
       evidence: [2026-12-18-training-free-delegation-agent-cost-efficiency]
       note: 構成間の品質差は統計的に検出されなかった。
-    notes: 単一の値に合成しない。レビュー見逃し率・重大欠陥・P95所要時間は根拠が増えたら個別エントリに分ける。
+    notes: 単一の値に合成しない。レビュー見逃し率・重大欠陥・P95所要時間は根拠が増えたら個別エントリに分ける。 2026-12-19の利用量観測研究ではコード品質・受入が未測定。活動量だけで経済性を評価できないという計測上の注意を補強する参考根拠であり、品質効果の根拠ではない。
     evidence:
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
+      - 2026-12-19-ai-token-spend-investment-measurement
 
   - id: incomplete_rate
     name: 未完了率
@@ -277,9 +279,10 @@ metrics:
     ai_link:
       class: 直接
       grade: なし
-    notes: ''
+    notes: 2026-12-19の利用量観測研究はトークン使用量と社内課金単位を扱うが、通貨費用や予算超過を測っていない。課金実績の別計測を提案する参考根拠。
     evidence:
       - 2026-12-18-budget-constrained-agent-selection
+      - 2026-12-19-ai-token-spend-investment-measurement
 
   - id: inference_cost_per_task
     name: 課題当たり推論原価
@@ -300,10 +303,11 @@ metrics:
       grade: 統制実験
       evidence: [2026-12-18-coding-agent-behavior-cost-skill-investment, 2026-12-18-training-free-delegation-agent-cost-efficiency]
       note: スキル導入・処理の委譲で推論費用が変化した。
-    notes: 料金表・キャッシュ条件の改定で値が動くため、料金表の版を記録する。単独で目標にすると失敗が増えても下がり得る。
+    notes: 料金表・キャッシュ条件の改定で値が動くため、料金表の版を記録する。単独で目標にすると失敗が増えても下がり得る。 2026-12-19の利用量観測研究は課題ごとの消費・成果を対応づけられず、実請求原価も測っていない。分子・分母の整合と全試行の帰属を設計する参考。現行の統制実験gradeの追加根拠ではない。
     evidence:
       - 2026-12-18-coding-agent-behavior-cost-skill-investment
       - 2026-12-18-training-free-delegation-agent-cost-efficiency
+      - 2026-12-19-ai-token-spend-investment-measurement
 
   - id: operating_cost
     name: 運用費用
@@ -752,9 +756,10 @@ metrics:
       grade: 相関
       evidence: [2026-12-18-ai-investment-firm-growth-product-innovation]
       note: 研究が測ったのは企業単位の商標数・製品特許数で、ソフトウェアの機能数ではない。通常の回帰では正の関係があったが、操作変数推定では有意でない列もあったため相関とした。
-    notes: 価値側のKPI。機能の細分化による水増しを防ぐため、利用基準（例：公開後90日の利用者数・利用率）と「1件」の単位を四半期以上固定する。費用側の品質調整済み成果単位原価と並べて見て、原価を下げて投入数が減っていないか、投入数を増やして原価が膨らんでいないかを確認する。追加粗利への接続は比較設計で別途確かめる。
+    notes: 価値側のKPI。機能の細分化による水増しを防ぐため、利用基準（例：公開後90日の利用者数・利用率）と「1件」の単位を四半期以上固定する。費用側の品質調整済み成果単位原価と並べて見て、原価を下げて投入数が減っていないか、投入数を増やして原価が膨らんでいないかを確認する。追加粗利への接続は比較設計で別途確かめる。 2026-12-19の利用量観測研究はコミット数を観測し、顧客への投入・利用・事業価値を測っていない。活動と投入の分離を支持する測定設計の参考。現行gradeの追加根拠ではない。
     evidence:
       - 2026-12-18-ai-investment-firm-growth-product-innovation
+      - 2026-12-19-ai-token-spend-investment-measurement
 
   - id: time_saving_monetization_rate
     name: 時間削減の金額転化率
