@@ -10,6 +10,8 @@
      - 書き手自身の調査と読める無主語の表現（「調べたところ」「分析すると」「判明した」「ことが分かった」等）
      - 編集部・本記事・本メディアを主語にした研究行為（「編集部が検証した」「本記事で実証した」等）
      - title・excerpt で研究を主語にしない「〜の分析では」「〜のデータから」等
+     - 記事の書き手と紛れる単独の「著者ら」「著者は」「著者自身」等（「Wuらは」のように姓で書く。
+       属性は「論文の著者」。共著者・第一著者・著者版などの複合語は可）
      出典・確認範囲、訂正記録のセクションは対象外（原文照合の記録のため）。
   2. 分量（WRITING_EFFECTIVE より後に公開する研究記事のみ）：本文 6,000〜9,000字、
      「研究解説・分析」2,000〜3,500字。既存記事には遡及適用しない。Security の監視レポートと
@@ -44,6 +46,8 @@ ATTRIBUTED = r"(著者|研究では|研究は|研究で|らは|らの|論文|原
 # 編集部側の主語＋研究行為（編集部の行為は照合・概算・解釈・提案に限る）
 EDITOR_SUBJECT = r"(編集部|本記事|本メディア|当サイト|本サイト|私たち|我々)"
 RESEARCH_ACT = r"(検証|実証|測定|計測|実験|調査|データを収集|データを分析)(した|している|を行|を実施)"
+# 記事の書き手と紛れる単独の「著者」（論文の著者・共著者・第一著者・著者版などの複合語は除く）
+BARE_AUTHOR = r"(?<![共責任単筆頭原一二三第])(?<!論文の)著者(?!版|公開|PDF|欄|サイト|プロフィール|の公開|の論文一覧|[0-9０-９]|名|人)"
 # title・excerpt で行為主体を示さない分析表現
 SUMMARY_UNATTRIBUTED = r"(の分析|の再分析|の解析|のデータ)(では|から)"
 
@@ -98,7 +102,11 @@ def check_attribution(fm, body):
         m = re.search(EDITOR_SUBJECT + r"(が|は|で|では|として|側で)[^。]{0,30}?" + RESEARCH_ACT, s)
         if m:
             errors.append(f"編集部を主語にした研究行為「{m.group(0)}」（照合・概算・解釈・提案と書く）: {s[:60]}")
+    for s in sentences_with(BARE_AUTHOR, scanned):
+        errors.append(f"記事の書き手と紛れる「著者」（「Wuらは」のように研究者の姓で書く。属性は「論文の著者」）: {s[:60]}")
     for key in ("title", "excerpt"):
+        if re.search(BARE_AUTHOR, str(fm.get(key) or "")):
+            errors.append(f"{key} に記事の書き手と紛れる「著者」がある（研究者の姓で書く）")
         value = str(fm.get(key) or "")
         for s in sentences_with(SUMMARY_UNATTRIBUTED, value):
             if "研究" not in s and "著者" not in s and "らは" not in s:

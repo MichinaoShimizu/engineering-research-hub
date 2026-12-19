@@ -15,7 +15,7 @@ def post(body, date=AFTER, cats="[engineering-economics]", title="合成記事",
 
 
 def research_body(research_chars, rest_chars):
-    return ("## 研究解説・分析\n\n著者らは" + "あ" * (research_chars - 3) + "。\n\n"
+    return ("## 研究解説・分析\n\nWuらは" + "あ" * (research_chars - 4) + "。\n\n"
             "## 研究を読み解く6つの問い\n\n" + "い" * rest_chars + "\n\n## 出典・確認範囲\n\n- 確認した版。\n")
 
 
@@ -44,20 +44,32 @@ class WritingCheckTests(unittest.TestCase):
         self.assertEqual(self.check(post(research_body(6000, 9000), cats="[engineering-security]")), [])
 
     def test_self_research_phrase_fails(self):
-        body = research_body(2500, 4500).replace("著者らは", "216組織のデータを調べたところ差が大きかった。")
+        body = research_body(2500, 4500).replace("Wuらは", "216組織のデータを調べたところ差が大きかった。")
         self.assertTrue(any("調べたところ" in e for e in self.check(post(body))))
 
     def test_attributed_finding_passes(self):
-        body = research_body(2500, 4500).replace("著者らは", "著者らの分析で差が大きいことが明らかになった。")
+        body = research_body(2500, 4500).replace("Wuらは", "Wuらの分析で差が大きいことが明らかになった。")
         self.assertEqual(self.check(post(body)), [])
 
     def test_editor_as_research_subject_fails(self):
-        body = research_body(2500, 4500).replace("著者らは", "編集部が216組織で効果を検証した。")
+        body = research_body(2500, 4500).replace("Wuらは", "編集部が216組織で効果を検証した。")
         self.assertTrue(any("編集部" in e for e in self.check(post(body))))
 
     def test_editor_as_object_passes(self):
-        body = research_body(2500, 4500).replace("著者らは", "関連研究は本記事の結果を再検証した資料として扱わない。")
+        body = research_body(2500, 4500).replace("Wuらは", "関連研究は本記事の結果を再検証した資料として扱わない。")
         self.assertEqual(self.check(post(body)), [])
+
+    def test_bare_author_subject_fails(self):
+        body = research_body(2500, 4500).replace("Wuらは", "著者らは調査票を作った。")
+        self.assertTrue(any("著者" in e for e in self.check(post(body))))
+
+    def test_author_compounds_pass(self):
+        body = research_body(2500, 4500).replace("Wuらは", "論文の著者の一人は企業所属で、共著者と第一著者が符号化した。")
+        self.assertEqual(self.check(post(body)), [])
+
+    def test_bare_author_in_excerpt_fails(self):
+        errs = self.check(post(research_body(2500, 4500), excerpt="Wuらの研究では、著者らが203人を調べた。"))
+        self.assertTrue(any("excerpt" in e for e in errs))
 
     def test_unattributed_excerpt_fails(self):
         errs = self.check(post(research_body(2500, 4500), excerpt="50万人の開発者の分析では効果が小さかった。"))
