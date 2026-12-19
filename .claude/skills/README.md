@@ -2,27 +2,55 @@
 
 ChatGPT・Claude・Codex が共通の編集手順を参照するためのスキル群。入口は `editorial-orchestration/SKILL.md`。編集基準の正本は `docs/editorial-standard.md` と `AGENTS.md`。
 
-## スキル連携
+## 1. 全体像
+
+ChatGPT が研究候補を探索し、品質条件を満たした記事だけを公開する。
 
 ```mermaid
 flowchart TD
-    T[ChatGPT 日次タスク] --> O[editorial-orchestration]
-    R[最新 main の編集ルール] --> O
-    O --> D[research-discovery]
-    Q[(候補台帳 YAML)] <--> D
-    D --> V[research-review]
-    V -->|合格| W[article-writing]
-    W --> C[rights-review]
-    C -->|合格| P[article-publishing]
-    P --> G[最新ルール照合・必須検査]
-    G -->|合格| M[GitHub main へ原子的コミット]
-    M --> F[Pages・CI・RSS 確認]
-    F --> O
-    V -->|不採用・中断| O
-    C -->|疑義あり| W
-    G -->|不合格・競合| O
-    O --> Q
-    O --> L[実行ログ JSONL]
+    A[ChatGPT 定期実行] --> B[候補探索]
+    B --> C[精読・採点]
+    C --> D[記事執筆]
+    D --> E[権利審査]
+    E --> F[品質検査・公開]
+    F --> G[GitHub Pages / RSS]
+```
+
+## 2. スキル間の連携
+
+```mermaid
+flowchart TD
+    R[編集ルールの正本] --> O["実行制御<br/>editorial-orchestration"]
+    O --> A["探索<br/>research-discovery"]
+    A --> B["精読・採点<br/>research-review"]
+    B --> C["執筆<br/>article-writing"]
+    C --> D["権利審査<br/>rights-review"]
+    D --> E["公開<br/>article-publishing"]
+    Q[(候補台帳 YAML)] <--> A
+    Q <--> O
+    O --> L[(実行ログ JSONL)]
+    E --> P[(公開記事)]
+    E -->|公開確認結果| O
+```
+
+## 3. 異常時の復旧
+
+```mermaid
+flowchart TD
+    A[候補の処理・審査] --> B{品質条件を満たすか}
+    B -->|はい| C[公開]
+    B -->|いいえ| D{解消可能か}
+    D -->|修正可能| E[修正・再審査]
+    E --> B
+    D -->|一時的な阻害| F[次回再試行]
+    D -->|採用条件を満たせない| G[不採用]
+    F --> H[最新ルール・原文の再確認]
+    H --> A
+    C --> I{公開・配信確認}
+    I -->|成功| J[完了]
+    I -->|競合・未確認| K[最新状態を照合]
+    K -->|未公開| A
+    K -->|公開済み| I
 ```
 
 ## 責務
