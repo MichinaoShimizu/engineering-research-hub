@@ -7,6 +7,8 @@ on:
       - 'tests/site-fixture/**'
       - 'tests/browser-quality/**'
       - 'assets/research-catalog.js'
+      - 'assets/research-ui.js'
+      - '_data/glossary.yml'
   pull_request:
     paths:
       - '.github/workflows/site-build-fixture.yml'
@@ -14,6 +16,8 @@ on:
       - 'tests/site-fixture/**'
       - 'tests/browser-quality/**'
       - 'assets/research-catalog.js'
+      - 'assets/research-ui.js'
+      - '_data/glossary.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,4 +55,7 @@ jobs:
         working-directory: tests/browser-quality
 
       - run: node catalog.mjs
+        working-directory: tests/browser-quality
+
+      - run: node reading.mjs
         working-directory: tests/browser-quality
