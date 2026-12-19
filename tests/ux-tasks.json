@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "discover",
+      "start": "一覧トップ",
+      "success": "指定トピックの合成記事を発見し開く",
+      "required": true
+    },
+    {
+      "id": "topic",
+      "start": "記事一覧",
+      "success": "記事のトピックを色以外の表示から識別",
+      "required": true
+    },
+    {
+      "id": "trust",
+      "start": "記事詳細",
+      "success": "研究種別・合致度・出典を区別して確認",
+      "required": true
+    },
+    {
+      "id": "limits",
+      "start": "記事詳細",
+      "success": "研究の限界と適用条件に到達",
+      "required": true
+    },
+    {
+      "id": "source",
+      "start": "記事詳細",
+      "success": "原典へのリンクを発見",
+      "required": true
+    },
+    {
+      "id": "filter-reset",
+      "start": "絞り込み済み一覧",
+      "success": "絞り込みを解除し一覧へ戻る",
+      "required": true
+    },
+    {
+      "id": "empty",
+      "start": "一致なしの検索",
+      "success": "空状態を認識し検索条件を変更",
+      "required": true
+    },
+    {
+      "id": "decision",
+      "start": "記事詳細",
+      "success": "根拠と限界を踏まえた意思決定への示唆を説明",
+      "required": true
+    }
+  ]
+}

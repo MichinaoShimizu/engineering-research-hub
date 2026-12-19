@@ -15,3 +15,5 @@ description: UX評価
 根拠、判断、成果物または提案、未確認事項、次の担当を明記する。必須検査の未実施を合格としない。
 
 組織規程は `docs/publishing-organization.md`、記事の基準は `docs/editorial-standard.md` を参照する。
+
+`tests/ux-tasks.json` の開始条件・成功条件を使い、評価方式ごとに結果を分ける。`check_ux_results.py` で必須タスクの欠落・失敗を検出する。専門家評価と実読者の理解を混同しない。
