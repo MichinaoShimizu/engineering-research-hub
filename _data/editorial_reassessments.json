@@ -1,0 +1,281 @@
+{
+  "/engineering-economics/2026/12/17/ai-capacity-conversion.html": {
+    "score": 90,
+    "investment": 25,
+    "evidence": 23,
+    "measurement": 18,
+    "improvement": 14,
+    "novelty": 6,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "66社の無作為割付とITT・LATEの分離により、創出余力と実現便益を区別した投資判断に直結する（2025年11月改訂版、Table 2–3、Appendix B/D）。",
+    "caveat": "未査読、製品提供企業の共著者あり。Office内の活動・セッション推定を観測し、組織の利益や成果品質は直接測定していない。",
+    "original_score": 89,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "66社の実験をもとに、創出余力の全社的な再配分と金額便益への転換を検証する判断に直結する。"
+  },
+  "/engineering-economics/2026/12/17/ai-completed-tasks.html": {
+    "score": 85,
+    "investment": 22,
+    "evidence": 22,
+    "measurement": 17,
+    "improvement": 13,
+    "novelty": 7,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "3社の無作為化フィールド実験と加重IV・ITT・品質代理指標を比較でき、利用者の効果と全席付与時の効果を区別できる（著者2025年6月版、Table 3–5、Appendix B/E）。",
+    "caveat": "査読誌掲載書誌と要旨は確認済みだが、全文は著者公開版を精読。出版社版全文は未取得。企業別・経験別推定は不確実であり、PR数は利益ではない。",
+    "original_score": 86,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "複数社の実験は有用だが、完了PRを異なるチーム間で比較する際は業務構成・品質・分母の違いを補正する必要がある。"
+  },
+  "/engineering-economics/2026/12/17/ai-investment-perception-gap.html": {
+    "score": 85,
+    "investment": 23,
+    "evidence": 20,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 7,
+    "transferability": 2,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "割付前に定義した実タスクの比較により、主観的な期待と実作業時間のズレを評価し、投資対象・対象業務別の測定設計に応用できる（arXiv v2、Figure 1、Appendix C/D）。",
+    "caveat": "未査読、開発者16人・短時間のOSSタスクに限る。主要時間は自己記録で録画による検証も実施。2025年初期の技術であり、後続調査には選択バイアスがある。",
+    "original_score": 87,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "全社の投資評価で体感と実測を区別する必要性は高いが、熟練OSS開発者の限定的な実験から展開する条件には制約がある。"
+  },
+  "/engineering-economics/2026/12/17/coding-to-shipping.html": {
+    "score": 91,
+    "investment": 25,
+    "evidence": 20,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 9,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "AIの追加投資と開発工程の制約改善を比較するため、成果段階別の測定定義・大規模イベントスタディ・補完性モデルを用意している（2026年9月改訂版、Table 5–7、Appendix C–F）。",
+    "caveat": "非無作為の公開GitHub観測研究。前年対照の時点交絡、成果別の推定サンプル差、モデル校正の仮定が残る。非同期型単独のリリース効果や企業利益は未測定。",
+    "original_score": 91,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "開発工程の一部ではなく提供・利用までを測り、AI追加投資と後工程の改善投資を比較するため、公開時と同じ評価を維持する。"
+  },
+  "/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html": {
+    "score": 84,
+    "investment": 25,
+    "evidence": 20,
+    "measurement": 15,
+    "improvement": 12,
+    "novelty": 9,
+    "transferability": 3,
+    "themes": [
+      "人材と労働需要",
+      "組織設計と協働"
+    ],
+    "reason": "企業単位のAI導入が採用・離職・人員構成に与える影響を、導入時期の外生的な変動で推定した数少ない研究であり、若手採用の縮小と経験者への要件の上昇という、採用計画と育成設計の判断に直結する構成変化を役割×職位の単位で示しているため。",
+    "caveat": "推定の中心は契約見直しの意図効果（ITT）で、導入企業での効果（約29%減）は95%区間がゼロを含む。対象は欧米の大規模な既存GitHub顧客、期間は2025年6月まで、道具は補完型のCopilotで、自律型エージェントは対象外。賃金・生産性・利益は測っておらず、雇用データは公開プロフィール由来。著者の一人はGitHubの親会社の研究所に所属し、未査読のワーキングペーパー。",
+    "original_score": 80,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "企業単位の採用構成に関する知見は、全社採用計画、若手の育成経路、経験者の負荷への対策と段階導入の検証に直接役立つ。"
+  },
+  "/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html": {
+    "score": 84,
+    "investment": 25,
+    "evidence": 22,
+    "measurement": 16,
+    "improvement": 11,
+    "novelty": 7,
+    "transferability": 3,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "AI投資と売上・企業価値という金額の成果を企業単位で結び、費用削減と製品革新という二つの経路を区別して検証した数少ない研究であり、台帳のKGIに初めてAI投資との関係の根拠を与える。",
+    "caveat": "生成AI以前（2010〜2018年）の米国非テック上場企業が対象で、AI投資はAI専門人材の比率で近似している。操作変数推定は除外制約という検証できない仮定に依存し、利益やROIは測られていない。チーム・施策単位の投資判断に数値を流用しない。",
+    "original_score": 80,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "企業の成長経路と投資配分の判断、費用・製品価値を並べる全社KGI/KPI設計、段階的な投資評価に接続できる。"
+  },
+  "/engineering-economics/2026/12/18/budget-constrained-agent-selection.html": {
+    "score": 87,
+    "investment": 25,
+    "evidence": 19,
+    "measurement": 19,
+    "improvement": 13,
+    "novelty": 7,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "エージェントの選定費用と運用費用を分離し、品質差の不確実性と追加評価の価値を投資判断に接続できる。",
+    "caveat": "過去ログの再現実験・費用推定であり、将来の実運用効果は未検証。",
+    "original_score": 86,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "共通のAI選定・調達を行う中央部門が、評価費用、運用原価、品質基準を横断的に管理する設計に使える。"
+  },
+  "/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html": {
+    "score": 89,
+    "investment": 24,
+    "evidence": 20,
+    "measurement": 19,
+    "improvement": 14,
+    "novelty": 9,
+    "transferability": 3,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "実行ログから原価発生要因を特定し、スキルの作成費を含めた改善投資の回収を比較できる。",
+    "caveat": "反復実験が一部に限定され、企業の経済成果への外的妥当性は未確認。",
+    "original_score": 90,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "共通スキルの改善投資と計測基盤に応用できる一方、複数組織への展開時の保守・運用条件は実証されていない。"
+  },
+  "/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html": {
+    "score": 92,
+    "investment": 23,
+    "evidence": 23,
+    "measurement": 20,
+    "improvement": 15,
+    "novelty": 6,
+    "transferability": 5,
+    "themes": [
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "多組織の活動履歴に基づき、サイクルタイムの変動と比較単位を検討し、改善介入の計測設計に応用できる。",
+    "caveat": "観測研究であり、因果効果は未検証。2022年のデータで、個票の独立再分析はできない。",
+    "original_score": 89,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "216組織のデータとチーム差の検討は、全社横断の共通計測モデル、業務差を考慮した比較、個人評価を避けた改善介入に直接活用できる。"
+  },
+  "/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html": {
+    "score": 82,
+    "investment": 23,
+    "evidence": 21,
+    "measurement": 15,
+    "improvement": 13,
+    "novelty": 8,
+    "transferability": 2,
+    "themes": [
+      "人材と労働需要",
+      "組織設計と協働",
+      "人と組織の測定"
+    ],
+    "reason": "生成AIが熟練者のやり方を経験の浅い人へ広げるのか、それとも依存を生むだけなのかを、実際の職場の業務記録とAIの停止時間を使って検証した数少ない査読研究であり、新人の育成設計、熟練者の役割と報酬、人とAIの協働の設計判断に直接つながる論点を示しているため。",
+    "caveat": "対象は1社の顧客サポート業務（主にフィリピン拠点、2020〜2021年に導入、GPT-3ベースの提案型ツール）で、ソフトウェア開発ではない。導入時期は管理職が決めており無作為ではなく、離職とAI停止時の分析は精度が低い。成績上位・下位は社内の成績指標の順位であって能力の測定ではない。賃金・企業の利益・労働需要は測っていない。",
+    "original_score": 81,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "新人育成と熟練者の知識継承を全社施策として検証する意義は大きいが、顧客対応業務の1社の結果を開発組織へ一般化するには制約がある。"
+  },
+  "/engineering-economics/2026/12/18/latency-revenue-online-experiments.html": {
+    "score": 79,
+    "investment": 21,
+    "evidence": 20,
+    "measurement": 17,
+    "improvement": 13,
+    "novelty": 6,
+    "transferability": 2,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "開発・運用側の指標（サーバー応答時間）と収益の関係を無作為化実験で測った実地の根拠であり、代理指標と事業価値をつなぐ測定設計の手本になるため。",
+    "caveat": "遅延実験の詳細は別論文が一次報告で、本論文には信頼区間や標本数が示されていない。検索広告という即時に収益化される事業での値であり、他業種・社内システムへそのまま外挿できない。",
+    "original_score": 81,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "性能ガードレールと収益の接続を検証する設計は有用だが、検索広告特有の事例から異なるサービスの横断的な配分判断に展開する制約が大きい。"
+  },
+  "/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html": {
+    "score": 83,
+    "investment": 23,
+    "evidence": 20,
+    "measurement": 15,
+    "improvement": 13,
+    "novelty": 8,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "自己申告の時間削減、個人の収入、職場の賃金総額を同じ対象者で結び、時間削減が金額に変わる割合（転嫁）を推定した数少ない大規模研究であり、台帳の余力転換率とKGIの間にある空白を具体的に示すため。",
+    "caveat": "測定は2024年6月までのチャットボット利用で、コーディングエージェントは対象外。結果は労働者の収入・労働時間と職場の賃金総額であり、企業の売上・利益は測っていない。転嫁率は自己申告に基づき、利用奨励は無作為に割り付けられていない。未査読のワーキングペーパー。",
+    "original_score": 81,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "削減時間と実現便益の断絶を把握し、全社のAI投資評価や再配分・業務再設計の効果検証に使える。"
+  },
+  "/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html": {
+    "score": 85,
+    "investment": 24,
+    "evidence": 18,
+    "measurement": 20,
+    "improvement": 14,
+    "novelty": 5,
+    "transferability": 4,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "静的解析指標と作業リードタイムを接続し、コンポーネント別の負債返済投資を検討する基礎になる。",
+    "caveat": "単一企業・6コンポーネントの観測研究。本文と表の有意性の記述に差があり、返済の因果効果は未検証。",
+    "original_score": 83,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "静的解析と作業履歴を共通データモデルで接続し、コンポーネントを横断して返済投資を比較する手法に具体性がある。"
+  },
+  "/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html": {
+    "score": 85,
+    "investment": 25,
+    "evidence": 18,
+    "measurement": 17,
+    "improvement": 14,
+    "novelty": 8,
+    "transferability": 3,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証",
+      "メトリクスの実践"
+    ],
+    "reason": "技術的負債を信頼性という経営上の結果につなぎ、返済の方法によって効果と副作用が異なることを多数の導入先の長期データで示した基礎研究。負債指標と事業価値の間をつなぐ根拠が乏しい中で、障害と損失額の換算まで扱っている。",
+    "caveat": "単一ベンダーの業務パッケージを対象とした観測研究で、因果効果ではない。金額は面談に基づく損失見積もりと回帰モデルによる例示であり、実現した損失の削減を測ってはいない。本文と要旨で効果の大きさの表現が一致しない箇所がある。",
+    "original_score": 81,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "共通基盤の標準化、逸脱管理、返済の副作用、障害リスク、全社の優先順位・段階導入の判断を一体で扱える。"
+  },
+  "/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html": {
+    "score": 82,
+    "investment": 22,
+    "evidence": 19,
+    "measurement": 17,
+    "improvement": 13,
+    "novelty": 8,
+    "transferability": 3,
+    "themes": [
+      "開発投資の経済性",
+      "科学的な効果検証"
+    ],
+    "reason": "モデル間の処理分担が費用と品質に与える影響を、同一課題の比較から検討できる。",
+    "caveat": "未査読のプレプリント。再現パッケージ未確認で、実際の企業ROIへの外挿には制約がある。",
+    "original_score": 85,
+    "reassessed_on": "2026-12-19",
+    "reassessment_reason": "共通AI基盤の構成には参考になるが、企業規模での運用・再検証負荷や現場への展開条件の根拠は限定的である。"
+  }
+}

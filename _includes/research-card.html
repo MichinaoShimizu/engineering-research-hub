@@ -1,6 +1,6 @@
 {%- assign item = include.article -%}
 {%- assign meta = site.data.article_cards[item.url] -%}
-{%- assign card_rating = item.editorial_rating | default: site.data.editorial_ratings[item.url] -%}
+{%- assign card_rating = site.data.editorial_reassessments[item.url] | default: item.editorial_rating | default: site.data.editorial_ratings[item.url] -%}
 {%- assign themes = card_rating.themes | default: meta.themes -%}
 {%- assign kind = item.research_type | default: meta.research_type -%}
 {%- unless kind -%}{%- if item.categories contains 'announcement' -%}{%- assign kind = 'お知らせ' -%}{%- else -%}{%- assign kind = '種別未記録' -%}{%- endif -%}{%- endunless -%}
