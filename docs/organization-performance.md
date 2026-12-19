@@ -38,8 +38,8 @@
 Python CLIと同一の継続実行環境が利用できる場合、単一の実行調整担当が直列に記録する。スクリプトは記事、Git、台帳、ネットワークへアクセスせず、審査・公開権限を付与しない。
 
 ~~~bash
-# 実際の作業では --dataset live、隔離試験では必ず synthetic
-T=$(python scripts/editorial_timing.py start --topic engineering-security --dataset synthetic)
+# 実投稿作業では --dataset live --mode publish。以下は隔離試験。
+T=$(python scripts/editorial_timing.py start --topic engineering-security --dataset synthetic --mode sandbox)
 C=$(python scripts/editorial_timing.py candidate "$T")
 python scripts/editorial_timing.py begin "$T" "$C" preflight
 # 実際に工程を行い、結果を確認してから記録する。以下は失敗の合成例。
@@ -51,7 +51,7 @@ python scripts/editorial_timing.py report "$T"
 
 stageは discovery / review / writing / fact_check / quality_review / rights_review / preflight / publishing。反映確認後のみ ci / pages / rss。endの結果は passed / failed / blocked / unconfirmed。実際のGit到達を確認した場合だけ `commit TRACE CANDIDATE` を呼ぶ（先にpublishingをend）。公開後確認が終了したら `close TRACE CANDIDATE committed`、未反映候補は rejected / blocked / abandoned でcloseする。途中停止や未観測の結果を埋めない。工程を飛ばして未計測でも本来の品質ゲートは省略不可。commitは事実を記録する自己申告であり、合格判定やCIの証明ではない。
 
-データはOSの一時領域（公開リポジトリの外であることを確認）の専用0700ディレクトリ・0600ファイルに置く。タイトル、URL、DOI、原稿、ソース、エージェント名、権限情報は記録しない。IDは内部用乱数。報告は集約値のみ、liveとsyntheticは混ぜない。生データをGitに追加しない。実行終了時に必要な非公開集計を報告した後、専用ディレクトリを削除する。異常終了時は同じ所有者が後で削除する。自動長期保管や共有ストアは導入しない。
+データはOSの一時領域（公開リポジトリの外であることを確認）の専用0700ディレクトリ・0600ファイルに置く。タイトル、URL、DOI、原稿、ソース、エージェント名、権限情報は記録しない。IDは内部用乱数。報告は集約値のみ。dataset（live / synthetic）とmode（publish / audit / dry-run / sandbox）の両方を明示する。liveはpublish・audit・dry-run、syntheticはsandbox・audit・dry-runに限定し、異なるdatasetやmodeの処理時間を同じ母集団に集計しない。audit/dry-runのtraceはpublishing開始とcommitの記録を拒否する（観測の整合性検査であり、実際の公開禁止は既存の公開手順で強制する）。sandboxの反映確認は隔離されたローカルGitへの合成fixtureのみ。旧version=1のtraceはモードを推定せず未評価とし、記事や公開結果を書き直さない。生データをGitに追加しない。実行終了時に必要な非公開集計を報告した後、専用ディレクトリを削除する。異常終了時は同じ所有者が後で削除する。自動長期保管や共有ストアは導入しない。
 
 同じホスト・同じ起動中・同じ実行に限定（Linuxではboot IDも確認）。単調時計の後退、異環境、CLI不能、欠損、計測失敗は未計測として扱う。別ホストの単調時計値は比較しない。ファイルは単一調整担当が直列更新し、並行書込・管理者/同一OSユーザーからの改変防止は保証しない。外部計測サービスや私的ログの公開は行わない。集計が失敗しても合格記事の公開を遅延させない。
 
@@ -66,3 +66,9 @@ stageは discovery / review / writing / fact_check / quality_review / rights_rev
 5. 改善が観測できなければ未評価。件数・速度改善のために採用条件や権利審査を緩和しない。
 
 実行報告の集約は利用可能な非公開の会話・既存タスク報告で共有する。後続実行から参照不能なら継続評価を未確認とし、記憶やログの永続性を仮定しない。新たな公開ログ形式や定期スケジュールは追加しない。
+
+### ChatGPT実行環境での隔離スモーク（2026-12-19）
+
+基準SHA `2cf47e18649d3f894ac47fc030644cbf5283d01a` の計測CLIを使い、旧版の集計にdatasetはあるがmodeが無いことを実測確認した。異なる編集作業の時間が同じ母集団になる課題に対し、明示的なmodeと非発行モードの計測上の拒否を追加した。受入条件は旧版traceのmode推定禁止、dataset/modeの不正組合せ拒否、dry-runでpublishingとcommitを記録できないこと、既存の合成Git確認・不採用・必須審査失敗の区別と欠測の保持。復旧はこの変更のみを戻し、旧版の集計をmode別の実績と見なさないこと。
+
+`python -m unittest discover -s tests -p test_editorial_workflow_smoke.py -v` で実際の別プロセスCLI、採点スクリプト、証跡検査、独立した2つのローカルGitクライアントを接続する。79点・権利審査失敗は停止、合成合格fixtureはlocal Gitへの反映確認後のみcommitを計測し、dry-runでは80点でも発行不可。CI・Pages・RSSの確認は行わないため欠測。合成の採点や審査結果は実研究の評価ではなく、時間も本番記事の所要時間を示さない。本番main・実記事・候補台帳・通知への試験書込は行わない。この試験によるmodeの混同防止は確認できるが、実運用の効率改善や別AIの独立審査は未確認。

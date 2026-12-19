@@ -20,4 +20,8 @@ Run `python -m unittest discover -s tests -v` with PyYAML installed. All candida
 
 ## Private editorial timing
 
-`python -m unittest discover -s tests -p test_editorial_timing.py -v` uses synthetic clocks and a real local CLI in temporary private directories, with no posts, network, or Git writes. Tests cover complete/partial traces, rejection, separate post-commit checks, repeat attempts, clock discontinuity, missing denominators, access modes and aggregate distributions. These are timing instrumentation tests, not actual live editorial performance or proof of publication.
+`python -m unittest discover -s tests -p test_editorial_timing.py -v` uses synthetic clocks and a real local CLI in temporary private directories, with no posts, network, or Git writes. Tests cover complete/partial traces, rejection, separate post-commit checks, repeat attempts, clock discontinuity, missing denominators, access modes, explicit dataset/mode separation, non-publishing mode restrictions, legacy trace handling and aggregate distributions. These are timing instrumentation tests, not actual live editorial performance or proof of publication.
+
+## Editorial workflow smoke (sandbox only)
+
+`python -m unittest discover -s tests -p test_editorial_workflow_smoke.py -v` runs separate real timing CLI processes, the canonical ratings checker on temporary synthetic inputs, the actual private receipt checker, and a local marked bare Git repository with two clients. It checks a 79-point rejection, an internally consistent failed rights receipt, an observed local Git commit of a synthetic fixture, and a dry-run which cannot produce publication observations, even with an eligible score. Post-publication CI/Pages/RSS are not exercised and are reported missing. Semantic reviews are simulated; no real articles, production repositories, candidate ledgers, or notification destinations are used.

@@ -11,7 +11,7 @@ import editorial_timing as timing
 
 class TimingTests(unittest.TestCase):
     def setUp(self):
-        self.path = timing.init("engineering-organization", "synthetic")
+        self.path = timing.init("engineering-organization", "synthetic", "sandbox")
         self.addCleanup(shutil.rmtree, self.path)
         self.trace = timing.load(self.path)
         self.t = 0
@@ -123,13 +123,37 @@ class TimingTests(unittest.TestCase):
             timing.load(self.path)
         self.path.chmod(0o700)
 
+    def test_modes_are_distinct_and_nonpublishing_is_fail_closed(self):
+        for dataset, mode in (("live", "audit"), ("live", "dry-run"),
+                              ("synthetic", "audit"), ("synthetic", "dry-run")):
+            directory = timing.init("engineering-security", dataset, mode)
+            self.addCleanup(shutil.rmtree, directory)
+            trace = timing.load(directory)
+            candidate = timing.observe(trace, "candidate")
+            with self.assertRaises(ValueError):
+                timing.observe(trace, "begin", candidate, "publishing")
+            with self.assertRaises(ValueError):
+                timing.observe(trace, "commit", candidate)
+            self.assertIsNone(trace["candidates"][candidate]["commit"])
+            self.assertEqual(timing.report(trace)["mode"], mode)
+        for dataset, mode in (("synthetic", "publish"), ("live", "sandbox")):
+            with self.assertRaises(ValueError):
+                timing.init("engineering-organization", dataset, mode)
+
+    def test_legacy_trace_does_not_infer_publication_mode(self):
+        self.trace["version"] = 1
+        del self.trace["mode"]
+        timing.save(self.path, self.trace)
+        with self.assertRaises(ValueError):
+            timing.load(self.path)
+
     def test_distribution_and_dataset_validation(self):
         self.assertEqual(timing.distribution([i * 10**9 for i in range(1, 11)]),
                          {"n": 10, "median_seconds": 5.5, "p90_seconds": 9.0})
         with self.assertRaises(ValueError):
-            timing.init("unknown", "live")
+            timing.init("unknown", "live", "publish")
         with self.assertRaises(ValueError):
-            timing.init("engineering-security", "guess")
+            timing.init("engineering-security", "guess", "publish")
 
 
 if __name__ == "__main__":

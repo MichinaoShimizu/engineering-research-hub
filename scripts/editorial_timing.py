@@ -18,6 +18,9 @@ POST_STAGES = ("ci", "pages", "rss")
 OUTCOMES = ("rejected", "blocked", "abandoned")
 STAGE_OUTCOMES = ("passed", "failed", "blocked", "unconfirmed")
 TRACE_NAME = "trace.json"
+MODES = ("publish", "audit", "dry-run", "sandbox")
+ALLOWED_MODES = {"live": {"publish", "audit", "dry-run"},
+                 "synthetic": {"sandbox", "audit", "dry-run"}}
 
 
 def boot_marker():
@@ -28,12 +31,12 @@ def boot_marker():
         return None
 
 
-def init(topic, dataset):
-    if topic not in TOPICS or dataset not in ("live", "synthetic"):
-        raise ValueError("invalid topic or dataset")
+def init(topic, dataset, mode):
+    if topic not in TOPICS or mode not in ALLOWED_MODES.get(dataset, set()):
+        raise ValueError("invalid topic, dataset or mode combination")
     directory = Path(tempfile.mkdtemp(prefix="hub-timing-"))
     directory.chmod(0o700)
-    trace = {"version": 1, "topic": topic, "dataset": dataset,
+    trace = {"version": 2, "topic": topic, "dataset": dataset, "mode": mode,
              "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
              "origin_ns": time.monotonic_ns(), "boot": boot_marker(),
              "ended": None, "last_ns": 0, "candidates": {}}
@@ -57,8 +60,9 @@ def load(directory):
     if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077:
         raise ValueError("invalid private trace file")
     trace = json.loads(path.read_text())
-    if trace.get("version") != 1:
-        raise ValueError("unsupported trace version")
+    if (trace.get("version") != 2
+            or trace.get("mode") not in ALLOWED_MODES.get(trace.get("dataset"), set())):
+        raise ValueError("unsupported trace version or mode; do not infer the mode")
     return trace
 
 
@@ -104,6 +108,8 @@ def observe(trace, event, candidate=None, stage=None, outcome=None,
             raise ValueError("candidate already finished")
         if event == "begin":
             allowed = POST_STAGES if item["commit"] is not None else STAGES
+            if trace["mode"] in ("audit", "dry-run") and stage == "publishing":
+                raise ValueError("audit/dry-run cannot record publication")
             if stage not in allowed or item["active"] is not None:
                 raise ValueError("invalid or overlapping stage")
             item["active"] = {"stage": stage, "start": elapsed}
@@ -114,6 +120,8 @@ def observe(trace, event, candidate=None, stage=None, outcome=None,
             item["stages"].append(dict(item["active"], end=elapsed, outcome=outcome))
             item["active"] = None
         elif event == "commit":
+            if trace["mode"] in ("audit", "dry-run"):
+                raise ValueError("audit/dry-run cannot record a commit")
             if item["commit"] is not None or item["active"] is not None:
                 raise ValueError("commit already observed or stage still active")
             # An observation, not an authorization or substitute for Git verification.
@@ -162,7 +170,8 @@ def report(trace):
             gaps.append(c["commit"] - c["start"] -
                         sum(s["end"] - s["start"] for s in pre))
     return {
-        "version": 1, "topic": trace["topic"], "dataset": trace["dataset"],
+        "version": 2, "topic": trace["topic"], "dataset": trace["dataset"],
+        "mode": trace["mode"],
         "started_utc": trace["started_utc"],
         "run_finished": trace["ended"] is not None,
         "run_elapsed_seconds": None if trace["ended"] is None else round(trace["ended"] / 1e9, 3),
@@ -185,6 +194,7 @@ def main():
     start = sub.add_parser("start")
     start.add_argument("--topic", choices=TOPICS, required=True)
     start.add_argument("--dataset", choices=("live", "synthetic"), required=True)
+    start.add_argument("--mode", choices=MODES, required=True)
     for event in ("candidate", "begin", "end", "commit", "close", "finish", "report"):
         cmd = sub.add_parser(event)
         cmd.add_argument("trace", type=Path)
@@ -198,7 +208,7 @@ def main():
     args = p.parse_args()
     try:
         if args.command == "start":
-            print(init(args.topic, args.dataset))
+            print(init(args.topic, args.dataset, args.mode))
             return
         trace = load(args.trace)
         if args.command == "report":
