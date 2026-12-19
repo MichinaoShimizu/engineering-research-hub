@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "rules_sha": "5a414f287f71e5e47f36fe8bf7ab574bc7235146",
+  "runtimes": {
+    "chatgpt": {
+      "transport": "github_connector",
+      "checks": {
+        "competing_siblings": {
+          "status": "pass",
+          "evidence": "faaac6c595f904a2281f73b294dc12f8bf9f94d2"
+        },
+        "stale_expected_sha": {
+          "status": "pass",
+          "evidence": "faaac6c595f904a2281f73b294dc12f8bf9f94d2"
+        },
+        "non_fast_forward": {
+          "status": "pass",
+          "evidence": "faaac6c595f904a2281f73b294dc12f8bf9f94d2"
+        },
+        "valid_fast_forward": {
+          "status": "pass",
+          "evidence": "933162babb28a830925dd63533a8c2c72810a2a5"
+        },
+        "fixture_scope": {
+          "status": "pass",
+          "evidence": "933162babb28a830925dd63533a8c2c72810a2a5"
+        },
+        "handoff_validation": {
+          "status": "pass",
+          "evidence": "bf776b60eb44782695226d02ab556fc2096790ae575fe1d2fb3fa7e765e73b6d"
+        },
+        "independent_editorial_scenarios": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "cross_runtime_handoff": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "atomic_multi_ref": {
+          "status": "unavailable",
+          "evidence": null
+        },
+        "trusted_clock": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "deadline_at_write": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "shared_operation_path": {
+          "status": "not_run",
+          "evidence": null
+        }
+      }
+    },
+    "codex": {
+      "transport": "not_tested",
+      "checks": {
+        "competing_siblings": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "stale_expected_sha": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "non_fast_forward": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "valid_fast_forward": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "fixture_scope": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "handoff_validation": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "independent_editorial_scenarios": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "cross_runtime_handoff": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "atomic_multi_ref": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "trusted_clock": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "deadline_at_write": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "shared_operation_path": {
+          "status": "not_run",
+          "evidence": null
+        }
+      }
+    },
+    "claude-code": {
+      "transport": "not_tested",
+      "checks": {
+        "competing_siblings": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "stale_expected_sha": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "non_fast_forward": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "valid_fast_forward": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "fixture_scope": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "handoff_validation": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "independent_editorial_scenarios": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "cross_runtime_handoff": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "atomic_multi_ref": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "trusted_clock": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "deadline_at_write": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "shared_operation_path": {
+          "status": "not_run",
+          "evidence": null
+        }
+      }
+    },
+    "kiro": {
+      "transport": "not_tested",
+      "checks": {
+        "competing_siblings": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "stale_expected_sha": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "non_fast_forward": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "valid_fast_forward": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "fixture_scope": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "handoff_validation": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "independent_editorial_scenarios": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "cross_runtime_handoff": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "atomic_multi_ref": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "trusted_clock": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "deadline_at_write": {
+          "status": "not_run",
+          "evidence": null
+        },
+        "shared_operation_path": {
+          "status": "not_run",
+          "evidence": null
+        }
+      }
+    }
+  }
+}
