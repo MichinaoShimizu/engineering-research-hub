@@ -27,3 +27,18 @@ tests/editorial-scenarios.md を各環境で同じ合成Organization/Security入
 
 ## 引継ぎの機械検査
 交換用JSONは一時ファイルとして扱い、公開台帳には追加しない。version、work_id、rules_sha、mode、completed、pending_gates、next_skill のみを許可する。根拠参照と対象の詳細は別途安全な会話または既存の公開成果物参照で渡す。 `python3 scripts/check_handoff.py FILE.json` で形式を検査する。合格は証拠・権限・公開可否の保証ではない。受領側は最新SHAと実際の証拠を再確認する。実環境試験は `tests/runtime-conformance.md` に従う。
+
+## 実行状態・競合・中断復旧（P0隔離ハーネス）
+
+現在の公開手順を置き換えない隔離実装として `scripts/runtime_coordination.py` を用意する。日次タスク・本番ブランチ・実記事を変更せず、独立したGitクライアントと一時bareリポジトリで検証する。本番の共有状態ストア利用開始は別途承認・実環境適合試験が必要。
+
+- 実行権は編集全体で1つ（トピック横断重複を考慮）。各取得に新しいtokenと単調増加するepochを割り当てる。tokenは認証情報ではない。
+- 状態は active → prepared → applied → verified。active/preparedから、未適用を確認した場合だけblockedへ移行できる。verifiedはこの試験ではGit上の意図したコミットの到達可能性の確認のみを指し、事実審査、CI、RSSの合格を意味しない。
+- 基準main SHA、意図したコミットSHA、審査証拠ダイジェストを固定する。期限切れ・旧token・基準SHA変更・工程飛ばしは拒否。実運用では既存の公開前証跡と実際のゲートを別途照合する。合成証拠を実運用に転用しない。
+- 更新は状態refの親を観測済みheadとし、強制pushせず競合時に再取得する。複数refを同時変更する操作はatomic pushを使用する。main変更・競合時に状態だけ合格へ進めない。
+- 応答消失・期限切れ時は実際のmainの履歴を最初に確認する。意図したコミットが到達可能なら再投稿せず検証へ、未適用なら新しいepochと最新基準SHAで審査をやり直す。適用済みと記録されているコミットが消失した場合は人による確認を求める。
+- 状態データはversion、epoch、token、base_sha、expires_at、phase、intent_sha、evidence_sha256に限定。原文、草稿、個人情報、実行時の秘密・自由記述は格納しない。一時状態と既存の公開候補・実行台帳を混同しない。
+
+合成試験の制約: 期限はテスト側の時計を利用し、サーバーによる期限強制・時計ずれ対策は未実装。Gitの非fast-forward拒否とatomic pushは実行するが、管理者による直接書込みや別経路の公開は禁止できない。GitHubの実リモート、GitHubコネクタの複数ref原子更新機能、全4環境の運用をまだ確認していない。単一refのexpected SHAだけで複数refの原子性を証明してはならない。本番化する前に全参加者の同じ操作経路、権限・時刻・競合・試験結果を確認し、必要な保証が得られなければ有効化しない。ブランチ保護を変更しない。
+
+隔離試験: `python -m unittest discover -s tests -p test_runtime_coordination.py -v`。一時bareリポジトリを作成し、合成fixture.txtのみを変更する。テストは本番の原稿・台帳・main・定期タスクにアクセスしない。

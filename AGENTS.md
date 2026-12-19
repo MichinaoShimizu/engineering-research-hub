@@ -40,3 +40,5 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
 ## 実行環境共通契約
 
 Codex・Claude Code・Kiro・ChatGPTは `docs/agent-runtime-contract.md` に従う。スキル正本は `.claude/skills/` に統一し、自動検出に依存せず担当ファイルを読む。
+
+実行状態・排他・中断復旧の隔離P0試験は共通契約の「実行状態・競合・中断復旧」および `tests/runtime-conformance.md` に従う。本番への有効化前は既存公開手順を維持し、隔離試験の合格を本番実行権と混同しない。
