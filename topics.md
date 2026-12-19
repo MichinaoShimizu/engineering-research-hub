@@ -8,6 +8,6 @@ permalink: /topics/
 ### [{{ topic.title }}]({{ topic.url | relative_url }})
 {{ topic.description }}
 
-[RSS / Atom]({{ '/feed/' | append: topic.slug | append: '.xml' | relative_url }})
+[RSS / Atom]({{ '/feed/' | append: topic.slug | append: '.xml' | relative_url }}){: .feed-link}
 {% endif %}
 {% endfor %}

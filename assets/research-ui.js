@@ -92,7 +92,10 @@
     var b = btn.getBoundingClientRect(), t = tip.getBoundingClientRect(), gap = 8, pad = 12;
     var left = Math.min(Math.max(b.left + b.width / 2 - t.width / 2, pad), window.innerWidth - t.width - pad);
     var top = b.top - t.height - gap;
-    if (top < pad) top = b.bottom + gap;
+    // 固定ヘッダーの下端より上には出さない（ヘッダーが固定でない場合は 0 以下になる）
+    var head = document.querySelector('.masthead');
+    var minTop = Math.max(pad, head ? head.getBoundingClientRect().bottom + gap : pad);
+    if (top < minTop) top = b.bottom + gap;
     tip.style.left = Math.max(left, pad) + 'px';
     tip.style.top = top + 'px';
   }
@@ -268,4 +271,18 @@
   document.querySelectorAll('.catalog-card-summary, .research-related li > p').forEach(function (root) {
     annotate(root, Object.create(null), 1);
   });
+})();
+(function () {
+  'use strict';
+  // 固定ヘッダーの実際の高さを --header-h に反映する（折り返しはフォントや文字サイズで変わるため、CSS の固定値は JS なしの既定値として使う）。
+  var head = document.querySelector('.masthead');
+  if (!head) return;
+  var root = document.documentElement;
+  function sync() {
+    var pinned = getComputedStyle(head).position === 'sticky';
+    root.style.setProperty('--header-h', (pinned ? Math.ceil(head.getBoundingClientRect().height) : 0) + 'px');
+  }
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(head);
+  window.addEventListener('resize', sync);
+  sync();
 })();

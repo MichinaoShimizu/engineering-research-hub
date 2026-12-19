@@ -6,7 +6,7 @@ layout: default
 <div class="edition-label">RESEARCH TOPIC</div>
 <h1>{{ page.title | escape }}</h1>
 <p class="topic-deck">{{ page.description | escape }}</p>
-<a class="subscribe-link" href="{{ '/feed/' | append: page.slug | append: '.xml' | relative_url }}">RSSで購読する ↗</a>{% if site.data.metrics[page.slug] %} <a class="subscribe-link" href="{{ '/topics/' | append: page.slug | append: '/metrics/' | relative_url }}">メトリクス台帳</a>{% endif %}
+<a class="subscribe-link feed-link" href="{{ '/feed/' | append: page.slug | append: '.xml' | relative_url }}">RSSで購読する</a>{% if site.data.metrics[page.slug] %} <a class="subscribe-link" href="{{ '/topics/' | append: page.slug | append: '/metrics/' | relative_url }}">メトリクス台帳</a>{% endif %}
 <details class="topic-scope"><summary>このトピックについて</summary>{{ content }}</details>
 </section>
 <section aria-label="最新の記事">

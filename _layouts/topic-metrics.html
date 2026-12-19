@@ -74,7 +74,7 @@ layout: page
   <p class="metric-def">{{ m.definition }}</p>
   <p class="metric-meta"><span>単位：{{ m.unit }}</span><span>頻度：{{ m.cadence }}</span><span>集計単位：{{ m.grain }}</span></p>
   <ul class="metric-criteria" aria-label="継続性の判定">
-  {% for c in reg.sustainability_criteria %}{% assign key = c[0] %}{% assign v = m.sustainability[key] %}<li class="{% if v == true %}yes{% elsif v == false %}no{% else %}unknown{% endif %}">{% if v == true %}○{% elsif v == false %}×{% else %}?{% endif %} {{ reg.sustainability_labels[key] | default: key }}</li>{% endfor %}
+  {% for c in reg.sustainability_criteria %}{% assign key = c[0] %}{% assign v = m.sustainability[key] %}<li class="{% if v == true %}yes{% elsif v == false %}no{% else %}unknown{% endif %}"><span aria-hidden="true">{% if v == true %}○{% elsif v == false %}×{% else %}?{% endif %}</span> <span class="visually-hidden">{% if v == true %}満たす：{% elsif v == false %}満たさない：{% else %}未判定：{% endif %}</span>{{ reg.sustainability_labels[key] | default: key }}</li>{% endfor %}
   </ul>
   <dl class="metric-links">
   {% assign links = "value_link,ai_link" | split: "," %}{% for lk in links %}{% assign v = m[lk] %}

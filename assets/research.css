@@ -65,7 +65,7 @@
   .research-article{max-width:1040px}
   .research-article>.research-header,.research-article>.research-nav,.research-article>.research-summary,.research-article>.research-quick-links,.research-article>.research-evaluation,.research-article>.research-related,.research-article>.research-footer{max-width:780px;margin-left:0}
   .research-reading{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:32px}
-  .research-contents{flex:0 0 212px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+  .research-contents{flex:0 0 212px;position:sticky;top:calc(var(--header-h,0px) + 20px);max-height:calc(100vh - var(--header-h,0px) - 40px);overflow:auto}
   .research-body{flex:1;max-width:780px}
 }
 @media(max-width:640px){
