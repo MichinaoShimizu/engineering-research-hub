@@ -30,6 +30,7 @@ exclude:
   - scripts/
   - editorial/
   - docs/publishing-organization.md
+  - docs/product-roadmap.md
   - tests/
   - .sass-cache/
   - .jekyll-cache/

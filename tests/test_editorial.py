@@ -67,5 +67,27 @@ class SkillStructureTests(unittest.TestCase):
         self.assertIn("tests/", excludes)
         self.assertIn("editorial/", excludes)
 
+
+class PublishingOrganizationTests(unittest.TestCase):
+    def test_all_specialist_skills(self):
+        names = """editorial-strategy editorial-quality-review fact-checking editorial-observability editorial-improvement publication-correction product-strategy information-architecture ui-design ux-research web-engineering web-quality-review product-improvement""".split()
+        for name in names:
+            with self.subTest(skill=name):
+                path = ROOT / ".claude/skills" / name / "SKILL.md"
+                body = path.read_text()
+                meta = yaml.safe_load(body.split("---", 2)[1])
+                self.assertEqual(meta["name"], name)
+                self.assertTrue(meta["description"])
+                self.assertIn("docs/publishing-organization.md", body)
+    def test_governance_links(self):
+        self.assertIn("docs/publishing-organization.md", (ROOT / "AGENTS.md").read_text())
+        orchestration = (ROOT / ".claude/skills/editorial-orchestration/SKILL.md").read_text()
+        for name in ("fact-checking", "editorial-quality-review"):
+            self.assertIn(name, orchestration)
+    def test_internal_product_docs_excluded(self):
+        excludes = yaml.safe_load((ROOT / "_config.yml").read_text())["exclude"]
+        for path in ("docs/publishing-organization.md", "docs/product-roadmap.md"):
+            self.assertIn(path, excludes)
+
 if __name__ == "__main__":
     unittest.main()
