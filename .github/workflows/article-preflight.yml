@@ -2,6 +2,10 @@ name: Article preflight
 on:
   pull_request:
     branches: [main]
+  # Daily publication pushes directly to main. This run cannot block such a
+  # push; it reports a violation after the fact so it is not silently kept.
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,10 +22,17 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install PyYAML==6.0.2
       - name: Check changed article identities
-        if: github.event_name == 'pull_request'
+        if: github.event_name != 'workflow_dispatch'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python scripts/check_preflight_diff.py "$BASE_SHA"
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = 0000000000000000000000000000000000000000 ]; then
+            echo "::error::no base commit to compare against"; exit 1
+          fi
+          git cat-file -e "$BASE_SHA^{commit}" || { echo "::error::base $BASE_SHA is not in history (force push?)"; exit 1; }
+          python scripts/check_preflight_diff.py "$BASE_SHA"
+      - name: Editorial ratings and reassessments (all posts)
+        run: python scripts/check_ratings.py
       - name: Isolated regression tests
         run: python -m unittest discover -s tests -v
       - name: Organization documentation

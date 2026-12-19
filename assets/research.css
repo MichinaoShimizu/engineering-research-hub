@@ -33,9 +33,11 @@
 .research-toc{font-size:13px;line-height:1.55;padding:0 14px}
 .research-toc summary{color:#35443a;font-weight:650;cursor:pointer;padding:12px 0}
 .research-toc ol{list-style:none;padding:0 0 14px;margin:0}
-.research-toc li{margin:0 0 6px}
+.research-toc li{margin:0 0 2px}
 .research-toc li.toc-subsection{padding-left:12px;font-size:12px}
-.research-toc a{color:#4b5a50;text-decoration:none;overflow-wrap:anywhere}
+/* Block links with a 24px minimum target (WCAG 2.5.8); padding replaces the
+   former list-item gap, so the vertical rhythm stays about the same. */
+.research-toc a{display:block;box-sizing:border-box;min-height:24px;padding:2px 0;color:#4b5a50;text-decoration:none;overflow-wrap:anywhere}
 .research-toc a:hover{text-decoration:underline}
 .research-quick-links a:focus-visible,.research-toc a:focus-visible,.research-toc summary:focus-visible{outline:2px solid #245b38;outline-offset:2px}
 .research-body{min-width:0;font-size:16px;line-height:1.95;overflow-wrap:break-word}

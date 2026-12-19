@@ -72,3 +72,69 @@ class PreflightDiffTests(unittest.TestCase):
         (self.root/"scripts"/"check_ratings.py").write_text("raise SystemExit(0)\n")
         self.post.write_text(self.header+"changed")
         self.run_check(False)
+
+class RatingHistoryTests(PreflightDiffTests):
+    """Re-evaluation is recorded as a reassessment; publication-time ratings stay."""
+    URL = "/engineering-security/2026/01/01/fixture.html"
+
+    def setUp(self):
+        super().setUp()
+        (self.root/"_data").mkdir()
+        self.rating = "editorial_rating:\n  score: 80\n  reason: fixture\n"
+        self.header = "---\ndate: 2026-01-01\ncategories: engineering-security\n" + self.rating + "---\n"
+        self.post.write_text(self.header+"synthetic")
+        self.ledgers({self.URL: {"score": 85}}, {self.URL: {"score": 86, "original_score": 85,
+                                                            "reassessed_on": "2026-01-02"}})
+        self.commit()
+        self.base = self.git("rev-parse", "HEAD").strip()
+
+    def ledgers(self, ratings=None, reassessments=None):
+        import json
+        if ratings is not None:
+            (self.root/"_data"/"editorial_ratings.json").write_text(json.dumps(ratings))
+        if reassessments is not None:
+            (self.root/"_data"/"editorial_reassessments.json").write_text(json.dumps(reassessments))
+
+    def test_front_matter_rating_rewrite(self):
+        self.post.write_text(self.header.replace("score: 80", "score: 84")+"synthetic")
+        self.run_check(False)
+
+    def test_front_matter_rating_removed(self):
+        self.post.write_text(self.header.replace(self.rating, "")+"synthetic")
+        self.run_check(False)
+
+    def test_stored_rating_rewrite(self):
+        self.ledgers(ratings={self.URL: {"score": 90}})
+        self.run_check(False)
+
+    def test_stored_rating_removed(self):
+        self.ledgers(ratings={})
+        self.run_check(False)
+
+    def test_new_stored_rating_allowed(self):
+        self.ledgers(ratings={self.URL: {"score": 85}, "/other.html": {"score": 81}})
+        self.run_check(True)
+
+    def test_reassessment_revision_allowed(self):
+        self.ledgers(reassessments={self.URL: {"score": 88, "original_score": 85,
+                                               "reassessed_on": "2026-02-01"}})
+        self.run_check(True)
+
+    def test_new_reassessment_of_older_article_allowed(self):
+        self.ledgers(reassessments={self.URL: {"score": 86, "original_score": 85},
+                                    "/older.html": {"score": 70, "original_score": 82,
+                                                    "by_topic": {"engineering-security":
+                                                                 {"score": 70, "original_score": 82}}}})
+        self.run_check(True)
+
+    def test_original_score_rewrite(self):
+        self.ledgers(reassessments={self.URL: {"score": 86, "original_score": 86}})
+        self.run_check(False)
+
+    def test_reassessment_history_removed(self):
+        self.ledgers(reassessments={})
+        self.run_check(False)
+
+    def test_ledger_deleted(self):
+        (self.root/"_data"/"editorial_ratings.json").unlink()
+        self.run_check(False)
