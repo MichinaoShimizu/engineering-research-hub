@@ -11,3 +11,5 @@ description: 公開前の総合審査を制御し、各必須ゲートの結果�
 公開前に docs/article-preflight.md の証跡を隔離環境で作成し、`check_preflight_receipt.py` で最新mainと公開予定treeを照合する。失敗時は停止し、コミットのparent/treeも照合する。証跡を公開リポジトリに保存しない。
 
 Git CLI環境では `run_preflight_checks.py` で glossary、ratings、metrics の証拠を実行結果から生成する。残るゲートは別途審査する。
+
+隔離Jekyllビルド後に `check_rendered_site.py` を使用し、HTMLとAtom構造を確認する。視覚審査と公開後確認は別途必要。

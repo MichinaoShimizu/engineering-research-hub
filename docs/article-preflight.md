@@ -16,3 +16,6 @@ Article preflight は main 向けPRで実行し、変更記事の識別子、削
 
 ## 機械検査証拠の生成
 `python scripts/run_preflight_checks.py --base BASE --evidence PRIVATE_DIR` はステージ済みtreeを一時ディレクトリに展開し、base側の検査スクリプトで用語・採点・メトリクスを検査する。全件検査に加え、変更記事の用語・メトリクス、新規記事の厳格採点を実行する。検査の終了コードと出力ハッシュを証拠に記録し、不合格なら停止する。既存記事の採点閾値は遡及適用しない。専門審査、表示、RSS、変更差分の証拠は別途必要。機械検査証拠は上書きせず、新しい隔離ディレクトリで再試行する。公開は行わない。
+
+## サイト・配信の隔離ビルド検査
+`python scripts/check_rendered_site.py SITE_DIR --article-url URL --topic SLUG` は生成済みサイトの対象HTML、Atomフィードと対象記事の掲載を検査する。URLは設定済み公開URL（baseurl込み）を渡す。フィード掲載対象外の古い更新記事は `--historical` を明示し、掲載を強制しない。これは構造検査であり、視覚品質や公開後RSS配信の証明ではない。GitHub Pages互換のJekyll環境を別途用意し、隔離された審査済みtreeからビルドする。依存環境が未確定の場合は合格扱いにしない。公開やデプロイは行わない。
