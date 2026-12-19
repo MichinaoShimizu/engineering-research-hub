@@ -1,7 +1,7 @@
 {
   "/engineering-economics/2026/12/17/ai-capacity-conversion.html": {
-    "score": 90,
-    "investment": 25,
+    "score": 87,
+    "investment": 22,
     "evidence": 23,
     "measurement": 18,
     "improvement": 14,
@@ -12,10 +12,10 @@
       "科学的な効果検証"
     ],
     "reason": "66社の無作為割付とITT・LATEの分離により、創出余力と実現便益を区別した投資判断に直結する（2025年11月改訂版、Table 2–3、Appendix B/D）。",
-    "caveat": "未査読、製品提供企業の共著者あり。Office内の活動・セッション推定を観測し、組織の利益や成果品質は直接測定していない。",
+    "caveat": "学術誌への掲載は未確認。著者4名中3名が製品提供元のMicrosoft Research所属で、実験は同社マーケティング部門が監督した。Office内の活動・セッション推定を観測し、組織の利益や成果品質は直接測定していない。",
     "original_score": 89,
     "reassessed_on": "2026-12-19",
-    "reassessment_reason": "66社の実験をもとに、創出余力の全社的な再配分と金額便益への転換を検証する判断に直結する。"
+    "reassessment_reason": "原著照合を伴う編集部精査（2026年12月19日）で見直した。開発者に限らないメール時間の研究で、利益・ROIは測定していないため、意思決定への有用性を満点から22点に改めた。"
   },
   "/engineering-economics/2026/12/17/ai-completed-tasks.html": {
     "score": 85,
@@ -55,10 +55,10 @@
     "reassessment_reason": "全社の投資評価で体感と実測を区別する必要性は高いが、熟練OSS開発者の限定的な実験から展開する条件には制約がある。"
   },
   "/engineering-economics/2026/12/17/coding-to-shipping.html": {
-    "score": 91,
+    "score": 89,
     "investment": 25,
     "evidence": 20,
-    "measurement": 19,
+    "measurement": 17,
     "improvement": 14,
     "novelty": 9,
     "transferability": 4,
@@ -71,7 +71,7 @@
     "caveat": "非無作為の公開GitHub観測研究。前年対照の時点交絡、成果別の推定サンプル差、モデル校正の仮定が残る。非同期型単独のリリース効果や企業利益は未測定。",
     "original_score": 91,
     "reassessed_on": "2026-12-19",
-    "reassessment_reason": "開発工程の一部ではなく提供・利用までを測り、AI追加投資と後工程の改善投資を比較するため、公開時と同じ評価を維持する。"
+    "reassessment_reason": "原著照合を伴う編集部精査（2026年12月19日）で見直した。成果段階別の測定定義は有用だが、記事の指標節が本文の待ち時間・仕掛品の論点と対応していないため、実装・測定可能性を19点から17点に改めた。"
   },
   "/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html": {
     "score": 84,
@@ -148,13 +148,13 @@
     "reassessment_reason": "共通スキルの改善投資と計測基盤に応用できる一方、複数組織への展開時の保守・運用条件は実証されていない。"
   },
   "/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html": {
-    "score": 92,
+    "score": 86,
     "investment": 23,
     "evidence": 23,
-    "measurement": 20,
-    "improvement": 15,
+    "measurement": 19,
+    "improvement": 11,
     "novelty": 6,
-    "transferability": 5,
+    "transferability": 4,
     "themes": [
       "科学的な効果検証",
       "メトリクスの実践"
@@ -163,7 +163,7 @@
     "caveat": "観測研究であり、因果効果は未検証。2022年のデータで、個票の独立再分析はできない。",
     "original_score": 89,
     "reassessed_on": "2026-12-19",
-    "reassessment_reason": "216組織のデータとチーム差の検討は、全社横断の共通計測モデル、業務差を考慮した比較、個人評価を避けた改善介入に直接活用できる。"
+    "reassessment_reason": "原著照合を伴う編集部精査（2026年12月19日）で見直した。研究自体に介入・比較設計はなく、データは1社の製品利用に同意した組織に限られ個票は非公開のため、改善・効果検証を15点から11点、適用可能性を5点から4点、実装・測定可能性を20点から19点に改めた。"
   },
   "/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html": {
     "score": 82,
@@ -223,10 +223,10 @@
     "reassessment_reason": "削減時間と実現便益の断絶を把握し、全社のAI投資評価や再配分・業務再設計の効果検証に使える。"
   },
   "/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html": {
-    "score": 85,
-    "investment": 24,
-    "evidence": 18,
-    "measurement": 20,
+    "score": 77,
+    "investment": 22,
+    "evidence": 15,
+    "measurement": 17,
     "improvement": 14,
     "novelty": 5,
     "transferability": 4,
@@ -239,7 +239,7 @@
     "caveat": "単一企業・6コンポーネントの観測研究。本文と表の有意性の記述に差があり、返済の因果効果は未検証。",
     "original_score": 83,
     "reassessed_on": "2026-12-19",
-    "reassessment_reason": "静的解析と作業履歴を共通データモデルで接続し、コンポーネントを横断して返済投資を比較する手法に具体性がある。"
+    "reassessment_reason": "原著照合を伴う編集部精査（2026年12月19日）で見直した。単一企業・各22〜24点の月次相関で多重比較は未補正、本文と表の有意性の記述に食い違いがあり因果推定もないため、科学的根拠を18点から15点、実装・測定可能性を20点から17点、意思決定への有用性を24点から22点に改めた。80点未満への変動はサイトオーナーの判断により記録し、掲載は継続する。"
   },
   "/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html": {
     "score": 85,
