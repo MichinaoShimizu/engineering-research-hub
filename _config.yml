@@ -19,7 +19,6 @@ feed:
     - engineering-security
 header_pages:
   - topics.md
-  - metrics.html
   - about.md
 
 show_excerpts: true
