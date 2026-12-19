@@ -48,5 +48,5 @@ layout: default
     </section>
     {% endif %}
   {% endif %}
-  <footer class="research-footer"><a href="{{ '/topics/' | relative_url }}">トピック一覧</a> · {% if primary_topic %}<a href="{{ '/feed/' | append: primary_topic.slug | append: '.xml' | relative_url }}">このトピックを購読</a> · {% endif %}<a href="{{ '/feed.xml' | relative_url }}">全記事を購読</a></footer>
+  <footer class="research-footer"><a href="{{ '/topics/' | relative_url }}">トピック一覧</a> · {% if primary_topic %}<a class="feed-link" href="{{ '/feed/' | append: primary_topic.slug | append: '.xml' | relative_url }}">このトピックを購読</a> · {% endif %}<a class="feed-link" href="{{ '/feed.xml' | relative_url }}">全記事を購読</a></footer>
 </article>
