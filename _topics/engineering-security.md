@@ -3,7 +3,8 @@ title: Engineering Security
 slug: engineering-security
 description: 脆弱性・サイバー攻撃の重要変化と開発組織の防御
 enabled: true
-frequency: condition_watch
+frequency: daily
+publish_policy: important_changes_only
 layout: topic
 tag_color:
   fg: "#135b49"

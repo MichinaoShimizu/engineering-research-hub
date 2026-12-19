@@ -3,7 +3,7 @@ title: Engineering Organization
 slug: engineering-organization
 description: AI時代の開発組織と人材
 enabled: true
-frequency: weekly
+frequency: daily
 layout: topic
 tag_color:
   fg: "#7a3b12"

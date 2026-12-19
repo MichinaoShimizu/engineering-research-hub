@@ -15,7 +15,7 @@ title: Engineering Research Hub
 <article class="hub-topic">
   <h3><a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a></h3>
   <p class="hub-topic-desc">{{ topic.description | escape }}</p>
-  <p class="hub-topic-meta"><span>{% case topic.frequency %}{% when 'daily' %}毎日更新{% when 'weekly' %}毎週更新{% when 'condition_watch' %}毎日監視・重要変化時のみ更新{% else %}随時更新{% endcase %}</span><span>{{ t_posts.size | default: 0 }}本</span></p>
+  <p class="hub-topic-meta"><span>{% if topic.publish_policy == 'important_changes_only' %}毎日監視・重要変化時のみ更新{% else %}{% case topic.frequency %}{% when 'daily' %}毎日更新{% when 'weekly' %}毎週更新{% when 'condition_watch' %}毎日監視・重要変化時のみ更新{% else %}随時更新{% endcase %}{% endif %}</span><span>{{ t_posts.size | default: 0 }}本</span></p>
   {% if topic.themes %}<ul class="hub-topic-themes" aria-label="{{ topic.title | escape }}のテーマ">{% for th in topic.themes %}<li title="{{ th.name | escape }}">{{ th.label | escape }}</li>{% endfor %}</ul>{% endif %}
   {% if t_latest %}<p class="hub-topic-latest"><span>最新</span><a href="{{ t_latest.url | relative_url }}">{{ t_latest.title | escape }}</a></p>{% endif %}
   <p class="hub-topic-links"><a href="{{ topic.url | relative_url }}">トピックを見る →</a><a href="{{ '/feed/' | append: topic.slug | append: '.xml' | relative_url }}">RSS ↗</a>{% if site.data.metrics[topic.slug] %}<a href="{{ '/topics/' | append: topic.slug | append: '/metrics/' | relative_url }}">メトリクス台帳</a>{% endif %}</p>
