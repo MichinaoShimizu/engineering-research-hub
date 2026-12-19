@@ -41,6 +41,7 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .rating-theme-line{border-top:1px solid #dce4dd;padding-top:10px}
 .rating-theme-line strong,.rating-note strong{font-weight:650;color:#324d3c}
 .rating-note{margin:12px 0 0;font-size:12px;line-height:1.65}
+.rating-note+.rating-criteria{margin-top:14px}
 .rating-disclaimer{margin:12px 0 0}
 .topic-rating-unrated{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;color:#65706a}
 .topic-rating-unrated p{flex-basis:100%;font-size:11px;margin:0}
@@ -73,6 +74,7 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-score-value strong{font-size:22px;letter-spacing:-.04em;font-weight:750}
 .catalog-score-value small{font-size:10px;color:#576660}
 .catalog-score-unrated{color:#68716a;font-size:10px;gap:7px}
+.catalog-score-origin{font-size:10px;color:#576660;font-weight:500}
 .catalog-card h4{font-size:17px;font-weight:650;line-height:1.5;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .catalog-card h4 a{color:#202620;text-decoration:none}
 .catalog-card h4 a::after{content:"";position:absolute;inset:0;border-radius:7px}
@@ -97,6 +99,7 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
   .catalog-score-label{font-size:9px}
   .catalog-score-value strong{font-size:20px}
   .catalog-score-value small{font-size:9px}
+  .catalog-score-origin{font-size:9px}
   .catalog-score-unrated{font-size:9px;white-space:normal}
   .catalog-card h4{font-size:14px;letter-spacing:0;line-height:1.55}
   .catalog-card-summary{font-size:12px;line-height:1.65}

@@ -95,7 +95,7 @@
     </div>
   </details>
   {%- elsif include.mode == 'card' -%}
-  <div class="catalog-score" aria-label="{{ rating_title | escape }} 合致度 {{ computed_score }}/100" data-rating-topic="{{ rating_slug | escape }}" data-rating-value="{{ computed_score }}"><span class="catalog-score-label">{% if include.show_topic_label %}{{ rating_short | escape }}{% else %}合致度{% endif %}{% if reassessment %}<span class="visually-hidden">（再評価）</span>{% endif %}{% include term-help.html term="合致度" group="label" %}</span><span class="catalog-score-value"><strong>{{ computed_score }}</strong><small>/100</small></span></div>
+  <div class="catalog-score" aria-label="{{ rating_title | escape }} 合致度 {{ computed_score }}/100{% if reassessment %}（再評価、公開時 {{ reassessment.original_score }}/100）{% endif %}" data-rating-topic="{{ rating_slug | escape }}" data-rating-value="{{ computed_score }}"><span class="catalog-score-label">{% if include.show_topic_label %}{{ rating_short | escape }}{% else %}合致度{% endif %}{% include term-help.html term="合致度" group="label" %}</span><span class="catalog-score-value"><strong>{{ computed_score }}</strong><small>/100</small></span>{% if reassessment %}<small class="catalog-score-origin">再評価（公開時 {{ reassessment.original_score }}）</small>{% endif %}</div>
   {%- else -%}
   <div class="topic-rating topic-rating-compact">
     <div class="rating-summary"><span class="rating-label">トピック基準合致度</span><span class="rating-numeric"><strong>{{ computed_score }}</strong><span>/100</span></span></div>
