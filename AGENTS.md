@@ -27,7 +27,12 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
    python3 scripts/check_metrics.py --report    # 層・状態・根拠記事数の一覧
    ```
 4. **トピック別の編集評価を検査**：単一トピックは従来の `editorial_rating`、複数は `editorial_ratings_by_topic` に全所属トピックの独立評価を記録する。公開前に `python3 scripts/check_ratings.py` と、対象を指定した `python3 scripts/check_ratings.py _posts/<記事>.md` が合格することを確認する。既存の評価・投稿日・URL・RSS IDを無断で変えない。
-5. 可能なら `jekyll build` で表示を確認する。
+5. **分量と研究の帰属を検査**：本サイトは研究を実施していない。研究の行為・結果は著者や原文を主語にして書き、編集部の照合・概算・解釈・提案と書き分ける（`docs/editorial-standard.md` の「記事の分量の目安」「研究の帰属」）。公開前に次の検査が合格することを確認する。機械検査は表現の一部しか検出できないため、主語の欠落などは本文を読んで確認する。
+   ```bash
+   python3 scripts/check_writing.py             # 全記事
+   python3 scripts/check_writing.py _posts/<記事>.md
+   ```
+6. 可能なら `jekyll build` で表示を確認する。
 
 ## 日次編集の実行手順
 
