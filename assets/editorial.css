@@ -245,3 +245,4 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 .catalog-scores-multiple .catalog-score-label{white-space:normal;overflow-wrap:anywhere;text-align:right}
 .catalog-scores-multiple .catalog-score-value strong{font-size:17px}
 .catalog-score[hidden],.catalog-themes li[hidden]{display:none!important}
+.brand,.footer-brand{display:inline-flex;align-items:center;gap:10px}.brand-mark{flex:none;border-radius:22%;display:block}
