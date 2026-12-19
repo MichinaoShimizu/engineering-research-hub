@@ -22,14 +22,14 @@ def run(base, evidence):
     targets = [p for s,p in changes]
     new = [p for s,p in changes if s=="A"]
     evidence.mkdir(parents=True,exist_ok=True)
-    if any((evidence/(g+".json")).exists() for g in ("glossary","ratings","metrics")):
+    if any((evidence/(g+".json")).exists() for g in ("glossary","ratings","metrics","writing")):
         raise ValueError("evidence already exists")
     with tempfile.TemporaryDirectory() as tmp:
         snapshot = Path(tmp)
         env = dict(os.environ,GIT_INDEX_FILE=str(snapshot/"index"))
         subprocess.run(["git","read-tree",tree],env=env,check=True)
         subprocess.run(["git","checkout-index","--all","--prefix="+tmp+"/"],env=env,check=True)
-        for gate,script,subset in (("glossary","check_glossary.py",targets),("ratings","check_ratings.py",new),("metrics","check_metrics.py",targets)):
+        for gate,script,subset in (("glossary","check_glossary.py",targets),("ratings","check_ratings.py",new),("metrics","check_metrics.py",targets),("writing","check_writing.py",targets)):
             script_path = snapshot/"scripts"/script
             if script_path.is_symlink():
                 raise ValueError("unexpected checker symlink")

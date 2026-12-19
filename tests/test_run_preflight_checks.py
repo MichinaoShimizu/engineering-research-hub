@@ -19,7 +19,7 @@ class MechanicalEvidenceTests(unittest.TestCase):
                     return subprocess.check_output(["git",*args],text=True).strip()
                 git("init","-q"); git("config","user.email","fixture@example.invalid"); git("config","user.name","Fixture")
                 Path("scripts").mkdir()
-                for name in ("glossary","ratings","metrics"):
+                for name in ("glossary","ratings","metrics","writing"):
                     Path("scripts/check_"+name+".py").write_text("from pathlib import Path\nassert Path('_posts/fixture.md').read_text() == 'staged'\n")
                 git("add","."); git("commit","-qm","base")
                 base=git("rev-parse","HEAD")
@@ -45,7 +45,7 @@ class MechanicalEvidenceTests(unittest.TestCase):
                     return subprocess.check_output(["git",*args],text=True).strip()
                 git("init","-q"); git("config","user.email","fixture@example.invalid"); git("config","user.name","Fixture")
                 Path("scripts").mkdir()
-                for name in ("glossary","ratings","metrics"):
+                for name in ("glossary","ratings","metrics","writing"):
                     Path("scripts/check_"+name+".py").write_text("import json\nfrom pathlib import Path\nassert 'BAD' not in Path('_posts/fixture.md').read_text()\n")
                 git("add","."); git("commit","-qm","base")
                 base=git("rev-parse","HEAD")
