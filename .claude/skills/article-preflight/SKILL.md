@@ -9,3 +9,5 @@ description: 公開前の総合審査を制御し、各必須ゲートの結果�
 出力: 合否、対象SHA、根拠、未確認事項。公開権限を付与しない。
 
 公開前に docs/article-preflight.md の証跡を隔離環境で作成し、`check_preflight_receipt.py` で最新mainと公開予定treeを照合する。失敗時は停止し、コミットのparent/treeも照合する。証跡を公開リポジトリに保存しない。
+
+Git CLI環境では `run_preflight_checks.py` で glossary、ratings、metrics の証拠を実行結果から生成する。残るゲートは別途審査する。

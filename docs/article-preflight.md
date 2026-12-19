@@ -13,3 +13,6 @@ Article preflight は main 向けPRで実行し、変更記事の識別子、削
 ## ローカルGit公開準備コマンド
 `python scripts/prepare_publication.py create --base BASE --evidence PRIVATE_DIR --receipt PRIVATE_JSON` はステージ済みtree、変更種別、各ゲートの証拠ファイルを読み、証跡を生成する。各証拠は {gate}.json とし、status, base_sha, tree_sha を必須とする。証拠は審査担当が実際の審査後に作成する。create は合格を自動判定しない。
 `python scripts/prepare_publication.py verify --base BASE --evidence PRIVATE_DIR --receipt PRIVATE_JSON` は証拠の実体とハッシュ、ステージ済みtree、変更種別、HEADを再照合する。BASEは直前に取得した最新mainを渡す。verify成功後もコミットparent/treeとリモートexpected SHAを照合する。コマンド自体はコミット・pushしない。Git CLIが使えない実行環境では同等のGit tree/parent/証拠照合を行い、不可能なら公開停止。証拠と証跡はリポジトリ外のみ。
+
+## 機械検査証拠の生成
+`python scripts/run_preflight_checks.py --base BASE --evidence PRIVATE_DIR` はステージ済みtreeを一時ディレクトリに展開し、base側の検査スクリプトで用語・採点・メトリクスを検査する。全件検査に加え、変更記事の用語・メトリクス、新規記事の厳格採点を実行する。検査の終了コードと出力ハッシュを証拠に記録し、不合格なら停止する。既存記事の採点閾値は遡及適用しない。専門審査、表示、RSS、変更差分の証拠は別途必要。機械検査証拠は上書きせず、新しい隔離ディレクトリで再試行する。公開は行わない。
