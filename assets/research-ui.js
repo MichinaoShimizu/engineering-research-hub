@@ -248,29 +248,3 @@
   window.addEventListener('resize', sync);
   sync();
 })();
-
-(function () {
-  'use strict';
-  // メトリクス台帳で廃止した指標：_includes/retired-metrics-notice.html の注記に対応する指標表の行に印を付ける。
-  var notice = document.querySelector('[data-retired-labels]');
-  if (!notice) return;
-  var labels;
-  try { labels = JSON.parse(notice.getAttribute('data-retired-labels')); } catch (_) { return; }
-  if (!Array.isArray(labels) || !labels.length) return;
-  var set = Object.create(null);
-  labels.forEach(function (l) { set[String(l).trim()] = true; });
-  document.querySelectorAll('.research-body table').forEach(function (table) {
-    var head = table.querySelector('thead th, tr th');
-    var title = head ? head.textContent.trim() : '';
-    if (title !== '指標' && title !== '指標候補') return;
-    table.querySelectorAll('tbody tr').forEach(function (row) {
-      var cell = row.querySelector('td');
-      if (!cell || !set[cell.textContent.trim()] || cell.querySelector('.retired-metric-badge')) return;
-      var badge = document.createElement('a');
-      badge.className = 'retired-metric-badge';
-      badge.href = '#retired-metrics';
-      badge.textContent = '台帳で廃止';
-      cell.appendChild(badge);
-    });
-  });
-})();
