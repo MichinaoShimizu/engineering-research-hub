@@ -1,0 +1,9 @@
+title: Fixture
+url: https://michinaoshimizu.github.io
+baseurl: /engineering-research-hub
+theme: minima
+plugins:
+  - jekyll-feed
+feed:
+  categories:
+    - engineering-security

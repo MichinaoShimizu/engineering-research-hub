@@ -19,3 +19,6 @@ Article preflight は main 向けPRで実行し、変更記事の識別子、削
 
 ## サイト・配信の隔離ビルド検査
 `python scripts/check_rendered_site.py SITE_DIR --article-url URL --topic SLUG` は生成済みサイトの対象HTML、Atomフィードと対象記事の掲載を検査する。URLは設定済み公開URL（baseurl込み）を渡す。フィード掲載対象外の古い更新記事は `--historical` を明示し、掲載を強制しない。これは構造検査であり、視覚品質や公開後RSS配信の証明ではない。GitHub Pages互換のJekyll環境を別途用意し、隔離された審査済みtreeからビルドする。依存環境が未確定の場合は合格扱いにしない。公開やデプロイは行わない。
+
+## 隔離ビルド環境の検証
+Site build fixture ワークフローは合成Security記事のみを含む一時サイトを GitHub Pages gem 232 / Ruby 3.1 でビルドし、HTMLとAtomの構造検査を実行する。依存のトップレベル固定であり、推移依存のlockおよび本番Pagesとの完全一致は未保証。実記事をビルド・公開しない。実際の公開前は審査対象treeを別途隔離ビルドし、視覚審査も行う。
