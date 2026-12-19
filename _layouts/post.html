@@ -33,7 +33,9 @@ layout: default
   {% endunless %}
   {%- comment %}目次・主要セクションへの移動はビルド時に出力する（JS の実行を待たずに表示し、JS が無効・読み込み失敗でも使える。本文も動かさない）。
   対象は本文の h2/h3 のうち id を持つ見出し（kramdown は自動で付ける。id の無い生 HTML 見出しは対象外）。HTML コメント内は除く。移動リンクの対応は _data/research_quick_links.yml。{% endcomment %}
-  {%- assign comment_parts = content | split: '<!--' %}
+  {%- comment %}記事末尾の「## 訂正記録」はソースに残すが、記事ページには表示しない（目次・移動リンクの対象からも外す）。{% endcomment %}
+  {%- assign article_body = content | split: '<h2 id="訂正記録">' | first %}
+  {%- assign comment_parts = article_body | split: '<!--' %}
   {%- capture heading_source %}{% for piece in comment_parts %}{% if forloop.first %}{{ piece }}{% elsif piece contains '-->' %}{% assign comment_body = piece | split: '-->' | first %}{{ piece | remove_first: comment_body | remove_first: '-->' }}{% endif %}{% endfor %}{% endcapture %}
   {%- assign heading_parts = heading_source | split: '<h' %}
   {%- capture toc_items %}{% for part in heading_parts offset: 1 %}{% assign heading_level = part | slice: 0, 1 %}{% unless heading_level == '2' or heading_level == '3' %}{% continue %}{% endunless %}{% assign heading_open = part | split: '>' | first %}{% unless heading_open contains ' id="' %}{% continue %}{% endunless %}{% assign heading_id = heading_open | split: ' id="' | last | split: '"' | first %}{% if heading_id == '' %}{% continue %}{% endif %}{% assign heading_text = part | split: '</h' | first | prepend: '<h' | strip_html | strip %}<li{% if heading_level == '3' %} class="toc-subsection"{% endif %}><a href="#{{ heading_id }}">{{ heading_text }}</a></li>{% endfor %}{% endcapture %}
@@ -45,7 +47,7 @@ layout: default
     <aside class="research-contents" data-research-contents{% if toc_items == '' %} hidden{% endif %}>
       <details class="research-toc"><summary>記事の目次</summary><nav aria-label="記事の目次"><ol data-toc-list>{{ toc_items }}</ol></nav></details>
     </aside>
-    <div class="research-body">{{ content }}</div>
+    <div class="research-body">{{ article_body }}</div>
     {% include glossary-data.html %}
   </div>
   {% if primary_topic %}

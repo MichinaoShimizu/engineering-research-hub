@@ -75,7 +75,7 @@ Amazon、Booking.com、LinkedIn、Microsoftで数千件の比較実験に関わ�
 
 上記は書誌情報のみ確認した候補で、本稿の裏付けには用いていない。
 
-## Engineering Economicsへの応用
+## 実務への応用
 
 以下は**編集部の提案**であり、原著の実証結果ではない。
 
