@@ -16,11 +16,6 @@
 .research-summary p{margin:0}
 .research-summary p+p{margin-top:12px}
 .research-evaluation{margin-bottom:22px}
-.retired-metrics-notice{border:1px solid #e2d6bd;border-left:4px solid #8a6a1f;background:#fbf8f1;border-radius:7px;padding:14px 18px;margin:0 0 22px;font-size:14px;line-height:1.8}
-.retired-metrics-notice>strong{display:block;color:#6e5418;font:650 13px/1.5 Arial,sans-serif;margin-bottom:4px}
-.retired-metrics-notice p{margin:0}
-.retired-metrics-notice ul{margin:6px 0 0;padding-left:1.2em}
-.retired-metric-badge{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #c9b78f;border-radius:4px;background:#fbf8f1;color:#6e5418!important;font:600 11px/1.7 Arial,sans-serif;text-decoration:none;white-space:nowrap}
 .research-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;margin:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .research-facts>div{padding:12px 16px;min-width:0}
 .research-facts>div+div{border-left:1px solid var(--line)}
