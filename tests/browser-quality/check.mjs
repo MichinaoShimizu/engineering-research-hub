@@ -42,7 +42,16 @@ try {
     await page.goto(urls[0]);
     const article=page.getByRole('link',{name:'Synthetic fixture',exact:true});
     assert.equal(await article.count(),1,'fixture article must be discoverable');
-    await article.click();
+    // Verify keyboard reachability and activation without programmatic focus.
+    let reached=false;
+    for(let step=0;step<40;step++) {
+      await page.keyboard.press('Tab');
+      reached=await article.evaluate(el=>document.activeElement===el);
+      if(reached) break;
+    }
+    assert(reached,'fixture article must be keyboard reachable at '+width);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(urls[1]);
     assert.equal(page.url(),urls[1]);
     assert(await page.getByRole('heading',{name:'Synthetic fixture',exact:true}).isVisible());
     assert(await page.getByText('Synthetic test content only.',{exact:true}).isVisible());
