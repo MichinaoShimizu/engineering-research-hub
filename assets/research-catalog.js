@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  function tokyoDay(ms) { return new Date(ms + 9 * 3600000).toISOString().slice(0, 10); }
   function normal(value) { return String(value || '').normalize('NFKC').toLowerCase(); }
   function setup(root) {
     if (root.dataset.ready) return;
@@ -148,16 +147,6 @@
       count.textContent = visible + ' / ' + items.length + '件' +
         (tokens.length ? (indexState === 'ready' ? '（本文を含む）' : indexState === 'failed' ? '（本文検索は利用できません）' : '（本文を読み込み中）') : '');
     }
-    function today() {
-      var now = Date.now(), date = tokyoDay(now);
-      groups.forEach(function (group) {
-        group.querySelector('[data-day-today]').hidden = group.dataset.day !== date ||
-          !items.some(function (item) { return item.day === date && item.timestamp <= now; });
-      });
-      items.forEach(function (item) {
-        item.el.querySelector('[data-card-today]').hidden = item.day !== date || !(item.timestamp <= now);
-      });
-    }
     buttons.forEach(function (button) { button.addEventListener('click', function () { theme = button.dataset.themeFilter; apply(); }); });
     [select, topic, kind, unread].filter(Boolean).forEach(function (control) { control.addEventListener('change', apply); });
     query.addEventListener('input', apply);
@@ -166,9 +155,6 @@
     if (!window.ResearchRead) unread.closest('label').hidden = true;
     toolbar.hidden = false;
     apply();
-    today();
-    window.setInterval(today, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) today(); });
   }
   document.querySelectorAll('[data-research-catalog]').forEach(setup);
 })();

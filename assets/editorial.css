@@ -8,8 +8,6 @@ body{font-size:15px;line-height:1.85}.shell{width:min(1040px,calc(100% - 48px))}
 
 /* Publication day badge: calculated from each post timestamp in Japan time. */
 .story-meta{flex-wrap:wrap;column-gap:10px;row-gap:4px}
-.today-post-label{display:inline-block;vertical-align:middle;white-space:nowrap;border:1px solid #b8d9c2;background:#eaf5ee;color:#245b38;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:650;letter-spacing:0;line-height:1.65}
-.research-header .today-post-label{margin-left:10px}
 
 /* Topic selection ratings */
 .topic-rating{color:#202b23;font-size:12px;line-height:1.55;text-align:left}
@@ -266,8 +264,8 @@ html{scroll-padding-top:var(--header-h)}
 .masthead nav a:hover{color:#171717;text-decoration:underline}
 .skip:focus{z-index:30}
 .term-help:hover,.term-help:focus-within,.term-help.is-open{z-index:30}
-/* Anchor targets on the metrics page stop 24px below the header, like article headings (scroll-padding-top already adds the header height) */
-.metrics-page [id]{scroll-margin-top:24px}
+/* Anchor targets on the metrics page and standard pages (About) stop 24px below the header, like article headings (scroll-padding-top already adds the header height) */
+.metrics-page [id],.standard-page [id]{scroll-margin-top:24px}
 @media(max-width:640px){
   :root{--header-h:53px}
   .masthead-inner{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;padding:10px 0}
@@ -284,3 +282,5 @@ html{scroll-padding-top:var(--header-h)}
 /* Short viewports (landscape phones, 400% zoom): do not pin the header (keep a pinned header <= ~15% of the viewport height) */
 @media(max-height:539px){:root{--header-h:0px}.masthead{position:static}}
 @media print{.masthead{position:static}}
+/* Standard-page section headings use the same sans family as the h1 (the Georgia h2 from the first theme layer was never overridden) */
+.standard-page h2{font:650 22px/1.4 Arial,"Hiragino Sans",sans-serif;letter-spacing:-.025em}.standard-page h2~h3{font-size:18px;line-height:1.5}

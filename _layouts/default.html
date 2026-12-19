@@ -3,35 +3,5 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>{% assign description_text = page.excerpt | default: page.description | default: site.description | strip_html | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | normalize_whitespace | strip %}{% assign meta_description = description_text | escape %}<meta name="description" content="{{ meta_description }}">{% assign og_image = page.social_image %}{% assign og_alt = site.title %}{% if page.collection == 'topics' %}{% assign og_alt = site.title | append: ' — ' | append: page.title %}{% elsif page.collection == 'posts' and og_image == nil %}{% for t in site.topics %}{% if page.categories contains t.slug %}{% if t.social_image %}{% assign og_image = t.social_image %}{% assign og_alt = site.title | append: ' — ' | append: t.title %}{% endif %}{% break %}{% endif %}{% endfor %}{% endif %}{% assign og_image = og_image | default: '/assets/og/site.png' %}<meta property="og:site_name" content="{{ site.title | escape }}"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}"><meta property="og:title" content="{{ page.title | default: site.title | escape }}"><meta property="og:description" content="{{ meta_description }}"><meta property="og:url" content="{{ page.url | absolute_url }}"><meta property="og:image" content="{{ og_image | absolute_url }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{{ og_alt | escape }}">{% if page.collection == 'posts' %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}<meta name="twitter:card" content="summary_large_image">{% capture ld_publisher %}{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"logo":{"@type":"ImageObject","url":{{ '/assets/icon-512.png' | absolute_url | jsonify }},"width":512,"height":512}}{% endcapture %}<script type="application/ld+json">{% capture ld_json %}{% if page.collection == 'posts' %}{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ description_text | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"image":[{{ og_image | absolute_url | jsonify }}],"url":{{ page.url | absolute_url | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"inLanguage":"ja","author":{{ ld_publisher }},"publisher":{{ ld_publisher }}}{% else %}{"@context":"https://schema.org","@type":"WebSite","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"inLanguage":"ja","publisher":{{ ld_publisher }}}{% endif %}{% endcapture %}{{ ld_json | replace: '</', '<\/' }}</script><link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any"><link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml"><link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}"><link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}"><meta name="theme-color" content="#171717"><link rel="stylesheet" href="{{ '/assets/editorial.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% feed_meta %}<script src="{{ '/assets/research-ui.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script></head>
 <body><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="{{ '/' | relative_url }}"><img class="brand-mark" src="{{ '/assets/brand-mark.svg' | relative_url }}" alt="" width="28" height="28">Engineering Research Hub</a><span class="brand-note">RESEARCH INTO PRACTICE</span></div><nav aria-label="メインナビゲーション"><a href="{{ '/topics/' | relative_url }}">Topics</a><a href="{{ '/about/' | relative_url }}">About</a></nav></div></header>
 <main id="main" class="shell main">{{ content }}</main>
-<footer class="footer"><div class="shell"><a class="footer-brand" href="{{ '/' | relative_url }}"><img class="brand-mark" src="{{ '/assets/brand-mark.svg' | relative_url }}" alt="" width="22" height="22">{{ site.title | escape }}</a><p>{{ site.description | escape }}</p><a href="{{ '/topics/' | relative_url }}">Topics</a> · <a href="{{ '/about/' | relative_url }}">About</a> · <a class="feed-link" href="{{ '/feed.xml' | relative_url }}">RSS</a></div><div class="shell"><a href="{{ '/copyright/' | relative_url }}">Copyright Policy</a></div></footer><script>
-(function () {
-  'use strict';
-  function tokyoDate(ms) {
-    return new Date(ms + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  }
-  function refreshTodayLabels() {
-    var now = Date.now();
-    var today = tokyoDate(now);
-    document.querySelectorAll('.story-meta time[datetime], .research-header time[datetime]').forEach(function (time) {
-      var timestamp = Date.parse(time.getAttribute('datetime'));
-      var isToday = Number.isFinite(timestamp) && timestamp <= now && tokyoDate(timestamp) === today;
-      var next = time.nextElementSibling;
-      var badge = next && next.classList.contains('today-post-label') ? next : null;
-      if (isToday && !badge) {
-        badge = document.createElement('span');
-        badge.className = 'today-post-label';
-        badge.textContent = '本日投稿';
-        time.insertAdjacentElement('afterend', badge);
-      } else if (!isToday && badge) {
-        badge.remove();
-      }
-    });
-  }
-  refreshTodayLabels();
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) refreshTodayLabels();
-  });
-  window.setInterval(refreshTodayLabels, 60000);
-})();
-</script>
+<footer class="footer"><div class="shell"><a class="footer-brand" href="{{ '/' | relative_url }}"><img class="brand-mark" src="{{ '/assets/brand-mark.svg' | relative_url }}" alt="" width="22" height="22">{{ site.title | escape }}</a><p>{{ site.description | escape }}</p><a href="{{ '/topics/' | relative_url }}">Topics</a> · <a href="{{ '/about/' | relative_url }}">About</a> · <a href="{{ '/about/#copyright' | relative_url }}">Copyright Policy</a> · <a class="feed-link" href="{{ '/feed.xml' | relative_url }}">RSS</a></div></footer>
 </body></html>

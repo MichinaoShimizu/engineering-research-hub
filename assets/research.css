@@ -7,10 +7,11 @@
 .research-nav a:hover{text-decoration:underline}
 .research-header{border-bottom:0!important;padding-bottom:0;margin-bottom:22px}
 .research-header h1{font-size:clamp(27px,4vw,40px)!important;line-height:1.45;letter-spacing:-.035em;margin:12px 0 18px;overflow-wrap:anywhere}
+/* 既読ボタン（JS で表示、min-height:32px）の分の高さを先に確保し、表示時に要約以下が動かないようにする。 */
 .research-header-meta,.research-published{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.research-header-meta{justify-content:space-between}
+.research-header-meta{justify-content:space-between;min-height:32px}
 .research-header time{font-size:13px;color:var(--muted);opacity:1}
-.research-header .today-post-label{margin-left:0}
+
 .research-summary{border:1px solid #d7e1d8!important;border-left:4px solid #245b38!important;background:#f7faf7!important;border-radius:7px;padding:19px 21px!important;margin:0 0 20px;line-height:1.9;font-size:16px}
 .research-summary>strong{display:block;color:#245b38!important;font:650 14px/1.5 Arial,sans-serif;letter-spacing:.02em;margin-bottom:8px}
 .research-summary p{margin:0}
