@@ -31,6 +31,8 @@ exclude:
   - editorial/
   - docs/publishing-organization.md
   - docs/product-roadmap.md
+  - docs/agent-runtime-contract.md
+  - .kiro/
   - tests/
   - .sass-cache/
   - .jekyll-cache/

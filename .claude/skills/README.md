@@ -89,3 +89,7 @@ flowchart TD
 - [web-engineering](web-engineering/SKILL.md)：Web開発
 - [web-quality-review](web-quality-review/SKILL.md)：Web品質審査
 - [product-improvement](product-improvement/SKILL.md)：プロダクト改善
+
+## 実行環境の共通化
+
+[共通エージェント運用契約](../../docs/agent-runtime-contract.md) に従う。Codex、Claude Code、Kiro、ChatGPTは同じ19スキルを明示参照する。スキルの自動発見は必須としない。

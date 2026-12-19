@@ -36,3 +36,7 @@ Engineering Research Hub（Jekyll / GitHub Pages）。研究解説記事を `_po
 ## 出版組織・サイト改善
 
 組織の責任分界とサイト改善は `docs/publishing-organization.md` を参照する。記事の編集基準は従来どおり `docs/editorial-standard.md` を正本とする。サイト変更は承認範囲内で行い、Web品質審査を実施する。
+
+## 実行環境共通契約
+
+Codex・Claude Code・Kiro・ChatGPTは `docs/agent-runtime-contract.md` に従う。スキル正本は `.claude/skills/` に統一し、自動検出に依存せず担当ファイルを読む。

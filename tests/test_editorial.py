@@ -89,5 +89,15 @@ class PublishingOrganizationTests(unittest.TestCase):
         for path in ("docs/publishing-organization.md", "docs/product-roadmap.md"):
             self.assertIn(path, excludes)
 
+class RuntimeContractTests(unittest.TestCase):
+    def test_entrypoints(self):
+        for path in ("CLAUDE.md", ".kiro/steering/research-hub.md"):
+            self.assertIn("AGENTS.md", (ROOT / path).read_text())
+        self.assertIn("docs/agent-runtime-contract.md", (ROOT / "AGENTS.md").read_text())
+    def test_runtime_contract_excluded(self):
+        excludes = yaml.safe_load((ROOT / "_config.yml").read_text())["exclude"]
+        self.assertIn("docs/agent-runtime-contract.md", excludes)
+        self.assertIn(".kiro/", excludes)
+
 if __name__ == "__main__":
     unittest.main()
