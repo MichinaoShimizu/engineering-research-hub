@@ -1,0 +1,16 @@
+{
+  "name": "Engineering Research Hub",
+  "short_name": "ERH",
+  "description": "研究知見を、開発組織の意思決定へ。",
+  "lang": "ja",
+  "start_url": "/engineering-research-hub/",
+  "scope": "/engineering-research-hub/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [
+    { "src": "/engineering-research-hub/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/engineering-research-hub/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/engineering-research-hub/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

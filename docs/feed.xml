@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/" rel="alternate" type="text/html" hreflang="ja" />
+  <updated>2026-12-27T01:44:55+09:00</updated>
+  <id>https://michinaoshimizu.github.io/engineering-research-hub/feed.xml</id>
+  <title type="html">Engineering Research Hub</title>
+  <subtitle>研究知見を、開発組織の意思決定へ。</subtitle>
+  <author><name>Engineering Research Hub</name></author>
+  <entry>
+    <title type="html">AI普及後、入門用の課題は最初のPRが通りやすい利点を失った ― 公開OSSの前後比較</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/good-first-issue-newcomer-pr-advantage-lost.html" rel="alternate" type="text/html" title="AI普及後、入門用の課題は最初のPRが通りやすい利点を失った ― 公開OSSの前後比較" />
+    <published>2026-12-26T16:06:00+09:00</published>
+    <updated>2026-12-26T16:06:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/good-first-issue-newcomer-pr-advantage-lost</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSの比較では、入門用の課題に取り組んだ新人の最初のPRが、ほかの課題より通りやすいという差が、AIの普及後になくなった。取り込み率はどちらも下がっており、AIが原因だとは示していない。</summary>
+  </entry>
+  <entry>
+    <title type="html">Copilotを多く使う週はPRも多いが、途中で頭打ち ― Microsoftの観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html" rel="alternate" type="text/html" title="Copilotを多く使う週はPRも多いが、途中で頭打ち ― Microsoftの観測" />
+    <published>2026-12-26T16:05:00+09:00</published>
+    <updated>2026-12-26T16:05:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau</id>
+    <category term="engineering-economics" />
+    <summary type="text">Microsoftの観測では、同じ人がCopilotを使った週はPRが多く、利用の回数で分けると差は約40%で頭打ちだったが、利用した日数で分けると伸び続けた。作業時間はそろえている。使う量を増やせばPRが増えるとは言えず、品質と費用は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">Copilotの開始後、新機能よりコードの手入れが多く増えた ― 公開OSSでの比較</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html" rel="alternate" type="text/html" title="Copilotの開始後、新機能よりコードの手入れが多く増えた ― 公開OSSでの比較" />
+    <published>2026-12-26T12:07:00+09:00</published>
+    <updated>2026-12-26T12:07:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSの推定で、GitHub Copilotの開始後に増えたコミットの件数は、新しい開発より既存コードの手入れのほうが多かった。割合で比べても同じ順とは限らず、企業の開発は調べていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの作業を早めに打ち切ると、費用は減ったが成功も減った ― 公開課題での試算</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html" rel="alternate" type="text/html" title="AIの作業を早めに打ち切ると、費用は減ったが成功も減った ― 公開課題での試算" />
+    <published>2026-12-26T12:06:00+09:00</published>
+    <updated>2026-12-26T12:06:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost</id>
+    <category term="engineering-economics" />
+    <summary type="text">失敗を予測する小型の監視AIでAIの作業を途中で打ち切ると、公開課題の試算では4条件中3条件で成功1件の費用が下がった。ただし、その3条件では成功するはずの実行も1〜28%止めていた。</summary>
+  </entry>
+  <entry>
+    <title type="html">放置された更新PRへの対応は、催促の直後に急増した ― Microsoftの記録から</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/dependency-update-nudge-response-automation.html" rel="alternate" type="text/html" title="放置された更新PRへの対応は、催促の直後に急増した ― Microsoftの記録から" />
+    <published>2026-12-26T08:10:00+09:00</published>
+    <updated>2026-12-26T08:10:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/dependency-update-nudge-response-automation</id>
+    <category term="engineering-organization" />
+    <summary type="text">Microsoftの記録で、更新PRへの対応を促す通知の直後に人の対応は急増したが、ほかのPR活動は2週間で期待より約6%低かった。低下の原因は分かっていない。急増は1日のうちに弱まった。通知は無作為ではない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの開発作業は、最初からやり直すより続けたほうが解けた ― 公開記録での試算</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html" rel="alternate" type="text/html" title="AIの開発作業は、最初からやり直すより続けたほうが解けた ― 公開記録での試算" />
+    <published>2026-12-26T08:09:00+09:00</published>
+    <updated>2026-12-26T08:09:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue</id>
+    <category term="engineering-economics" />
+    <summary type="text">AIの実行を途中で止めて最初からやり直すと、トークンの合計に上限を置いた公開記録の試算では、224設定中216で、続ける場合より解決率が低く、消費も多かった。実際に止めた実験ではなく、編集を引き継ぐ方式は試していない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの自己改善は、途中で伸びが止まることが多かった ― 公開課題5種の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html" rel="alternate" type="text/html" title="AIの自己改善は、途中で伸びが止まることが多かった ― 公開課題5種の実験" />
+    <published>2026-12-25T19:05:00+09:00</published>
+    <updated>2026-12-25T19:05:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings</id>
+    <category term="engineering-economics" />
+    <summary type="text">AIが指示文を直し続ける作業を、伸びが止まった時点で打ち切ると、公開課題5種中4種で、改善に使うトークンが38〜92%減った。比べた3種の正答率に有意差はないが、同等とは未証明。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIのPRを見続けた人は、全体では承認が増えていた ― OSS 400人の観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html" rel="alternate" type="text/html" title="AIのPRを見続けた人は、全体では承認が増えていた ― OSS 400人の観測" />
+    <published>2026-12-25T16:05:01+09:00</published>
+    <updated>2026-12-25T16:05:01+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSで、AIエージェントのPRを見続けた400人の全体では、後半のほうが承認が多く（30.1%から36.8%）、行への指摘が少なかった。承認が増えた人は52%。見落としは測っておらず、確認が甘くなったとは言い切れない。</summary>
+  </entry>
+  <entry>
+    <title type="html">起動を確かめる道具で、AI製アプリはほぼ起動した ― 小さなWebアプリの実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html" rel="alternate" type="text/html" title="起動を確かめる道具で、AI製アプリはほぼ起動した ― 小さなWebアプリの実験" />
+    <published>2026-12-25T16:04:21+09:00</published>
+    <updated>2026-12-25T16:04:21+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost</id>
+    <category term="engineering-economics" />
+    <summary type="text">命令を実行できないAIに起動を確かめる道具を渡すと、起動したアプリは86.5%から99.5%に増え、伸びは失敗しやすい2モデルに偏った。小さなWebアプリの試験で、起動しても正しく動くとは限らない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIスキルを書いた履歴書は、選ばれやすかった ― 架空の履歴書の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-skill-resume-interview-choice-experiment.html" rel="alternate" type="text/html" title="AIスキルを書いた履歴書は、選ばれやすかった ― 架空の履歴書の実験" />
+    <published>2026-12-25T12:03:27+09:00</published>
+    <updated>2026-12-25T12:03:27+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-skill-resume-interview-choice-experiment</id>
+    <category term="engineering-organization" />
+    <summary type="text">採用経験者1,725人に架空の履歴書を2通ずつ見せた実験で、AIスキルを書いた候補者は面接に選ばれる確率が約8〜15ポイント高かった。実際の採用ではなく、入社後の成果も測っていない。</summary>
+  </entry>
+</feed>

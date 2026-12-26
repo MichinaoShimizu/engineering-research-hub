@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>経営の問いに、研究で答える · Engineering Research Hub</title><meta name="description" content="AIと開発組織について経営から出る問いに、研究で言えること、言い過ぎになる説明、自社で先に決めることをまとめた一覧。"><link rel="canonical" href="https://michinaoshimizu.github.io/engineering-research-hub/decisions/"><meta property="og:site_name" content="Engineering Research Hub"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="website"><meta property="og:title" content="経営の問いに、研究で答える"><meta property="og:description" content="AIと開発組織について経営から出る問いに、研究で言えること、言い過ぎになる説明、自社で先に決めることをまとめた一覧。"><meta property="og:url" content="https://michinaoshimizu.github.io/engineering-research-hub/decisions/"><meta property="og:image" content="https://michinaoshimizu.github.io/engineering-research-hub/assets/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Engineering Research Hub"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Engineering Research Hub","description":"研究知見を、開発組織の意思決定へ。","url":"https://michinaoshimizu.github.io/engineering-research-hub/","inLanguage":"ja","publisher":{"@type":"Organization","name":"Engineering Research Hub","url":"https://michinaoshimizu.github.io/engineering-research-hub/","logo":{"@type":"ImageObject","url":"https://michinaoshimizu.github.io/engineering-research-hub/assets/icon-512.png","width":512,"height":512}}}</script><link rel="icon" href="/engineering-research-hub/favicon.ico" sizes="any"><link rel="icon" href="/engineering-research-hub/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/engineering-research-hub/assets/apple-touch-icon.png"><link rel="manifest" href="/engineering-research-hub/site.webmanifest"><meta name="theme-color" content="#171717"><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1798303495"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1798303495" defer></script></head>
+<body><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/"><img class="brand-mark" src="/engineering-research-hub/assets/brand-mark.svg" alt="" width="28" height="28">Engineering Research Hub</a></div><nav aria-label="メインナビゲーション"><a href="/engineering-research-hub/topics/">トピック</a><a class="nav-wide" href="/engineering-research-hub/decisions/" aria-current="page">経営の問い</a><a href="/engineering-research-hub/about/">概要</a></nav></div></header>
+<main id="main" class="shell main">
+<div class="decision-layout">
+<div class="compare-page decision-page">
+<h1>経営の問いに、研究で答える</h1>
+<p class="compare-lead">経営会議や予算の説明で出る問いごとに、研究で言えることと、まだ言えないことをまとめました。「研究の根拠」と図の数字は、各記事に書かれた研究の結果です。それ以外（答え、説明の例、言い過ぎになる説明、先に決めること）は、本サイトの判断と提案です。どの数字を図にするかと図の題も、本サイトが選んでいます。</p>
+<p class="decision-asof">9つの問い・2026年12月26日までの記事で確認</p>
+<div class="dq-legend"><p><span class="dq-legend-title">根拠の種類</span><span class="dq-legend-item"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+無作為化実験</span><span class="dq-legend-item"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+比較群のある観測</span><span class="dq-legend-item"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+条件をそろえた試験</span><span class="dq-legend-item"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+観測・調査</span></p>
+<p>問いの右の印は、1つ（棒4本の組）が研究1本です。塗った棒が多いほど、原因と結果として説明しやすい種類です。研究の質の点数や、答えの確かさ・向きを示すものではありません。</p>
+<details class="decision-legend"><summary>種類ごとの読み方</summary><dl><div><dt>無作為化実験</dt><dd>くじ引きのように無作為に分けて比べた。その対象と条件の中では、原因と結果として説明できる。</dd></div><div><dt>比較群のある観測</dt><dd>導入した側としていない側や、導入の時期・程度の違いを、実際の記録で比べた。無作為ではないため、ほかの違いが混ざりうる。</dd></div><div><dt>条件をそろえた試験</dt><dd>公開の課題や短い実験用の課題で、条件をそろえて比べた。実際の職場で同じになるとは限らない。</dd></div><div><dt>観測・調査</dt><dd>実際の記録や回答から関連や推移を調べた。原因とは言えない。</dd></div></dl><p>どの種類でも、対象や時期が自社と違えば、同じ結果になるとは限りません。</p></details></div>
+<nav aria-label="問いの一覧" id="questions" class="decision-index">
+
+<h2 class="decision-area" id="area-money">投資と費用</h2>
+<ol class="dq-list" start="1">
+<li><span class="dq-num" aria-hidden="true">1</span><div><a href="#profit">開発へのAI投資は、利益につながっていると言えるか。</a><p class="decision-short">まだ言えない。確かめた段階までを報告する</p></div><p class="dq-ev"><span class="visually-hidden">根拠：比較群のある観測、無作為化実験、比較群のある観測</span><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+
+<li><span class="dq-num" aria-hidden="true">2</span><div><a href="#ai-cost">AIエージェントの費用は、どこで抑えるか。</a><p class="decision-short">高い構成に替える前に、成果1件の費用を比べる</p></div><p class="dq-ev"><span class="visually-hidden">根拠：条件をそろえた試験、条件をそろえた試験、観測・調査、条件をそろえた試験、条件をそろえた試験、条件をそろえた試験、条件をそろえた試験、条件をそろえた試験、条件をそろえた試験、観測・調査、条件をそろえた試験</span><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+
+<li><span class="dq-num" aria-hidden="true">3</span><div><a href="#rollout">一部のチームで効いたら、全社に広げてよいか。</a><p class="decision-short">一律に広げず、比べる期間を取って段階で決める</p></div><p class="dq-ev"><span class="visually-hidden">根拠：無作為化実験、比較群のある観測、比較群のある観測</span><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+</ol>
+<h2 class="decision-area" id="area-people">人員・採用・目標</h2>
+<ol class="dq-list" start="4">
+<li><span class="dq-num" aria-hidden="true">4</span><div><a href="#headcount">AIで浮いた時間の分、人員を減らせるか。</a><p class="decision-short">浮いた時間だけでは、削減の根拠にならない</p></div><p class="dq-ev"><span class="visually-hidden">根拠：無作為化実験、比較群のある観測、無作為化実験</span><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+
+<li><span class="dq-num" aria-hidden="true">5</span><div><a href="#junior-hiring">AIがあるなら、若手の採用を絞ってよいか。</a><p class="decision-short">他社が減らしていても、正しい根拠にはならない</p></div><p class="dq-ev"><span class="visually-hidden">根拠：比較群のある観測、条件をそろえた試験、比較群のある観測</span><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+
+<li><span class="dq-num" aria-hidden="true">6</span><div><a href="#usage-target">AIの利用率や利用量を、目標にしてよいか。</a><p class="decision-short">達成目標にせず、普及の状況を見るために使う</p></div><p class="dq-ev"><span class="visually-hidden">根拠：比較群のある観測、観測・調査、観測・調査、観測・調査</span><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+</ol>
+<h2 class="decision-area" id="area-operation">運用とリスク</h2>
+<ol class="dq-list" start="7">
+<li><span class="dq-num" aria-hidden="true">7</span><div><a href="#review">AIで書く量が増えたら、次にどこへ手を打つか。</a><p class="decision-short">レビューの待ちと負担を先に見る</p></div><p class="dq-ev"><span class="visually-hidden">根拠：比較群のある観測、無作為化実験、観測・調査、無作為化実験、比較群のある観測</span><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+
+<li><span class="dq-num" aria-hidden="true">8</span><div><a href="#quality-risk">AIが書いたコードの品質リスクを、どう説明するか。</a><p class="decision-short">危険とも安全とも言い切れない。修正まで追う</p></div><p class="dq-ev"><span class="visually-hidden">根拠：観測・調査、条件をそろえた試験、比較群のある観測</span><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+
+<li><span class="dq-num" aria-hidden="true">9</span><div><a href="#delegation-scope">AIエージェントに任せる範囲を、どう決めるか。</a><p class="decision-short">テストの合格だけで、任せてよいとは決めない</p></div><p class="dq-ev"><span class="visually-hidden">根拠：条件をそろえた試験、観測・調査、観測・調査、観測・調査、観測・調査</span><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p></li>
+</ol>
+</nav>
+<p class="decision-notes">「有意ではない」は、偶然のばらつきと区別できなかったという意味で、差がないと確かめた結果ではありません。「研究の根拠」と図では、査読前の論文に「査読前」と付けています。説明に使うときは、査読前であることも添えてください。図の棒の長さは、同じ図の中だけで比べてください。どの問いの指標も、個人の評価や順位付けには使わない前提で書いています。</p>
+
+<section class="compare-group decision" aria-labelledby="profit">
+<p class="dq-eyebrow">問い1<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>投資と費用</p>
+<h2 id="profit">開発へのAI投資は、利益につながっていると言えるか。</h2>
+<p class="decision-lead">まだ言えない。確かめた段階までを報告する</p>
+<p class="decision-answer">開発へのAI投資から利益までを通して測った研究は、本サイトが確認した範囲にはまだありません。顧客向けの業務で購入額が増えた実験はありますが、費用は測られていません。「書いた量」「顧客に届いた成果」「金額」を分け、自社で確かめた段階までを報告するのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>PRの作成件数と、完了した課題の伸び<span class="dq-figure-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 比較群のある観測・査読前</span></figcaption>
+<dl class="dq-meter"><div><dt>1人当たりのPR作成</dt><dd><span class="dq-value">+35.7%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:59.5%"></span></span></dd></div><div><dt>本番反映で完了した課題</dt><dd><span class="dq-value">+13.7%</span><span class="dq-weak">増えたとは言い切れない（有意ではない）</span><span class="dq-track" aria-hidden="true"><span class="dq-bar dq-bar-weak" style="margin-left:0%;width:22.83%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。AIエージェントを導入した後の推定（PR作成は12か月後）。比較相手を含む655社。完了は課題管理の記録で、デプロイを直接観測した値ではない。<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">655社の記録で、AIエージェントを導入した企業をまだ導入していない企業と比べた査読前の研究があります。導入の12か月後、1人当たりのPR（コードの変更の提出）は35.7%増えたと推定されました。一方、本番に反映して完了した課題は13.7%増の推定で、増えたとは言い切れない幅でした。当社でも、書いた量を成果とはせず、顧客に届いた成果と、確認できた金額を分けて報告します。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究3件のうち、2件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「コードが35.7%増えたので、開発力も同じだけ上がった。」</p><p>増えたのは提出の件数です。同じ研究で、届いた成果の増加は確かめられていません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>「顧客に届いた成果」を何で数えるか。例：本番に出て、事前に決めた期間に取り消されなかった変更</li><li>総費用に何を含めるか。利用料に加え、人が確認・手直しする時間も入れる</li><li>効果を比べる相手。導入をチームごとにずらし、まだ使っていないチームと比べる</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（3件）</h3><span class="research-fold-note">無作為化実験 1件、比較群のある観測 2件（うち査読前 2件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">導入の12か月後、1人当たりのPR作成は35.7%増えたと推定された。本番反映で完了した課題は13.7%増の推定だが、有意ではない。</p>
+<p class="decision-basis">対象と条件：比較相手の企業も含めて655社。多くはコーディング支援を導入済みで、そこへの上乗せ分。売上と利益は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPRは増えたが、届いた成果が増えたとは言い切れない ― 655社の記録</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>無作為化実験</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">顧客向けの業務に生成AIを組み込むと、詳しいデータのある5業務のうち3業務で、消費者1人当たりの購入額が増えた。2業務では有意な差がなかった。</p>
+<p class="decision-basis">対象と条件：越境ECの1社。1日〜2か月の実験。開発と運用の費用は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5つの業務のうち3つだった ― 通販1社の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>査読誌掲載</p>
+<p class="decision-finding">AI専門人材の比率を大きく増やした企業ほど成長し、製品革新の増加が伴っていた。営業費用の削減は検出されなかった。</p>
+<p class="decision-basis">対象と条件：米国の非テック上場企業約1,000社。2010〜2018年で、生成AIの普及前</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長に、費用の削減は見えなかった ― 米国企業の観測</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#output-to-outcome">研究の答えの違いを見比べる：書くコードが増えると、届く成果も増えるのか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="ai-cost">
+<p class="dq-eyebrow">問い2<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>投資と費用</p>
+<h2 id="ai-cost">AIエージェントの費用は、どこで抑えるか。</h2>
+<p class="decision-lead">高い構成に替える前に、成果1件の費用を比べる</p>
+<p class="decision-answer">高価な設定や複数のエージェントが、費用に見合うとは限りません。自社の課題で、失敗ややり直しも含めた「成果1件当たりの費用」を比べてから広げるのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>追加のやり取りがあった課題で、出力トークン（AIが出力した量）のうち追加分が占める割合<span class="dq-figure-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 観測・調査・査読前・棒の枠の右端が100%</span></figcaption>
+<dl class="dq-meter"><div><dt>追加のやり取りで生じた分</dt><dd><span class="dq-value">57%</span><span class="dq-track dq-track-whole" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:57.0%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。公開リポジトリの依頼32万4,695件。追加のやり取りがあった課題は全体の29.3%。全課題の出力に占める割合ではなく、金額の割合でもない。<a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">AIレビューの試験では、深く考えさせる設定にすると、欠陥1件を見つける費用が5つのモデルすべてで増えました。また、公開の開発記録では、追加のやり取りがあった約3割の依頼で、AIが書いた文字の量の57%がそのやり取りから生じていました。これは金額の割合ではありません。当社では利用料の総額だけでなく、やり直しも含めた成果1件当たりの費用で、設定と任せ方を選びます。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究11件のうち、11件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「最上位のモデルを複数動かすほど、投資の効果は大きい。」</p><p>調整の手間をそろえた試験では、新しい2つのモデルで、複数に分担させると精度が上がると確かめられた例はほぼありませんでした。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>比べる作業の種類と、成果1件の数え方、結果を締める日。未完了の件数も並べる</li><li>失敗した実行、やり直し、人の確認時間を費用に入れる集計方法</li><li>費用が上限を超えたときに、設定を戻すか対象を絞るかの決まり</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（11件）</h3><span class="research-fold-note">条件をそろえた試験 9件、観測・調査 2件（うち査読前 11件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIレビューで深く考えさせる設定にすると、欠陥1件当たりの費用は5モデルすべてで増えた（1.19〜2.57倍）。検出が有意に増えたのは1モデルだった。</p>
+<p class="decision-basis">対象と条件：75件のPR。指摘を1件のPRにつき2件までにそろえた試験</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高になった ― 5モデルの実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">新しい2モデルでは、複数のAIに分担させて、1つのAIで行う最良の設定を精度で有意に上回った例はなかった（1つで行う側が検証用の課題に合わせすぎて下回った1例を除く）。</p>
+<p class="decision-basis">対象と条件：公開の課題での比較。調整にかける予算をそろえた。Googleの研究者を含む</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった ― 新しい2モデルの実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">追加のやり取りがあった29.3%の課題では、出力トークン（AIが書いた文字の量）の合計の57%がそのやり取りで生じた。</p>
+<p class="decision-basis">対象と条件：公開リポジトリの依頼32万4,695件。出力トークンの記録があるのは課題の71.6%。請求額ではない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済んでいなかった ― 公開Copilotの記録</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIエージェント向けの説明書（AGENTS.md）があると、出力トークンの中央値は16.58%少なかったが、入力を含む総トークンの減少は確かめられていない。</p>
+<p class="decision-basis">対象と条件：公開OSSの小さな変更124件を、1種類のAIエージェントに作り直させた比較。成果の正しさと金額は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業は早く終わった ― 小さな変更124件の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AI自身の過去の作業記録から道具・覚え書き・打ち切りを調整する仕組みで、1課題当たりの平均費用が18.4〜30.9%減った。どこにも同じように入れる2つの節約策は、リポジトリと構成の組み合わせ30通りのうち、それぞれ12通りと15通りで費用を増やした。</p>
+<p class="decision-basis">対象と条件：公開ベンチマーク277課題、5つの構成。高い推論強度で動かした場合との比較で、仕組みを作った研究チーム自身による評価。合格率の差の検定はない。金額と、導入・保守の人件費は示されていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割下がった ― 公開課題の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">同じAIモデルを別の製品で動かすと、成功率の差が10ポイント以内と確かめられた36組で、1回当たりの費用は中央値1.33倍、最大5.1倍違った。Codexで仕事を別のAIに分けさせた4つの比較では、費用が3.0〜24.1倍になり、成功率の上昇は検出されなかった。</p>
+<p class="decision-basis">対象と条件：公開ベンチマークで8モデル・3製品を比べた。分担の比較は1つのモデルで各15課題。成功率の10ポイントの差を検出できるのは約半分。人の時間は含まない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品で費用が変わった ― 公開課題の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">コマンドの出力を推定38.4%減らした構成では、請求額が圧縮なしより6.8%高かった（95%区間2.8〜11.3%）。軽い圧縮の2.7%減は、確認用の課題だけでは確かめられなかった。</p>
+<p class="decision-basis">対象と条件：Claude Codeで、1回の指示で終わる試験用の103課題を比べた。比べた構成の1つは研究チームの自作。Codexでは別の仕組みで換算費用が下がったが、所要時間は3倍を超え、圧縮の効果とは確かめられていない。対話での利用と人の時間は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らなかった ― 103課題の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIエージェントに起動を確かめる道具だけを渡すと、起動したアプリが、命令を実行できない「道具なし」の86.5%から99.5%に増えた。シェルを渡した設定でも99.0%だった。伸びは失敗しやすい2つのモデルに偏る。トークンの中央値も、全課題で動かした5設定の中で最も少なかった。命令を自由に実行できるシェルまで渡すと、トークンは道具なしの2.35倍だった。</p>
+<p class="decision-basis">対象と条件：6モデルに小さなWebアプリを1,116本作らせた試験。トークンの差は、道具なしとシェルの間だけを検定している。動作や画面の誤りは、起動の確認では見つけられない。金額と人の時間は示されていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">起動を確かめる道具で、AI製アプリはほぼ起動した ― 小さなWebアプリの実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIに指示文の改善を繰り返させる作業を、伸びが止まった時点で打ち切ると、5種の公開課題のうち4種で、改善の過程のトークンが38〜92%減った。正答率を比べた3種で有意差はなかったが、同等とは証明されていない。</p>
+<p class="decision-basis">対象と条件：公開ベンチマークでの比較。規則を作った研究チーム自身による評価。やり直しの実行は1種だけ。ソフトウェア開発の課題、金額、人の時間は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、途中で伸びが止まることが多かった ― 公開課題5種の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIの実行を途中で止めて最初からやり直すと、トークンの合計に上限を置いた224設定のうち216で、続ける場合より解決率が低く、トークンも多かった。</p>
+<p class="decision-basis">対象と条件：公開された実行記録147,002件での計算。実際に止めた実験ではなく、集計に区間はない。編集を引き継ぐ方式と、止めるだけの方式は調べていない。請求額は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">AIの開発作業は、最初からやり直すより続けたほうが解けた ― 公開記録での試算</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">失敗しそうなAIの作業を小型の監視AIで打ち切ると、成功1件当たりの費用は4条件中3条件で4.5〜30.6%下がった。ただし、続ければ成功した実行も1.0〜27.8%止めた。汎用AIを監視役にすると、12の比較のうち8つで費用が増えた。</p>
+<p class="decision-basis">対象と条件：公開課題の完了記録1,276回の再生。実際に止めた実験ではなく、費用の変化に区間はない。監視AIを作った研究チーム自身の評価で、人の費用と監視AIの学習・設置の費用は含まない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用は減ったが成功も減った ― 公開課題での試算</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#delegation">研究の答えの違いを見比べる：AIの仕事を複数のAIに分けると、得なのか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="rollout">
+<p class="dq-eyebrow">問い3<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>投資と費用</p>
+<h2 id="rollout">一部のチームで効いたら、全社に広げてよいか。</h2>
+<p class="decision-lead">一律に広げず、比べる期間を取って段階で決める</p>
+<p class="decision-answer">使い始めた人の効果と配った全員の効果は別の値で、導入直後の伸びが続いたと確かめられなかった例もあります。初めの数か月の結果だけで全社の効果を約束せず、順番に広げて比べ、続ける条件とやめる条件を先に決めるのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>Cursor導入後の追加行数の伸び（公開OSS、比較群との差の推定）<span class="dq-figure-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 比較群のある観測</span></figcaption>
+<dl class="dq-meter"><div><dt>導入した月</dt><dd><span class="dq-value">+281.3%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:93.77%"></span></span></dd></div><div><dt>翌月</dt><dd><span class="dq-value">+48.4%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:16.13%"></span></span></dd></div><div><dt>3か月目以降</dt><dd><span class="dq-value">差は有意ではない</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。追加行数は書いた量で、届いた成果は測っていない。導入した801件と比較群1,172件から推定した値。有意差がないことは、効果がないことの証明ではない。<a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">3社の実験では、AIのコード補完を使い始めた開発者のPR（コードの変更の提出）の完了件数は、推定26.08%増えました。別に、そのうち2社で利用権を配った全員への初期の効果を見ると4.66%増の推定で、増えたとは言い切れませんでした。企業と期間が違うため、2つの値の差は比べられません。別のツールの研究では、書いた量の有意な増加を確かめられたのが最初の2か月だけだった例も、半年後まで続いた例もあります。当社は一部の成功をそのまま全社に当てはめず、段階で広げて、決めた時点で続けるかを判断します。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「使った人で26%増えたので、全社でも26%増える。」</p><p>26%は、利用を始めた人についての推定で、配った全員の値ではありません。使わない人がいれば、全社の平均の効果は小さくなりえます。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>広げる順番と、比べるためにまだ使わないチーム</li><li>効果を判断する時点と、続ける・広げる・やめる条件</li><li>使っていない人の割合と、使えない理由の確かめ方</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（3件）</h3><span class="research-fold-note">無作為化実験 1件、比較群のある観測 2件</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>無作為化実験</span>査読誌掲載</p>
+<p class="decision-finding">利用を始めた開発者の週当たりの完了PRは26.08%増と推定された。利用権を付与した全員への初期の効果は4.66%増で、有意ではない。</p>
+<p class="decision-basis">対象と条件：3社・4,867人のコード補完ツール。全員への効果は2社だけの統合で、2つの値は企業と期間が違う</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">AIでPRが26%増えたのは、使い始めた人に限った推定だった ― 3社の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>査読会議論文</p>
+<p class="decision-finding">Cursor（AIを組み込んだ編集ソフト）の導入後、追加行数とコミット（変更の記録）の数の有意な増加は最初の2か月だけだった。</p>
+<p class="decision-basis">対象と条件：公開OSS（公開で開発されるソフトウェア）806件と、似た1,380件の比較（推定に使われたのは801件と1,172件）。届いた成果は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中した ― OSSの観測</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>査読会議論文</p>
+<p class="decision-finding">AIエージェントの導入後、AIエディタの痕跡がなかった群ではコミットが36.3%増えたが、先に使っていた群の変化は有意ではなかった。痕跡がなかった群では、追加行数の増加が6か月後まで続いた。</p>
+<p class="decision-basis">対象と条件：公開OSS 401件と117件を、それぞれ似た群と比較。2つの群の差は検定されておらず、117件の側は推定の幅が広い</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か ― OSSの準実験</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#speed">研究の答えの違いを見比べる：AIを使うと、開発は速くなるのか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="headcount">
+<p class="dq-eyebrow">問い4<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>人員・採用・目標</p>
+<h2 id="headcount">AIで浮いた時間の分、人員を減らせるか。</h2>
+<p class="decision-lead">浮いた時間だけでは、削減の根拠にならない</p>
+<p class="decision-answer">時間が浮いたことと、必要な人数が減ることは別です。人員を減らしても成果が保たれるかを測った研究は、ここに挙げた中にはありません。先に、浮いた時間の使い道を決めて成果を確かめるのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>生成AIの利用権を配った後の変化<span class="dq-figure-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 無作為化実験・査読前</span></figcaption>
+<dl class="dq-meter"><div><dt>メールの時間</dt><dd><span class="dq-value">週 約1.4時間 減</span></dd></div><div><dt>こなす仕事の量と構成</dt><dd><span class="dq-value">変化は検出されず</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。66社・7,137人の知識労働者の無作為化実験。配った全員の平均で、開発者に限らない。<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">66社の知識労働者（開発者に限らない）の実験では、生成AIでメールの時間は週に約1.4時間減りましたが、こなす仕事の量や中身の変化は見つかりませんでした。浮いた時間がそのまま人員の余りになるとは言えないため、当社は時間の換算で人員計画を変えず、空いた時間を回す仕事を決めて、成果の変化を確かめます。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究3件のうち、3件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「1人が週1.4時間浮くので、全社で何人分を減らせる。」</p><p>細切れの時間の合計は、空いた人員ではありません。この研究も人員を減らす効果は調べていません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>実際に時間が浮いたかの確認と、その使い道（確認、学習、残業の削減、新しい仕事など）</li><li>「速くなった」という本人の感覚と、記録で測った時間を分けること</li><li>人員計画を見直すなら、品質・障害対応・育成への影響を誰が確かめるか</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（3件）</h3><span class="research-fold-note">無作為化実験 2件、比較群のある観測 1件（うち査読前 3件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>無作為化実験</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">メールの時間は全員平均で週約1.4時間減った。こなす仕事の量と構成の変化は検出されなかった。</p>
+<p class="decision-basis">対象と条件：66社・7,137人の知識労働者。開発者に限らない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIでメールの時間は減ったが、仕事の量が増えた跡はなかった ― 66社の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">AIチャットボットの利用者の収入・労働時間への効果はほぼゼロだった。利用を奨励する職場でも、雇用と賃金総額に差は見られなかった。</p>
+<p class="decision-basis">対象と条件：デンマークの11職種（ソフトウェア開発者を含む）。2024年12月まで</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かなかった ― デンマーク11職種の記録</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>無作為化実験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIを使える作業の時間は推定19%長かったが、本人は短くなったと感じていた。</p>
+<p class="decision-basis">対象と条件：熟練したOSS開発者16人。慣れた開発での作業、2025年前半のツール。実施した組織は、結果が古く今のAIの影響を反映していないとしている</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったと感じたが、記録では遅かった ― 熟練開発者16人の実験</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="junior-hiring">
+<p class="dq-eyebrow">問い5<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>人員・採用・目標</p>
+<h2 id="junior-hiring">AIがあるなら、若手の採用を絞ってよいか。</h2>
+<p class="decision-lead">他社が減らしていても、正しい根拠にはならない</p>
+<p class="decision-answer">若手の採用が減った企業があることは示されていますが、減らしても成果が保たれたかは、その研究では測られていません。学び方への影響も研究の対象や条件で違うため、採用数と育成の方法を合わせて決めるのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>契約の見直しから12か月後の変化<span class="dq-figure-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 比較群のある観測・査読前</span></figcaption>
+<dl class="dq-meter"><div><dt>技術職の月間採用</dt><dd><span class="dq-value">−7.6%</span></dd></div><div><dt>技術職の総人員</dt><dd><span class="dq-value">変化は有意ではない</span></dd></div><div><dt>離職</dt><dd><span class="dq-value">変化は有意ではない</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。5,414社。まだ見直しを迎えていない企業との比較で、実際に導入したかは問わない値。成果が保たれたかは測っていない。<a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">AIコーディング支援を導入するきっかけになる契約の見直しを迎えた企業では、12か月後の技術職の月間採用が、まだ迎えていない企業より7.6%少なかったという査読前の推定があります。実際に導入したかは問わない値で、技術職の総人員に有意な変化はありませんでした。採用を減らして成果が保たれたかは、この研究では測られていません。当社は他社の動きを理由に採用を絞らず、数年後に必要な経験者の数から採用と育成を決めます。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究3件のうち、2件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「他社も若手の採用を減らしているので、当社も減らして問題ない。」</p><p>示されたのは採用が減ったことだけです。生産性や利益は測られていません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>数年後に必要な、設計や障害対応を任せられる人の数</li><li>若手がAIなしで理解を確かめる機会を、どの仕事に残すか</li><li>採用を変えるなら、レビューの負担と育成の状況を何で確かめるか</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（3件）</h3><span class="research-fold-note">比較群のある観測 2件、条件をそろえた試験 1件（うち査読前 2件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">契約の見直しから12か月後、技術職の月間採用は、まだ見直しを迎えていない企業より7.6%少なく、減少はコードを書く比率の高い職種の若手に集中した。離職と技術職の総人員に有意な変化はなかった。</p>
+<p class="decision-basis">対象と条件：南北アメリカと欧州の5,414社。AIコーディング支援を導入するきっかけになる、GitHubとの契約の見直し時期を使った推定。実際の導入を問わない値</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約の見直し後、採用が減ったのはコードを書く若手 ― AI支援の影響の推定</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">新しい技術を学ぶ課題でAIを使えた群は、作業後の理解度テストが27点満点で平均4.15点低かった。</p>
+<p class="decision-basis">対象と条件：Python経験者52人を無作為に分けた、短時間の実験。長期の技能は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった ― 52人の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>査読誌掲載</p>
+<p class="decision-finding">返答を提案する生成AIの導入後、1時間当たりの解決件数は平均15%増え、増加は成績が下位の層と在籍の短い層に集中した。</p>
+<p class="decision-basis">対象と条件：1社の顧客サポート担当5,172人。2020〜2021年に導入。開発者ではない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、担当者の対応は導入前より速い傾向だった ― 顧客サポートの観測</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#who-benefits">研究の答えの違いを見比べる：AIの恩恵は、経験の浅い人と長い人のどちらに大きいのか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="usage-target">
+<p class="dq-eyebrow">問い6<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>人員・採用・目標</p>
+<h2 id="usage-target">AIの利用率や利用量を、目標にしてよいか。</h2>
+<p class="decision-lead">達成目標にせず、普及の状況を見るために使う</p>
+<p class="decision-answer">利用の回数や量は、役に立った使い方の量ではありません。普及の状況や使えない理由を知るために見て、評価や達成目標には使わないのがよいと考えます。ここに挙げた研究は、目標をなくした場合の効果を調べていません。目標を置かないという答えは、本サイトの判断です。</p>
+
+<figure class="dq-figure"><figcaption>社内AIの利用目標を月200回から100回に下げた後<span class="dq-figure-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 比較群のある観測・査読前</span></figcaption>
+<dl class="dq-meter"><div><dt>1人当たりの質問</dt><dd><span class="dq-value">月 28.7件 減</span></dd></div><div><dt>減った質問のうち、重複や業務外</dt><dd><span class="dq-value">約9割</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。中国の医療機器会社1社の推定。製造以外の社員約5,000人が対象で、開発組織の研究ではない。約9割は主な推定の値で、別の推定では約73%。目標をなくした場合の効果は調べていない。<a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">中国の医療機器会社1社（開発者に限らない）では、社内AIの利用目標を月200回から100回に下げたところ、減った質問の約9割が重複や業務外のものだったと推定されています。目標をなくした場合は調べられていません。回数を目標にすると、役に立たない利用も数えてしまいます。当社は利用量を目標にせず、使えていない理由の把握に使い、効果は成果と品質で確かめます。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究4件のうち、4件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「AIの利用量が増えているので、投資の効果が出ている。」</p><p>利用量は費用や普及の数字です。目標を下げた後に営業職の売上が増えたという推定はありますが、利用量と利益の関係を測った研究は、ここに挙げた中にはありません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>利用量を見る目的。例：使えない環境や研修の不足を見つける</li><li>並べて見る成果と品質の指標</li><li>個人別の利用量を、評価や順位付けに使わないという決まり</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（4件）</h3><span class="research-fold-note">比較群のある観測 1件、観測・調査 3件（うち査読前 4件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>プレプリント（査読前）</p>
+<p class="decision-finding">目標を下げると質問は1人当たり月28.7件減ったが、約9割は重複や業務外の質問だった。重複のない業務の質問の減少は有意ではないが、200回前後まで使っていた社員では業務の質問も減った。</p>
+<p class="decision-basis">対象と条件：中国の医療機器会社1社。製造以外の社員約5,000人。「約9割」は推定方法によって動く。目標をなくした場合は調べていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げると、主に重複や業務外の質問が減った ― 1社の推定</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">1人当たりのPRの件数を2倍にする目標の後、人間のレビューを受けるPRは89%から68%に減った。件数は2.09倍になった。</p>
+<p class="decision-basis">対象と条件：1社を28か月追跡。利用量でなく件数の目標で、目標の効果とは切り分けられていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPRの倍増を目指した会社で、人が見る割合が下がった ― 28か月の追跡</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">同じ人の中では、トークン使用量（AIの処理量）が2倍の週のコミット（変更の記録）は約10%多かった。</p>
+<p class="decision-basis">対象と条件：1社404人を5週間追跡。因果効果ではなく、利益への寄与は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIを2倍使った週、コミットの差は1割ほどだった ― JetBrains社員の観測</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">作業時間をそろえると、Copilotを使わなかった週と比べたPRは、利用の回数が中くらいの週で39.4%、最も多い週で40.5%多く、途中から伸びがほぼ止まった。利用した日数で分けた場合や、社内の一部のリポジトリの大きいPRでは伸び続けた。</p>
+<p class="decision-basis">対象と条件：Microsoftの16,223人を43週追跡し、同じ人の週どうしを比べた観測。利用を促せばPRが増えるとは示しておらず、品質、費用、減った時間は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPRも多いが、途中で頭打ち ― Microsoftの観測</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#usage-volume">研究の答えの違いを見比べる：AIの利用の量は、成果の目安になるか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="review">
+<p class="dq-eyebrow">問い7<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>運用とリスク</p>
+<h2 id="review">AIで書く量が増えたら、次にどこへ手を打つか。</h2>
+<p class="decision-lead">レビューの待ちと負担を先に見る</p>
+<p class="decision-answer">書く量が増えた後、確認と取り込みの時間が延びたという推定があります。書く側のAIを増やす前に、レビューの待ち時間と、担当者への偏りを見るのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>PRの作成と、取り込みまでの日数<span class="dq-figure-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 比較群のある観測・査読前</span></figcaption>
+<dl class="dq-meter"><div><dt>1人1か月当たりのPR作成</dt><dd><span class="dq-value">1.73件 増（+35.7%）</span></dd></div><div><dt>提出からマージまでの日数</dt><dd><span class="dq-value">1.99日 延びた（+56.1%）</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。AIエージェントを導入した後の推定。比較相手を含む655社。件数と日数は別の量で、差し引きはできない。<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">655社の記録で、AIエージェントを導入した企業をまだ導入していない企業と比べた査読前の研究では、変更の提出から取り込みまでの日数が、12か月後に1.99日（56.1%）延びたと推定されました。一方、測り方は違いますが、公開のソフトウェア開発では、レビューの時間の変化に、導入していない側との差を確かめられなかった研究もあります。書く速さだけを上げても、確認の段階で止まるおそれがあります。当社では、AIの追加と合わせて、レビューの担当の決め方と待ち時間を見直します。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究5件のうち、1件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「AIレビューを入れれば、確認の待ちは解消する。」</p><p>AIレビューの導入前後を比べた研究では、コード量当たりの日数が短くなった広げ方もありましたが、使わない場合との比較がなく、AIの効果とは分けられていません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>提出から取り込みまでの時間を、待ちと確認中に分けて出せるか</li><li>人が必ず確認する変更と、AIの確認だけでよい変更の線引き</li><li>待ち時間や件数を、個人の評価に使わないという決まり</li><li>確認を急がせたときに見落としが増えないかを、欠陥や取り消しで見ること</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（5件）</h3><span class="research-fold-note">無作為化実験 2件、比較群のある観測 2件、観測・調査 1件（うち査読前 1件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">PRの提出からマージ（取り込み）までの日数は、導入の12か月後に1.99日（56.1%）延びたと推定された。</p>
+<p class="decision-basis">対象と条件：比較相手の企業も含めて655社。「利益」の問いと同じ研究</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPRは増えたが、届いた成果が増えたとは言い切れない ― 655社の記録</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>無作為化実験</span>査読誌掲載</p>
+<p class="decision-finding">チーム宛てのレビュー依頼に担当者を1人割り当てると、待ちを含むレビュー時間が11.6%短かった。</p>
+<p class="decision-basis">対象と条件：Metaの1社、変更の作成者1.25万人。2023年春で、AIエージェントの普及前。欠陥の見落としと、担当者への負荷の偏りは測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短くなった ― Metaの実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>査読会議論文</p>
+<p class="decision-finding">AIレビュアーの広げ方3つのうち2つで、コード量当たりのレビューの日数が短くなった。進め方の問題（決着の遅れや担当の偏りなど）が減ったと確かめられた広げ方はなく、早くから広げた45件では増えた。</p>
+<p class="decision-basis">対象と条件：公開OSS（公開で開発されるソフトウェア）207件。AIを使わない比較群はない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減った跡はなかった ― OSS 207件の観測</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>無作為化実験</span>査読会議論文</p>
+<p class="decision-finding">指摘に応えるAIの修正案をレビューする人にも見せると、変更がレビューの段階にあった時間が5.5%延びた。畳んで表示した別の実験では有意差がなかった。</p>
+<p class="decision-basis">対象と条件：Metaの1社、2024年10〜12月。群ごとの件数と信頼区間は示されていない。差がないことの証明ではなく、欠陥は報告されていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案を見せると、レビューする人の時間が延びた ― Metaの実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>査読会議論文</p>
+<p class="decision-finding">AIエージェントの導入後、レビューの時間などの変化は、導入していない側との差が有意ではなかった。影響がないことの証明ではない。</p>
+<p class="decision-basis">対象と条件：公開OSSの103のリポジトリと、導入していない148のリポジトリ。レビュー時間の起点と終点は原文に書かれておらず、提出から取り込みまでの日数とは比べられない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文はむしろ長くなった ― 公開OSSの比較</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#review-speed">研究の答えの違いを見比べる：AIを入れると、コードレビューは速くなるのか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="quality-risk">
+<p class="dq-eyebrow">問い8<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>運用とリスク</p>
+<h2 id="quality-risk">AIが書いたコードの品質リスクを、どう説明するか。</h2>
+<p class="decision-lead">危険とも安全とも言い切れない。修正まで追う</p>
+<p class="decision-answer">何を測るかで結果が分かれ、一つの数字で「悪くなる」とも「問題ない」とも言えません。取り込んだ時点で評価を終えず、その後のバグ修正まで追うのがよいと考えます。セキュリティは、バグの数とは別に確かめる必要があります。</p>
+
+<figure class="dq-figure"><figcaption>マージから180日までに書き換えられた行<span class="dq-figure-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 観測・調査・査読前</span></figcaption>
+<dl class="dq-meter"><div><dt>バグ修正での書き換え：AIエージェントの行</dt><dd><span class="dq-value">4.0%</span></dd></div><div><dt>バグ修正での書き換え：人の行</dt><dd><span class="dq-value">2.7%</span></dd></div><div><dt>書き換え全体の起きやすさ</dt><dd><span class="dq-value">差は有意ではない</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。公開リポジトリ182件。どちらも大半の行は対象になっていない。書き換え全体は起きやすさの比較（ハザード比1.11）で、180日の割合ではない。任せた仕事の難しさの違いは除けていない。<a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">公開のソフトウェア開発を調べた査読前の研究では、180日までにバグ修正で書き換えられた行は、AIエージェントが書いた行で4.0%、人の行で2.7%でした。任せた仕事の難しさの違いは除けておらず、書き換え全体では差を確認できていません。当社では、AIのコードを一律に止めも緩めもせず、取り込み後の修正と障害を作業の種類ごとに追って、任せる範囲を決めます。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究3件のうち、1件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「AIのコードは人のコードより1.5倍危険だ。」</p><p>1.5倍はバグ修正の起きやすさで、障害や損失ではありません。任せた仕事の難しさの違いも除けていません。セキュリティの指摘の1.51倍も、ツールが検出した件数で、実際の被害ではありません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>AIが書いた変更を後から見分けるための印の付け方</li><li>取り込み後に追う期間と、数えるもの（バグ修正・取り消し・障害）</li><li>どの水準になったら、任せる範囲を狭めるか</li><li>集計は作業の種類ごとに行い、個人の評価に使わないという決まり</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（3件）</h3><span class="research-fold-note">比較群のある観測 1件、条件をそろえた試験 1件、観測・調査 1件（うち査読前 1件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">バグ修正による書き換えは約1.5倍起きやすかった。180日までにバグ修正で書き換えられた行はエージェントが4.0%、人が2.7%だった。書き換え全体に有意差はない。セキュリティの重大度の高い指摘は、行数当たりで人の1.51倍だった。</p>
+<p class="decision-basis">対象と条件：エージェントの利用が続く公開リポジトリ182件。約1.5倍は推定で、1.06〜2.16倍の幅がある（95%信頼区間）。セキュリティの指摘はツールの検出で、誤検知を含みうる</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正で書き換えられやすかった ― OSSの観測</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>査読誌掲載</p>
+<p class="decision-finding">AI支援を受けて書かれたコードを別の人が直す時間に、有意な差はなかった。差がないことを示した結果ではない。</p>
+<p class="decision-basis">対象と条件：小さなWebアプリを75人が改修。計画の128人に届かず、小〜中程度の差は判断できない。書く側のAI利用は無作為ではない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は見えなかった ― 75人の実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>比較群のある観測</span>査読会議論文</p>
+<p class="decision-finding">Cursor（AIを組み込んだ編集ソフト）の導入後、コードの複雑さの合計は41.6%増えたと推定された。別の推定方法の1つでは増加を確認できなかった。</p>
+<p class="decision-basis">対象と条件：公開OSS 806件と、似た1,380件の比較（推定に使われたのは801件と1,172件）</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中した ― OSSの観測</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="/engineering-research-hub/compare/#after-merge">研究の答えの違いを見比べる：AIが書いたコードは、後で手がかかるのか。</a><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="delegation-scope">
+<p class="dq-eyebrow">問い9<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>運用とリスク</p>
+<h2 id="delegation-scope">AIエージェントに任せる範囲を、どう決めるか。</h2>
+<p class="decision-lead">テストの合格だけで、任せてよいとは決めない</p>
+<p class="decision-answer">テストに合格しても、決めた手順を守ったとは限りません。結果の確認と、作業の途中の確認を分け、間違えたときに戻しやすい作業から広げるのがよいと考えます。</p>
+
+<figure class="dq-figure"><figcaption>AIエージェントが必須の手順を守ったと判定された割合<span class="dq-figure-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ 条件をそろえた試験・査読前・棒の枠の右端が100%</span></figcaption>
+<dl class="dq-meter"><div><dt>AIモデル4種の幅</dt><dd><span class="dq-value">38.4〜52.5%</span><span class="dq-track dq-track-whole" aria-hidden="true"><span class="dq-bar dq-bar-range" style="margin-left:38.4%;width:14.1%"></span></span></dd></div><div><dt>テストの合否による差</dt><dd><span class="dq-value">差は有意ではない</span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。4モデル・100の修正課題。判定もAIによる。手順を使う場面がなかった実行も、守ったと数えた値。企業での遵守率ではない。有意差がないことは、差がないことの証明ではない。<a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">この研究の記事</a></p></figure>
+
+<div class="compare-reading decision-script"><div class="dq-script-head"><h3>説明の例<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの提案</span><span class="visually-hidden">）</span></h3><button type="button" class="dq-copy" data-copy="" hidden="">コピー</button></div><p data-copy-text="">公開の修正課題を使った試験では、テストに合格した作業のほうが手順をよく守っていたとは確認されませんでした。そのため当社では、テストの合格に加えて、必須の手順を守った記録を確認します。範囲は、影響が小さく元に戻せる作業から広げます。</p><p class="dq-script-note" data-copy-text="">この問いで引いた研究5件のうち、5件は査読前です。</p></div>
+<div class="decision-avoid"><h3>言い過ぎになる説明</h3><p class="decision-claim">「人が承認しているので、統制は効いている。」</p><p>利用者の自己申告の調査では、生成コードを念入りに確認する人の61%が、AIが途中で行う操作の一部を、頻繁に詳しく確認せず承認していました。違反とは限りませんが、承認の記録だけでは中身を確かめたことになりません。</p></div>
+<h3 class="decision-sub">自社で先に決めること</h3>
+<ul class="decision-prepare"><li>任せない作業（本番データの変更、権限の付与など）の一覧</li><li>必須の手順と、守ったことを後から確かめる記録</li><li>間違いに気づいたときに、誰がどう止めて元に戻すか</li></ul>
+<details class="research-fold decision-fold"><summary><h3>研究の根拠（5件）</h3><span class="research-fold-note">条件をそろえた試験 1件、観測・調査 4件（うち査読前 5件）</span></summary>
+<ul class="decision-evidence">
+<li>
+<p class="decision-kind"><span class="dq-g dq-g2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">決めた手順の遵守の尺度は、モデル別に38.4〜52.5%だった。テストの合否による遵守の差は有意ではないが、差がないことを示した結果ではない。</p>
+<p class="decision-basis">対象と条件：4モデルに100の修正課題を解かせ、14の必須ルールをAIが判定。適用条件が生じなかった場合も遵守に含む。企業の事故率ではない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった ― 4モデルの実験</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">生成コードを念入りに確認する105人のうち61%が、少なくとも1種類の操作を頻繁に詳細確認せず承認していた。それ以外の回答者は67%で、はっきりした差はなかった。</p>
+<p class="decision-basis">対象と条件：利用者203人の自己申告の調査。承認が違反を意味するわけではない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認 ― 203人の調査</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">1つのAIで始めて失敗時に1回だけ頼み直すほうが、別のAIに1回任せるより、解決率が3.9ポイント高かった。</p>
+<p class="decision-basis">対象と条件：開発者463人・45,471件の依頼。解決とは、開発者の次の発言が失敗の報告や拒否でなかったこと。頼み直す人の手間は比較に入っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AI同士の分担1回は、単独AIの2回までより解決率が低かった ― 実利用の観測</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">操作の拒否に添えられた文章437件のうち、64%はやり方・範囲・順番を変える指示で、危険に触れたものは約5%だった。主に人に尋ねる設定から自動承認を始めた47人では、拒否を含む依頼の割合が推定2.3ポイント減った。</p>
+<p class="decision-basis">対象と条件：1製品の公開された利用記録。拒否自体がまれで、編集とコマンドの両方を尋ねる設定で文章が添えられたのは、拒否の29%。文章を分類した主体は書かれていない。品質と事故は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった ― 公開された利用記録の観測</a></p>
+</li><li>
+<p class="decision-kind"><span class="dq-g dq-g1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIエージェントのPRを見続けた400人では、同じ人の前半から後半にかけて承認の割合が30.1%から36.8%に増え、行への指摘が減った。承認が増えた理由は分けられていない。</p>
+<p class="decision-basis">対象と条件：公開OSSのレビュー11,429件。割合の分母はレビューの件数。製品別で増加の区間がゼロを含まないのはGitHub Copilotだけ。見落とした欠陥と、実際に見ていた時間は測っていない</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">AIのPRを見続けた人は、全体では承認が増えていた ― OSS 400人の観測</a></p>
+</li>
+</ul>
+</details>
+<p class="decision-next"><a href="#questions">問いの一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="not-covered">
+<h2 id="not-covered">まだ答えを出していない問い</h2>
+<p>根拠にできる記事が足りないため、次の問いには答えを出していません。</p>
+<ul class="decision-prepare"><li>情報漏えいや権限の管理など、AIエージェントのセキュリティ上の損失をどう見積もるか</li><li>AIの利用料と、研修・開発基盤・技術的負債の返済に、予算をどう配分するか</li><li>脆弱性や監査への対応は、開発組織の時間と人をどれだけ使っているか</li></ul>
+</section>
+</div>
+<aside class="metrics-aside dq-aside" aria-label="問いの目次（固定表示）">
+<p class="metrics-aside-title">問い</p>
+<ol><li><a href="#profit"><span>1</span>開発へのAI投資は、利益につながっていると言えるか</a></li><li><a href="#ai-cost"><span>2</span>AIエージェントの費用は、どこで抑えるか</a></li><li><a href="#rollout"><span>3</span>一部のチームで効いたら、全社に広げてよいか</a></li><li><a href="#headcount"><span>4</span>AIで浮いた時間の分、人員を減らせるか</a></li><li><a href="#junior-hiring"><span>5</span>AIがあるなら、若手の採用を絞ってよいか</a></li><li><a href="#usage-target"><span>6</span>AIの利用率や利用量を、目標にしてよいか</a></li><li><a href="#review"><span>7</span>AIで書く量が増えたら、次にどこへ手を打つか</a></li><li><a href="#quality-risk"><span>8</span>AIが書いたコードの品質リスクを、どう説明するか</a></li><li><a href="#delegation-scope"><span>9</span>AIエージェントに任せる範囲を、どう決めるか</a></li></ol>
+</aside>
+</div>
+<script>
+(function () {
+  'use strict';
+  // 説明の例のコピー（クリップボードが使えるときだけボタンを出す）
+  if (navigator.clipboard) document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(Array.prototype.map.call(button.closest('.decision-script').querySelectorAll('[data-copy-text]'), function (p) { return p.textContent; }).join('\n')).then(function () {
+        button.textContent = 'コピーしました';
+        window.setTimeout(function () { button.textContent = 'コピー'; }, 2000);
+      });
+    });
+  });
+  // 固定表示の目次に、いま読んでいる問いを示す
+  var links = Array.prototype.slice.call(document.querySelectorAll('.dq-aside a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute('aria-labelledby');
+      links.forEach(function (link) {
+        if (link.hash === '#' + id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.decision[aria-labelledby]').forEach(function (section) { observer.observe(section); });
+})();
+</script>
+
+</main>
+<footer class="footer"><div class="shell"><a class="footer-brand" href="/engineering-research-hub/"><img class="brand-mark" src="/engineering-research-hub/assets/brand-mark.svg" alt="" width="22" height="22">Engineering Research Hub</a><p>研究知見を、開発組織の意思決定へ。</p><a href="/engineering-research-hub/topics/">トピック</a> · <a href="/engineering-research-hub/decisions/">経営の問い</a> · <a href="/engineering-research-hub/compare/">同じ問い、違う答え</a> · <a href="/engineering-research-hub/about/">サイト概要</a> · <a href="/engineering-research-hub/about/#copyright">著作権ポリシー</a> · <a class="feed-link" href="/engineering-research-hub/feed.xml">RSS</a></div></footer>
+</body></html>

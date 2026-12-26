@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Engineering Research Hub · Engineering Research Hub</title><meta name="description" content="研究知見を、開発組織の意思決定へ。"><link rel="canonical" href="https://michinaoshimizu.github.io/engineering-research-hub/"><meta property="og:site_name" content="Engineering Research Hub"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="website"><meta property="og:title" content="Engineering Research Hub"><meta property="og:description" content="研究知見を、開発組織の意思決定へ。"><meta property="og:url" content="https://michinaoshimizu.github.io/engineering-research-hub/"><meta property="og:image" content="https://michinaoshimizu.github.io/engineering-research-hub/assets/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Engineering Research Hub"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Engineering Research Hub","description":"研究知見を、開発組織の意思決定へ。","url":"https://michinaoshimizu.github.io/engineering-research-hub/","inLanguage":"ja","publisher":{"@type":"Organization","name":"Engineering Research Hub","url":"https://michinaoshimizu.github.io/engineering-research-hub/","logo":{"@type":"ImageObject","url":"https://michinaoshimizu.github.io/engineering-research-hub/assets/icon-512.png","width":512,"height":512}}}</script><link rel="icon" href="/engineering-research-hub/favicon.ico" sizes="any"><link rel="icon" href="/engineering-research-hub/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/engineering-research-hub/assets/apple-touch-icon.png"><link rel="manifest" href="/engineering-research-hub/site.webmanifest"><meta name="theme-color" content="#171717"><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1798303495"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1798303495" defer></script></head>
+<body><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/"><img class="brand-mark" src="/engineering-research-hub/assets/brand-mark.svg" alt="" width="28" height="28">Engineering Research Hub</a></div><nav aria-label="メインナビゲーション"><a href="/engineering-research-hub/topics/">トピック</a><a class="nav-wide" href="/engineering-research-hub/decisions/">経営の問い</a><a href="/engineering-research-hub/about/">概要</a></nav></div></header>
+<main id="main" class="shell main"><section class="hub-hero">
+<h1>研究知見を、開発組織の意思決定へ。</h1>
+<p>論文を1本ずつ読み、何が分かったのか、どこまで信じてよいのかを記事にしています。開発への投資や組織づくりを決める人に向けたサイトです。</p>
+</section>
+<section aria-labelledby="hub-latest-heading">
+<h2 id="hub-latest-heading" class="visually-hidden">最新の記事</h2>
+<div class="research-catalog" data-research-catalog="" data-initial-days="3" data-quiet-count="" data-search-index="/engineering-research-hub/search.json?v=1798303495">
+  
+  <div class="catalog-toolbar" data-catalog-toolbar="" hidden="">
+    
+    <div class="catalog-search-row">
+      <label class="catalog-search-label"><span class="visually-hidden">記事を検索</span><input type="search" data-catalog-search="" placeholder="記事を検索（本文も対象）" autocomplete="off" /></label>
+    </div>
+    <details class="catalog-options" data-catalog-options="">
+      <summary>絞り込み<span class="catalog-options-more">・並び替え</span><span class="catalog-options-active" data-options-active="" hidden="">適用中</span></summary>
+      <div class="catalog-select-row">
+        <label>トピック<select data-topic-filter=""><option value="">すべて</option><option value="engineering-economics">Engineering Economics</option><option value="engineering-organization">Engineering Organization</option></select></label>
+        <label>研究種別<select data-kind-filter=""><option value="">すべて</option></select></label>
+        <label class="catalog-sort-label">並び替え<select data-sort-order=""><option value="date">新着順</option><option value="score">合致度順</option></select></label>
+      </div>
+      <div class="catalog-filters" data-theme-filters="" role="group" aria-label="テーマで絞り込む">
+        <button type="button" class="theme-all" aria-pressed="true" data-theme-filter="">全テーマ</button><div class="theme-group" data-theme-topic="engineering-economics" style="--tag-fg:#27446b;--tag-bg:#edf3fa;--tag-border:#c8d9ec">
+          <span class="theme-group-label">Engineering Economics</span><button type="button" aria-pressed="false" data-theme-filter="開発投資の経済性" title="開発投資の経済性">投資判断</button><button type="button" aria-pressed="false" data-theme-filter="科学的な効果検証" title="科学的な効果検証">効果検証</button><button type="button" aria-pressed="false" data-theme-filter="メトリクスの実践" title="メトリクスの実践">メトリクス</button><button type="button" aria-pressed="false" data-theme-filter="自律エージェントの運用" title="自律エージェントの運用">自律運用</button></div><div class="theme-group" data-theme-topic="engineering-organization" style="--tag-fg:#7a3b12;--tag-bg:#fcf0e6;--tag-border:#efd3bc">
+          <span class="theme-group-label">Engineering Organization</span><button type="button" aria-pressed="false" data-theme-filter="人材と労働需要" title="人材と労働需要">人材</button><button type="button" aria-pressed="false" data-theme-filter="組織設計と協働" title="組織設計と協働">組織設計</button><button type="button" aria-pressed="false" data-theme-filter="人と組織の測定" title="人と組織の測定">組織の測定</button><button type="button" aria-pressed="false" data-theme-filter="セキュリティ対応の負荷" title="セキュリティ対応の負荷">セキュリティ対応</button></div>
+      </div>
+    </details>
+    <p class="catalog-result-count visually-hidden" data-result-count="" aria-live="polite"></p>
+    <div class="catalog-index-error" data-index-error="" hidden=""><p id="catalog-index-error-text" data-index-error-text=""></p><button type="button" data-index-retry="" aria-describedby="catalog-index-error-text">本文を読み込み直す</button></div>
+  </div>
+  <script>document.currentScript.parentNode.querySelector('[data-catalog-toolbar]').hidden = false;</script>
+  <section class="top-rated" data-top-rated="" aria-labelledby="top-rated-heading">
+  <h3 id="top-rated-heading" class="visually-hidden">合致度の高い記事</h3>
+  <ul id="top-rated-list">
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html"><span class="title-main">AIでPRが26%増えたのは、使い始めた人に限った推定だった</span><span class="visually-hidden"> ― </span><span class="title-sub">3社の実験</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">88</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html"><span class="title-main">AIでPRは増えたが、届いた成果が増えたとは言い切れない</span><span class="visually-hidden"> ― </span><span class="title-sub">655社の記録</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">87</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html"><span class="title-main">AIでPRの倍増を目指した会社で、人が見る割合が下がった</span><span class="visually-hidden"> ― </span><span class="title-sub">28か月の追跡</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">84</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html"><span class="title-main">AIで速くなったと感じたが、記録では遅かった</span><span class="visually-hidden"> ― </span><span class="title-sub">熟練開発者16人の実験</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">84</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html"><span class="title-main">得点の高いAIモデルでも、マージ率が上がったとは言えなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開GitHubの比較</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">83</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html"><span class="title-main">AI導入後、リリースはコミットほど増えていなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">50万人超の観測</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">83</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html"><span class="title-main">AIの修正案を見せると、レビューする人の時間が延びた</span><span class="visually-hidden"> ― </span><span class="title-sub">Metaの実験</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">81</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html"><span class="title-main">Cursor導入後のコードの急増は、最初の2か月に集中した</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの観測</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">81</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html"><span class="title-main">人の返事をもらった新人は、その後のPRが多かった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの観測</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">81</strong></span></li>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html"><span class="title-main">Copilotの開始後、新機能よりコードの手入れが多く増えた</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSでの比較</span></a><span class="top-rated-score"><span class="visually-hidden">合致度 </span><strong class="score-band">80</strong></span></li>
+  </ul>
+  <button type="button" class="top-rated-more" data-top-rated-more="" aria-expanded="false" aria-controls="top-rated-list">あと5本を見る</button>
+</section>
+  <div class="catalog-days" data-day-groups="">
+    
+    <section class="catalog-day" data-day="2026-12-26">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-26">2026年12月26日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">6件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-26" data-article-date="2026-12-26T16:06:00+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:74" data-article-url="/engineering-research-hub/engineering-organization/2026/12/26/good-first-issue-newcomer-pr-advantage-lost.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/26/good-first-issue-newcomer-pr-advantage-lost.html"><span class="title-main">AI普及後、入門用の課題は最初のPRが通りやすい利点を失った</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSの前後比較</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの比較では、入門用の課題に取り組んだ新人の最初のPRが、ほかの課題より通りやすいという差が、AIの普及後になくなった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-26T16:06:00+09:00">2026.12.26 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-462" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-462"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 74点（再評価、公開時 62点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-26" data-article-date="2026-12-26T16:05:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:76" data-article-url="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html"><span class="title-main">Copilotを多く使う週はPRも多いが、途中で頭打ち</span><span class="visually-hidden"> ― </span><span class="title-sub">Microsoftの観測</span></a></h4>
+  <p class="catalog-card-summary">Microsoftの観測では、同じ人がCopilotを使った週はPRが多く、利用の回数で分けると差は約40%で頭打ちだったが、利用した日数で分けると伸び続けた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-26T16:05:00+09:00">2026.12.26 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-463" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-463"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 76点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">76</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-26" data-article-date="2026-12-26T12:07:00+09:00" data-themes="組織設計と協働" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:80" data-article-url="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html"><span class="title-main">Copilotの開始後、新機能よりコードの手入れが多く増えた</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSでの比較</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの推定で、GitHub Copilotの開始後に増えたコミットの件数は、新しい開発より既存コードの手入れのほうが多かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-26T12:07:00+09:00">2026.12.26 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-464" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-464"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 80点（再評価、公開時 70点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">80</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-26" data-article-date="2026-12-26T12:06:00+09:00" data-themes="自律エージェントの運用|開発投資の経済性" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:64" data-article-url="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html"><span class="title-main">AIの作業を早めに打ち切ると、費用は減ったが成功も減った</span><span class="visually-hidden"> ― </span><span class="title-sub">公開課題での試算</span></a></h4>
+  <p class="catalog-card-summary">失敗を予測する小型の監視AIでAIの作業を途中で打ち切ると、公開課題の試算では4条件中3条件で成功1件の費用が下がった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-26T12:06:00+09:00">2026.12.26 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-465" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-465"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 64点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">64</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-26" data-article-date="2026-12-26T08:10:00+09:00" data-themes="セキュリティ対応の負荷|組織設計と協働" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:58" data-article-url="/engineering-research-hub/engineering-organization/2026/12/26/dependency-update-nudge-response-automation.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/26/dependency-update-nudge-response-automation.html"><span class="title-main">放置された更新PRへの対応は、催促の直後に急増した</span><span class="visually-hidden"> ― </span><span class="title-sub">Microsoftの記録から</span></a></h4>
+  <p class="catalog-card-summary">Microsoftの記録で、更新PRへの対応を促す通知の直後に人の対応は急増したが、ほかのPR活動は2週間で期待より約6%低かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-26T08:10:00+09:00">2026.12.26 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-466" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-466"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 58点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">58</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-26" data-article-date="2026-12-26T08:09:00+09:00" data-themes="自律エージェントの運用|開発投資の経済性" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:66" data-article-url="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html"><span class="title-main">AIの開発作業は、最初からやり直すより続けたほうが解けた</span><span class="visually-hidden"> ― </span><span class="title-sub">公開記録での試算</span></a></h4>
+  <p class="catalog-card-summary">AIの実行を途中で止めて最初からやり直すと、トークンの合計に上限を置いた公開記録の試算では、224設定中216で、続ける場合より解決率が低く、消費も多かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-26T08:09:00+09:00">2026.12.26 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-467" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-467"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 66点（再評価、公開時 67点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">66</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-25">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-25">2026年12月25日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">7件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T19:05:00+09:00" data-themes="自律エージェントの運用|開発投資の経済性" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:58" data-article-url="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html"><span class="title-main">AIの自己改善は、途中で伸びが止まることが多かった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開課題5種の実験</span></a></h4>
+  <p class="catalog-card-summary">AIが指示文を直し続ける作業を、伸びが止まった時点で打ち切ると、公開課題5種中4種で、改善に使うトークンが38〜92%減った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T19:05:00+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-468" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-468"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 58点（再評価、公開時 66点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">58</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T16:05:01+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:76" data-article-url="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html"><span class="title-main">AIのPRを見続けた人は、全体では承認が増えていた</span><span class="visually-hidden"> ― </span><span class="title-sub">OSS 400人の観測</span></a></h4>
+  <p class="catalog-card-summary">公開OSSで、AIエージェントのPRを見続けた400人の全体では、後半のほうが承認が多く（30.1%から36.8%）、行への指摘が少なかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T16:05:01+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-469" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-469"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 76点（再評価、公開時 64点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">76</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T16:04:21+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:72" data-article-url="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html"><span class="title-main">起動を確かめる道具で、AI製アプリはほぼ起動した</span><span class="visually-hidden"> ― </span><span class="title-sub">小さなWebアプリの実験</span></a></h4>
+  <p class="catalog-card-summary">命令を実行できないAIに起動を確かめる道具を渡すと、起動したアプリは86.5%から99.5%に増え、伸びは失敗しやすい2モデルに偏った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T16:04:21+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-470" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-470"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 72点（再評価、公開時 76点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">72</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T12:03:27+09:00" data-themes="人材と労働需要" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:70" data-article-url="/engineering-research-hub/engineering-organization/2026/12/25/ai-skill-resume-interview-choice-experiment.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-skill-resume-interview-choice-experiment.html"><span class="title-main">AIスキルを書いた履歴書は、選ばれやすかった</span><span class="visually-hidden"> ― </span><span class="title-sub">架空の履歴書の実験</span></a></h4>
+  <p class="catalog-card-summary">採用経験者1,725人に架空の履歴書を2通ずつ見せた実験で、AIスキルを書いた候補者は面接に選ばれる確率が約8〜15ポイント高かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T12:03:27+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-471" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-471"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 70点（再評価、公開時 62点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">70</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T12:02:57+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:73" data-article-url="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html"><span class="title-main">コマンド出力を大きく削っても、AIの請求額は減らなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">103課題の実験</span></a></h4>
+  <p class="catalog-card-summary">AIエージェントに渡すコマンドの出力を推定38.4%減らした研究用の構成は、圧縮なしより請求額が6.8%高かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T12:02:57+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-472" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-472"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 73点（再評価、公開時 74点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">73</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T08:06:43+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:74" data-article-url="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html"><span class="title-main">許可の確認は、AIに指示を足す場でもあった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開された利用記録の観測</span></a></h4>
+  <p class="catalog-card-summary">AIエージェントの操作の拒否はまれだが、添えられた文章437件の64%は、やり方や範囲を変える指示だった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T08:06:43+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-473" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-473"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 74点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-25" data-article-date="2026-12-25T08:06:03+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:71" data-article-url="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html"><span class="title-main">同じAIモデルでも、使う製品で費用が変わった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開課題の実験</span></a></h4>
+  <p class="catalog-card-summary">同じAIモデルを3つのコーディングエージェント製品で動かすと、成功率が近い比較でも1回当たりのAI利用費は中央値で1.33倍違った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-25T08:06:03+09:00">2026.12.25 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-474" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-474"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 71点（再評価、公開時 75点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">71</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-24">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-24">2026年12月24日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">12件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T20:09:07+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:54" data-article-url="/engineering-research-hub/engineering-organization/2026/12/24/copilot-adoption-coworker-collaboration-time.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/24/copilot-adoption-coworker-collaboration-time.html"><span class="title-main">AIを使い始めて3か月は、同僚との協働がむしろ増えていた</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の推定</span></a></h4>
+  <p class="catalog-card-summary">Copilotを使い始めた社員は、自分から始めた会議やメールなどの時間が初めの3か月は増えたと推定されたが、全期間の平均では有意でなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T20:09:07+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-475" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-475"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 54点（再評価、公開時 66点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">54</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T20:08:27+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:69" data-article-url="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html"><span class="title-main">過去の作業記録で無駄を省くと、AIの利用費が2〜3割下がった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開課題の実験</span></a></h4>
+  <p class="catalog-card-summary">AIエージェント自身の過去の作業記録をもとに、覚え書き・道具・打ち切りを自動で調整すると、AIエージェントの利用費は公開課題で18〜31%減った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T20:08:27+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-476" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-476"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 69点（再評価、公開時 68点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">69</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T15:58:34+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="査読会議論文" data-scores="engineering-organization:81" data-article-url="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html"><span class="title-main">AIの修正案を見せると、レビューする人の時間が延びた</span><span class="visually-hidden"> ― </span><span class="title-sub">Metaの実験</span></a></h4>
+  <p class="catalog-card-summary">Metaの実験で、レビューする人にもAIの修正案を畳まずに見せると、修正案を出さない群より、待ちを含むレビューの時間が5.5%長かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T15:58:34+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-477" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-477"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 81点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">81</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T15:58:33+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:66" data-article-url="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html"><span class="title-main">AGENTS.mdがあると、AIの作業は早く終わった</span><span class="visually-hidden"> ― </span><span class="title-sub">小さな変更124件の実験</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの小さな変更124件で、AIエージェント向けの説明書AGENTS.mdがあると、AIの実行時間と出力トークンが減った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T15:58:33+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-478" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-478"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 66点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">66</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T14:52:03+09:00" data-themes="人材と労働需要|組織設計と協働" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:74" data-article-url="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html"><span class="title-main">AIを使い始めて増えた言語の数は、2か月後には大きく縮んだ</span><span class="visually-hidden"> ― </span><span class="title-sub">公開GitHubの推定</span></a></h4>
+  <p class="catalog-card-summary">公開GitHubの開発者5,346人の観測では、AIエージェントを使い始めた月に扱うプログラミング言語が推定2.5種増え、2か月後の増加は0.7種だった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T14:52:03+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-479" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-479"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 74点（再評価、公開時 68点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T14:52:02+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:71" data-article-url="/engineering-research-hub/engineering-economics/2026/12/24/ai-prompt-to-design-task-time-rct.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/24/ai-prompt-to-design-task-time-rct.html"><span class="title-main">デザイン生成AIを使うと、課題を終えた人の時間は短かった</span><span class="visually-hidden"> ― </span><span class="title-sub">100人の実験</span></a></h4>
+  <p class="catalog-card-summary">デザイナーとプロダクトマネジャー計100人が見本どおりの画面を作る無作為化実験で、デザイン生成AIを使えた群の作業時間は推定約20%短かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T14:52:02+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-480" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-480"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 71点（再評価、公開時 68点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">71</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T12:02:01+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:59" data-article-url="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html"><span class="title-main">AI利用の目標を下げると、主に重複や業務外の質問が減った</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の推定</span></a></h4>
+  <p class="catalog-card-summary">社内AIに月200回の質問を義務づけた1社で、目標を100回に下げると質問は1人当たり月約29件減り、その約9割は重複や業務外だったと推定された。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T12:02:01+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-481" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-481"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 59点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">59</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T12:02:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:80" data-article-url="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html"><span class="title-main">Copilotの利用後、取り込むPRは増えたが時間も延びた</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの推定</span></a></h4>
+  <p class="catalog-card-summary">公開OSS 7,637件の推定では、Copilotの利用後、マージされたPRは5.9%増え、提出からマージまでの時間も8%延びた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T12:02:00+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-482" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-482"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 80点（再評価、公開時 66点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">80</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T09:01:02+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="査読会議論文" data-scores="engineering-organization:73" data-article-url="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html"><span class="title-main">AIレビューを入れても、進め方の問題が減った跡はなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSS 207件の観測</span></a></h4>
+  <p class="catalog-card-summary">OSS 207件の観測で、AIレビュアーの広げ方3通りのうち2通りはコード量当たりのレビュー日数が短くなり、残る1通りは進め方の問題が増えた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T09:01:02+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-483" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-483"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 73点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">73</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T09:01:01+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:80" data-article-url="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html"><span class="title-main">Copilotの登場後、中心の開発者のコミットは減っていた</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSの推定</span></a></h4>
+  <p class="catalog-card-summary">Microsoftが持つ公開OSSの推定では、Copilotの登場後、コミットの多かった層のコミットが19%減った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T09:01:01+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-484" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-484"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 80点（再評価、公開時 67点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">80</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T08:00:47+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:43" data-article-url="/engineering-research-hub/engineering-economics/2026/12/24/app-update-download-growth-store-review.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/24/app-update-download-growth-store-review.html"><span class="title-main">iTunesでは、更新した月の方がダウンロードがよく伸びた</span><span class="visually-hidden"> ― </span><span class="title-sub">2013〜2014年の観測</span></a></h4>
+  <p class="catalog-card-summary">2013〜2014年の上位アプリの観測研究で、更新した月の新規ダウンロードの伸びは、iTunesで高く、Google Playでは有意差がなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T08:00:47+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-485" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-485"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 43点（再評価、公開時 55点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">43</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-24" data-article-date="2026-12-24T08:00:27+09:00" data-themes="組織設計と協働|人材と労働需要" data-topics="engineering-organization" data-kind="査読誌掲載" data-scores="engineering-organization:62" data-article-url="/engineering-research-hub/engineering-organization/2026/12/24/hybrid-work-retention-performance-rct.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/24/hybrid-work-retention-performance-rct.html"><span class="title-main">週2日の在宅を選べる社員は、辞める割合が低かった</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の無作為化実験</span></a></h4>
+  <p class="catalog-card-summary">1社の無作為化実験で、週2日の在宅を選べる群の約半年の離職率は4.8%と、出社のみの群の7.2%より低かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-24T08:00:27+09:00">2026.12.24 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-486" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-486"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 62点（再評価、公開時 64点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">62</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-23">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-23">2026年12月23日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">9件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T20:32:12+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:74" data-article-url="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html"><span class="title-main">AI導入後、PRの件数の割に出す人が少なくなっていた</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの推定</span></a></h4>
+  <p class="catalog-card-summary">AIエージェントを導入したOSSの推定で、PR当たりの提出者は約4〜10%減ったが、人が減ったのかPRが増えたのかは区別できない。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T20:32:12+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-487" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-487"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 74点（再評価、公開時 69点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T20:31:12+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:74" data-article-url="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html"><span class="title-main">AIが書いた行は、人の行よりバグ修正で書き換えられやすかった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの観測</span></a></h4>
+  <p class="catalog-card-summary">公開OSS 182件の観測で、AIエージェントの行は書き換え全体では人と有意差がなく、バグ修正は約1.5倍起きやすかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T20:31:12+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-488" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-488"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 74点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T15:58:14+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:78" data-article-url="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html"><span class="title-main">AIが書いたように見えるPRは、行への指摘が少なかった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSの観測</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの観測で、AIが書いたように見えるコードのPRは行への指摘が約25%少なく、却下も多かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T15:58:14+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-489" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-489"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 78点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">78</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T15:58:04+09:00" data-themes="科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:75" data-article-url="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html"><span class="title-main">AI導入後、設計の問題はコード量当たりでだけ減っていた</span><span class="visually-hidden"> ― </span><span class="title-sub">Javaの準実験</span></a></h4>
+  <p class="catalog-card-summary">公開Javaの151リポジトリの準実験で、AIエージェント導入後にコード量当たりの設計上の問題は6.7%減ったが、件数に有意差はなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T15:58:04+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-490" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-490"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 75点（再評価、公開時 69点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">75</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T14:33:25+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="査読会議論文" data-scores="engineering-organization:81" data-article-url="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html"><span class="title-main">AIエージェントの導入後、PRの説明文はむしろ長くなった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSの比較</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの準実験で、AIエージェント導入後にPRの説明文は長くなり、テストを伴う変更もやや増えた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T14:33:25+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-491" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-491"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 81点（再評価、公開時 66点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">81</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T14:33:15+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:73" data-article-url="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html"><span class="title-main">AIのPRの取り消しは、人より少ない製品も多い製品もあった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開OSSの観測</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの観測で、マージ後の取り消しの割合は人の11.5%に対しCodexは6.1%、Devinは14.5%だったが、任せた作業の違いは除けていない。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T14:33:15+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-492" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-492"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 73点（再評価、公開時 68点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">73</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T12:02:06+09:00" data-themes="組織設計と協働|人材と労働需要" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:80" data-article-url="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html"><span class="title-main">熟練者と若手の時差が広いほど、AI導入後にリリースが伸びた</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の推定</span></a></h4>
+  <p class="catalog-card-summary">1社7,074チームの準実験で、AI支援の導入後のリリースは、平均では有意に増えなかったが、若手と熟練者の時差が広いチームほど伸びが大きかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T12:02:06+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-493" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-493"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 80点（再評価、公開時 69点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">80</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T12:02:05+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:79" data-article-url="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html"><span class="title-main">AIエディタにエージェントを足しても、コミット増は不確か</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの準実験</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの準実験で、先にAIエディタを使っていた群では、AIエージェントの導入後もコミットと追加行数の平均に有意な変化はなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T12:02:05+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-494" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-494"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 79点（再評価、公開時 69点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">79</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-23" data-article-date="2026-12-23T08:16:58+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:74" data-article-url="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html"><span class="title-main">AIで作業は短く見えたが、条件をそろえると言い切れなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">Google社内の実験</span></a></h4>
+  <p class="catalog-card-summary">Googleの96人の無作為化実験で、AI機能を使う群の作業時間は短かったが、開発者の属性の違いを調整すると、短縮したとは言い切れなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-23T08:16:58+09:00">2026.12.23 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-495" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-495"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 74点（再評価、公開時 66点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-22">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-22">2026年12月22日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">7件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T17:56:55+09:00" data-themes="組織設計と協働|人材と労働需要" data-topics="engineering-organization" data-kind="査読誌掲載" data-scores="engineering-organization:63" data-article-url="/engineering-research-hub/engineering-organization/2026/12/22/proximity-code-review-feedback-tradeoff.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/22/proximity-code-review-feedback-tradeoff.html"><span class="title-main">同僚と離れて働くと、レビューで受ける指摘が減った</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の準実験</span></a></h4>
+  <p class="catalog-card-summary">1社の準実験で、チーム全員が同じ建物にいると、受けるコードへの指摘は推定18.3%多かったが、熟練者が出すコードの変更は少なかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T17:56:55+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-496" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-496"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 63点（再評価、公開時 60点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">63</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T17:55:55+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:81" data-article-url="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html"><span class="title-main">Cursor導入後のコードの急増は、最初の2か月に集中した</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの観測</span></a></h4>
+  <p class="catalog-card-summary">Cursorを導入した公開OSS 806件の観測研究で、コード追加の有意な増加は最初の2か月だけだった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T17:55:55+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-497" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-497"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 81点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">81</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T13:57:47+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="査読誌掲載" data-scores="engineering-organization:62" data-article-url="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html"><span class="title-main">レビュー担当を1人に決めると、待ちを含む時間が短くなった</span><span class="visually-hidden"> ― </span><span class="title-sub">Metaの実験</span></a></h4>
+  <p class="catalog-card-summary">Metaの無作為化実験で、チーム宛てのレビュー依頼に担当者を1人決めると、待ちを含むレビュー時間が11.6%減った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T13:57:47+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-498" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-498"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 62点（再評価、公開時 64点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">62</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T13:56:47+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:54" data-article-url="/engineering-research-hub/engineering-economics/2026/12/22/ab-testing-adoption-startup-growth.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/22/ab-testing-adoption-startup-growth.html"><span class="title-main">A/Bテストの道具を使う週は、サイトの訪問が多かった</span><span class="visually-hidden"> ― </span><span class="title-sub">新興企業3.5万社の観測</span></a></h4>
+  <p class="catalog-card-summary">スタートアップ約3.5万社の観測研究で、A/Bテストのツールを使う週は、使わない週より訪問数が約13%、成長の勢いの違いも除くと約6%多いと推定された。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T13:56:47+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-499" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-499"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 54点（再評価、公開時 59点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">54</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T12:44:43+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="査読会議論文" data-scores="engineering-organization:71" data-article-url="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html"><span class="title-main">レビューの評価に差が出たのは、AI利用でなく職位の表示だった</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の模擬実験</span></a></h4>
+  <p class="catalog-card-summary">1社の開発者447人の実験で、AI利用を開示したコードの評価に差は検出されず、同じコードでも作成者の職位を低く示すと評価が低かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T12:44:43+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-500" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-500"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 71点（再評価、公開時 63点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">71</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T12:43:43+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:83" data-article-url="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html"><span class="title-main">得点の高いAIモデルでも、マージ率が上がったとは言えなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開GitHubの比較</span></a></h4>
+  <p class="catalog-card-summary">ベンチマークの得点が高いAIモデルを使えても、公開GitHubの同じ開発者のPRのマージ率に有意差はなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T12:43:43+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-501" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-501"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 83点（再評価、公開時 76点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">83</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-22" data-article-date="2026-12-22T08:19:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:74" data-article-url="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html"><span class="title-main">AIと書いたコードを別の人が直しても、時間の差は見えなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">75人の実験</span></a></h4>
+  <p class="catalog-card-summary">AI支援か支援なしのコードを別の開発者75人が改修した実験で、時間に有意差はなかったが、中程度以下の差は判別できない。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-22T08:19:00+09:00">2026.12.22 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-502" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-502"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 74点（再評価、公開時 73点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">74</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-21">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-21">2026年12月21日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">8件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T18:15:52+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:51" data-article-url="/engineering-research-hub/engineering-economics/2026/12/21/genai-business-advice-kenya-uneven-impact.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-business-advice-kenya-uneven-impact.html"><span class="title-main">もとの業績が低い事業者では、AIの助言を使える群が下回った</span><span class="visually-hidden"> ― </span><span class="title-sub">ケニアの実験</span></a></h4>
+  <p class="catalog-card-summary">ケニアの事業者640人の無作為化実験で、生成AIの経営助言ツールの平均の効果は検出されず、事前の業績が低い事業者では下がった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T18:15:52+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-503" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-503"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 51点（再評価、公開時 70点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">51</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T18:15:51+09:00" data-themes="人材と労働需要|人と組織の測定" data-topics="engineering-organization" data-kind="査読誌掲載" data-scores="engineering-organization:72" data-article-url="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html"><span class="title-main">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中</span><span class="visually-hidden"> ― </span><span class="title-sub">公開GitHubの推定</span></a></h4>
+  <p class="catalog-card-summary">公開GitHubのPythonコードによる推定で、米国の開発者のAI利用に伴うコミット増は、登録から6年以上の人に集中していた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T18:15:51+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-504" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-504"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 72点（再評価、公開時 65点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">72</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T14:40:30+09:00" data-themes="人材と労働需要|組織設計と協働" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:78" data-article-url="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html"><span class="title-main">AIエージェント導入後も、新規参加者の減少は見つからなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSS 603件の比較</span></a></h4>
+  <p class="catalog-card-summary">AIエージェントを導入した公開OSS 603件で、新規参加者の流入・最初のPRの扱い・定着の減少は検出されず、コードの複雑さはやや増えた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T14:40:30+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-505" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-505"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 78点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">78</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T14:40:00+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="ワーキングペーパー" data-scores="engineering-economics:87" data-article-url="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html"><span class="title-main">AIでPRは増えたが、届いた成果が増えたとは言い切れない</span><span class="visually-hidden"> ― </span><span class="title-sub">655社の記録</span></a></h4>
+  <p class="catalog-card-summary">655社の推定で、AIエージェント導入の12か月後に1人当たりのPR作成は35.7%増えたが、本番に反映されて完了した課題は増えたと言い切れなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>ワーキングペーパー</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T14:40:00+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-506" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-506"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 87点（再評価、公開時 81点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">87</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T14:02:46+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:71" data-article-url="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html"><span class="title-main">AI同士の分担1回は、単独AIの2回までより解決率が低かった</span><span class="visually-hidden"> ― </span><span class="title-sub">実利用の観測</span></a></h4>
+  <p class="catalog-card-summary">実利用の観測で、AIが別のAIに作業を1回任せるより、単独で進めて失敗したら1回だけ頼み直すほうが、解決率は高かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T14:02:46+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-507" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-507"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 71点（再評価、公開時 71点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">71</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T12:10:27+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:84" data-article-url="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html"><span class="title-main">AIでPRの倍増を目指した会社で、人が見る割合が下がった</span><span class="visually-hidden"> ― </span><span class="title-sub">28か月の追跡</span></a></h4>
+  <p class="catalog-card-summary">AIで成果2倍を目指した1社で、1人当たりのPRはAI以外の影響も含めて2.09倍になり、人のレビューを受けたPRの割合は89%から68%に下がった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T12:10:27+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-508" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-508"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 84点（再評価、公開時 76点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">84</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T12:10:25+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="ワーキングペーパー" data-scores="engineering-economics:57" data-article-url="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html"><span class="title-main">生成AIで売上が増えたのは、5つの業務のうち3つだった</span><span class="visually-hidden"> ― </span><span class="title-sub">通販1社の実験</span></a></h4>
+  <p class="catalog-card-summary">越境ECの1社の無作為化実験で、生成AIを使った業務のうち詳しいデータのある5業務を見ると、3業務だけで1人当たりの購入額が有意に増えた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>ワーキングペーパー</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T12:10:25+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-509" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-509"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 57点（再評価、公開時 74点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">57</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-21" data-article-date="2026-12-21T08:36:17+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:50" data-article-url="/engineering-research-hub/engineering-organization/2026/12/21/four-day-week-delivery-measurement.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/21/four-day-week-delivery-measurement.html"><span class="title-main">週休3日の後に増えていたのは、細かく分けた作業の件数だった</span><span class="visually-hidden"> ― </span><span class="title-sub">2チームの記録</span></a></h4>
+  <p class="catalog-card-summary">週休3日制に移った2チームで、細かい作業の週次の完了件数は導入前より多かったが、導入で増えたとは確定できなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-21T08:36:17+09:00">2026.12.21 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-510" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-510"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 50点（再評価、公開時 60点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">50</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-20">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-20">2026年12月20日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">11件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T23:54:02+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:75" data-article-url="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html"><span class="title-main">AIのルールを決めても、レビュー待ちが縮んだとは言えなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの観測</span></a></h4>
+  <p class="catalog-card-summary">公開OSSの204リポジトリを比較した研究では、AI貢献ルールの導入後に主な作業・参加指標の有意な変化を検出できなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T23:54:02+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-511" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-511"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 75点（再評価、公開時 75点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">75</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T15:28:28+09:00" data-themes="科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:76" data-article-url="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html"><span class="title-main">「AIで生産性が上がった」という結果は、体感で測ると多かった</span><span class="visually-hidden"> ― </span><span class="title-sub">文献45本の整理</span></a></h4>
+  <p class="catalog-card-summary">生産性をはっきり扱った研究27本の整理で、肯定的な結果の割合は、体感の指標では71.1%、客観的な指標では54.5%だった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T15:28:28+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-512" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-512"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 76点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">76</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T15:28:26+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:69" data-article-url="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html"><span class="title-main">AIを複数に分けても、1つで動かすより優れるとは言えなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">新しい2モデルの実験</span></a></h4>
+  <p class="catalog-card-summary">公開課題の実験で、新しい2モデルでは、AIを複数に分けたどの構成も、最良の単一構成より優れるとは言えなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T15:28:26+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-513" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-513"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 69点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">69</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T15:12:32+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:57" data-article-url="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html"><span class="title-main">セキュリティ検査の規則を絞っても、時間の約半分は残った</span><span class="visually-hidden"> ― </span><span class="title-sub">Javaの公開コードの実験</span></a></h4>
+  <p class="catalog-card-summary">Javaの公開プロジェクトでCIのセキュリティスキャン時間の約半分は固定費で、規則の選択よりツール単位の判断のほうが削減の上限が大きかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T15:12:32+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-514" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-514"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 57点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">57</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T15:12:30+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:71" data-article-url="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html"><span class="title-main">AIレビューに深く考えさせると、欠陥1件の発見が割高になった</span><span class="visually-hidden"> ― </span><span class="title-sub">5モデルの実験</span></a></h4>
+  <p class="catalog-card-summary">指摘を1PR当たり2件までとしたAIコードレビューの比較実験で、高い推論強度で検出が有意に増えたのは5モデル中1つ、欠陥1件当たり費用は全モデルで増えた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T15:12:30+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-515" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-515"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 71点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">71</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T14:05:02+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:68" data-article-url="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html"><span class="title-main">AIレビューの修正案は、人の案ほど採用されていなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSS 300件の観測</span></a></h4>
+  <p class="catalog-card-summary">公開プロジェクト300件の観測で、コードで示した修正提案の採用率は、AI側が16.6%、人の側が56.5%だった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T14:05:02+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-516" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-516"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 68点（再評価、公開時 86点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">68</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T13:53:22+09:00" data-themes="人材と労働需要|組織設計と協働" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:73" data-article-url="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html"><span class="title-main">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</span><span class="visually-hidden"> ― </span><span class="title-sub">52人の実験</span></a></h4>
+  <p class="catalog-card-summary">未経験のPythonライブラリを使う実験で、AI支援群は直後の技能テストの得点が低かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T13:53:22+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-517" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-517"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 73点（再評価、公開時 90点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">73</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T10:21:29+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:81" data-article-url="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html"><span class="title-main">人の返事をもらった新人は、その後のPRが多かった</span><span class="visually-hidden"> ― </span><span class="title-sub">OSSの観測</span></a></h4>
+  <p class="catalog-card-summary">AIレビュー普及後も新規参加者への応答率はほぼ横ばいだったが、人間の応答を受けた割合は下がり、後の参加と関連したのは人間の応答だった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T10:21:29+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-518" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-518"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 81点（再評価、公開時 83点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">81</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T10:21:27+09:00" data-themes="開発投資の経済性|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:61" data-article-url="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html"><span class="title-main">AIに任せた課題の約3割は、一度の依頼で済んでいなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開Copilotの記録</span></a></h4>
+  <p class="catalog-card-summary">公開リポジトリの依頼32万件の集計で、約3割の課題に追加のやり取りがあり、その課題の中では出力トークンの57%が追加分で生じていた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T10:21:27+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-519" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-519"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 61点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">61</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T10:00:27+09:00" data-themes="開発投資の経済性|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:71" data-article-url="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html"><span class="title-main">マージしたAIの修正の約1割で、元のエラーが再発した</span><span class="visually-hidden"> ― </span><span class="title-sub">テスト修復1社の事例</span></a></h4>
+  <p class="catalog-card-summary">AIでCIの失敗テストを直す1社の運用で、マージ後の判定が済んだ修正172件のうち、18件は元のエラーが再発した。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T10:00:27+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-520" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-520"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 71点（再評価、公開時 81点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">71</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-20" data-article-date="2026-12-20T09:43:27+09:00" data-themes="組織設計と協働|人と組織の測定" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:63" data-article-url="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html"><span class="title-main">テストに合格しても、AIが手順を守ったとは限らなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">4モデルの実験</span></a></h4>
+  <p class="catalog-card-summary">4モデルの実験で、テストに合格した実行のほうが必須の手順をよく守っていたとは確かめられなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-20T09:43:27+09:00">2026.12.20 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-521" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-521"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 63点（再評価、公開時 86点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">63</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-19">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-19">2026年12月19日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">2件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-19" data-article-date="2026-12-19T15:39:47+09:00" data-themes="組織設計と協働" data-topics="engineering-organization" data-kind="プレプリント" data-scores="engineering-organization:43" data-article-url="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html"><span class="title-main">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</span><span class="visually-hidden"> ― </span><span class="title-sub">203人の調査</span></a></h4>
+  <p class="catalog-card-summary">利用者203人の調査で、AIのコードを念入りに確認する人の61%も一部の操作は詳しく見ずに頻繁に承認すると答え、ほかの人の67%と明確な差はなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-19T15:39:47+09:00">2026.12.19 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-522" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-522"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 43点（再評価、公開時 83点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">43</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-19" data-article-date="2026-12-19T12:22:45+09:00" data-themes="開発投資の経済性|メトリクスの実践" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:72" data-article-url="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html"><span class="title-main">AIを2倍使った週、コミットの差は1割ほどだった</span><span class="visually-hidden"> ― </span><span class="title-sub">JetBrains社員の観測</span></a></h4>
+  <p class="catalog-card-summary">JetBrainsの404人の観測で、同じ人の中でトークン使用量が2倍の週は、コミットが約1割多かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-19T12:22:45+09:00">2026.12.19 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-523" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-523"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 72点（再評価、公開時 87点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">72</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-18">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-18">2026年12月18日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">11件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T23:18:58+09:00" data-themes="人材と労働需要|組織設計と協働" data-topics="engineering-organization" data-kind="査読誌掲載" data-scores="engineering-organization:61" data-article-url="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html"><span class="title-main">AIが止まった間も、担当者の対応は導入前より速い傾向だった</span><span class="visually-hidden"> ― </span><span class="title-sub">顧客サポートの観測</span></a></h4>
+  <p class="catalog-card-summary">生成AIで新人・成績下位層の解決件数が大きく伸び、AI停止中にも上達が残る兆候。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T23:18:58+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-524" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-524"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 61点（再評価、公開時 81点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">61</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T22:00:50+09:00" data-themes="人材と労働需要|組織設計と協働" data-topics="engineering-organization" data-kind="ワーキングペーパー" data-scores="engineering-organization:73" data-article-url="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">
+  <h4><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html"><span class="title-main">GitHub契約の見直し後、採用が減ったのはコードを書く若手</span><span class="visually-hidden"> ― </span><span class="title-sub">AI支援の影響の推定</span></a></h4>
+  <p class="catalog-card-summary">GitHub契約の見直しを迎えた企業は、まだの企業より技術職の採用が7.6%少なかったが、技術職の総人員に有意な変化はなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>ワーキングペーパー</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T22:00:50+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-525" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-525"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Organization 合致度 73点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-organization"><span class="catalog-score-value"><strong class="score-band">73</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T20:34:06+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:44" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/latency-revenue-online-experiments.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/latency-revenue-online-experiments.html"><span class="title-main">検索の応答をわざと遅らせると、収益が減った</span><span class="visually-hidden"> ― </span><span class="title-sub">Bingの実験</span></a></h4>
+  <p class="catalog-card-summary">Bingの無作為化実験で、サーバーの応答をわざと250ミリ秒遅らせると、収益が約1.5%減った。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T20:34:06+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-526" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-526"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 44点（再評価、公開時 81点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">44</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T20:34:05+09:00" data-themes="開発投資の経済性" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:52" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html"><span class="title-main">AI人材を増やした企業の成長に、費用の削減は見えなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">米国企業の観測</span></a></h4>
+  <p class="catalog-card-summary">AI人材を増やした上場企業ほど売上・雇用・市場価値が伸び、成長には製品革新の増加が伴い、費用削減の経路は検出されなかった（観測研究）。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T20:34:05+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-527" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-527"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 52点（再評価、公開時 80点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">52</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T20:34:04+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="ワーキングペーパー" data-scores="engineering-economics:56" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html"><span class="title-main">AIで時間が浮いても、収入と労働時間はほぼ動かなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">デンマーク11職種の記録</span></a></h4>
+  <p class="catalog-card-summary">デンマーク11職種で、AIチャットボット利用の収入・労働時間への効果は2024年12月までほぼゼロ（2%超の効果を否定）。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>ワーキングペーパー</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T20:34:04+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-528" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-528"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 56点（再評価、公開時 81点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">56</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T20:34:03+09:00" data-themes="開発投資の経済性|メトリクスの実践" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:56" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html"><span class="title-main">標準を外れた改変が多いほど、提供元が原因の障害も多かった</span><span class="visually-hidden"> ― </span><span class="title-sub">ERP導入48社の記録</span></a></h4>
+  <p class="catalog-card-summary">48社10年の記録で、標準を外れた改変が多い版ほど重大障害が多かった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T20:34:03+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-529" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-529"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 56点（再評価、公開時 81点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">56</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T08:51:19+09:00" data-themes="開発投資の経済性|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:42" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html"><span class="title-main">技術的負債が多い月ほど開発が遅い、とは限らなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">1社の事例</span></a></h4>
+  <p class="catalog-card-summary">1社の6つのコンポーネントの事例で、技術的負債の密度と開発のリードタイムの関係は向きも強さも違い、一律の傾向は見つからなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T08:51:19+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-530" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-530"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 42点（再評価、公開時 83点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">42</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T08:47:10+09:00" data-themes="メトリクスの実践|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:52" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/cycle-time-heterogeneity-measurement.html"><span class="title-main">チケットの完了時間は、同じ人でも月ごとに大きく揺れていた</span><span class="visually-hidden"> ― </span><span class="title-sub">216組織の観測</span></a></h4>
+  <p class="catalog-card-summary">216組織の記録の観測で、チケットの完了時間は組織や人による差が大きく、同じ人でも月によって大きく揺れていた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T08:47:10+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-531" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-531"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 52点（再評価、公開時 89点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">52</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T08:45:26+09:00" data-themes="開発投資の経済性|科学的な効果検証|メトリクスの実践" data-topics="engineering-economics" data-kind="査読会議論文" data-scores="engineering-economics:70" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html"><span class="title-main">AIが自作した手順書は、費用を増やすこともあった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開課題の実験</span></a></h4>
+  <p class="catalog-card-summary">公開課題の実験で、人が設計した手順書（スキル）は8条件中5条件でAIの費用を減らしたが、AIが自作したものは費用が増える条件もあった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読会議論文</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T08:45:26+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-532" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-532"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 70点（再評価、公開時 90点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">70</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T08:23:24+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:66" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html"><span class="title-main">高いAIエージェントほど正確とは、多くの場合言い切れなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開記録の再分析</span></a></h4>
+  <p class="catalog-card-summary">公開の評価記録の再分析で、料金も測定上の精度も一段高い構成に替える35通りのうち27通りは、精度の差が偶然かどうかを区別できなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T08:23:24+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-533" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-533"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 66点（再評価、公開時 86点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">66</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-18" data-article-date="2026-12-18T08:21:08+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:69" data-article-url="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html"><span class="title-main">作業の一部を小型モデルに任せると、AIの費用が下がった</span><span class="visually-hidden"> ― </span><span class="title-sub">公開課題の実験</span></a></h4>
+  <p class="catalog-card-summary">公開課題の実験で、作業の一部を小型モデルに任せると、API費用は不具合の修正で約13〜14%、レビューでは主担当のモデルにより約45%または約83%下がった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-18T08:21:08+09:00">2026.12.18 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-534" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-534"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 69点（再評価、公開時 85点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">69</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+    <section class="catalog-day" data-day="2026-12-17">
+      <div class="catalog-day-heading">
+        <h3><time datetime="2026-12-17">2026年12月17日</time></h3>
+        <div class="catalog-day-meta"><span class="catalog-count" data-day-count="">5件</span></div>
+      </div>
+      <div class="catalog-grid" data-day-grid="">
+        <article class="catalog-card" data-article-day="2026-12-17" data-article-date="2026-12-17T08:45:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="ワーキングペーパー" data-scores="engineering-economics:60" data-article-url="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html"><span class="title-main">AIでメールの時間は減ったが、仕事の量が増えた跡はなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">66社の実験</span></a></h4>
+  <p class="catalog-card-summary">66社の実験で、生成AIの利用権を配られた人のメールの時間は週約1.4時間少なかったが、仕事の量や内訳の変化は検出されなかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>ワーキングペーパー</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-17T08:45:00+09:00">2026.12.17 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-535" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-535"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 60点（再評価、公開時 89点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">60</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-17" data-article-date="2026-12-17T08:44:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="ワーキングペーパー" data-scores="engineering-economics:83" data-article-url="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html"><span class="title-main">AI導入後、リリースはコミットほど増えていなかった</span><span class="visually-hidden"> ― </span><span class="title-sub">50万人超の観測</span></a></h4>
+  <p class="catalog-card-summary">50万人超の開発者の観測で、コード補完と対話型のAIの利用に伴い、コミットは約180%、リリースは約30%増えたと推定された。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>ワーキングペーパー</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-17T08:44:00+09:00">2026.12.17 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-536" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-536"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 83点（再評価、公開時 91点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">83</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-17" data-article-date="2026-12-17T08:43:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="査読誌掲載" data-scores="engineering-economics:88" data-article-url="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html"><span class="title-main">AIでPRが26%増えたのは、使い始めた人に限った推定だった</span><span class="visually-hidden"> ― </span><span class="title-sub">3社の実験</span></a></h4>
+  <p class="catalog-card-summary">3社の実験をまとめた推定で、AIのコード補完を使い始めた開発者の完了PRは約26%増えた。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>査読誌掲載</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-17T08:43:00+09:00">2026.12.17 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-537" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-537"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 88点（再評価、公開時 86点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">88</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-17" data-article-date="2026-12-17T08:42:00+09:00" data-themes="開発投資の経済性|科学的な効果検証" data-topics="engineering-economics" data-kind="プレプリント" data-scores="engineering-economics:84" data-article-url="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">
+  <h4><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html"><span class="title-main">AIで速くなったと感じたが、記録では遅かった</span><span class="visually-hidden"> ― </span><span class="title-sub">熟練開発者16人の実験</span></a></h4>
+  <p class="catalog-card-summary">熟練したOSS開発者16人の実験で、AIを使える作業は、速くなったという本人の実感とは逆に、推定で19%長くかかった。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>プレプリント</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-17T08:42:00+09:00">2026.12.17 公開</time>
+      <div class="catalog-scores">
+        <span class="catalog-score-label">合致度</span><span class="term-help" data-term-help=""><button type="button" class="term-help-btn" aria-label="「合致度」の説明" aria-describedby="term-help-538" aria-expanded="false">?</button><span class="term-help-tip" role="tooltip" id="term-help-538"><span class="term-help-item"><strong>合致度</strong>トピック基準への合致を本サイトが評価した主観的な点数（100点満点）。研究の品質の順位ではなく、科学的品質・因果関係・ROIを認定するものでもない。題材や採点した時期の違う記事どうしは、点数で比べられない。2026年12月20日と26日に採点基準を改定し、20日までに公開した記事は再評価した。26日の改定は27日以降の記事と、一部の再評価に使う。改定前後の点数は尺度が違うため点差では比べられない。点数の背景の墨（グレー）は濃いほど高い（85点以上・75〜84点・65〜74点・64点以下の4段階）。</span></span></span>
+        <div class="catalog-score" aria-label="Engineering Economics 合致度 84点（再評価、公開時 87点。採点基準の改定で尺度が異なる）" data-rating-topic="engineering-economics"><span class="catalog-score-value"><strong class="score-band">84</strong></span></div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="catalog-card" data-article-day="2026-12-17" data-article-date="2026-12-17T08:41:00+09:00" data-themes="" data-topics="announcement" data-kind="お知らせ" data-scores="" data-article-url="/engineering-research-hub/announcement/2026/12/17/welcome.html">
+  <h4><a href="/engineering-research-hub/announcement/2026/12/17/welcome.html">Engineering Research Hub 開設のお知らせ</a></h4>
+  <p class="catalog-card-summary">研究知見と実務への応用を継続的に紹介するサイトの開設案内。</p>
+  <div class="catalog-card-meta">
+    <div class="catalog-kind"><span>お知らせ</span></div>
+    <div class="catalog-card-side">
+      <time class="catalog-card-date" datetime="2026-12-17T08:41:00+09:00">2026.12.17 公開</time>
+      
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+    
+  </div>
+  <div class="catalog-ranked" data-ranked="" hidden="">
+    <h3 class="catalog-ranked-note">合致度順</h3>
+    <div class="catalog-grid" data-ranked-grid=""></div>
+  </div>
+  <div class="catalog-empty" data-empty="" hidden=""><p>条件に該当する記事はありません。</p><button type="button" data-reset-filters="">検索と絞り込みを解除</button></div>
+  <div class="catalog-more" data-catalog-more="" hidden=""><button type="button" data-show-all="">過去の記事もすべて表示<span data-rest-count=""></span></button></div>
+</div>
+<script src="/engineering-research-hub/assets/research-catalog.js?v=1798303495" defer="" onerror="document.querySelectorAll('[data-catalog-toolbar]').forEach(function(t){t.setAttribute('data-unavailable','');t.querySelectorAll('input,select,button').forEach(function(c){c.disabled=true});var q=t.querySelector('[data-catalog-search]');if(q)q.placeholder='検索・絞り込みを読み込めませんでした';var d=t.querySelector('[data-catalog-options]');if(d){d.open=false;d.inert=true}var n=t.querySelector('[data-result-count]');if(n)n.innerHTML='&lt;span class=&quot;visually-hidden&quot;&gt;検索・絞り込みを読み込めませんでした。記事一覧はそのまま読めます。&lt;/span&gt;'})"></script>
+
+</section>
+</main>
+<footer class="footer"><div class="shell"><a class="footer-brand" href="/engineering-research-hub/"><img class="brand-mark" src="/engineering-research-hub/assets/brand-mark.svg" alt="" width="22" height="22">Engineering Research Hub</a><p>研究知見を、開発組織の意思決定へ。</p><a href="/engineering-research-hub/topics/">トピック</a> · <a href="/engineering-research-hub/decisions/">経営の問い</a> · <a href="/engineering-research-hub/compare/">同じ問い、違う答え</a> · <a href="/engineering-research-hub/about/">サイト概要</a> · <a href="/engineering-research-hub/about/#copyright">著作権ポリシー</a> · <a class="feed-link" href="/engineering-research-hub/feed.xml">RSS</a></div></footer>
+</body></html>

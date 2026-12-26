@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/feed/engineering-economics.xml" rel="self" type="application/atom+xml" />
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/" rel="alternate" type="text/html" hreflang="ja" />
+  <updated>2026-12-27T01:44:55+09:00</updated>
+  <id>https://michinaoshimizu.github.io/engineering-research-hub/feed/engineering-economics.xml</id>
+  <title type="html">Engineering Research Hub | Engineering-economics</title>
+  <subtitle>研究知見を、開発組織の意思決定へ。</subtitle>
+  <author><name>Engineering Research Hub</name></author>
+  <entry>
+    <title type="html">Copilotを多く使う週はPRも多いが、途中で頭打ち ― Microsoftの観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html" rel="alternate" type="text/html" title="Copilotを多く使う週はPRも多いが、途中で頭打ち ― Microsoftの観測" />
+    <published>2026-12-26T16:05:00+09:00</published>
+    <updated>2026-12-26T16:05:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau</id>
+    <category term="engineering-economics" />
+    <summary type="text">Microsoftの観測では、同じ人がCopilotを使った週はPRが多く、利用の回数で分けると差は約40%で頭打ちだったが、利用した日数で分けると伸び続けた。作業時間はそろえている。使う量を増やせばPRが増えるとは言えず、品質と費用は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの作業を早めに打ち切ると、費用は減ったが成功も減った ― 公開課題での試算</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html" rel="alternate" type="text/html" title="AIの作業を早めに打ち切ると、費用は減ったが成功も減った ― 公開課題での試算" />
+    <published>2026-12-26T12:06:00+09:00</published>
+    <updated>2026-12-26T12:06:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost</id>
+    <category term="engineering-economics" />
+    <summary type="text">失敗を予測する小型の監視AIでAIの作業を途中で打ち切ると、公開課題の試算では4条件中3条件で成功1件の費用が下がった。ただし、その3条件では成功するはずの実行も1〜28%止めていた。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの開発作業は、最初からやり直すより続けたほうが解けた ― 公開記録での試算</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html" rel="alternate" type="text/html" title="AIの開発作業は、最初からやり直すより続けたほうが解けた ― 公開記録での試算" />
+    <published>2026-12-26T08:09:00+09:00</published>
+    <updated>2026-12-26T08:09:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue</id>
+    <category term="engineering-economics" />
+    <summary type="text">AIの実行を途中で止めて最初からやり直すと、トークンの合計に上限を置いた公開記録の試算では、224設定中216で、続ける場合より解決率が低く、消費も多かった。実際に止めた実験ではなく、編集を引き継ぐ方式は試していない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの自己改善は、途中で伸びが止まることが多かった ― 公開課題5種の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html" rel="alternate" type="text/html" title="AIの自己改善は、途中で伸びが止まることが多かった ― 公開課題5種の実験" />
+    <published>2026-12-25T19:05:00+09:00</published>
+    <updated>2026-12-25T19:05:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings</id>
+    <category term="engineering-economics" />
+    <summary type="text">AIが指示文を直し続ける作業を、伸びが止まった時点で打ち切ると、公開課題5種中4種で、改善に使うトークンが38〜92%減った。比べた3種の正答率に有意差はないが、同等とは未証明。</summary>
+  </entry>
+  <entry>
+    <title type="html">起動を確かめる道具で、AI製アプリはほぼ起動した ― 小さなWebアプリの実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html" rel="alternate" type="text/html" title="起動を確かめる道具で、AI製アプリはほぼ起動した ― 小さなWebアプリの実験" />
+    <published>2026-12-25T16:04:21+09:00</published>
+    <updated>2026-12-25T16:04:21+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost</id>
+    <category term="engineering-economics" />
+    <summary type="text">命令を実行できないAIに起動を確かめる道具を渡すと、起動したアプリは86.5%から99.5%に増え、伸びは失敗しやすい2モデルに偏った。小さなWebアプリの試験で、起動しても正しく動くとは限らない。</summary>
+  </entry>
+  <entry>
+    <title type="html">コマンド出力を大きく削っても、AIの請求額は減らなかった ― 103課題の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html" rel="alternate" type="text/html" title="コマンド出力を大きく削っても、AIの請求額は減らなかった ― 103課題の実験" />
+    <published>2026-12-25T12:02:57+09:00</published>
+    <updated>2026-12-25T12:02:57+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost</id>
+    <category term="engineering-economics" />
+    <summary type="text">AIエージェントに渡すコマンドの出力を推定38.4%減らした研究用の構成は、圧縮なしより請求額が6.8%高かった。単発の試験課題での結果で、対話しながらの業務利用は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">同じAIモデルでも、使う製品で費用が変わった ― 公開課題の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html" rel="alternate" type="text/html" title="同じAIモデルでも、使う製品で費用が変わった ― 公開課題の実験" />
+    <published>2026-12-25T08:06:03+09:00</published>
+    <updated>2026-12-25T08:06:03+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark</id>
+    <category term="engineering-economics" />
+    <summary type="text">同じAIモデルを3つのコーディングエージェント製品で動かすと、成功率が近い比較でも1回当たりのAI利用費は中央値で1.33倍違った。公開課題での結果で、実際の業務や人の手間は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割下がった ― 公開課題の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html" rel="alternate" type="text/html" title="過去の作業記録で無駄を省くと、AIの利用費が2〜3割下がった ― 公開課題の実験" />
+    <published>2026-12-24T20:08:27+09:00</published>
+    <updated>2026-12-24T20:08:27+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs</id>
+    <category term="engineering-economics" />
+    <summary type="text">AIエージェント自身の過去の作業記録をもとに、覚え書き・道具・打ち切りを自動で調整すると、AIエージェントの利用費は公開課題で18〜31%減った。合格率の差は検定されておらず、導入と保守の人件費は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AGENTS.mdがあると、AIの作業は早く終わった ― 小さな変更124件の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html" rel="alternate" type="text/html" title="AGENTS.mdがあると、AIの作業は早く終わった ― 小さな変更124件の実験" />
+    <published>2026-12-24T15:58:33+09:00</published>
+    <updated>2026-12-24T15:58:33+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime</id>
+    <category term="engineering-economics" />
+    <summary type="text">公開OSSの小さな変更124件で、AIエージェント向けの説明書AGENTS.mdがあると、AIの実行時間と出力トークンが減った。総トークンの減少は確かめられず、成果の正しさと金額は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">デザイン生成AIを使うと、課題を終えた人の時間は短かった ― 100人の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/24/ai-prompt-to-design-task-time-rct.html" rel="alternate" type="text/html" title="デザイン生成AIを使うと、課題を終えた人の時間は短かった ― 100人の実験" />
+    <published>2026-12-24T14:52:02+09:00</published>
+    <updated>2026-12-24T14:52:02+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/24/ai-prompt-to-design-task-time-rct</id>
+    <category term="engineering-economics" />
+    <summary type="text">デザイナーとプロダクトマネジャー計100人が見本どおりの画面を作る無作為化実験で、デザイン生成AIを使えた群の作業時間は推定約20%短かった。課題を終えた人だけの比較で、質は専門家が評価していない。</summary>
+  </entry>
+</feed>

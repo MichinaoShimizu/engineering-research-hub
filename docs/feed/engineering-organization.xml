@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/feed/engineering-organization.xml" rel="self" type="application/atom+xml" />
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/" rel="alternate" type="text/html" hreflang="ja" />
+  <updated>2026-12-27T01:44:55+09:00</updated>
+  <id>https://michinaoshimizu.github.io/engineering-research-hub/feed/engineering-organization.xml</id>
+  <title type="html">Engineering Research Hub | Engineering-organization</title>
+  <subtitle>研究知見を、開発組織の意思決定へ。</subtitle>
+  <author><name>Engineering Research Hub</name></author>
+  <entry>
+    <title type="html">AI普及後、入門用の課題は最初のPRが通りやすい利点を失った ― 公開OSSの前後比較</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/good-first-issue-newcomer-pr-advantage-lost.html" rel="alternate" type="text/html" title="AI普及後、入門用の課題は最初のPRが通りやすい利点を失った ― 公開OSSの前後比較" />
+    <published>2026-12-26T16:06:00+09:00</published>
+    <updated>2026-12-26T16:06:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/good-first-issue-newcomer-pr-advantage-lost</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSの比較では、入門用の課題に取り組んだ新人の最初のPRが、ほかの課題より通りやすいという差が、AIの普及後になくなった。取り込み率はどちらも下がっており、AIが原因だとは示していない。</summary>
+  </entry>
+  <entry>
+    <title type="html">Copilotの開始後、新機能よりコードの手入れが多く増えた ― 公開OSSでの比較</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html" rel="alternate" type="text/html" title="Copilotの開始後、新機能よりコードの手入れが多く増えた ― 公開OSSでの比較" />
+    <published>2026-12-26T12:07:00+09:00</published>
+    <updated>2026-12-26T12:07:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSの推定で、GitHub Copilotの開始後に増えたコミットの件数は、新しい開発より既存コードの手入れのほうが多かった。割合で比べても同じ順とは限らず、企業の開発は調べていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">放置された更新PRへの対応は、催促の直後に急増した ― Microsoftの記録から</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/dependency-update-nudge-response-automation.html" rel="alternate" type="text/html" title="放置された更新PRへの対応は、催促の直後に急増した ― Microsoftの記録から" />
+    <published>2026-12-26T08:10:00+09:00</published>
+    <updated>2026-12-26T08:10:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/dependency-update-nudge-response-automation</id>
+    <category term="engineering-organization" />
+    <summary type="text">Microsoftの記録で、更新PRへの対応を促す通知の直後に人の対応は急増したが、ほかのPR活動は2週間で期待より約6%低かった。低下の原因は分かっていない。急増は1日のうちに弱まった。通知は無作為ではない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIのPRを見続けた人は、全体では承認が増えていた ― OSS 400人の観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html" rel="alternate" type="text/html" title="AIのPRを見続けた人は、全体では承認が増えていた ― OSS 400人の観測" />
+    <published>2026-12-25T16:05:01+09:00</published>
+    <updated>2026-12-25T16:05:01+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSで、AIエージェントのPRを見続けた400人の全体では、後半のほうが承認が多く（30.1%から36.8%）、行への指摘が少なかった。承認が増えた人は52%。見落としは測っておらず、確認が甘くなったとは言い切れない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIスキルを書いた履歴書は、選ばれやすかった ― 架空の履歴書の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-skill-resume-interview-choice-experiment.html" rel="alternate" type="text/html" title="AIスキルを書いた履歴書は、選ばれやすかった ― 架空の履歴書の実験" />
+    <published>2026-12-25T12:03:27+09:00</published>
+    <updated>2026-12-25T12:03:27+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-skill-resume-interview-choice-experiment</id>
+    <category term="engineering-organization" />
+    <summary type="text">採用経験者1,725人に架空の履歴書を2通ずつ見せた実験で、AIスキルを書いた候補者は面接に選ばれる確率が約8〜15ポイント高かった。実際の採用ではなく、入社後の成果も測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">許可の確認は、AIに指示を足す場でもあった ― 公開された利用記録の観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html" rel="alternate" type="text/html" title="許可の確認は、AIに指示を足す場でもあった ― 公開された利用記録の観測" />
+    <published>2026-12-25T08:06:43+09:00</published>
+    <updated>2026-12-25T08:06:43+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval</id>
+    <category term="engineering-organization" />
+    <summary type="text">AIエージェントの操作の拒否はまれだが、添えられた文章437件の64%は、やり方や範囲を変える指示だった。公開OSSの利用記録の観測で、成果の品質や事故は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIを使い始めて3か月は、同僚との協働がむしろ増えていた ― 1社の推定</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/copilot-adoption-coworker-collaboration-time.html" rel="alternate" type="text/html" title="AIを使い始めて3か月は、同僚との協働がむしろ増えていた ― 1社の推定" />
+    <published>2026-12-24T20:09:07+09:00</published>
+    <updated>2026-12-24T20:09:07+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/copilot-adoption-coworker-collaboration-time</id>
+    <category term="engineering-organization" />
+    <summary type="text">Copilotを使い始めた社員は、自分から始めた会議やメールなどの時間が初めの3か月は増えたと推定されたが、全期間の平均では有意でなかった。使わないか少しだけ使った社員との比較で、開発組織の研究ではない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIの修正案を見せると、レビューする人の時間が延びた ― Metaの実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html" rel="alternate" type="text/html" title="AIの修正案を見せると、レビューする人の時間が延びた ― Metaの実験" />
+    <published>2026-12-24T15:58:34+09:00</published>
+    <updated>2026-12-24T15:58:34+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct</id>
+    <category term="engineering-organization" />
+    <summary type="text">Metaの実験で、レビューする人にもAIの修正案を畳まずに見せると、修正案を出さない群より、待ちを含むレビューの時間が5.5%長かった。畳んで表示した別の実験では有意差がなかった。欠陥は報告していない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIを使い始めて増えた言語の数は、2か月後には大きく縮んだ ― 公開GitHubの推定</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html" rel="alternate" type="text/html" title="AIを使い始めて増えた言語の数は、2か月後には大きく縮んだ ― 公開GitHubの推定" />
+    <published>2026-12-24T14:52:03+09:00</published>
+    <updated>2026-12-24T14:52:03+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開GitHubの開発者5,346人の観測では、AIエージェントを使い始めた月に扱うプログラミング言語が推定2.5種増え、2か月後の増加は0.7種だった。因果関係は示せず、技能と質は測っていない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AI利用の目標を下げると、主に重複や業務外の質問が減った ― 1社の推定</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html" rel="alternate" type="text/html" title="AI利用の目標を下げると、主に重複や業務外の質問が減った ― 1社の推定" />
+    <published>2026-12-24T12:02:01+09:00</published>
+    <updated>2026-12-24T12:02:01+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales</id>
+    <category term="engineering-organization" />
+    <summary type="text">社内AIに月200回の質問を義務づけた1社で、目標を100回に下げると質問は1人当たり月約29件減り、その約9割は重複や業務外だったと推定された。業務の質問が減ったかははっきりしない。目標をなくした場合は調べていない。</summary>
+  </entry>
+</feed>
