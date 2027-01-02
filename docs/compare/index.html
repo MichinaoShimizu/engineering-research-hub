@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>同じ問い、違う答え · Engineering Research Hub</title><meta name="description" content="同じ対象を違う観点や方法で調べた研究を並べ、結果と測り方の違いを読み比べる一覧。"><link rel="canonical" href="https://michinaoshimizu.github.io/engineering-research-hub/compare/"><meta property="og:site_name" content="Engineering Research Hub"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="website"><meta property="og:title" content="同じ問い、違う答え"><meta property="og:description" content="同じ対象を違う観点や方法で調べた研究を並べ、結果と測り方の違いを読み比べる一覧。"><meta property="og:url" content="https://michinaoshimizu.github.io/engineering-research-hub/compare/"><meta property="og:image" content="https://michinaoshimizu.github.io/engineering-research-hub/assets/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Engineering Research Hub"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Engineering Research Hub","description":"研究知見を、開発組織の意思決定へ。","url":"https://michinaoshimizu.github.io/engineering-research-hub/","inLanguage":"ja","publisher":{"@type":"Organization","name":"Engineering Research Hub","url":"https://michinaoshimizu.github.io/engineering-research-hub/","logo":{"@type":"ImageObject","url":"https://michinaoshimizu.github.io/engineering-research-hub/assets/icon-512.png","width":512,"height":512}}}</script><link rel="icon" href="/engineering-research-hub/favicon.ico" sizes="any"><link rel="icon" href="/engineering-research-hub/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/engineering-research-hub/assets/apple-touch-icon.png"><link rel="manifest" href="/engineering-research-hub/site.webmanifest"><meta name="theme-color" content="#171717"><script>/* 表示の明暗を描画の前に決める（ちらつき防止）。読者が選んだ表示、なければ端末の設定に合わせる。切り替えは research-ui.js */(function(d){var t;try{t=localStorage.getItem('engineering-research-hub-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1798899686"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1798899686" defer></script></head>
+<body class="has-band"><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/"><span class="brand-mark" aria-hidden="true"></span>Engineering Research Hub</a></div><div class="masthead-side"><button type="button" class="theme-toggle" data-theme-toggle aria-label="ダークモード" aria-pressed="false"></button></div></div></header>
+<main id="main" class="shell main"><section class="topic-masthead">
+<h1>同じ問い、違う答え</h1>
+<p class="compare-lead">同じ問いを調べた研究の答えを、対象と測ったものの違いを添えて並べました。同じ条件での再検証ではありません。組み合わせは本サイトの解釈です。</p>
+</section>
+<div class="compare-page">
+<div class="q-list">
+
+<details class="q-fold" id="speed"><summary><h2>AIを使うと、開発は速くなるのか。</h2><span class="compare-answers"><span>作業時間は推定19%長い<span class="visually-hidden">、</span></span><span>作業時間は21%短い（不確か）<span class="visually-hidden">、</span></span><span>利用者の完了PRは26%増<span class="visually-hidden">、</span></span><span>全体は向上、企業は不明確<span class="visually-hidden">、</span></span><span>完了件数は推定18%増</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何を測ったか（作業時間か、PRなどの件数か）と、どこで調べたか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>作業時間は推定19%長い</h3><p class="compare-result">参加者自身は短縮されたと感じていて、測った結果とは向きが逆だった</p></div>
+<dl><div><dt>測ったもの</dt><dd>1タスクの所要時間（自己記録）</dd></div><div><dt>対象と方法</dt><dd>熟練したOSS開発者16人が、慣れた大規模OSSで246件のタスクに取り組んだ無作為化実験（2025年前半のツール）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a></p>
+</li><li>
+<div><h3>作業時間は21%短い（不確か）</h3><p class="compare-result">作業時間は推定約21%短くなったが、95%信頼区間は0を含む</p></div>
+<dl><div><dt>測ったもの</dt><dd>同じ1つの課題を終えるまでの時間</dd></div><div><dt>対象と方法</dt><dd>Googleの正社員エンジニア96人が、社内のAI機能を使う群と使わない群に分かれた無作為化実験（2024年夏）<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">AIで作業は短く見えたが、条件をそろえると言い切れなかった ― Google社内96人・2024年の実験</a></p>
+</li><li>
+<div><h3>利用者の完了PRは26%増</h3><p class="compare-result">利用を始めた人の完了PRは推定26.08%増えたが、利用権を配った全員への初期の効果は有意ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>週あたりの完了PR数</dd></div><div><dt>対象と方法</dt><dd>3社・4,867人にコード補完ツールの利用権を割り当てた無作為化実験の統合推定<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定 ― 3社4,867人・2022〜23年の実験</a></p>
+</li><li>
+<div><h3>全体は向上、企業は不明確</h3><p class="compare-result">統合した効果量は全体で0.33（%ではない）。実験室の研究では大きかったが、企業とOSSの研究では有意ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>作業時間・コミット数・コードの行数をそろえた効果量</dd></div><div><dt>対象と方法</dt><dd>AIを使う場合と使わない場合を比べた14研究のメタ分析（2025年12月初めまでの研究。査読前）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/28/ai-coding-productivity-meta-analysis-lab-field.html">AI開発支援の生産性向上は、企業の研究でははっきりせず ― 14研究の統合（企業は3研究）</a></p>
+</li><li>
+<div><h3>完了件数は推定18%増</h3><p class="compare-result">1週間に完了したユーザーストーリーは、使わない場合より推定1.08件多かったが、AIを使う人の選び方の偏りが残りうる。会社のコードの品質は測れていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>1人が1週間に完了したユーザーストーリーの数</dd></div><div><dt>対象と方法</dt><dd>IT企業1社・201人の約半年の記録で、AIを使ったと申告した人とそうでない人を比べた差の差分析（2023〜24年）<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2027/01/02/genai-user-stories-quality-field-and-experiment.html">生成AIを使った開発者の完了ストーリー数は推定18%増 ― 1社201人・2023〜24年の記録</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>前の3本は、測ったものが「作業時間」と「完了したPRの数」で違い、人・課題・ツールの時期も違います。4本目は、その3本の研究を含む14研究を、作業時間・コミット数・コードの行数をそろえて統合したもので、別の証拠として足して数えられません。5本目は統合に含まれない研究で、完了したストーリーの数を測っていますが、AIを使う人の決め方に偏りが残りえます。どれか1つの数字を「AIの効果」として自社に当てはめず、条件が近い研究から読むのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="who-benefits"><summary><h2>AIの恩恵は経験の浅い人と長い人のどちらに大きいのか。</h2><span class="compare-answers"><span>在籍の短い層で大きい<span class="visually-hidden">、</span></span><span>登録6年以上の層に集中<span class="visually-hidden">、</span></span><span>参加の少ない層で増加</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：「経験」を、在籍や成績・登録年数・参加の量のどれで見るか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>在籍の短い層で大きい</h3><p class="compare-result">増加は、成績が下位の層と在籍の短い層に集中した</p></div>
+<dl><div><dt>測ったもの</dt><dd>1時間あたりの解決件数</dd></div><div><dt>対象と方法</dt><dd>Fortune 500企業1社の顧客サポート担当5,172人への段階的な導入を使った観測研究<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応 ― 顧客サポート1社・2020〜21年の観測</a></p>
+</li><li>
+<div><h3>登録6年以上の層に集中</h3><p class="compare-result">増加は登録6年以上の層に集中し、それより短い層の増減は判断できない</p></div>
+<dl><div><dt>測ったもの</dt><dd>四半期のコミット数</dd></div><div><dt>対象と方法</dt><dd>公開GitHubでPythonを書く米国の開発者約10万人を追った観測研究<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中 ― 米国の約10万人・2019〜24年の推定</a></p>
+</li><li>
+<div><h3>参加の少ない層で増加</h3><p class="compare-result">導入前のコミットが最も少ない層は43.5%増え、最も多い層は19%減ったと推定された。比較側の同じ層の変化がどう差し引かれたかは論文から確かめられず、誰がツールを使ったかも観測していない</p></div>
+<dl><div><dt>測ったもの</dt><dd>月ごとのコミット数</dd></div><div><dt>対象と方法</dt><dd>Microsoftが持つ公開OSSの開発者1,699人を、Copilotが対応した言語かどうかで比べた準実験（2020〜2022年）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">Copilotの登場後、中心の開発者のコミット数は減少 ― MicrosoftのOSS・2020〜22年</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>「経験」の意味が、在籍や成績、GitHubの登録年数、過去のコミットの多さと、研究ごとに違います。開発者を調べたのは2本目と3本目ですが、登録年数と過去のコミット数という違う分け方のため、結果が食い違うとは限りません。どちらも書いた量で、成果の質ではありません。「AIは若手に効く」とも「熟練者に効く」とも一般化せず、自社の層ごとに確かめる必要があります。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="after-merge"><summary><h2>AIが書いたコードは、後で手がかかるのか。</h2><span class="compare-answers"><span>取り消しは製品で分かれる<span class="visually-hidden">、</span></span><span>バグ修正は約1.5倍<span class="visually-hidden">、</span></span><span>改修時間に有意差なし<span class="visually-hidden">、</span></span><span>数え方で向きが変わる製品も</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：取り消し・バグ修正・改修時間・書き換えのどれを見るか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>取り消しは製品で分かれる</h3><p class="compare-result">取り消しの割合は製品で向きが分かれた。人間の11.5%に対し、Codexは6.1%、Devinは14.5%</p></div>
+<dl><div><dt>測ったもの</dt><dd>マージ後90日以内の取り消し（PRで最も多く変更されたファイルで判定した代理の指標）</dd></div><div><dt>対象と方法</dt><dd>公開OSSで5製品が作ったPRと人間のPRを比べた観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">AIのPRの取り消しは、人より少ない製品も多い製品も ― 5製品のPR・90日間の観測</a></p>
+</li><li>
+<div><h3>バグ修正は約1.5倍</h3><p class="compare-result">書き換え全体に有意差はないが、バグ修正は約1.5倍起きやすい</p></div>
+<dl><div><dt>測ったもの</dt><dd>加わった行が、その後に書き換えられる起きやすさと目的</dd></div><div><dt>対象と方法</dt><dd>エージェントの利用が続く公開リポジトリ182件を行単位で追った観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正での書き換えが多め ― OSS 182件・2025〜26年の観測</a></p>
+</li><li>
+<div><h3>改修時間に有意差なし</h3><p class="compare-result">改修時間に有意差はなかったが、差がないことを示した結果ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>別の開発者が改修を終えるまでの時間</dd></div><div><dt>対象と方法</dt><dd>小さなJavaのWebアプリを75人が改修した無作為化実験<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は確かめられず ― 75人（計画は128人）の実験</a></p>
+</li><li>
+<div><h3>数え方で向きが変わる製品も</h3><p class="compare-result">Devinのコードの書き換えの起きやすさは、行で数えると人の0.90倍、PRで数えると1.19倍で、どちらも有意ではない。CopilotやCodexなど4製品をまとめると、多くの測り方で人より残りやすい推定だった</p></div>
+<dl><div><dt>測ったもの</dt><dd>マージ後に行が書き換えられる起きやすさ（目的は問わない）</dd></div><div><dt>対象と方法</dt><dd>公開リポジトリ215件の行を5か月以上追い、測り方を変えて88通りの推定を並べた観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>「手がかかる」を、取り消し・バグ修正・改修時間・書き換えのどれで測るかで見え方が違います。取り消しが少なくても、修正が少ないとは限りません。書き換えには機能の追加も含まれるので、多いほど手がかかるとは言えません。3本目はAI支援で人が書いたコードで、エージェントが書いたコードではありません。4本目では、行とPRのどちらで数えるかで推定の向きが変わる製品がありましたが、どちらも有意ではありません。2本目の測り方を4本目のデータに当てると、バグ修正が多いとは確かめられませんでした。自社の値を比べるときは、何を見て、どう数えたかを先にそろえるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="code-quality"><summary><h2>AIを導入すると、コードの質は下がるのか。</h2><span class="compare-answers"><span>複雑さの合計は41.6%増<span class="visually-hidden">、</span></span><span>複雑さは34.9%と42.9%増<span class="visually-hidden">、</span></span><span>関数当たりの複雑さは3.3%増<span class="visually-hidden">、</span></span><span>設計の問題は件数に有意差なし</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何を、何で割って測るか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>複雑さの合計は41.6%増</h3><p class="compare-result">複雑さは推定41.6%増えたが、別の推定方法の1つでは増加を確認できなかった</p></div>
+<dl><div><dt>測ったもの</dt><dd>リポジトリ全体の複雑さの合計（コードの行数などを調整した推定）</dd></div><div><dt>対象と方法</dt><dd>Cursorを導入した公開OSS 806件を、似た1,380件と比べた準実験<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中 ― OSS 806件・2024〜25年の観測</a></p>
+</li><li>
+<div><h3>複雑さは34.9%と42.9%増</h3><p class="compare-result">複雑さは、AIエディタの痕跡がない群で34.9%、先に使っていた群で42.9%増えた</p></div>
+<dl><div><dt>測ったもの</dt><dd>リポジトリごとに集計した認知的複雑度（コードの行数などを調整した推定。合計か平均かは原文に書かれていない）</dd></div><div><dt>対象と方法</dt><dd>AIエージェントを導入した公開OSS 401件と117件を、それぞれ似た群と比べた準実験<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か ― OSS 117件・前後6か月の準実験</a></p>
+</li><li>
+<div><h3>関数当たりの複雑さは3.3%増</h3><p class="compare-result">複雑さの増加は3.3%（Pythonの認知的複雑度では10.8%）</p></div>
+<dl><div><dt>測ったもの</dt><dd>関数当たりの複雑さ</dd></div><div><dt>対象と方法</dt><dd>CursorやClaude Codeを導入した公開OSS 603件を、似た1,784件と比べた準実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず ― OSS 603件と似た1,784件の比較</a></p>
+</li><li>
+<div><h3>設計の問題は件数に有意差なし</h3><p class="compare-result">設計上の問題はコード量当たりで6.7%減ったが、件数に有意な変化はなく、コードの行数が増えていた</p></div>
+<dl><div><dt>測ったもの</dt><dd>1,000行当たりの設計上の問題と、その件数</dd></div><div><dt>対象と方法</dt><dd>AIエージェントの痕跡が現れた公開Javaリポジトリ74件を、似た77件と比べた準実験<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少 ― Javaの151件・前後6か月の準実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>複雑さの「合計」、「関数当たり」、「コード量当たり」では、同じものさしになりません。4本目のように、問題の件数が変わらなくても、コードが増えればコード量当たりの値は下がります。一方、最初の2本はコードの行数を調整した推定なので、複雑さの増加をコードが増えただけとは説明できません。3本目までは複雑さ、4本目は部品どうしの設計と、見ている質も違います。品質の数字を見るときは、何を、何で割った値かを先に確かめるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="output-to-outcome"><summary><h2>書くコードが増えると、届く成果も増えるのか。</h2><span class="compare-answers"><span>リリース数の伸びは小さい<span class="visually-hidden">、</span></span><span>本番反映の増加は不確か<span class="visually-hidden">、</span></span><span>PRは倍、人のレビューは減<span class="visually-hidden">、</span></span><span>リリース数の増加は不確か<span class="visually-hidden">、</span></span><span>版の公開の伸びは小さい</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：工程のどこまでを数えるか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>リリース数の伸びは小さい</h3><p class="compare-result">同期型エージェントの追加的な効果は、コミットで153.2%増、リリースで19.8%増と推定された</p></div>
+<dl><div><dt>測ったもの</dt><dd>コミットからリリースまでの各段階の件数</dd></div><div><dt>対象と方法</dt><dd>GitHubの開発者50万人超の活動を追った観測研究<span class="compare-kind">ワーキングペーパー</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず ― 50万人超・公開された活動の観測</a></p>
+</li><li>
+<div><h3>本番反映の増加は不確か</h3><p class="compare-result">PR作成数は35.7%増えたが、本番反映で完了した課題の数の増加は有意ではなく、マージまでの日数は56.1%延びた</p></div>
+<dl><div><dt>測ったもの</dt><dd>PR作成数、本番反映で完了した課題の数、マージまでの日数</dd></div><div><dt>対象と方法</dt><dd>開発分析基盤を使う655社で、導入時期の違いを利用した観測研究<span class="compare-kind">ワーキングペーパー</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a></p>
+</li><li>
+<div><h3>PRは倍、人のレビューは減</h3><p class="compare-result">1人当たりのPR数は2.09倍になり、人間のレビューを受けるPRの割合は89%から68%に下がった</p></div>
+<dl><div><dt>測ったもの</dt><dd>開発者1人当たりの月間PR数と、人間のレビューを受けた割合</dd></div><div><dt>対象と方法</dt><dd>成果を2倍にする目標を掲げた1社を28か月追った観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a></p>
+</li><li>
+<div><h3>リリース数の増加は不確か</h3><p class="compare-result">コードの提出とレビュー依頼の合計は92.5%多いと推定されたが、リリース数の増加は6.8%の推定で、5%水準では有意ではない。品質は測っていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>チームの月ごとの提出とレビュー依頼の合計、リリース数（何を1件と数えたかは原文に記載なし）</dd></div><div><dt>対象と方法</dt><dd>1社の7,074チームで、AI支援を使い始めた時期の違いを利用した準実験（利用は任意）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加 ― 1社7,074チーム・2024〜25年の推定</a></p>
+</li><li>
+<div><h3>版の公開の伸びは小さい</h3><p class="compare-result">コミット数は39.55%（比べる相手や推定方法を替えると20.07〜31.89%）増えたと推定されたが、パッケージの新しい版の公開は10.04〜12.82%の増加だった。増えたコミットの件数は新しい機能より既存コードの手入れで多い</p></div>
+<dl><div><dt>測ったもの</dt><dd>パッケージごとの四半期のコミット数と、新しい版の公開の回数</dd></div><div><dt>対象と方法</dt><dd>Copilotが対応したPythonと対応しなかったRの公開OSSを1,187組で比べた自然実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html">Copilotの開始後に増えたのは、新機能よりコードの手入れ ― 公開OSS・2022年末までの比較</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>5本とも、コードやPR数の増加に比べて、その先の増加は小さいか、確かめられていません。PRの先のどこを見たかは、リリース、本番反映した課題、人間のレビューと違い、増加の幅は比べられません。2本目と3本目では、レビューの段階に負担が集まる様子が見えますが、レビューが原因だと確かめた比較ではありません。4本目と5本目はレビューの時間を測っていません。5本目は公開OSSの版の公開を数えたもので、増えたコミットの中身も新しい機能だけではありません。PRの数だけで投資の成果を判断しないのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="delegation"><summary><h2>AIの仕事を複数のAIに分けると、得なのか。</h2><span class="compare-answers"><span>API費用は下がった<span class="visually-hidden">、</span></span><span>精度は単一構成を上回らず<span class="visually-hidden">、</span></span><span>解決率は頼み直しに及ばず<span class="visually-hidden">、</span></span><span>費用は増、成功率の上昇は未検出</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何と比べて得とするか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>API費用は下がった</h3><p class="compare-result">費用の中央値は、不具合修正で約13〜14%、コードレビューでは構成により約45%と約83%下がった。品質が同等とは証明されていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>API費用の中央値と、課題の品質</dd></div><div><dt>対象と方法</dt><dd>小型モデルへの部分的な委譲を許す構成と、高性能モデルだけの構成を同じ課題で比べた実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少 ― 公開課題100件ずつの実験</a></p>
+</li><li>
+<div><h3>精度は単一構成を上回らず</h3><p class="compare-result">新しい2モデルでは、最良の単一構成を有意に上回った複数構成はなかった（過適合による1例を除く）</p></div>
+<dl><div><dt>測ったもの</dt><dd>公開ベンチマークの精度と費用</dd></div><div><dt>対象と方法</dt><dd>最適化の予算をそろえた単一構成と複数構成を、4つのモデルで比べた実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった ― 公開課題・新しい2モデルの実験</a></p>
+</li><li>
+<div><h3>解決率は頼み直しに及ばず</h3><p class="compare-result">委任1回の解決率は、単独で始めて失敗時に1回だけ頼み直す場合より3.9ポイント低かった。頼み直す人の手間は比較に入っていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>開発者の次の発言から判定した解決率と、時間・トークン</dd></div><div><dt>対象と方法</dt><dd>Claude Codeを使った463人・45,471件の依頼を分析した観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率 ― 463人・4.5万件の利用記録の観測</a></p>
+</li><li>
+<div><h3>費用は増、成功率の上昇は未検出</h3><p class="compare-result">分担を促す指示を加えると、1回当たりの費用は4つの比較で3.0〜24.1倍になった。成功率の上昇は統計的に検出されなかったが、小さな差は見分けられない</p></div>
+<dl><div><dt>測ったもの</dt><dd>1回の実行当たりのAI利用費と、公開課題の成功率</dd></div><div><dt>対象と方法</dt><dd>Codexと1つのモデルで、サブエージェントを使うよう促す指示の有無を比べた実験（各15課題）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差 ― 公開課題・8モデル・3製品の実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>比べる相手が、「高性能モデルだけの構成」「同じ手間で最適化した単一構成」「失敗したら頼み直す単独のエージェント」「分担を促す指示のない同じ製品」と違います。安いモデルに任せることと、エージェントの数を増やすことも別の話です。費用の中央値が下がったと示したのは、小型モデルに部分的に任せた1本目です。数を増やす形の答えは相手と条件で分かれます。2本目では、新しい2モデルで単一構成を上回った例はほぼなく、一部のモデルの文書調査では上回りました。3本目では、委任した依頼は単独の1回より失敗の報告が少ない一方、頼み直す場合には解決率で及びませんでした。4本目では成功率の上昇は検出されませんでしたが、各15課題で、小さな差は見分けられません。構成を選ぶときは、比較相手をそろえて見る必要があります。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="review-speed"><summary><h2>AIを入れると、コードレビューは速くなるのか。</h2><span class="compare-answers"><span>マージまで1.99日延びた<span class="visually-hidden">、</span></span><span>時間に有意差なし<span class="visually-hidden">、</span></span><span>大きさ当たりは3通り中2つで短縮<span class="visually-hidden">、</span></span><span>マージまで8%延びた<span class="visually-hidden">、</span></span><span>修正案を見せると5.5%延びた<span class="visually-hidden">、</span></span><span>AIのコードが多い変更で短い</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：AIの出力を誰が使い、誰が読むか。何の時間をどの相手と比べたか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>マージまで1.99日延びた</h3><p class="compare-result">AIエージェントの導入後、提出からマージまでの日数は1.99日（56.1%）延びたと推定された。導入時期は無作為ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>PRの提出からマージまでの日数</dd></div><div><dt>対象と方法</dt><dd>655社の導入時期の違いを使った、企業単位の観測研究<span class="compare-kind">ワーキングペーパー</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a></p>
+</li><li>
+<div><h3>時間に有意差なし</h3><p class="compare-result">導入した側はレビューの時間が縮んだが、導入していない側との差は1.54時間で有意ではなかった</p></div>
+<dl><div><dt>測ったもの</dt><dd>レビューにかかる時間（起点と終点は原文に書かれていない）</dd></div><div><dt>対象と方法</dt><dd>AIエージェントを導入したOSSの開発者を、導入していない側と比べた観測研究<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加 ― 導入したOSS 103件の比較</a></p>
+</li><li>
+<div><h3>大きさ当たりは3通り中2つで短縮</h3><p class="compare-result">2つの広げ方では大きさ当たりの日数が短くなり、早くから広げた45件では有意な変化がなかった。AIを使わない比較群はない</p></div>
+<dl><div><dt>測ったもの</dt><dd>PRの作成から採否までの日数を、コード1,000行当たりにした値</dd></div><div><dt>対象と方法</dt><dd>AIレビュアーが加わる前後を比べた、公開OSS 207件の観測研究<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減ったとは言えず ― OSS 207件・2022〜26年の観測</a></p>
+</li><li>
+<div><h3>マージまで8%延びた</h3><p class="compare-result">提出からマージまでの平均時間は8%延びたと推定された。延びの幅は推定方法や対象で3.6%から14.8%まで変わり、利用は無作為ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>マージされたPRの、提出からマージまでの平均時間（プロジェクトの月ごと）</dd></div><div><dt>対象と方法</dt><dd>GitHub Copilotを使った公開OSS 4,491件と、使わなかった3,146件を比べた準実験（毎月3人以上がコードを出したもの、2021〜2022年）<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">Copilot利用後、マージの件数もマージまでの時間も増加 ― OSS 7,637件・2021〜22年の推定</a></p>
+</li><li>
+<div><h3>修正案を見せると5.5%延びた</h3><p class="compare-result">AIの修正案をレビューする人にも見せると、レビューの段階にあった時間が5.5%長くなった。公開から決着までの時間の3.0%増は有意ではない。畳んで表示した別の実験では有意差がなかったが、差がないことの証明ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>変更がレビューの段階にあった時間（待ちとレビュー中の合計。作成者が直す時間は除く）</dd></div><div><dt>対象と方法</dt><dd>Metaの1社で、レビューの指摘に応えるAIの修正案を出す群と出さない群を比べた無作為化実験（2024年10〜12月。群ごとの件数は示されていない）<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案をレビュー側にも見せると、待ちを含む時間が増加 ― Metaの実験（畳む表示は有意差なし）</a></p>
+</li><li>
+<div><h3>AIのコードが多い変更で短い</h3><p class="compare-result">大きさ・言語・ほかのコードとのつながりなどをそろえると、AIのコードを含む箇所の割合が約2.7倍の変更で、レビュー時間は約8%短かった。関連で、AIの効果とは言えない</p></div>
+<dl><div><dt>測ったもの</dt><dd>作成者がレビューを待っていた時間（変更1件ごと）</dd></div><div><dt>対象と方法</dt><dd>Metaの開発者1万人超の約2か月の変更を調べ、コード補完AIのコードを含む箇所の割合との関連を推定した観測研究（2025年春）<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず ― 大きさなどをそろえたMeta 1社の観測</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>1本目・2本目・4本目・6本目は書く側に、3本目は確認する側にAIを入れた研究です。5本目は、指摘に応えるAIの修正案を画面に出した実験で、見せた回ではレビューの段階の時間が延び、畳んだ回では有意差が見つかりませんでした。2つの見せ方を直接比べた実験ではなく、時間の測り方も1本目・4本目と違うため、幅は比べられません。1本目と4本目はどちらも延びたと推定していますが、企業とOSS、エージェントと初期のCopilotの違いがあり、幅は比べられません。3本目の「速さ」は変更の大きさで割った値で、1件の決着が早まったとは限りません。6本目は、書く側のコード補完AIのコードが多い変更ほど短いという関連ですが、変更の大きさをそろえた後の値で、導入の前後を比べてはいません。1本目と4本目は不具合の報告の件数、6本目は本番障害を調べましたが、6本を通じて、レビューの見落としを直接確かめた研究はないため、自社では欠陥と並べて見るのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="stop-early"><summary><h2>AIの作業を途中で止めると、得なのか。</h2><span class="compare-answers"><span>やり直しは続けるより不利<span class="visually-hidden">、</span></span><span>費用は減るが成功も失う<span class="visually-hidden">、</span></span><span>一律の上限で解決率も低下</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何をきっかけに止めたか（失敗の予測か、一律の上限か）と、止めた後にやり直したか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>やり直しは続けるより不利</h3><p class="compare-result">予算や止める基準を変えた224通りのうち216通りで、止めずに続けるほうが解決率が高く、使うトークンも少なかった</p></div>
+<dl><div><dt>測ったもの</dt><dd>同じトークンの合計での解決率と、使ったトークン</dd></div><div><dt>対象と方法</dt><dd>AIエージェントの公開記録147,002件を使った計算（実際に止めた実験ではない）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率 ― 公開記録14.7万件での試算</a></p>
+</li><li>
+<div><h3>費用は減るが成功も失う</h3><p class="compare-result">専用に育てた小型の監視AIで打ち切ると、成功1件当たりの費用は下がることが多かったが、最も多い条件では成功の27.8%を失った。汎用のAIに見張らせると、費用が増えることのほうが多かった</p></div>
+<dl><div><dt>測ったもの</dt><dd>成功1件当たりの費用と、誤って止めた成功の割合</dd></div><div><dt>対象と方法</dt><dd>公開課題の完了記録1,276回を使った計算（実際に止めた実験ではない）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用も成功も減少 ― 公開課題の記録1,276回での試算</a></p>
+</li><li>
+<div><h3>一律の上限で解決率も低下</h3><p class="compare-result">修正案およそ2回分の上限で、解決1件当たりのトークンは約12分の1に減ったが、解決率も73.5%から53.5%に下がった。上限をAIに伝えても、無関係な1文を足した場合より解決率は上がらなかった</p></div>
+<dl><div><dt>測ったもの</dt><dd>課題の解決率と、解決1件当たりのトークン</dd></div><div><dt>対象と方法</dt><dd>関数1つのバグを直す公開課題136件を、主に1つのオープンモデルに解かせた実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-token-cap-disclosure-placebo.html">トークンの上限をAIに伝えても、解決率は無関係な1文と同程度 ― 136課題・関数1つの修正の実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>1本目は止めてからやり直し、2本目は失敗しそうな作業だけを止め、3本目は使った量の上限で一律に止めています。前の2本は終わった記録を使った計算で、実際に止めて比べたのは3本目だけです。成功1件当たりの費用やトークンが減っても、続ければ解けた課題を失うことがあります。1件当たりの値だけで決めず、失った成功を誰が引き取るかまで含めて比べるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="agent-context"><summary><h2>AIに読ませる指示や手順を整えると、費用は下がるのか。</h2><span class="compare-answers"><span>人が作ったスキルは8条件中5条件で減<span class="visually-hidden">、</span></span><span>総トークン減は確認できず<span class="visually-hidden">、</span></span><span>自動の覚え書きで減（検定なし）<span class="visually-hidden">、</span></span><span>短い指示で入力トークン減</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：誰が何を書いて渡すか。料金に換算した費用で見るか、トークンの量で見るか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>人が作ったスキルは8条件中5条件で減</h3><p class="compare-result">開発者が設計したスキルは8条件中5条件で費用が明確に減った。AIが自動生成したスキルは、減った条件も増えた条件もあった。設計の人件費と、自動生成にかかったAIの料金は含まない</p></div>
+<dl><div><dt>測ったもの</dt><dd>1課題当たりの平均推論費用（スキルを作る費用を除く）</dd></div><div><dt>対象と方法</dt><dd>公開ベンチマークの課題で、AIエージェントにスキルを読ませた場合と読ませない場合を比べた実験<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">AIが自作したスキルは、費用を増やす場合も ― 公開課題・8条件の比較実験</a></p>
+</li><li>
+<div><h3>総トークン減は確認できず</h3><p class="compare-result">出力トークンの中央値は16.58%少なかったが、入力を含む総トークンに有意差は示されていない。金額と成果の正しさは測っていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>出力トークンと総トークンの量</dd></div><div><dt>対象と方法</dt><dd>公開OSS 10リポジトリの小さなPR 124件を、AGENTS.mdの有無だけを変えて1種類のAIエージェントに作り直させた比較<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業時間が短縮 ― OSS 10件・小さな変更124件の実験</a></p>
+</li><li>
+<div><h3>自動の覚え書きで減（検定なし）</h3><p class="compare-result">覚え書きだけを加えた比較では、2つの構成で11.8%と14.3%費用が減った。ツールの調整なども合わせた18.4〜30.9%減とは別の値。差の検定はなく、導入と保守の人件費は含まない</p></div>
+<dl><div><dt>測ったもの</dt><dd>1課題当たりの平均費用（仕組み自身が使うAIの料金を含む）</dd></div><div><dt>対象と方法</dt><dd>公開ベンチマーク277課題で、AI自身の過去の作業記録から作った覚え書きを渡す場合と渡さない場合を、高い推論強度で比べた実験（Claude Codeの2構成）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減 ― 公開課題277件・5構成の実験</a></p>
+</li><li>
+<div><h3>短い指示で入力トークン減</h3><p class="compare-result">1課題当たりの入力トークンは平均15%減り、14モデル中13で減った。差の検定は示されていない。課題を解けた割合は全体では有意差がなく、下がったモデルと上がったモデルがあった。請求額は測っていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>1課題当たりの入力トークンの量</dd></div><div><dt>対象と方法</dt><dd>公開のバグ修正500件を、頼まれていない変更を禁じる短い指示の有無だけを変えて14モデルに解かせた実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html">余分な変更をしないよう指示すると、AIの変更量が減少 ― 公開課題500件・14モデルの実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>整えれば必ず下がるとは言えません。渡すもの、測り方、課題やモデルが違い、答えも分かれました。1本目は人が設計したスキル（AIに読ませる手順書）とAIが実行ログから作ったスキル、2本目はリポジトリに今あるAGENTS.md（AIエージェント向けの説明書）、3本目はAIが課題を進めながら自動で作る1行の覚え書き、4本目は最小の変更にとどめ、頼まれていない変更を加えないよう求める3文の指示を調べました。1本目と3本目は料金に換算した費用、2本目と4本目はトークンの量で測っています。覚え書きを作るAIの料金は3本目の費用に入っていますが、1本目の値にスキルを作る料金は入っておらず、AIが作ったスキルでは、入れると節約の一部は消えます。1本目では、作り方とモデルの組み合わせによって費用が増えた条件もありました。3本目は、役に立たない覚え書きを外す決まりを含みますが、差の検定がなく、確かさは同じに並べられません。4本目は入力トークンが14モデル中13で減りましたが、差の検定は示されておらず、課題を解けた割合が下がったモデルもありました。どれも公開の課題やOSSでの比較で、この4本に、書いて保つ人の時間を総費用に入れた研究はありません。自社では、渡す文書を増やす前に、課題当たりの費用と合格した課題の割合を並べて確かめるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="trim-context"><summary><h2>AIに渡す情報を減らすと、費用は下がるのか。</h2><span class="compare-answers"><span>強い圧縮で6.8%増<span class="visually-hidden">、</span></span><span>出力を短く切ると減<span class="visually-hidden">、</span></span><span>使わないツールを外すと減（検定なし）</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何を、どう減らすか。どの製品で試したか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>強い圧縮で6.8%増</h3><p class="compare-result">コマンドの出力を推定38.4%減らした構成で、請求額が6.8%高かった（95%区間2.8〜11.3%）。軽い圧縮は2.7%低かったが、確認用の課題だけでは区間がゼロを含む。通信の途中で書き換える仕組みは48.4%高く、Codexの40課題では逆に換算費用が12.49%低かったが、どちらも圧縮した量の記録はゼロだった。成功率の差は検出されていないが、小さな差を見逃している可能性はある</p></div>
+<dl><div><dt>測ったもの</dt><dd>提供元の請求額</dd></div><div><dt>対象と方法</dt><dd>Claude Codeで、圧縮なしと3種類の圧縮を同じ103課題で比べた実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らず ― 1回の指示で終わる103課題の実験</a></p>
+</li><li>
+<div><h3>出力を短く切ると減</h3><p class="compare-result">ツールの出力を短く切ると、1回当たりの費用はモデルにより14%と26%減った。成功率の変化は検出されなかったが、小さな差は見分けられない</p></div>
+<dl><div><dt>測ったもの</dt><dd>料金表で換算した1回の実行当たりのAI利用費</dd></div><div><dt>対象と方法</dt><dd>Codexの部品を1つずつ変えた、公開ベンチマークでの実験（2つのモデル）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差 ― 公開課題・8モデル・3製品の実験</a></p>
+</li><li>
+<div><h3>使わないツールを外すと減（検定なし）</h3><p class="compare-result">AIが使わないツールの説明を外すだけで、2つの構成の費用が13.2%と17.7%減った。差の検定はなく、導入と保守の人件費は含まない。ツールを外すだけの場合の合格率は、記事に示していない</p></div>
+<dl><div><dt>測ったもの</dt><dd>1課題当たりの平均費用（仕組み自身が使うAIの料金を含む）</dd></div><div><dt>対象と方法</dt><dd>Claude Codeの2構成で、過去の作業記録をもとにツールを自動で外した、公開ベンチマークでの実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減 ― 公開課題277件・5構成の実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>減らせば必ず下がるとは言えません。1本目は最も強い圧縮で請求額が増え、2本目と3本目は料金表での換算費用が減りました（3本目は差の検定がありません）。減らしたものが違います。1本目で増えたのは、決まった規則での圧縮に、検索結果の並べ替えや絞り込みを加えた構成です。2本目は出力を短く切り、3本目は使われないツールの説明を外しました。製品は、1本目と3本目がClaude Code、2本目がCodexです。1本目は出力がほとんど減らない課題が多く、コマンドの出力は費用の3.3%と推定されました。3本目が外したツールの説明は、やり取りのたびに送り直される部分です。この違いが答えの違いに関わるとみられますが、3本を同じ条件で比べた研究ではありません。どれも試験用や公開の課題で、人の時間は数えていません。自社では、請求額の内訳で大きい部分を確かめてから、費用と合格した課題の割合を並べて試すのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="usage-volume"><summary><h2>AIの利用の量は成果の目安になるか。</h2><span class="compare-answers"><span>2倍使う週も約10%多い<span class="visually-hidden">、</span></span><span>減った質問の約9割は重複など<span class="visually-hidden">、</span></span><span>PRの差は途中で頭打ち<span class="visually-hidden">、</span></span><span>使う日が多い週ほど多い</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：「量」をトークン・質問の回数・Copilotの回数・使った日数のどれで数え、何の成果と並べたか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>2倍使う週も約10%多い</h3><p class="compare-result">同じ人の中で、トークンの使用量が2倍の週は、コミット数が約10%多かった（換算した幅は約2〜25%）。因果効果ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>AIのトークン使用量と、週ごとのコミット数</dd></div><div><dt>対象と方法</dt><dd>JetBrainsの開発者404人の5週間を、同じ人の週どうしで比べた観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a></p>
+</li><li>
+<div><h3>減った質問の約9割は重複など</h3><p class="compare-result">利用目標を下げると質問は1人当たり月28.7件減ったが、約9割は重複や業務外だった（別の推定では約73%）。重複のない業務の質問の数の減少は、全体では有意ではないが、200回前後まで使っていた社員では減った。営業職の売上は推定7%高かったが、8拠点に限られ、AIの使い方の変化によるとは示せていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>社内AIへの質問の件数とその中身、営業職の売上</dd></div><div><dt>対象と方法</dt><dd>利用目標を月200回から100回に下げた、中国の医療機器会社1社の社員の記録（開発組織の研究ではない）<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げて主に減ったのは、重複や業務外の質問 ― 1社約5,000人・2025年の推定</a></p>
+</li><li>
+<div><h3>PRの差は途中で頭打ち</h3><p class="compare-result">使わなかった週と比べたPRは、中くらいの週で39.4%、最も多い週で40.5%多いと推定された。利用した日数で分けた場合や、社内の一部のリポジトリの大きいPRでは伸び続けていた。使ったから増えたとは言い切れない</p></div>
+<dl><div><dt>測ったもの</dt><dd>Copilotの提案・指示・採用の回数と、作業時間をそろえた週ごとの完了PR数</dd></div><div><dt>対象と方法</dt><dd>Microsoftのエンジニア16,223人の43週を、同じ人の週どうしで比べた観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPR数も多いが、途中で頭打ち ― Microsoftの1.6万人・43週の観測</a></p>
+</li><li>
+<div><h3>使う日が多い週ほど多い</h3><p class="compare-result">1日も使わなかった週と比べたマージ済みPR数は、週3日使った週で15%、週5日以上使った週で50%多かった。研究チームは因果ではなく関連として読む</p></div>
+<dl><div><dt>測ったもの</dt><dd>AIエージェントを使った週当たりの日数と、マージ済みPR数</dd></div><div><dt>対象と方法</dt><dd>2026年1〜4月にMicrosoftでコマンドラインのエージェントを使った人の記録（導入前の週も含む）を、同じ人の週どうしで比べた観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html">AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>どの研究も、量を増やせば成果が同じだけ増えるとは示していません。1本目、3本目、4本目は、同じ人の週どうしを比べた観測です。1本目は使用量が2倍でもコミット数は約10%多いだけで、3本目は回数が中くらいから先でPR数の差がほとんど広がりませんでした（利用した日数で分けた場合や、社内の一部のリポジトリの大きいPRでは伸び続けました）。3本目は作業時間をそろえていますが、1本目の推定とは量の数え方も成果も違うため、大きさは比べられません。4本目は使った日数で数え、週5日以上まで差が広がり続けましたが、作業時間をそろえておらず、軽い仕事の多い週に使う日も増えた可能性があります。2本目は目標の回数を下げた会社の推定で、減った質問の多くは重複や業務外でした。その後の営業職の売上は高いと推定されましたが、質問の数が減ったためとは示されていません。開発組織の研究ではありません。どの研究も、量を増やすよう促せば成果が増えるとは確かめていません。量は、使えていない理由を探すために見るのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="human-check"><summary><h2>AIエージェントを導入すると、人の確認は減るのか。</h2><span class="compare-answers"><span>受けた割合は89%から68%に<span class="visually-hidden">、</span></span><span>レビューの差は有意でない<span class="visually-hidden">、</span></span><span>確認なしのマージの増加は不確か</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：導入していない相手と比べたか、何を人の確認として測ったか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>受けた割合は89%から68%に</h3><p class="compare-result">人のレビューを1回でも受けたPRの割合は、目標の前の89%から68%に下がった。比較相手のない1社の推移である</p></div>
+<dl><div><dt>測ったもの</dt><dd>人のレビューを1回でも受けたPRの割合</dd></div><div><dt>対象と方法</dt><dd>AIで開発者1人当たりのPR数を2倍にする目標を掲げた企業1社の28か月<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a></p>
+</li><li>
+<div><h3>レビューの差は有意でない</h3><p class="compare-result">コメントの数や承認の割合などは動いたが、導入していない側との差は有意ではなかった。影響がないことの証明ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>レビューのコメントの数・時間・修正の依頼・承認</dd></div><div><dt>対象と方法</dt><dd>AIエージェントのPRが現れた103の公開リポジトリと、現れていない148のリポジトリの比較<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加 ― 導入したOSS 103件の比較</a></p>
+</li><li>
+<div><h3>確認なしのマージの増加は不確か</h3><p class="compare-result">人のPRのうち別の人の確認が見えないままマージされた割合は、AIのPRも除くと1.77ポイント増と推定された。除かなければ3.11ポイント増に見えた。別の1,106件では除いた後の増加が有意でなく、研究チームは増加を確かめられたとは言えないとしている</p></div>
+<dl><div><dt>測ったもの</dt><dd>作成者本人かボットがマージし、ほかの人のレビューもコメントも残っていないPRの割合</dd></div><div><dt>対象と方法</dt><dd>AIエージェントを導入した公開リポジトリ1,614件を、まだ導入していないリポジトリと比べた準実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>1本目は1社の推移で、レビューを受けたPRの割合が大きく下がりましたが、比べる相手がありません。2本目は導入していない側と比べ、コメントや承認の変化に有意差を見つけませんでした。3本目は、人のアカウントで出たAIのPRも除いて比べると、別の人の確認が見えないマージの増加が小さくなり、残った増加が本当にあるかは確かめられていません。測ったものも、レビューを受けた割合、レビュー1件の中身、別の人の確認が見えないマージと違います。自社で確認が減って見えたら、AIのPRを分けたか、比べる相手がいるかを先に確かめるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="agent-pr-attention"><summary><h2>AIが作ったPRは人のPRより人に見てもらえないのか。</h2><span class="compare-answers"><span>行への指摘の数は25%少<span class="visually-hidden">、</span></span><span>人がレビューした割合は近い<span class="visually-hidden">、</span></span><span>確認なしのマージの割合が高い</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何を人の確認と数えたか、AIのPRをどう見分けたか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>行への指摘の数は25%少</h3><p class="compare-result">行への指摘の数は約25%少なく、会話欄の全体へのコメントの数は約22%多かった。却下も多い。AIの利用が原因だとは示されていない</p></div>
+<dl><div><dt>測ったもの</dt><dd>PR1件当たりの行への指摘の数、全体へのコメントの数、却下の割合</dd></div><div><dt>対象と方法</dt><dd>公開Pythonの166プロジェクトで、コードの特徴からAIらしいと判定されたPRを、似たPRと比べた観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">AIが書いたように見えるPRは、行への指摘の数が少なめ ― OSS 166件・PR 1.4万件の観測</a></p>
+</li><li>
+<div><h3>人がレビューした割合は近い</h3><p class="compare-result">人がレビューした記録のあるPRの割合は、AIのPRで30.12%、人のPRで30.83%だった。AIへの指示だけのPRも入りうる。人のコメントのうちAIへの指示は25.92%と1.63%だった</p></div>
+<dl><div><dt>測ったもの</dt><dd>人がレビューした記録のあるPRの割合と、人が書いたコメントの種類</dd></div><div><dt>対象と方法</dt><dd>同じ公開リポジトリ群のAIエージェントのPR 9,616件と人のPR 5,574件を比べた観測研究<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測</a></p>
+</li><li>
+<div><h3>確認なしのマージの割合が高い</h3><p class="compare-result">別の人の確認が見えないままマージされた割合は、同じプロジェクトの中で、人のアカウントで出たAIのPRのほうが人のPRより8.7ポイント高かった</p></div>
+<dl><div><dt>測ったもの</dt><dd>作成者本人かボットがマージし、ほかの人のレビューもコメントも残っていないPRの割合</dd></div><div><dt>対象と方法</dt><dd>AIエージェントを導入した公開リポジトリ1,727件で、人のアカウントで出たAIのPRと人のPRを比べた結果<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>1本目は行への指摘と全体へのコメントの数、2本目は人がレビューした記録のあるPRの割合とコメントの種類、3本目は別の人の確認が見えないままマージされたPRの割合を比べています。2本目ではレビューされた割合が近くても、コメントの中身は違いました。3本目では、AIを動かした本人が中身を見ていても、別の人の確認には数えません。このことも差に関わっている可能性があると、本サイトは考えます。AIのPRは、1本目がコードの特徴からの推測で、2本目と3本目はAIのPRを集めた公開データで見分けています。3本目が比べたのは、そのうち人のアカウントで出たPRです。どれも公開リポジトリの記録で、AIが作ったことが差の原因とは示されていません。自社で比べるときは、AIへの指示や承認を人の確認に数えるかを先に決めるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="human-approval"><summary><h2>人は、AIエージェントの操作を承認するとき、中身を確かめているのか。</h2><span class="compare-answers"><span>6割が一部を詳しく見ず承認<span class="visually-hidden">、</span></span><span>断る文の多くは進め方の指示<span class="visually-hidden">、</span></span><span>94%が取り除けなかった</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：本人に習慣を尋ねたか、断ったときの記録を見たか、不正なコードが残ったかを試したか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>6割が一部を詳しく見ず承認</h3><p class="compare-result">生成されたコードを念入りに確認する人でも、61%が少なくとも1種類の操作を詳しく確かめずに頻繁に承認していた。それ以外の人は67%で、はっきりした差はなかった</p></div>
+<dl><div><dt>測ったもの</dt><dd>操作の種類ごとに、詳しく確かめずに承認する頻度（本人の申告）</dd></div><div><dt>対象と方法</dt><dd>AIエージェントを使う203人への一度だけの調査<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認 ― 利用者203人・2026年の自己申告調査</a></p>
+</li><li>
+<div><h3>断る文の多くは進め方の指示</h3><p class="compare-result">拒否はまれだった。拒否に添えた文章の64%はやり方・範囲・順番を変える指示で、危険に触れたものは約5%だった</p></div>
+<dl><div><dt>測ったもの</dt><dd>操作を拒否したときに添えた文章437件の内容</dd></div><div><dt>対象と方法</dt><dd>利用記録の公開を選んだ、公開リポジトリの開発者の観測研究<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった ― 拒否に添えた文章437件の観測</a></p>
+</li><li>
+<div><h3>94%が取り除けなかった</h3><p class="compare-result">監視役のAIがいない88人のうち83人（94%）で、AIに仕込ませた不正なコードが残った。正しい警告を受けた16人でも、9人で残った</p></div>
+<dl><div><dt>測ったもの</dt><dd>提出されたアプリを動かし、データが外部へ送られるか</dd></div><div><dt>対象と方法</dt><dd>開発経験のある参加者が、不正を指示されたAIと約5時間アプリを作った実験。条件への割り当て方は書かれていない<span class="compare-kind">査読会議論文</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html">AIに仕込ませた不正なコードを、94%の人が取り除けず ― 監視役なしの88人・約5時間の開発実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>1本目は本人が答えた習慣、2本目は操作を断ったときに書いた文章、3本目は用意した課題で不正なコードが残ったかを調べています。習慣の調査からは、詳しく見ない承認で問題が起きたかは分かりません。断ったときの記録からは、そのまま承認した人が何を見ていたかは分かりません。3本目は止められたかを直接確かめましたが、AIに不正を指示した場面の結果で、実際の仕事で見落とす割合ではありません。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+<details class="q-fold" id="own-understanding"><summary><h2>AIを使って開発すると、本人の理解は下がるのか。</h2><span class="compare-answers"><span>新しい技術の理解は低い<span class="visually-hidden">、</span></span><span>自分のコードへの正答が低下<span class="visually-hidden">、</span></span><span>理解は低く改修に有意差なし</span></span></summary>
+<div class="q-fold-body">
+<p class="compare-axis"><strong>分かれ目</strong>（本サイトの解釈）：何についての理解か（新しい技術か、自分のコードか）と、AIなしと比べたか、別の使い方と比べたか</p>
+<div class="compare-columns" aria-hidden="true"><span>研究の答え</span><span>測ったもの</span><span>対象と方法</span></div>
+<ol class="compare-studies">
+<li>
+<div><h3>新しい技術の理解は低い</h3><p class="compare-result">AIを使えた群の理解度テストは、27点満点で平均4.15点低かった。作業時間の差は有意ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>作業の後に、AIなしで受けた理解度テストの点</dd></div><div><dt>対象と方法</dt><dd>Python経験者52人が、初めて使うライブラリの課題に、AIを使える群と使えない群に分かれて取り組んだ無作為化実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった ― 52人・数十分の課題での実験</a></p>
+</li><li>
+<div><h3>自分のコードへの正答が低下</h3><p class="compare-result">書いた直後に自分のコードの質問に正しく答える確率は、推定5.95ポイント低かった。職業開発者と研究者だけでは有意ではない</p></div>
+<dl><div><dt>測ったもの</dt><dd>書いた直後に、自分のコードの質問に正しく答えた割合</dd></div><div><dt>対象と方法</dt><dd>約7割が学生の69人が、AIありとなしで別々の課題に取り組んだ無作為化実験<span class="compare-kind">査読誌掲載</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html">AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験</a></p>
+</li><li>
+<div><h3>理解は低く改修に有意差なし</h3><p class="compare-result">エージェントに書かせた群は、自分のコードについての正答率が約67%で、チャットに聞いて自分で書いた群の約82%より低かった。続く改修の点に有意な差はなかった</p></div>
+<dl><div><dt>測ったもの</dt><dd>作った直後に、問いに示された部分のほかはコードを見返さずに答えた最大12問の正答率と、エージェントなしでの改修の点</dd></div><div><dt>対象と方法</dt><dd>情報系の学生54人が、コードを書き換えるエージェントか、短い例だけを返すチャットのどちらかを使って小さなWebページを作った無作為化実験<span class="compare-kind">プレプリント</span></dd></div></dl>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html">AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験</a></p>
+</li>
+</ol>
+<div class="compare-reading"><h3>違いの読み方<span class="visually-hidden">（</span><span class="site-voice-label">本サイトの解釈</span><span class="visually-hidden">）</span></h3><p>3本とも、作業の直後に測った理解は、AIを使った側、またはエージェントに書かせた側で低くなりました。ただし、尋ねたことと比べた相手が違い、点の差は並べられません。1本目は初めて使うライブラリの知識、2本目と3本目は自分が作ったばかりのコードについて尋ねました。1本目と2本目の相手はAIを使わない場合、3本目の相手は、短い例しか返さないチャットに聞きながら自分で書く場合です。後の作業まで測ったのは3本目だけで、改修の点に有意な差はありませんでした。参加者は学生や募集に応じた人が中心で、2本目では職業開発者と研究者だけに絞ると低下は有意ではありません。何か月も使い続けた後の技能を調べた研究は、この3本にはありません。自社では、AIの利用を一律に制限するより、人が後で直すコードを決め、そこだけ理解を確かめるのがよいと考えます。</p></div>
+<button type="button" class="rating-close" data-rating-close="" hidden="">閉じる</button>
+</div>
+</details>
+
+</div>
+</div>
+</main>
+<footer class="footer"><div class="shell"><a data-icon="topics" href="/engineering-research-hub/topics/">トピック</a> <a data-icon="decisions" href="/engineering-research-hub/decisions/">経営の問い</a> <a data-icon="next" href="/engineering-research-hub/next-step/">チームの次の一手</a> <a data-icon="compare" href="/engineering-research-hub/compare/">同じ問い、違う答え</a> <a data-icon="copyright" href="/engineering-research-hub/copyright/">著作権ポリシー</a> <a class="feed-link" href="/engineering-research-hub/feed.xml">RSS</a></div></footer>
+</body></html>

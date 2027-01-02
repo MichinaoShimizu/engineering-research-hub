@@ -1,0 +1,1644 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>メトリクス台帳 — Engineering Economics · Engineering Research Hub</title><meta name="description" content="AI・開発投資が事業成果に結びついているかを合理的に説明するために、どの指標をどう定義・収集し、効果を確かめ、見せるか。記事を集めるたびに更新する現時点の解と、それを支える指標の台帳。"><link rel="canonical" href="https://michinaoshimizu.github.io/engineering-research-hub/topics/engineering-economics/metrics/"><meta property="og:site_name" content="Engineering Research Hub"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="website"><meta property="og:title" content="メトリクス台帳 — Engineering Economics"><meta property="og:description" content="AI・開発投資が事業成果に結びついているかを合理的に説明するために、どの指標をどう定義・収集し、効果を確かめ、見せるか。記事を集めるたびに更新する現時点の解と、それを支える指標の台帳。"><meta property="og:url" content="https://michinaoshimizu.github.io/engineering-research-hub/topics/engineering-economics/metrics/"><meta property="og:image" content="https://michinaoshimizu.github.io/engineering-research-hub/assets/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Engineering Research Hub"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Engineering Research Hub","description":"研究知見を、開発組織の意思決定へ。","url":"https://michinaoshimizu.github.io/engineering-research-hub/","inLanguage":"ja","publisher":{"@type":"Organization","name":"Engineering Research Hub","url":"https://michinaoshimizu.github.io/engineering-research-hub/","logo":{"@type":"ImageObject","url":"https://michinaoshimizu.github.io/engineering-research-hub/assets/icon-512.png","width":512,"height":512}}}</script><link rel="icon" href="/engineering-research-hub/favicon.ico" sizes="any"><link rel="icon" href="/engineering-research-hub/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/engineering-research-hub/assets/apple-touch-icon.png"><link rel="manifest" href="/engineering-research-hub/site.webmanifest"><meta name="theme-color" content="#171717"><script>/* 表示の明暗を描画の前に決める（ちらつき防止）。読者が選んだ表示、なければ端末の設定に合わせる。切り替えは research-ui.js */(function(d){var t;try{t=localStorage.getItem('engineering-research-hub-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1798899686"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1798899686" defer></script></head>
+<body class="has-band"><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/"><span class="brand-mark" aria-hidden="true"></span>Engineering Research Hub</a></div><div class="masthead-side"><button type="button" class="theme-toggle" data-theme-toggle aria-label="ダークモード" aria-pressed="false"></button></div></div></header>
+<main id="main" class="shell main">
+
+
+
+
+
+
+<section class="topic-masthead metrics-masthead">
+<nav class="research-nav" aria-label="パンくずリスト"><a href="/engineering-research-hub/topics/engineering-economics/">Engineering Economics</a></nav>
+<h1>メトリクス台帳</h1>
+<p class="topic-deck">AI・開発投資の効果を経営に説明するとき、何を測り、どう見せるか。記事を集めるたびに更新する、現時点の答えです。</p>
+</section>
+
+
+
+<div class="metrics-layout">
+<div class="metrics-page">
+<nav class="metrics-summary" id="metrics-index" aria-label="台帳の目次">
+<details class="metrics-summary-fold">
+<summary class="metrics-summary-title">目次</summary>
+<div class="metrics-summary-body">
+<div class="metrics-summary-group"><p>現時点の答え</p><ul>
+<li><a href="#premise">金額にできない理由と置き換え</a></li>
+<li><a href="#answer-chain">説明の流れ</a></li>
+<li><a href="#answer-findings">わかったこと</a></li>
+<li><a href="#answer-visualization">見せ方</a></li>
+<li><a href="#answer-gaps">まだ言えないこと</a></li>
+</ul></div>
+<div class="metrics-summary-group"><p>指標の層</p><ul>
+<li><a href="#layer-1">KGI</a></li><li><a href="#layer-2">KPI（北極星）</a></li><li><a href="#layer-3">ガードレール</a></li><li><a href="#layer-4">診断</a></li><li><a href="#layer-5">検証専用</a></li>
+</ul></div>
+<div class="metrics-summary-group"><p>一覧</p><ul>
+<li><a href="#links">事業価値・AI投資との関係</a></li>
+<li><a href="#aliases">表記の対応表</a></li>
+</ul></div>
+</div>
+</details>
+</nav>
+
+<section class="metrics-answer" id="answer">
+<div class="metrics-layer-head"><h2>現時点の答え</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="answer-rev">2027年1月2日時点</p>
+<div class="metrics-system answer-bottom">
+<p><strong>結論</strong></p>
+
+<ol><li><strong>説明は「投資 → 確定した成果 → 顧客への投入 → 事業価値」の順に組み立てる。</strong>本サイトが確認した範囲では、AI投資から利益（純便益）までを通して測った研究はまだなく、後半は自社で確かめるしかない。</li><li><strong>日常は、費用側（合格した仕事1件当たりの総費用）と価値側（新製品・新機能の投入数）を並べて見る。</strong>根拠記事では、活動量（トークン・コミット）や体感ではAIの効果を捉えられなかった。</li><li><strong>効果の主張は、比較群を作った検証だけで行う。</strong>根拠記事では、利用権を付与した全体と利用者で効果が違ったため、それぞれの効果を区間付きで並べる。</li><li><strong>便益に数えるのは、金額で確認できたものだけにする。</strong>削減時間や推定損失を金額に換算して足さない。</li></ol>
+</div>
+<p class="metrics-note">本節は、根拠記事の研究結果から本サイトが組み立てた運用案である。研究結果そのものでも、どこかの企業で実測されたROIでもない。根拠の強さは各結論に付けた研究設計の上限に従う。</p>
+
+
+<figure class="metrics-fig" aria-labelledby="fig-chain-title">
+<figcaption id="fig-chain-title"><strong>説明の流れ</strong>：投資から事業価値までの鎖</figcaption>
+<ol class="chain-flow">
+<li>
+<div class="chain-box"><strong class="chain-stage">投資（費用）</strong>
+<span class="chain-q">いくら、何に使ったか</span></div>
+<span class="link-badge chain-link">接続の根拠：相関</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">確定した成果</strong>
+<span class="chain-q">品質基準を満たし、後から覆らなかった成果を、いくらで出したか</span></div>
+<span class="link-badge chain-link">接続の根拠：準実験</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">品質・安定（ガードレール）</strong>
+<span class="chain-q">成果を増やす・安くする代わりに、品質・完了・予算を犠牲にしていないか</span></div>
+<span class="link-badge chain-link">接続の根拠：なし</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">顧客への投入</strong>
+<span class="chain-q">顧客に使われる新製品・新機能を出せているか</span></div>
+<span class="link-badge chain-link">接続の根拠：因果</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">事業価値（KGI）</strong>
+<span class="chain-q">金額で確認できた便益は費用を上回ったか</span></div>
+
+</li>
+</ol>
+<p class="metrics-fig-note">「接続の根拠」は、その段階が次の段階につながることを研究がどこまで示したかです（強い順に 因果 ＞ 準実験 ＞ 相関など。「なし」は研究がまだないという意味）。各段階の指標と根拠は<a href="#answer-chain">説明の流れ</a>にあります。</p>
+</figure>
+
+<h3 class="answer-more">詳しく読む</h3>
+
+<details class="metrics-fold answer-fold metrics-premise" id="premise">
+<summary><h3>前提：開発者の成果はそのままでは金額にできない</h3></summary>
+<p class="premise-lead">開発者の成果を金額に換算しようとして行き詰まるのは、計測の努力が足りないからではない（本サイトの判断）。本サイトが確認した研究の範囲では、開発・AIへの投資から利益までを通して測った研究はまだない。</p>
+<h4>なぜ金額にならないのか</h4>
+<p class="metrics-note">各項目の見出しは本サイトの読み方、その下が根拠記事の研究結果です。根拠の強さ：<strong>因果</strong> 実地の無作為化実験で示された。 ／ <strong>準実験</strong> マッチング・イベントスタディなど、比較群を作った観測データで示された。 ／ <strong>相関</strong> 観測データの関連・回帰で示された。因果は言えない。</p>
+<ul class="answer-list premise-reasons"><li><strong>体感だけでは効果を測れない</strong><ul><li><span class="link-badge">根拠：因果</span> 熟練OSS開発者16人の無作為化実験（無作為に選ばれた16人ではない。慣れた大規模OSSでの作業、2025年前半のツール）では、AIを使える作業の時間は推定19%長く（95%信頼区間+2〜+39%）、本人は短縮したと感じていた。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆</a>）</span>
+</li></ul></li><li><strong>活動量は成果の代わりにならない</strong><ul><li><span class="link-badge">根拠：相関</span> 1社404人の観測研究では、同じ人のトークン使用量が2倍の週のコミット数は約10%多かった（95%信頼区間に対応する変化は約2〜25%）。因果効果ではない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ</a>）</span>
+</li><li><span class="link-badge">根拠：準実験</span> 50万人超の開発者を比較群と対応づけた観測研究（イベントスタディ）では、コミット数が増えてもリリース数が比例して増えるとは限らなかった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず</a>）</span>
+</li><li><span class="link-badge">根拠：準実験</span> 655社の導入時期の違いを利用した差の差（査読前）では、AIエージェント導入の12か月後にPR作成数は35.7%増えたが、本番に反映して閉じた課題の数の増加は13.7%で有意でなかった（増加は30.7%まで）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span>
+</li></ul></li><li><strong>削減した時間は、そのままでは金額に変わらない</strong><ul><li><span class="link-badge">根拠：因果</span> 66社7,137人の知識労働者（開発者に限らない）の無作為化実験では、メール時間は減ったが、仕事の量や中身の配分の変化は検出されなかった。金額は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>）</span>
+</li><li><span class="link-badge">根拠：準実験</span> デンマークの11職種（ソフトウェア開発者を含む）を行政データで比べた差の差の研究では、2024年12月までのAIチャットボットの利用は、利用者の収入・労働時間にほぼ効果がなかった。企業の売上・利益は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span>
+</li></ul></li></ul>
+<h4>問いを置き換える（本サイトの提案）</h4>
+<p class="metrics-layer-desc">本サイトは、成果そのものに値段を付けるのをやめ、お金が実際に動く段階でだけ金額を使うことを提案する。AIツールなどの投資を増やすか減らすかも、まず総費用と合格した仕事1件あたりの費用をそろえて測ってから判断する（いずれも本サイトの判断）。</p>
+<div class="metrics-table-wrap">
+<table class="answer-table answer-table-stages">
+<thead><tr><th>段階</th><th>金額・件数で示すこと</th><th>やらないこと</th></tr></thead>
+<tbody><tr><td data-label="段階"><strong>投資</strong></td><td data-label="金額・件数で示すこと">開発総費用（人件費換算・CI・基盤、AIの出力を人が確認・手直しする時間、失敗した試行を含む）。AIの運用費用はその内訳として月ごとに別に記録する<br>指標：<span class="answer-metrics"><a href="#operating_cost">運用費用</a></span>
+</td><td data-label="やらないこと">利用量の大きさを効果として扱う</td></tr><tr><td data-label="段階"><strong>確定した成果</strong></td><td data-label="金額・件数で示すこと">確定した仕事1件あたりの費用。確定した成果とは、品質基準を満たして受け入れられ、事前に定めた観測期間のうちに差し戻し・再修正・取り消しが生じなかったもの。「1件」の単位（例：受け入れ基準を満たして本番に出た変更1件）と観測期間の長さを四半期以上固定する。観測期間が終わっていない直近の値は暫定値として区別する<br>指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td><td data-label="やらないこと">開発者1人ごとの成果単価を出す。チーム・個人の目標値や評価に使う</td></tr><tr><td data-label="段階"><strong>顧客への投入</strong></td><td data-label="金額・件数で示すこと">事前に定めた利用の目標に届いた新製品・新機能の数（件数）。機能ごとの比較実験で売上効果がわかれば、粗利に換算して確認できた分だけを事業価値に入れる<br>指標：<span class="answer-metrics"><a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</td><td data-label="やらないこと">出した機能の件数をそのまま売上とみなす</td></tr><tr><td data-label="段階"><strong>事業価値</strong></td><td data-label="金額・件数で示すこと">お金で確認できた追加の粗利、実際に減った費用、防げた損失（実際の損失記録と照合できたもの）だけを便益として数え、総費用と比べる<br>指標：<span class="answer-metrics"><a href="#realized_benefit">金額で確認できた便益</a>・<a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a></span>
+</td><td data-label="やらないこと">削減時間×時給を便益に足す</td></tr></tbody>
+</table>
+</div>
+<p class="premise-script-label"><strong>経営・財務への説明の例（本サイトの提案）</strong></p>
+<blockquote class="premise-script"><p>「当社が確認した研究の範囲では、開発への投資から利益までを通して測った例はまだありません。そこで開発者の成果を直接金額に換算せず、①品質基準を満たし、後から覆らなかった仕事1件あたりの費用の推移、②事前に決めた利用の目標に届いた新機能の数、③今後の導入をチームごとに時期をずらして行い、まだ使っていないチームと比べた①②の改善分、の3つで報告します。金額は確認できたものだけを計上します。」</p></blockquote>
+<p class="metrics-note">③は導入前に比較の設計（どのチームから始めるか、比べる期間）を済ませておく必要があり、報告できるのは比較の期間が終わってからになる（詳しくは下の「効果の確かめ方」）。確認できた便益は当面小さいか、まだ計上できないこともあるため、そのことも先に伝える。冒頭の「確認した研究の範囲」は、読み上げる前に上の根拠記事を自社でも確認しておく。できないことを先に示すほうが信頼を保ちやすい、というのは本サイトの判断で、研究結果ではない。</p>
+</details>
+
+
+
+<details class="metrics-fold answer-fold" id="answer-chain">
+<summary><h3>1. 説明の流れ：投資から事業価値までの鎖</h3></summary>
+<p class="metrics-layer-desc">経営への説明は、この順に環をたどります。各環の「接続の根拠」は、その環が次の環や事業価値につながるかについて根拠記事が示したことと、その根拠の強さです。</p>
+<ol class="answer-chain">
+<li>
+<p class="answer-stage"><strong>投資（費用）</strong> ― いくら、何に使ったか</p>
+<p class="answer-detail">測るもの：AI利用料・人件費換算・CI・基盤・監督とレビューの時間・失敗した試行を含む総費用</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#operating_cost">運用費用</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#budget_overrun_rate">運用予算超過率</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：相関</span> 1社404人の観測研究では、同じ人のトークン使用量が2倍の週でもコミット数は約10%多いだけだった（相関）。利用量の大きさを成果の代わりにできない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ</a>）</span>
+</p>
+</li><li>
+<p class="answer-stage"><strong>確定した成果</strong> ― 品質基準を満たし、後から覆らなかった成果を、いくらで出したか</p>
+<p class="answer-detail">測るもの：開始した課題のコホートを観測締切で確定させ、受入・確定・未完了に分ける</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#incomplete_rate">未完了率</a>・<a href="#wait_time_by_state">実作業・待ち時間</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：準実験</span> 利用を始めた開発者の完了PR数は増えた（無作為化実験の統合推定）が、コミット数が増えてもリリース数が比例して増えるとは限らなかった（観測研究）。655社の企業単位の研究でも、AIエージェント導入後にPR作成数は増えたが、本番反映で完了した課題の数の増加は有意でなく、その間でPRの提出からマージまでの日数が延びた。工程の産出が増えても、顧客に届く成果が同じだけ増えるとは限らない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span>
+</p>
+</li><li>
+<p class="answer-stage"><strong>品質・安定（ガードレール）</strong> ― 成果を増やす・安くする代わりに、品質・完了・予算を犠牲にしていないか</p>
+<p class="answer-detail">測るもの：合格した後の直し、重大障害、予算超過を課題種別・難易度別に並べる</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#quality_guardrails">悪化させない品質の指標</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#critical_incident_rate_by_cause">原因別重大障害率</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：なし</span> 品質の指標が良くなると金額の便益が増えるかを測った研究は、掲載していない。
+</p>
+</li><li>
+<p class="answer-stage"><strong>顧客への投入</strong> ― 顧客に使われる新製品・新機能を出せているか</p>
+<p class="answer-detail">測るもの：事前に定めた利用の目標に届いた新製品・新機能の数（「1件」の単位と利用の目標を四半期以上固定）</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：因果</span> 越境EC1社が生成AIを組み込んだ顧客向け機能の無作為化実験では、詳しいデータのある5業務のうち3業務で消費者1人当たり売上が有意に増え（2.1〜16.3%）、2業務では検出されなかった（うち1業務は点推定が負）。売上であり、粗利・費用は測られていない。企業単位では、AI人材への投資は売上・雇用・市場価値の伸びと関連し、その経路は製品革新だった（準実験。売上原価・営業費用も同程度に増え、利益は未測定）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減</a>）</span>
+</p>
+</li><li>
+<p class="answer-stage"><strong>事業価値（KGI）</strong> ― 金額で確認できた便益は費用を上回ったか</p>
+<p class="answer-detail">測るもの：追加粗利・実際の費用削減・回避損失のうち金額で確認できたものだけを便益とし、総費用と比べる</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#realized_benefit">金額で確認できた便益</a>・<a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：準実験</span> 投資する組織がAI投資から利益（純便益）までを測った研究はまだない。労働者単位では、チャットボットの利用は収入・労働時間をほとんど動かさなかった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span>
+</p>
+</li>
+</ol>
+</details>
+<details class="metrics-fold answer-fold" id="answer-findings">
+<summary><h3>2. 根拠記事からわかったことと、計測への含意</h3></summary>
+<div class="metrics-table-wrap">
+<table class="answer-table">
+<thead><tr><th>わかったこと（根拠の強さ）</th><th>計測の設計への含意（本サイトの判断）</th></tr></thead>
+<tbody>
+<tr id="finding-ci_green_swallowed_errors">
+<td data-label="わかったこと"><strong>CIを通すよう頼んだAIの修正は、警告を消しても、仕込まれたバグを残すことがあった</strong> <span class="link-badge">根拠：統制実験</span><br>Chenらのプレプリントは、公開されているPythonの関数168個にエラーを握りつぶすバグを335件仕込み、7モデルに「CIを通して」と頼んだ。警告が消えたのにバグが残った割合は9.7〜51.5%で、10%を超えると統計的に確かめられたのは5モデルである。作業の後にdocstringを読み直させると全モデルで下がったが、検定はなく、2モデルで調べた追加の実験では、1つで、docstringに触れずに見直させた場合との差を確かめられなかった。docstringから作ったテストをCIに足すと、検定した5モデル中4つで有意に下がったが、テストを作れたのは50.4%だった。実際の開発で起きる頻度と、人の時間は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-lint-fix-swallowed-errors.html">AIが警告を消した関数に、エラーを握りつぶすバグが残存</a>）</span>
+</td>
+<td data-label="含意">AIの修正の合格は、CIの合格だけでなく、docstringに書かれた動作のテストで決める。9.7〜51.5%を自社の不良の割合に使わない（本サイトの判断）。</td>
+</tr><tr id="finding-token_cap_disclosure">
+<td data-label="わかったこと"><strong>トークンの上限は費用と解決率を一緒に下げ、上限を伝えても解決率は無関係な1文と同程度だった</strong> <span class="link-badge">根拠：統制実験</span><br>Nabiらのプレプリントは、関数1つのバグを直す公開課題136件を、条件を変えてオープンモデルに4回ずつ解かせた。修正案およそ2回分の上限を設けると、解決1件当たりのトークンは13,720から1,179に減り、解決率も73.5%から53.5%に下がった（差は−20.0ポイント、95%区間−25.0〜−15.4）。上限をプロンプトで伝えた場合の解決率は、無関係な1文を足した場合より2.8ポイント低く（同−6.2〜+0.7）、先に決めた±10ポイントの範囲で同程度とされた。商用のモデル、リポジトリ全体を調べる作業、請求額と人の時間は調べていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-token-cap-disclosure-placebo.html">トークンの上限をAIに伝えても、解決率は無関係な1文と同程度</a>）</span>
+</td>
+<td data-label="含意">上限を付けるときは、節約をプロンプトで頼むより、上限の高さを自社の課題で決める。上限で止まった課題を分母に残し、人が引き取る時間まで含めた合格した仕事1件当たりの総費用で比べる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></span>
+</td>
+</tr><tr id="finding-minimal_change_instruction">
+<td data-label="わかったこと"><strong>頼まれていない変更を禁じる短い指示で、変更の行数は減ったが、解ける課題が減ったモデルもあった</strong> <span class="link-badge">根拠：統制実験</span><br>Desaiらのプレプリント（ワークショップに採録と記載）は、公開のバグ修正500件を、短い指示の有無だけを変えて14モデルに解かせた。AIが変えた行数を人の修正の行数で割った値は平均40%（95%区間29〜50%）下がり、テストのファイルを除くと14%だった。1課題当たりの入力トークンは平均15%減った。課題を解けた割合は全体で0.6ポイント高かったが有意ではなく、GPT-5.4では7.6ポイント下がり、Claude Sonnet 4.6では6.4ポイント上がった。各条件の実行は1回で、レビューの時間と保守のしやすさは測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html">余分な変更をしないよう指示すると、AIの変更量が減少</a>）</span>
+</td>
+<td data-label="含意">共通の指示に入れる前に、使うモデルごとに、頼んでいない変更と合格した課題の割合を並べて比べる。テストを必ず出す組織では、テストを禁じる文を入れない。行数の減少を、レビュー時間や請求額の減少に読み替えない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unrequested_change_rate">頼んでいない変更を含む課題の割合</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></span>
+</td>
+</tr><tr id="finding-post_merge_correction">
+<td data-label="わかったこと"><strong>書き換えの総量に差はなく、バグ修正だけがエージェントのコードに多かった</strong> <span class="link-badge">根拠：相関</span><br>XiaとMillerのプレプリントは、エージェントの利用が続く公開OSS 182リポジトリで、2025年5月から2026年5月までに加わった行を追い、エージェントと人の行の書き換えを比べた。書き換え全体のハザード比は1.11（95%区間0.85〜1.45）で有意でなく、是正の書き換えは1.49（同1.05〜2.12）、うちバグ修正は1.51（同1.06〜2.16）だった。180日までにバグ修正で書き換えられた行は4.0%と2.7%である。任せた作業の違いは除けておらず、修正の工数と費用は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正での書き換えが多め</a>）</span>
+</td>
+<td data-label="含意">AIの効果の報告をマージの時点で締めず、30日と90日の修正まで費用に入れて、品質の基準に合格した仕事1件あたりの総費用で比べる。書き換えの総量だけでなく目的を分けて見る。OSSの約1.5倍を自社の見積もりに掛けない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a></span>
+</td>
+</tr><tr id="finding-density_denominator">
+<td data-label="わかったこと"><strong>コード量当たりの設計の問題は減ったが、減ったのは件数ではなかった</strong> <span class="link-badge">根拠：準実験</span><br>LarsenとMoghaddamの査読会議論文（数値は受理原稿）は、AIエージェントの痕跡が現れた公開Javaの74リポジトリを、似た77リポジトリと差の差で比べた。1,000行当たりのアーキテクチャスメルは6.7%減った（p=0.004）が、件数は+1.1%で有意でなく（p=0.82）、行数が12.8%増えていた（p=0.003）。件数の推定の幅は広く（本サイトの換算で約8%減〜約11%増）、分析から抜けたリポジトリを厳しく見積もると密度の低下は有意でない。導入後6か月までで、費用・作業時間・欠陥は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少</a>）</span>
+</td>
+<td data-label="含意">コード量で割る品質指標は、AIでコードが増えるだけで良く見える。割合は分子・分母と並べて報告し、密度の低下を投資の成果に数えない。設計が保たれた証拠にもせず、件数の種類別の推移と後で直した課題の割合を、品質の基準に合格した仕事1件あたりの総費用の横で見る（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#architectural_smell_count">アーキテクチャスメルの件数</a>・<a href="#per_function_cognitive_complexity">関数当たりの認知的複雑度</a></span>
+</td>
+</tr><tr id="finding-perception">
+<td data-label="わかったこと"><strong>体感では説明できない</strong> <span class="link-badge">根拠：因果</span><br>熟練OSS開発者16人の無作為化実験では、AIを使える作業の時間は推定19%長く、本人は短縮したと感じていた。45本の研究の系統的レビューでも、肯定的な結果の割合は体感の指標で客観的な指標より高かった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html">「AIで生産性が上がった」という結果は、体感の指標で多め</a>）</span>
+</td>
+<td data-label="含意">経営への説明に調査票の体感を使わない。体感は体感と実測の差として別に測り、体感に基づく判断を補正するために使う。<br>関係する指標：<span class="answer-metrics"><a href="#perception_gap">体感と実測の差</a>・<a href="#verified_time_saving">比較で確かめた時間の短縮率</a></span>
+</td>
+</tr><tr id="finding-activity">
+<td data-label="わかったこと"><strong>活動量は成果の代わりにならない</strong> <span class="link-badge">根拠：準実験</span><br>同じ人のトークン使用量が2倍の週のコミット数は約10%多いだけだった（相関）。50万人超の開発者の観測研究では、コミット数が増えてもリリース数が比例して増えるとは限らず、主要市場でも新規アプリ数の増加に見合う利用の増加は観測されなかった。655社の企業単位の研究では、AIエージェント導入後のPR作成数の増加（35.7%）に対し、本番反映で完了した課題の数の増加は有意でなかった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span>
+</td>
+<td data-label="含意">トークン・コミット・PR数をKPIや投資効果の根拠にしない。費用の分母は確定した成果、価値は顧客への投入と利用で測る。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</td>
+</tr><tr id="finding-itt">
+<td data-label="わかったこと"><strong>付与全体と利用者で効果の大きさが違う</strong> <span class="link-badge">根拠：因果</span><br>3社の無作為化実験の統合推定で、利用を始めた開発者の完了PR数は26%増えたが、利用権を付与した全員への初期の効果は+4.66%で有意でなかった。66社の実験でも、時間の削減は全員平均（週約1.4時間）と利用者（約2時間）で異なった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>）</span>
+</td>
+<td data-label="含意">投資は付与（ライセンス）単位で払うため、経営への説明は付与全体の効果を基本にし、利用者の効果と利用率を並べて示す（本サイトの判断）。利用者だけの効果で投資全体を正当化しない。<br>関係する指標：<span class="answer-metrics"><a href="#verified_time_saving">比較で確かめた時間の短縮率</a>・<a href="#incremental_roi">増分ROI</a></span>
+</td>
+</tr><tr id="finding-conversion">
+<td data-label="わかったこと"><strong>時間削減はそのままでは成果に変わらない</strong> <span class="link-badge">根拠：因果</span><br>66社の無作為化実験では、メール時間は減ったがタスク量・構成の変化は検出されなかった。デンマークの行政データでは、利用者の収入・労働時間への効果はほぼゼロだった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span>
+</td>
+<td data-label="含意">削減時間を金額に換算して便益に計上しない。再配分先と、そこで測る成果を介入前に決め、浮いた時間を別の仕事に回せた割合で確かめる。<br>関係する指標：<span class="answer-metrics"><a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a>・<a href="#realized_benefit">金額で確認できた便益</a></span>
+</td>
+</tr><tr id="finding-review_bottleneck">
+<td data-label="わかったこと"><strong>書く工程が速くなると、レビューが詰まる</strong> <span class="link-badge">根拠：準実験</span><br>655社の導入時期の違いを利用した差の差（査読前）では、AIエージェント導入の12か月後にPRの提出からマージまでの日数が56.1%延び、最初のコメントまでの待ちとレビュー中の時間の両方が延びた。マージに至ったPRの増え方はPR作成より小さかった。レビューの多くはそのコードに過去に関わった人が担い、リポジトリが多い企業ほど日数の延びが大きかった。AIレビューツールは多くの企業が使っていたが、コメントの大半は人が書いていた。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span>
+</td>
+<td data-label="含意">AIの追加投資を判断する前に、PRの待ちとレビュー中の時間を分けて測り、レビューの人手・権限の範囲への配分と同じ予算の中で比べる（本サイトの判断）。待ち時間は診断に使い、目標値にしない。<br>関係する指標：<span class="answer-metrics"><a href="#wait_time_by_state">実作業・待ち時間</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-early_gain_fades">
+<td data-label="わかったこと"><strong>導入直後の速さはその後も続くとは限らない</strong> <span class="link-badge">根拠：準実験</span><br>Heらの査読会議論文は、Cursorの設定ファイルを置いた公開OSS 806件を、似た1,380件と差の差で比べた。追加行数の増加は導入の最初の月（+281.3%）と次の月（+48.4%）だけ有意で、3か月目以降は有意差がなかった。主な推定では静的解析の警告（+30.3%）とコードの複雑さの合計（+41.6%）が増えたが、別の推定方法の1つでは有意でなく、点推定の向きも逆だった。費用・作業時間・利用者が得た効果は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中</a>）</span>
+</td>
+<td data-label="含意">導入後1〜2か月の伸びを年間の効果に引き延ばさない。効果は導入からの月数ごとに分けて示し、更新や拡大の判断には3か月目以降の値を含める（本サイトの判断）。企業655社の研究では12か月後もPR作成数とコミット数が増えていたため、伸びが必ず消えるとも決めつけない。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a></span>
+</td>
+</tr><tr id="finding-prior_ai_baseline">
+<td data-label="わかったこと"><strong>初めてのAIの伸びを、2つ目のAIの見積もりに使わない</strong> <span class="link-badge">根拠：準実験</span><br>Agarwalらの査読会議論文は、AIエージェントを導入した公開OSSを、先にAIエディタを使っていたかで分け、それぞれ比較群と差の差で比べた。痕跡のない401件ではコミット数が36.3%、追加行数が76.6%多かった（いずれもp<0.001）。先に使っていた117件（比較群73件）では、コミット数+3.1%、追加行数−6.3%でどちらも有意でなく、推定の幅は広い。複雑さは両群で増えた（+34.9%、+42.9%）が、導入前に差が出た月もある。2つの群は規模も違い、差の検定は報告されていない。費用・作業時間・利用者が得た効果は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か</a>）</span>
+</td>
+<td data-label="含意">すでにAI支援を使う組織は、AIなしとの差ではなく、今の環境に足した差で追加の投資を判断する。比較の相手は今の環境のまま続けるチームにする（本サイトの判断）。先に使っていた群の結果を、エージェントに効果がない証拠には使わない。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#wait_time_by_state">実作業・待ち時間</a></span>
+</td>
+</tr><tr id="finding-later_change_cost">
+<td data-label="わかったこと"><strong>書いた後の改修の費用は別の人に引き継いで測る</strong> <span class="link-badge">根拠：統制実験</span><br>Borgらの事前登録した無作為化実験（査読誌掲載、筆頭著者は品質指標の提供元に所属）では、AI支援で書かれたコードと支援なしのコードを別の開発者75人がAIなしで改修し、改修時間（中央値136分と173分、p=0.56）・コードの保守しやすさ・テストカバレッジに有意差は検出されなかった。計画した128人に届かず、小〜中程度の差は判断できない。約2,000行の題材の短期の改修で、長期の保守費・セキュリティは測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は確かめられず</a>）</span>
+</td>
+<td data-label="含意">AI支援の費用対効果は、書く時間だけでなく、別の人による次の改修の時間まで含めて示す。未測定の後工程の費用をゼロとして扱わず、差が検出されなかった結果を保守費が増えない保証に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#verified_time_saving">比較で確かめた時間の短縮率</a>・<a href="#rework_rate">後で直した課題の割合</a></span>
+</td>
+</tr><tr id="finding-benchmark_not_outcome">
+<td data-label="わかったこと"><strong>ベンチマークの点差は成果の増加の見積もりに使えない</strong> <span class="link-badge">根拠：準実験</span><br>Huaのプレプリント（単著）は、AIモデルClaude Fable 5の19日間の提供停止を利用した差の差で、SWE-Bench Proで10.8点低いモデルしか使えない期間と比べた。使える状態の7日以内のマージ率は+1.4ポイント（95%信頼区間−1.4〜+4.3）で有意でなかった。5回のモデル更新の前後比較（観測）でも−0.9ポイント（同−1.9〜+0.2）だった。公開GitHubの1つのツールの、モデル名が残るPR（マージ済みの約1%）が対象で、標本のPRの95%は作成者本人がマージしており、費用・作業時間・他人のレビューでの差は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html">得点の高いAIモデルでも、マージ率が上がったとは言えなかった</a>）</span>
+</td>
+<td data-label="含意">ベンチマークは候補を絞る材料に留め、上位モデルへの切り替えは、自社の課題への無作為な割り当てで、品質の基準に合格した仕事1件あたりの総費用を新旧で比べて決める。本人がマージできるPRのマージ率を成果の指標にせず、有意差がないことを上位モデルに価値がない証拠にも使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a></span>
+</td>
+</tr><tr id="finding-vendor_post_merge">
+<td data-label="わかったこと"><strong>マージした後の取り消しは、AIエージェントの製品で逆向きに分かれた</strong> <span class="link-badge">根拠：相関</span><br>Kraishanのプレプリント（単著）は、公開OSSで5製品が作ったPRを、人間のPRとマージ後90日の変化で比べた観測研究である。取り消しの割合は人間の11.5%に対し、Codexが6.1%（オッズ比0.50、95%信頼区間0.44〜0.57）、Devinが14.5%（同1.31、1.11〜1.54）で、ほかの3製品は有意差がなかった。行数当たりの追加変更が人間より多い製品はなかった。取り消しはコミットのメッセージによる代理の判定で、任せた作業の違いは除けておらず、費用と作業時間は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">AIのPRの取り消しは、人より少ない製品も多い製品も</a>）</span>
+</td>
+<td data-label="含意">AIエージェントの成果は全体の平均だけで報告せず、製品と作業の種類で分ける。公開OSSの順位は製品選定の決め手にせず、同じ種類の作業を無作為に割り当て、品質の基準に合格した仕事1件あたりの総費用で比べる。取り消しは悪化していないかを見る指標に使う（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#wait_time_by_state">実作業・待ち時間</a></span>
+</td>
+</tr><tr id="finding-product_path">
+<td data-label="わかったこと"><strong>観測された経路は費用削減ではなく製品革新</strong> <span class="link-badge">根拠：準実験</span><br>米国上場企業約1,000社の研究では、AI人材を増やした企業の成長は製品革新を伴い、費用削減の経路は検出されなかった（生成AI以前の期間）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減</a>）</span>
+</td>
+<td data-label="含意">費用側の指標だけでAI投資を評価すると製品側の便益を見落とす。費用側KPIと価値側KPIを必ず並べ、片方だけを改善目標にしない。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</td>
+</tr><tr id="finding-feature_value_varies">
+<td data-label="わかったこと"><strong>投入した機能の価値は機能ごとに大きく違う</strong> <span class="link-badge">根拠：因果</span><br>越境EC1社の無作為化実験では、同じ技術チームが生成AIを組み込んだ機能でも、売上効果は検出なしから16.3%まで開き、広告の商品名では点推定が負（有意でない）だった。効果は導入前の業務に欠けていたもの（不在の問い合わせ対応、短い商品説明）で大きかった。研究は売上の増分を測ったが、開発・推論の費用を測っておらず、投資収益率は推定されていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務</a>）</span>
+</td>
+<td data-label="含意">新製品・新機能の数を事業価値の代わりにしない。機能ごとに比較実験で売上・粗利の増分を確かめ、効果が検出されなかった機能や負の機能も含めて、全機能の費用と並べて報告する。比較群のない機能の価値は計上しない。<br>関係する指標：<span class="answer-metrics"><a href="#new_offerings_launched">新製品・新機能の投入数</a>・<a href="#realized_benefit">金額で確認できた便益</a>・<a href="#incremental_roi">増分ROI</a></span>
+</td>
+</tr><tr id="finding-full_cost">
+<td data-label="わかったこと"><strong>費用は失敗・再試行・追加のやり取りまで数える</strong> <span class="link-badge">根拠：統制実験</span><br>Copilotへの委任32万件の観測研究では、追加のやり取りがあった課題（29.3%）で出力トークン合計の57%が生じた。AIレビューの比較実験では、失敗した実行・指摘0件・ボットのPR（費用の約4割）を含めるかで費用の見え方が変わり、プロンプトキャッシュの有無で構成間の費用差が縮んだ。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった</a>）</span>
+</td>
+<td data-label="含意">費用の分子は全試行を含め、料金表の版・キャッシュ割合・請求額と定価換算を併記する。最初の実行と追加のやり取りを分けて記録する。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#operating_cost">運用費用</a></span>
+</td>
+</tr><tr id="finding-confirmed_outcome">
+<td data-label="わかったこと"><strong>成果は「受入」ではなく「確定」で数え、未完了を落とさない</strong> <span class="link-badge">根拠：相関</span><br>CI失敗テストの自動修復の本番事例では、マージと「再発しないことの確定」が別の段階として報告された。委任の研究のマージ率は決着したPRだけを分母にしていた。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">マージしたAIの修正の約1割で、元のエラーが再発</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず</a>）</span>
+</td>
+<td data-label="含意">開始した課題のコホートを観測締切で確定させ、受入・確定・未完了に分ける。単月・個人で比較せず、チーム×作業種別で四半期の傾向を見る。<br>関係する指標：<span class="answer-metrics"><a href="#acceptance_rate">合格した課題の割合</a>・<a href="#incomplete_rate">未完了率</a>・<a href="#rework_rate">後で直した課題の割合</a></span>
+</td>
+</tr><tr id="finding-configuration">
+<td data-label="わかったこと"><strong>構成の選定は「品質の非劣性」と「費用差」で比べる</strong> <span class="link-badge">根拠：統制実験</span><br>同一課題の対比較実験では、処理の分担・単一と複数のエージェント構成・選定予算の違いで費用は大きく変わる一方、品質の差は統計的に検出されないことが多かった（同等の証明ではない）。実利用の観測研究では、サブエージェントへの委任は単独1回より失敗報告が少なかったが、時間を4.4倍、トークンを2.2倍使い、同じ課題で単独に頼み直す場合より解決率が低かった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html">高いAIエージェントほど正確とは、多くの場合言い切れなかった</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率</a>）</span>
+</td>
+<td data-label="含意">エージェント構成やモデルの選定は、自社の課題で対比較し、品質の差が許容範囲かと費用差を並べて判断する。選定の費用と運用の費用を分けて記録する。比べる相手には、単独1回だけでなく、同じ費用で単独に頼み直す運用を含める。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#budget_overrun_rate">運用予算超過率</a></span>
+</td>
+</tr><tr id="finding-writing_vs_checking">
+<td data-label="わかったこと"><strong>書く量の伸びと、中心の開発者の減少は、別の層に現れた</strong> <span class="link-badge">根拠：準実験</span><br>XuとMedappaらのプレプリントは、GitHub Copilotの技術プレビューが対応した言語と対応しなかった言語の差を、Microsoftが持つ公開OSS 2,755件・開発者1,699人で推定した。導入前のコミット数が多かった上位25%の層のコミット数は19%減り、最も少なかった25%の層では43.5%増えた。上位25%のレビューの件数の増加6.5%は95%信頼区間が0を含む。PRを出した後のコミットは、PRの件数をそろえて2.4%増えた。Copilotの利用は観測しておらず、レビューの時間と費用は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">Copilotの登場後、中心の開発者のコミット数は減少</a>）</span>
+</td>
+<td data-label="含意">書く量の伸びだけを便益に数えず、中心の開発者の確認と手直しの時間を、合格した仕事1件あたりの総費用に含める。層ごとの変化は待っているチームの同じ層と比べる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#incremental_roi">増分ROI</a></span>
+</td>
+</tr><tr id="finding-merged_more_but_slower">
+<td data-label="わかったこと"><strong>マージされる変更は増えたが、1件の決着は遅くなった</strong> <span class="link-badge">根拠：準実験</span><br>Songらの準実験（Information Systems Research掲載予定）は、GitHub Copilotの実際の利用記録で公開OSS 7,637件を分けた。使った側では、マージされたPRの数が5.9%増え、提出からマージまでの平均時間が8%延びたと推定された。10日以内にマージされたPRの数は5.1%増えた。向きはどの推定でも同じだが、PR数の増加は1.3〜17.2%の幅がある。1件当たりの不具合の報告に有意な変化はない。レビューの作業時間と費用は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">Copilot利用後、マージの件数もマージまでの時間も増加</a>）</span>
+</td>
+<td data-label="含意">マージの件数と待ちを別々に報告せず、決めた日数のうちにマージできた件数と、確認の時間を含めた合格した仕事1件あたりの総費用で見る（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#wait_time_by_state">実作業・待ち時間</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#incremental_roi">増分ROI</a></span>
+</td>
+</tr><tr id="finding-agent_context_file_tokens">
+<td data-label="わかったこと"><strong>AGENTS.md（AIエージェント向けの説明書）があると、時間と出力トークンは減ったが、総トークンの減少は確かめられなかった</strong> <span class="link-badge">根拠：統制実験</span><br>Lullaらの対応比較実験（査読状況は未確認）は、公開OSS 10リポジトリの小さなPR 124件を、AGENTS.mdの有無だけを変えてOpenAI Codexに作り直させた。作業時間の中央値は28.64%、出力トークンの中央値は16.58%少なく、どちらも有意だった。総トークンは平均で9.93%少なく、中央値で1.29%多く、有意差は示されていない。成果の正しさは50件の目視確認だけで、金額と整備の手間は測っていない。別に、GloaguenらはAGENTS.mdなどのファイルで費用が増えたと報告している（記事で関連研究として紹介）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業時間が短縮</a>）</span>
+</td>
+<td data-label="含意">出力トークンの減少率を予算の削減率に読み替えない。AGENTS.mdの整備は、入力・キャッシュ・出力を分けた請求額と合格した課題の割合を並べて、自社の課題で確かめてから広げる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-agent_cost_control_from_runs">
+<td data-label="わかったこと"><strong>過去の作業記録からAIに渡すツール・覚え書き・打ち切りを調整すると、公開課題での利用費は減ったが、決まった節約策は逆に増える場合があった</strong> <span class="link-badge">根拠：統制実験</span><br>Liらの対応比較実験（査読前。公開ベンチマーク277課題、5構成、各3回）は、AIエージェントの外からAIに渡すツール・覚え書き・打ち切りを調整すると、1課題当たりの平均費用が、高い推論強度で動かしただけの場合より18.4〜30.9%低いことを示した。合格率の変化は1.0ポイント減から2.6ポイント増で、検定はない。どこにも同じように入れる2つの節約策は、リポジトリと構成の組み合わせ30通りのうち、それぞれ12通りと15通りで費用を増やした。金額、導入・保守の人件費、実際の業務での効果は示されていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減</a>）</span>
+</td>
+<td data-label="含意">節約策を一律に配らず、リポジトリごとに課題当たりの費用と合格した課題の割合を並べて残すかを決める。公開課題での削減率を自社の予算の削減率に読み替えない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-agent_harness_cost">
+<td data-label="わかったこと"><strong>同じAIモデルでも、動かす製品と設定で費用が変わり、成功率の差が検出された組はまれだった</strong> <span class="link-badge">根拠：統制実験</span><br>Panらの対応比較実験（査読前。公開ベンチマーク、8モデル・3製品、7,092回）は、同じモデルを別の製品で動かした72組のうち、費用の差は51組（補正後37組）、成功率の差は2組（同0組）で検出した。成功率の差が10ポイント以内と確かめられた36組の費用の比は中央値1.33倍、最大5.1倍だった。10ポイントの差を検出できるのは約半分で、34組は近いとも違うとも言えない。Codexでサブエージェントを使わせた4つの比較では、費用が3.0〜24.1倍になり、成功率の上昇は検出されなかった。人の時間と実際の業務での成果は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差</a>）</span>
+</td>
+<td data-label="含意">製品と設定を、モデルと合わせた組み合わせの単位で比べ、課題当たりの費用と合格した課題の割合を並べて選ぶ。複数のAIに分ける設定は、効果を確かめた作業に絞る。公開課題での倍率を自社の削減額に読み替えない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-token_cut_not_cost_cut">
+<td data-label="わかったこと"><strong>AIに渡す出力を大きく減らしても、請求額は減らなかった</strong> <span class="link-badge">根拠：統制実験</span><br>WeinbergerとHozezの対応比較実験（査読前。Claude Codeで103課題・2,848回）は、コマンドの出力を推定38.4%減らした構成の請求額が、圧縮なしより6.8%高かった（95%区間2.8〜11.3%）と報告した。軽い規則だけの圧縮は2.7%低かったが、確認用の27課題だけでは区間がゼロを含む。通信の途中で内容を書き換えるHeadroomは48.4%高く、Codexの40課題では換算費用が12.49%低かったが、どちらも圧縮した量の記録はゼロだった。成功率の差は検出されていないが、小さな差を見逃している可能性はある。使う側の圧縮で触れられるのは費用の約6%と推定した（単発の試験課題）。対話での利用と人の時間は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らず</a>）</span>
+</td>
+<td data-label="含意">節約ツールをトークンの削減率で選ばず、請求額の内訳で減らせる上限を確かめてから、課題当たりの費用と合格した課題の割合を自社の課題で比べる。仕組みが実際に出力を減らしたかも記録する。結果は製品・モデル・作業の組み合わせで変わりうるため、ほかの製品での値を読み替えない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-verification_tool_reach">
+<td data-label="わかったこと"><strong>起動を確かめるだけの安いツールで起動の失敗はほぼ消えたが、動作や画面の誤りには届かなかった</strong> <span class="link-badge">根拠：統制実験</span><br>Mehtaの対応比較実験（査読前。6モデルで小さなWebアプリ1,116本）は、AIエージェントに起動を確かめるツールを渡すと、起動したアプリの割合が、命令を実行できない「ツールなし」の86.5%から99.5%に上がったと報告した（差の95%区間10〜16ポイント）。シェルを渡した設定でも99.0%で、すでにシェルを使える製品での上乗せは測っていない。伸びは失敗しやすい2つのモデルに偏る。1本当たりのトークンの中央値も、全課題で動かした5設定の中で最も少なかった（検定なし）。命令を自由に実行できるシェルは、動作を自動で試せる3種類のアプリで、ツールなしより点数が12.3点高かった。全課題でのトークンの中央値は2.35倍だった。起動確認との動作の点数の差は有意ではない。画面の写真を見るツールの上乗せは、補正後に有意ではなかった。画面の採点は研究者自身の1人で、金額と人の時間は示されていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">起動を確かめるツールを渡すと、AI製アプリはほぼ起動</a>）</span>
+</td>
+<td data-label="含意">研究者はツールの量ではなく失敗に届くかで選ぶ問題だと結論する。そのうえで、自社で多い失敗を数え、起動の確認を標準の候補にし、費用の大きいツールは、合格した仕事1件当たりの総費用と合格した課題の割合を自社の課題で比べてから広げる。起動したことを合格とみなさない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-self_improvement_loop_stopping">
+<td data-label="わかったこと"><strong>AIの自己改善を伸びが止まったところで打ち切ると、公開課題ではトークンが減ったが、成績が同じとは確かめられていない</strong> <span class="link-badge">根拠：統制実験</span><br>Yinらの対応比較実験（査読前。公開ベンチマーク5種）は、AIがプロンプトやスキルの書き直しを繰り返すループを、伸びが見込めなくなった時点で止めると、4種で改善の過程のトークンが37.8〜91.6%減ったと報告した。残る1種は伸び続け、止まらなかった。未使用の問題で比べた3種の正答率の差は+0.43、−0.80、−1.16ポイントで有意ではないが、同等性の検定はなく、172問の課題では95%区間が−8.72〜+6.39ポイントに及ぶ。5回続けて伸びなければ止める単純な決め方も、5種すべてで同じ版を選んだ。ただし5回がよいことは結果を見た後に分かる。やり直しの実行は1種だけで、ソフトウェア開発の課題、金額、人の時間は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、多くの課題で途中から頭打ち</a>）</span>
+</td>
+<td data-label="含意">自己改善を続ける仕組みには、費用の上限と、伸びが止まったら打ち切る条件を先に決める。改善と停止の判断に使っていない課題で合格した課題の割合を確かめ、有意差がないことを品質が同じ根拠にしない。公開課題での削減率を自社の予算に読み替えない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-cold_restart_vs_continue">
+<td data-label="わかったこと"><strong>失敗しそうなAIの実行を途中で止めて最初からやり直すより、続けるほうが多く解けた（公開記録での試算）</strong> <span class="link-badge">根拠：相関</span><br>Srinivasanらの研究（査読前。公開された実行記録147,002件、AIモデルと実行の仕組みの4つの組み合わせ）は、合計のトークンに上限を置いて、2万トークンの時点で止めて最初からやり直す場合を記録の上で計算した。上限と止める基準などを変えた224設定のうち216で、続けるほうが解決率が高く、トークンも少なかった（点推定のみ）。予測で選んでやり直すと無作為に選ぶより最大1.98ポイントよい組み合わせもあったが、その差の多くは、どの課題で多く止めたかの違いによる。同じ課題の成功と失敗はこの時点ではほぼ見分けられていない。実際に止めた実験ではなく、編集を引き継ぐ方式、止めるだけの方式、請求額は調べていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率</a>）</span>
+</td>
+<td data-label="含意">途中で止めてやり直す仕組みは、予測の成績や無作為に選ぶ場合との差だけで決めない。続ける場合を相手に、合格した課題の割合と合格した仕事1件当たりの総費用を比べる。想定外の消費を止める費用の上限は、これとは別に残す（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a>・<a href="#incomplete_rate">未完了率</a></span>
+</td>
+</tr><tr id="finding-early_stop_monitor_cost">
+<td data-label="わかったこと"><strong>小型の監視AIで失敗しそうなAIの作業を打ち切ると、公開課題の試算では4条件中3条件で成功1件の費用が下がったが、成功するはずの実行も失った</strong> <span class="link-badge">根拠：統制実験</span><br>Liangらの研究（査読前。公開課題の完了記録1,276回の再生。監視AIを作った研究チーム自身の評価）は、終わった作業の合否から学ばせた小型の監視AIで打ち切った場合の、成功1件当たりの費用（監視費を含む）を計算した。ベンチマークと実行するAIモデルの4条件で、30.6%減、24.2%減、4.5%減、0.2%増だった。続ければ成功した実行の8.4%、27.8%、1.0%を止めており、0.2%増の条件では1回も止まらなかった。汎用AIを監視役にすると、12の比較のうち8つで費用が増えた。費用の変化に区間はない。実際に止めた実験ではなく、Pythonの公開課題に限られ、監視AIの学習・設置と人の費用は入っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用も成功も減少</a>）</span>
+</td>
+<td data-label="含意">打ち切りの採否は、費用の減少と、誤って止めた成功の数を並べて決める。監視役のAIの課金を費用に入れ、打ち切りの基準は自社の成功した記録で確かめ直す（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></span>
+</td>
+</tr><tr id="finding-copilot_usage_plateau">
+<td data-label="わかったこと"><strong>Copilotの利用が多い週はPR数も多かったが、利用の回数で分けると差は約40%で頭打ちになった（1社の観測）</strong> <span class="link-badge">根拠：相関</span><br>Heilmanらの研究（arXiv v2。国際会議ICSE 2027の会議録との記載があるが正式版は未確認）は、Microsoftの16,223人の43週を、同じ人の週どうしで、コーディングとブラウザの時間をそろえて比べた。利用のない週と比べたPRは、回数の少・中・多の順に21.0%、39.4%、40.5%多かった。社内の一部のリポジトリに限ると、7ファイル以上のPR数は11%、47%、70%で伸び続けた。無作為な割り当てではなく、仕事の難しさや意欲の違いは除けない。品質、費用、減った時間は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPR数も多いが、途中で頭打ち</a>）</span>
+</td>
+<td data-label="含意">利用回数を増やすことを投資の目標にしない。約40%を時間の削減や便益に換算せず、使いたいのに使えない理由を除いたうえで、支援の費用まで含む総費用で比べる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#realized_benefit">金額で確認できた便益</a></span>
+</td>
+</tr><tr id="finding-lab_vs_field_effect">
+<td data-label="わかったこと"><strong>実験室で出た大きな伸びは、企業の研究では確かめられていない</strong> <span class="link-badge">根拠：相関</span><br>Maierらのメタ分析（arXiv v1、査読前）は、AIコーディング支援を使う場合と使わない場合を比べた14研究を統合した。生産性の効果量は全体で0.33（95%区間0.09〜0.58）、実験室の研究で0.73だった。企業の推定（3研究・4件）とOSSの推定（4研究・5件）は有意ではない。企業の4件だけを別に統合すると0.14（約0.06〜0.22）で、計算の仕方で判定が変わる（本サイトの試算）。企業の1研究は、社員が同じ課題を解いた実験である。実験室の研究はすべて作業時間で測り、偏りのリスクが高いと判定されており、場面だけの影響には分けられない。企業で効果がないという証明ではない。品質と費用は統合していない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/28/ai-coding-productivity-meta-analysis-lab-field.html">AI開発支援の生産性向上は、企業の研究でははっきりせず</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">AIで作業は短く見えたが、条件をそろえると言い切れなかった</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆</a>）</span>
+</td>
+<td data-label="含意">用意した課題で出た伸びを、全社の投資計画の見込みに使わない。自社の実際の仕事で、使えるかどうかを無作為に決めて時間を測る。測るまでは「未測定」と書く（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#verified_time_saving">比較で確かめた時間の短縮率</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></span>
+</td>
+</tr><tr id="finding-code_survival_counting">
+<td data-label="わかったこと"><strong>AIのコードの残りやすさは、数え方と1つの大きなPRで推定の向きまで変わる製品があった</strong> <span class="link-badge">根拠：相関</span><br>Rahmanらのプレプリントは、公開リポジトリ215件にマージされたPR 2,794件の行を5か月以上追い、測り方を変えて88通りの推定を並べた。Devinのコードの書き換えの起きやすさは、行で数えると人の0.90倍（95%区間0.43〜1.89）、PRで数えると1.19倍（同0.91〜1.55）で、どちらも有意ではない。Devinの行の41.7%が1つのPRに集まっていた。Copilot・Codex・Claude Code・Cursorの4製品をまとめると、44通りのうち42通りで人より残りやすい推定になり、24通りが有意だった。逆向きの有意は1通りで、製品別で有意なのはCopilotだけだった。任せた作業の種類はそろえていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も</a>）</span>
+</td>
+<td data-label="含意">AIのコードの残りやすさや手直しの多さを投資の効果として示す前に、行で数えた値とPRで数えた値を並べ、大きいPRが占める割合を添える。2つの向きが変われば「差は分からない」と報告する（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#rewritten_line_share">マージ後に書き換えられた行の割合</a>・<a href="#largest_pr_line_share">大きいPR 5件が占める行の割合</a>・<a href="#rework_rate">後で直した課題の割合</a></span>
+</td>
+</tr><tr id="finding-ai_change_context_skew">
+<td data-label="わかったこと"><strong>AIのコードが入る変更は偏っており、条件をそろえるかで障害の見え方が変わる</strong> <span class="link-badge">根拠：相関</span><br>Metaの査読会議論文は、開発者1万人超の約2か月の変更で、コード補完AIが書いた部分を文字単位でたどった。変更した行数が約3倍になると、AIのコードの入りやすさ（オッズ）は34%高い。AIのコードが多い変更の障害の割合は、そのままでは低くなかった。大きさ・言語・ほかのコードとのつながりなどをそろえると、AIのコードを含む箇所の割合が約2.7倍の変更で、障害の起きやすさ（オッズ）は約6%低く（p=0.03）、レビュー時間は約8%短かった。関連であって効果とは言えない。補完AIの結果で、エージェントは調べていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず</a>）</span>
+</td>
+<td data-label="含意">AIを使った変更と使わない変更の障害やレビュー時間を、平均どうしで比べて投資の効果として示さない。どの変更にAIが使われるかを先に出し、大きさと言語をそろえて比べる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#agent_pr_share_by_stratum">区分ごとのAIエージェントのPRの割合</a>・<a href="#incident_causing_pr_share">障害の原因になったPRの割合</a>・<a href="#wait_time_by_state">実作業・待ち時間</a></span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="metrics-fold answer-fold" id="answer-collection">
+<summary><h3>3. 定義と収集</h3></summary>
+<ul class="answer-list"><li><strong>課題IDで費用と成果をつなぐ</strong>：課金・エージェント実行ログ・PR・CI・受入と確定・リリース・利用ログに同じ課題（チケット）IDを付ける。利用量の観測研究では課題単位の対応づけができず、委任の研究でもトークンが記録されたのは課題の約7割だった。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず</a>）</span>
+</li><li><strong>費用の帳簿は全試行・版つき</strong>：失敗・再試行・委譲先・追加のやり取りを含め、料金表の版・キャッシュ割合・請求額と定価換算を併記する。人の監督・レビュー時間は研究でも未測定が多いため、抜き取りで別に測る。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">マージしたAIの修正の約1割で、元のエラーが再発</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率</a>）</span>
+</li><li><strong>定義の版を四半期以上固定する</strong>：品質基準・利用の目標・「1件」の単位・検出ルールの版を記録し、四半期以上変えない。基準を緩めると合格した課題の割合が上がり、機能を細かく分けると投入数が増えるため。
+</li><li><strong>集計はチーム・サービス×作業種別、個人評価に使わない</strong>：個人や1か月だけの値では判断しない。チーム×作業種別で四半期の傾向を見る。
+</li></ul>
+</details>
+<details class="metrics-fold answer-fold" id="answer-design">
+<summary><h3>4. 効果の確かめ方</h3></summary>
+<ul class="answer-list"><li><strong>比較群を作ってから導入する</strong>：利用権をチーム単位で段階的に付与する、または一部に無作為に割り付けると、差の差・イベントスタディで効果を推定できる。顧客向けのAI機能は、消費者や商品の単位で一部に無作為に割り付けると、売上の増分を機能ごとに推定できる。導入の前後比較だけで効果を主張しない。根拠記事の強い結論（完了PR・時間削減・機能ごとの売上）はいずれもこの形の設計から得られた。企業単位では、導入時期の違いを利用し、まだ導入していない組織を比較相手にした研究がある（655社、査読前）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span>
+</li><li><strong>介入前に決めること</strong>：成果の定義（確定した成果・投入・利用の目標）、余力の再配分先、観測期間と締切、評価単位（チーム）、停止条件を、導入前に文書で固定する。
+</li><li><strong>報告の形</strong>：付与全体の効果と利用者の効果、利用率を並べ、点推定に区間と件数を付ける。導入前に決めた層（チーム単位の導入前の成果水準など）ごとの効果も並べ、結果を見てから層を作り直さない。品質の差は「検出されなかった」と「同等」を区別して書き、判断を変える最小の差を見つけられる件数があったかを添える。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は確かめられず</a>）</span>
+</li><li><strong>金額にする規則</strong>：便益に数えるのは、金額で確認できた追加粗利・実際の費用削減・回避損失だけ。増分ROI・投資回収点は比較設計で確かめた増分にだけ計算し、常時のダッシュボードには載せない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span>
+</li></ul>
+</details>
+<details class="metrics-fold answer-fold" id="answer-visualization">
+<summary><h3>5. 見せ方</h3></summary>
+<div class="metrics-table-wrap">
+<table class="answer-table">
+<thead><tr><th>画面</th><th>誰に・頻度</th><th>見せるもの</th></tr></thead>
+<tbody>
+<tr><td data-label="画面"><strong>経営向けの四半期1枚</strong></td><td data-label="誰に・頻度">経営・財務／四半期</td><td data-label="見せるもの">総費用の内訳と金額で確認できた便益・そこから費用を引いた額、比較設計で確かめた増分（区間付き）、「まだ言えないこと」と次の検証計画<br>指標：<span class="answer-metrics"><a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a>・<a href="#realized_benefit">金額で確認できた便益</a>・<a href="#operating_cost">運用費用</a>・<a href="#incremental_roi">増分ROI</a></span>
+</td></tr><tr><td data-label="画面"><strong>KPIの対（月次）</strong></td><td data-label="誰に・頻度">VPoE・開発統括／月次</td><td data-label="見せるもの">合格した仕事1件当たりの総費用と新製品・新機能の投入数を同じ時間軸に上下で並べ、品質の指標が許容範囲を外れた期間に印を付ける。片方だけのグラフを作らない。<br>指標：<span class="answer-metrics"><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</td></tr><tr><td data-label="画面"><strong>ガードレールの小さな複数グラフ</strong></td><td data-label="誰に・頻度">開発統括・チーム／週次</td><td data-label="見せるもの">合格した課題の割合・後で直した課題の割合・未完了率・原因別重大障害率・運用予算超過率を同じ形の小さなグラフで並べ、許容範囲の帯と件数を表示する。1つの合成スコアにしない。<br>指標：<span class="answer-metrics"><a href="#acceptance_rate">合格した課題の割合</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#incomplete_rate">未完了率</a>・<a href="#critical_incident_rate_by_cause">原因別重大障害率</a>・<a href="#budget_overrun_rate">運用予算超過率</a></span>
+</td></tr><tr><td data-label="画面"><strong>診断のドリルダウン</strong></td><td data-label="誰に・頻度">チーム・計測担当／随時</td><td data-label="見せるもの">工程別の待ち時間（PRは最初のコメントまでの待ちとレビュー中を分ける）と、試行段階別（最初の実行・追加のやり取り・再試行）の費用。目標線を引かない。<br>指標：<span class="answer-metrics"><a href="#wait_time_by_state">実作業・待ち時間</a>・<a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></span>
+</td></tr><tr><td data-label="画面"><strong>介入ごとの検証レポート</strong></td><td data-label="誰に・頻度">経営・開発統括／介入の検証時</td><td data-label="見せるもの">比較設計の種類、付与全体と利用者の効果と区間、体感と実測の差、余力の行き先、増分ROI。常時のダッシュボードとは分ける。<br>指標：<span class="answer-metrics"><a href="#verified_time_saving">比較で確かめた時間の短縮率</a>・<a href="#perception_gap">体感と実測の差</a>・<a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a>・<a href="#incremental_roi">増分ROI</a>・<a href="#payback_point">投資回収点</a></span>
+</td></tr>
+</tbody>
+</table>
+</div>
+<p class="answer-detail"><strong>表示の決まり：</strong>点推定には区間と件数を付ける。体感と実測を同じグラフに重ねず、差（体感と実測の差）として別に示す。個人を表示しない。集計単位はチーム・サービス。複数の指標を1つの合成スコアにしない。</p>
+</details>
+<details class="metrics-fold answer-fold" id="answer-rollout">
+<summary><h3>6. 導入の段階</h3></summary>
+<ol class="answer-list"><li><strong>第1段階：既存データで始める</strong>：課題IDで費用と成果をつなぎ、KPIの対とガードレールを自動取得で出す。この段階の数字は「効率と品質の推移」であり、投資効果の証明ではないと明記して報告する。<br>指標：<span class="answer-metrics"><a href="#operating_cost">運用費用</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#new_offerings_launched">新製品・新機能の投入数</a>・<a href="#acceptance_rate">合格した課題の割合</a>・<a href="#incomplete_rate">未完了率</a>・<a href="#rework_rate">後で直した課題の割合</a>・<a href="#budget_overrun_rate">運用予算超過率</a></span>
+</li><li><strong>第2段階：比較設計で効果を確かめる</strong>：次の導入・構成変更を段階的付与や対比較で行い、付与全体と利用者の効果、体感とのギャップ、余力の行き先を測る。<br>指標：<span class="answer-metrics"><a href="#verified_time_saving">比較で確かめた時間の短縮率</a>・<a href="#perception_gap">体感と実測の差</a>・<a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a></span>
+</li><li><strong>第3段階：金額で確かめる</strong>：財務部門と金額で確認できた便益の定義を合意し、比較設計で確かめた増分にだけ増分ROI・投資回収点を計算する。四半期ごとにKGIで総額を確認する。<br>指標：<span class="answer-metrics"><a href="#realized_benefit">金額で確認できた便益</a>・<a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a>・<a href="#incremental_roi">増分ROI</a>・<a href="#payback_point">投資回収点</a></span>
+</li></ol>
+</details>
+<details class="metrics-fold answer-fold" id="answer-gaps">
+<summary><h3>7. まだ言えないことと、次に集める研究</h3></summary>
+<div class="metrics-table-wrap">
+<table class="answer-table">
+<thead><tr><th>まだ言えないこと</th><th>次に集める研究</th><th>収集の状態</th></tr></thead>
+<tbody><tr><td data-label="まだ言えないこと">投資する組織がAI投資から利益（純便益）までを測った研究がない。</td><td data-label="次に集める研究">企業・事業単位でAI投資と利益・粗利を比較群つきで、会計データと費用を並べて測った研究。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr><tr><td data-label="まだ言えないこと">KPIの成果単位（確定した成果・新機能）が事業価値につながるかを示した研究が乏しい。顧客向けの生成AI機能を無作為化実験で売上に結んだ研究（越境EC1社・短期・売上のみ）はある。機能の数や開発の成果単位から粗利・解約までを結んだ研究はない。</td><td data-label="次に集める研究">機能の投入・利用と粗利・解約などの事業指標を、比較群つきで、費用と並べて結んだ研究。小売以外の事業や半年以上の期間の研究。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">生成AI・コーディングエージェントが普及した後の企業単位の研究は、655社の導入時期の違いを利用した差の差（査読前、1つの開発分析基盤のデータ、導入後12〜16か月）が1本あり、コードの産出・本番反映で完了した課題・雇用・レビュー時間を推定した。費用・売上・利益は測られておらず、企業単位の便益の研究はまだない。</td><td data-label="次に集める研究">2023年以降のエージェント導入を対象に、企業・事業単位で費用と売上・粗利を測った準実験。異なるデータ源や査読済みの研究、導入後1年半以上の期間の研究。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">確定した仕事1件当たりの総費用そのものを測った研究がない（研究が測ったのは分母側の変化か、AI利用費のみ）。</td><td data-label="次に集める研究">人のレビュー・監督時間を含めた成果単位の総費用を報告する本番運用の研究。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr><tr><td data-label="まだ言えないこと">AIエージェントが自分の出力や変更を評価しながら改善を繰り返すループについて、伸びが止まった時点で打ち切るとトークンが減ることを、公開ベンチマーク5種で示した対応比較実験（査読前）が1本ある。開発の課題では、途中で止めて最初からやり直すより続けるほうが多く解けたという、公開記録を使った試算（査読前）が1本ある。やり直さずに打ち切る方式では、成功1件当たりの費用が4条件中3条件で下がる一方、続ければ成功した実行も失うという、公開課題の記録の再生（査読前）が1本ある。トークンの上限で一律に止めると、解決1件当たりのトークンは約12分の1に減るが解決率も20ポイント下がり、上限をAIに伝えても無関係な1文を足した場合と変わらなかったという、関数1つの修正の実験（査読前）が1本ある。実際の開発や本番運用での研究、金額と人の時間、後から覆らなかった成果、合否の確かめ方による違いは、まだ掲載していない。</td><td data-label="次に集める研究">実際の開発や本番運用の自律ループで、続行・停止の基準や合否の確かめ方（自己評価、別のAIの判定、テストや利用実績などの外部の信号）を比べ、反復の費用と、後から覆らなかった成果を並べて測った研究。同等性や非劣性を検定し、ループのやり直しを重ねた研究を優先する。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、多くの課題で途中から頭打ち</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用も成功も減少</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-token-cap-disclosure-placebo.html">トークンの上限をAIに伝えても、解決率は無関係な1文と同程度</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">課題の受け付けからマージまでの複数の工程をAIエージェントが続けて受け持つ仕組み（ソフトウェアファクトリー）について、費用と、マージ後に残った成果や不具合を並べて測った研究は、まだ掲載していない。隣接する研究として、AIを複数に分けた構成と1つの構成を公開課題で比べた実験、AI同士の分担を実利用の記録で調べた観測研究、クラウドエージェントに任せた課題のトークン数とマージを調べた観測研究がある。どれも、課題の受け付けからマージまでの流れ全体の費用や、マージ後の成果は測っていない。</td><td data-label="次に集める研究">実際の開発で、課題の受け付けからマージまでをAIエージェントが受け持つ仕組みを動かし、人の時間を含む費用、マージ後に残った成果と不具合、人の確認を残した工程を測った研究。複数のエージェントの並行開発を、同じ費用か同じ時間の単独の構成と比べた研究。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr><tr><td data-label="まだ言えないこと">クラウド上で動くAIエージェントに課題を任せる使い方について、頼み直しで増えるトークンとマージの有無を、公開リポジトリの記録で調べた観測研究（査読前）が1本ある。実際の金額、人が確認や手直しに使った時間、マージ後の品質は測られていない。</td><td data-label="次に集める研究">開発者がクラウドのエージェントに任せた課題について、金額と、確認・手直しの時間、マージ後に残った成果を並べて測った研究。手元で動かす場合や、人だけで進める場合と比べた研究を優先する。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">指示の書き方やAGENTS.mdなどのAIに読ませるファイル、確認の手順などを工夫すると、AIを使った開発の成果・品質・費用がどれだけ良くなるかを、実際の開発で比べた研究はまだ掲載していない。隣接する研究として、AGENTS.md、小型モデルへの作業の分担、過去の作業記録の活用で、AIの費用や作業時間が減ったという実験と、頼まれていない変更を禁じる短い指示で、変更の行数と入力トークンが減ったという実験がある。どれも、公開課題か、公開OSSの小さな変更をAIに作り直させた実験で、マージ後の成果は測っていない。</td><td data-label="次に集める研究">指示の書き方、AGENTS.mdなどのAIに読ませるファイル、課題の分け方、テストや確認の手順を、実際の開発で変えて比べ、マージ後に残った成果・品質・費用のどれかを測った研究。良くなった結果だけでなく、変わらなかった結果や悪くなった結果も対象にする。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr></tbody>
+</table>
+</div>
+<p class="answer-detail">収集の状態は、本サイトが該当する研究を掲載したかを示します。研究の結論・効果の有無・研究が出る時期は示しません。社内の計測はこの状態を待たずに始められます。</p>
+</details>
+</section>
+
+<h2 class="metrics-catalog-title" id="catalog">指標の一覧</h2>
+<p class="metrics-layer-desc">現時点の答えで使う指標の定義と、各指標の根拠記事・継続性の判定です。KGIを四半期ごとに確認し、日常はKPIを2本並べて見ます（<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>／<a href="#new_offerings_launched">新製品・新機能の投入数</a>）。</p>
+<p class="metrics-note">層と継続性の判定は<strong>本サイトの判断</strong>であり、研究結果や実測された企業ROIではありません。</p>
+
+
+
+<details class="metrics-legend">
+<summary>継続性の判定基準（自動取得・チーム単位で個人評価に使わない、など5項目。○ 満たす ／ × 満たさない ／ ? 未判定）</summary>
+<dl>
+<dt>自動取得</dt><dd>既存のログ・課金・チケット履歴から自動取得でき、手入力や調査票に頼らない。</dd><dt>定義の安定</dt><dd>分子・分母・集計単位を四半期以上変えずに運用できる。</dd><dt>悪用耐性</dt><dd>目標にされても壊れにくい。または壊れ方をガードレールで検出できる。</dd><dt>チーム単位</dt><dd>チーム・サービス単位で意味があり、個人評価に転用しない設計にできる。</dd><dt>判断への接続</dt><dd>投資・撤退・配分のどの判断に使うかを書ける。</dd>
+<dt>根拠2本以上</dt><dd>台帳に登録された根拠記事が2本以上あること。2本未満の指標は、定義がまだ固まっていない。</dd>
+</dl>
+</details>
+
+
+<section class="metrics-layer" id="links">
+<div class="metrics-layer-head"><h2>事業価値・AI投資との関係</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">各指標を「指標→事業価値」と「AI投資→指標」の2つの関係に分け、構造上の区分と、その関係を示した根拠の強さを別々に示します。根拠の強さは、根拠記事の研究設計から決まる上限を超えないようにしています。</p>
+
+<p class="metrics-gap"><strong>24 / 30 指標</strong>は、事業価値との接続を示した研究がまだない代理指標です。<strong>11 / 30 指標</strong>は、AI投資との関係を示した研究がまだありません。</p>
+<p class="metrics-note">「なし」は、関係を示した研究がまだないという意味で、関係がない（効果がゼロ）という意味ではありません。カードの「根拠 N本」は台帳に登録した根拠記事の数で、根拠の強さを支える研究の数ではありません。強さの根拠は各カードの（ ）内の記事です。</p>
+<details class="metrics-fold">
+<summary>全指標の区分と根拠の強さの一覧（30指標）</summary>
+<details class="metrics-legend">
+<summary>区分と根拠の強さの定義</summary>
+<dl>
+<dt>事業価値：直接</dt><dd>金額そのもの（金額で確認できた便益・費用・ROIなど）。</dd><dt>事業価値：構成</dt><dd>KGIの分子・分母の内訳となる費用や便益。</dd><dt>事業価値：代理</dt><dd>事業価値との経路が未検証の代わりの指標（時間・件数・率など）。</dd>
+<dt>AI投資：直接</dt><dd>AIの費用・利用・処理結果が計算式に入る。</dd><dt>AI投資：間接</dt><dd>計算式にAIは入らないが、AI導入が工程や品質を通じて動かし得る。</dd>
+<dt>根拠：因果</dt><dd>実地の無作為化実験で示された。</dd><dt>根拠：準実験</dt><dd>マッチング・イベントスタディなど、比較群を作った観測データで示された。</dd><dt>根拠：統制実験</dt><dd>ベンチマーク・対応比較・シミュレーションなど、統制された環境で示された。実運用への外挿に注意。</dd><dt>根拠：相関</dt><dd>観測データの関連・回帰で示された。因果は言えない。</dd><dt>根拠：事例</dt><dd>単一組織の事例で示された。</dd><dt>根拠：なし</dt><dd>関係を測った研究がまだない。</dd><dt>根拠：定義</dt><dd>定義上成り立つ（value_link の直接・構成のみ）。</dd>
+</dl>
+</details>
+<div class="metrics-table-wrap">
+<table class="metrics-link-table">
+<thead><tr><th>指標</th><th>層</th><th>事業価値への接続</th><th>AI投資との関係</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a><span class="metrics-m-layer">KGI</span></td><td data-label="層">KGI</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#realized_benefit">金額で確認できた便益</a><span class="metrics-m-layer">KGI</span></td><td data-label="層">KGI</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a><span class="metrics-m-layer">KPI（北極星）</span></td><td data-label="層">KPI（北極星）</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：因果）</span></td>
+</tr><tr>
+<td><a href="#new_offerings_launched">新製品・新機能の投入数</a><span class="metrics-m-layer">KPI（北極星）</span></td><td data-label="層">KPI（北極星）</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#acceptance_rate">合格した課題の割合</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#rework_rate">後で直した課題の割合</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#quality_guardrails">悪化させない品質の指標</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#incomplete_rate">未完了率</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#budget_overrun_rate">運用予算超過率</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#incident_causing_pr_share">障害の原因になったPRの割合</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#critical_incident_rate_by_cause">原因別重大障害率</a><span class="metrics-m-layer">ガードレール</span></td><td data-label="層">ガードレール</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#rewritten_line_share">マージ後に書き換えられた行の割合</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#largest_pr_line_share">大きいPR 5件が占める行の割合</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">構成（根拠：定義）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#confirmed_serious_defect_review_cost">重大な欠陥1件当たりのAIレビューの費用</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#operating_cost">運用費用</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">構成（根拠：定義）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#wait_time_by_state">実作業・待ち時間</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#agent_pr_share_by_stratum">区分ごとのAIエージェントのPRの割合</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#per_function_cognitive_complexity">関数当たりの認知的複雑度</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#architectural_smell_count">アーキテクチャスメルの件数</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#human_review_coverage">人のレビューを受けたPRの割合</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#prs_created_per_developer">1人当たりのPR作成数</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#completed_issues_per_developer">1人当たりの完了した課題の数</a><span class="metrics-m-layer">診断</span></td><td data-label="層">診断</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#unrequested_change_rate">頼んでいない変更を含む課題の割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#incremental_roi">増分ROI</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：因果）</span></td>
+</tr><tr>
+<td><a href="#verified_time_saving">比較で確かめた時間の短縮率</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：因果）</span></td>
+</tr><tr>
+<td><a href="#perception_gap">体感と実測の差</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：因果）</span></td>
+</tr><tr>
+<td><a href="#payback_point">投資回収点</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#miss_cost_break_even">見逃し費用の損益分岐点</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="事業価値への接続" data-short="事業価値"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI投資との関係" data-short="AI投資"><span class="link-badge">間接（根拠：統制実験）</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+
+
+
+<section class="metrics-layer" id="layer-1">
+<div class="metrics-layer-head"><h2>KGI</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">開発投資が事業価値を生んだかを確認する最上位の結果指標とその構成要素。四半期・半期で確認し、個別施策の効果判定には使わない（因果の検証は検証専用の層で行う）。</p>
+
+
+<details class="metric-card" id="realized_net_benefit">
+  <summary>
+    <h3>開発投資で得た便益から費用を引いた額</h3>
+    
+    <span class="metric-evidence-count">根拠 4本</span>
+  </summary>
+  <p class="metric-def">対象期間の金額で確認できた便益 − 同期間の開発総費用。比率で見る場合は 金額で確認できた便益 ÷ 開発総費用（開発総費用1円当たりの金額で確認できた便益）</p>
+  <p class="metric-meta"><span>単位：円（比率の場合は倍）</span><span>頻度：四半期・半期</span><span>集計単位：事業・プロダクト</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span> <span class="link-note">AI投資と純便益（利益）を結んだ研究はまだない。<a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減</a> は売上の伸びを示したが費用も同程度に増え純便益は未測定。<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a> は賃金総額への効果がほぼゼロで利益は未測定。<a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず</a> は、主要市場で新規アプリ数の増加に見合う新規コホートの利用増加が観測されなかったことを示した（公開後3か月の評価件数・ダウンロード数で、金額ではない）。
+</span></dd>
+  
+  </dl>
+  <p class="metric-sub">構成：<a href="#realized_benefit">金額で確認できた便益</a></p>
+  <p class="metric-sub">以前の名前と別の書き方：開発投資の実現純便益</p>
+  <p class="metric-sub">注意：分子は金額で確認できた便益（追加粗利・実際の費用削減・回避損失）に限り、削減時間やリードタイム短縮を金額換算して加えない。結果の確認に使い、個別施策の効果判定には使わない。施策との因果は増分ROI・浮いた時間を別の仕事に回せた割合など検証専用の指標で比較設計により確かめる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（4）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量 ― 66社7,137人・6か月の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず ― 50万人超・公開された活動の観測</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減 ― 米国1,052社・2010〜18年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず ― デンマーク2.5万人・2024年末までの記録</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="realized_benefit">
+  <summary>
+    <h3>金額で確認できた便益</h3>
+    
+    <span class="metric-evidence-count">根拠 7本</span>
+  </summary>
+  <p class="metric-def">追加粗利・回避損失・実際の費用削減など、金額で確認できた便益</p>
+  <p class="metric-meta"><span>単位：円</span><span>頻度：四半期・半期</span><span>集計単位：事業・プロダクト（施策別の帰属は比較設計で行う）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note">企業単位ではAI人材投資が売上・雇用・市場価値の伸びと関連（操作変数推定を含む）したが、売上原価・営業費用も同程度に増え、費用削減の経路は検出されなかった。労働者単位では収入・労働時間への効果はほぼゼロ（差の差）。いずれも追加粗利や利益そのものは測っておらず、生成AI以前の期間・チャットボットに限られる。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：実現便益</p>
+  <p class="metric-sub">注意：KGI（開発投資で得た便益から費用を引いた額）の分子。サイクルタイムや削減時間をそのまま利益に換算しない。総額の確認は継続的に行えるが、施策への帰属には比較設計が必要。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（7）・記事ごとの補足 5件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPR数も多いが、途中で頭打ち ― Microsoftの1.6万人・43週の観測</a> <time>2026.12.26</time><p class="metric-ev-note">研究は、約40%の差を時間の削減や金銭的な見返りの推定ではないとする。PRの増加を金額に換算して足さない使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減 ― 米国1,052社・2010〜18年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず ― デンマーク2.5万人・2024年末までの記録</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務 ― 通販1社・1日〜2か月の実験</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の越境EC1社の無作為化実験は、生成AI機能による売上の増分を機能ごとに推定した（消費者1人当たり、数日〜2か月）。売上であり粗利・費用は測っておらず、年換算は効果の一定と業務間の加算を仮定した概算。購入額は出店者の商品を含む流通額で同社の売上高ではなく、金額で確認できた便益の分子（追加粗利）に換算するには自社販売分の粗利と出店者分の手数料収入に分ける必要があるため、ai_linkのgradeは変えない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量 ― 66社7,137人・6か月の実験</a> <time>2026.12.17</time><p class="metric-ev-note">66社の無作為化実験が測ったのはアプリの利用時間と活動の量で、金額の便益は測っていない。浮いた時間を便益に置き換えない例として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html">標準を外れた改変が多いほど、提供元が原因の障害も起きやすい ― ERP導入48社・10年の記録</a> <time>2026.12.18</time><p class="metric-ev-note">障害の損失は面談の見積もりとモデルによる試算で、実現した便益は測っていない。返済の成否を試算ではなく実際の損失の減少で判定する使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a> <time>2026.12.19</time><p class="metric-ev-note">観測研究は請求額・粗利・利益を測っていない。使用量を便益に置き換えず、金額で確かめる使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-2">
+<div class="metrics-layer-head"><h2>KPI（北極星）</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">KGIに向けて継続監視する2つの指標。費用側（合格した仕事1件当たりの総費用：成果を安く出せているか）と価値側（新製品・新機能の投入数：顧客に使われる成果を出せているか）を必ず並べて見る。片方だけを改善目標にしない。</p>
+
+
+<details class="metric-card" id="unit_cost_per_accepted_outcome">
+  <summary>
+    <h3>合格した仕事1件当たりの総費用</h3>
+    
+    <span class="metric-evidence-count">根拠 30本</span>
+  </summary>
+  <p class="metric-def">対象期間の総費用（人件費換算・推論・CI・基盤・レビュー・手戻り・失敗や中断した試行を含む） ÷ 品質基準を満たして受け入れられ、事前に定めた観測期間のうちに差し戻し・再修正・取り消しが生じなかった（確定した）仕事の数（重複を除く）</p>
+  <p class="metric-meta"><span>単位：円/件</span><span>頻度：週次または月次</span><span>集計単位：チーム・サービス×作業種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note">分子の費用はKGIの構成要素だが、分母の成果数が事業価値につながるかは未検証。
+</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：因果）</span> <span class="link-note">測られたのは分母側（完了PR数・リリース数）の変化のみ。費用そのものは未測定。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：品質調整済み成果単位原価、成果単位費用、受入成功原価、受入品質の変更原価、品質調整済み単位原価、確定成果単位原価、合格した変更1件当たりの費用、受け入れた課題1件当たりの費用</p>
+  <p class="metric-sub">注意：企業単位では初期のAI投資に費用削減の経路が検出されなかった（<a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減</a>）。この指標の改善だけでAI投資を評価すると製品側の便益を見落とし得る。記事ごとに分子の範囲が異なる（総開発費用のみ／推論・レビュー・手戻りまで等）。正式定義は最も広い範囲に揃える。成果数を水増しする方向の悪用は合格した課題の割合・後で直した課題の割合で検出する。2026年12月20日のオーナー判断で、分母を「受け入れられた成果」から「確定した成果」（合格した後、事前に定めた観測期間のうちに差し戻し・再修正・取り消しが生じなかったもの）に改めた。観測期間の長さは定義の版として記録し、四半期以上変えない。観測期間が終わっていない直近の期間は、受入ベースの暫定値として確定値と区別して示す。idは既存記事・他台帳からの参照のため変えない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（30）・記事ごとの補足 24件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-token-cap-disclosure-placebo.html">トークンの上限をAIに伝えても、解決率は無関係な1文と同程度 ― 136課題・関数1つの修正の実験</a> <time>2026.12.29</time><p class="metric-ev-note">研究が測ったのは解決1件当たりのトークンで、請求額と、止まった課題を人が引き取る費用を含まない。上限の高さを総費用で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/28/ai-coding-productivity-meta-analysis-lab-field.html">AI開発支援の生産性向上は、企業の研究でははっきりせず ― 14研究の統合（企業は3研究）</a> <time>2026.12.28</time><p class="metric-ev-note">研究は費用を統合していない。広げた後の採否を、利用料と確認・やり直しの人件費まで含む総費用で見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPR数も多いが、途中で頭打ち ― Microsoftの1.6万人・43週の観測</a> <time>2026.12.26</time><p class="metric-ev-note">研究は費用を測っておらず、PRには手直しも含まれる。利用の支援を広げるかを、支援の費用まで含む総費用で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用も成功も減少 ― 公開課題の記録1,276回での試算</a> <time>2026.12.26</time><p class="metric-ev-note">研究の値は、実行と監視の課金を、打ち切られずに残った成功の数で割ったもので、人の費用と合格した後の確定を含まない。打ち切った課題を人が引き取る費用まで入れて採否を決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率 ― 公開記録14.7万件での試算</a> <time>2026.12.26</time><p class="metric-ev-note">公開の実行記録での試算は、費用も人の時間も測っていない。途中で止める仕組みを、続ける場合と比べて採否を決める値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、多くの課題で途中から頭打ち ― 開発以外の公開課題5種の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は人の時間と検証用の課題を作る手間を数えていない。自己改善を続けるかを総費用で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">起動を確かめるツールを渡すと、AI製アプリはほぼ起動 ― 小さなWebアプリ1,116本の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は人の時間とツールの整備を数えていない。確認のツールを広げるかを総費用で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らず ― 1回の指示で終わる103課題の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は人の時間とツールの導入・保守を数えていない。成功1件当たりの請求額より広い総費用で採否を決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差 ― 公開課題・8モデル・3製品の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は人の確認と移行の時間を数えていない。製品を替えるかを総費用で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減 ― 公開課題277件・5構成の実験</a> <time>2026.12.24</time><p class="metric-ev-note">研究は導入・保守の人件費と人の確認時間を数えていない。節約の仕組みを続けるかを総費用で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業時間が短縮 ― OSS 10件・小さな変更124件の実験</a> <time>2026.12.24</time><p class="metric-ev-note">研究は費用を測っていない。AGENTS.mdを書いて保つ時間も費用に入れる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正での書き換えが多め ― OSS 182件・2025〜26年の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究は費用も受け入れた課題も測っていない。マージ後の修正を費用に入れる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少 ― Javaの151件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">公開Javaの151リポジトリの差の差は、費用は測っていない。行数が12.8%増えたことから、行数やPR数を分母にせず確定した成果で数える使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">AIのPRの取り消しは、人より少ない製品も多い製品も ― 5製品のPR・90日間の観測</a> <time>2026.12.23</time><p class="metric-ev-note">公開OSSのPRの観測研究（査読前）は、費用は測っていない。マージ後90日の取り消しの割合が製品で逆向きに分かれたことから、製品と作業の種類を分けて、確定した仕事1件当たりの費用を比べる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か ― OSS 117件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">公開OSSの518件の差の差は、費用は測っていない。先にAIエディタを使っていた117件で速さの平均の増加が有意でなかったことから、今の環境に足した分の費用を比べる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html">得点の高いAIモデルでも、マージ率が上がったとは言えなかった ― 297人・19日間の提供停止での比較</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAIモデルの得点と成果の自然実験は、費用は測っていない。得点の高いモデルを使えてもマージ率に有意差がなかったことから、モデルの切り替えを点数でなく合格した仕事1件あたりの総費用の比較で決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量 ― 66社7,137人・6か月の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定 ― 3社4,867人・2022〜23年の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず ― 50万人超・公開された活動の観測</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">AIが自作したスキルは、費用を増やす場合も ― 公開課題・8条件の比較実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少 ― 公開課題100件ずつの実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減 ― 米国1,052社・2010〜18年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a> <time>2026.12.19</time><p class="metric-ev-note">2026-12-19の利用量観測研究は、トークンとコミットの対応が弱いことを示した。総費用・品質・受入成果は未測定であり、両者の課題単位の接続を設計する参考根拠として登録。因果gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">マージしたAIの修正の約1割で、元のエラーが再発 ― テスト修復1社・判定済み172件の事例</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCI失敗テスト自動修復の本番事例は、分母を「マージ」ではなく「再発しないことを統計的に確定した修正」とし、失敗した試行を含むAI利用費を確定修正1件当たりで報告した（レビュー時間は含まない下限）。対照群のない単一企業の事例で、分母の定義の具体例として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず ― 公開Copilotの依頼32万件の記録</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCopilot委任の観測研究は、追加のやり取りがあった課題（29.3%）では出力トークン合計の57%がそのやり取りで生じることを示した。費用は金額ではなく出力トークンの代理値で、レビュー時間は未測定。分子を最初の実行と追加のやり取りに分ける設計の参考として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率 ― 463人・4.5万件の利用記録の観測</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21のサブエージェントへの委任の観測研究（単一系統のエージェントの公開利用記録）は、委任1回の費用（時間4.4倍・トークン2.2倍）と、単独で最大2回まで頼み直した場合の解決率を同じ課題の始まりで比べ、頼み直す単独の方が解決率が高かった。開発者の確認時間は測られておらず、費用は金額ではない。分子に人の確認・頼み直しの時間を入れ、比較相手に頼み直しを含める設計の参考として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の655社の研究（導入時期の違いを利用した差の差）は、AIエージェント導入の12か月後にPR作成が35.7%増えた一方、本番に反映して閉じた課題の数の増加は13.7%で有意でなかったことを示した。分母の成果を工程の途中（PR）で数えるか、本番反映で完了した課題で数えるかで、AIの効果の見え方が大きく変わる具体例として登録。費用は測られていない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は確かめられず ― 75人（計画は128人）の実験</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAI支援のコードの引き継ぎの実験は、書いた人とは別の開発者による次の改修の時間を無作為化して比べ、有意差を検出しなかった（人数が計画に届かず、小〜中程度の差は判断できない）。金額・費用は測られていない。元の成果に紐づく次の改修の費用を、二重に数えないよう別集計で並べる使い方の根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">Copilotの登場後、中心の開発者のコミット数は減少 ― MicrosoftのOSS・2020〜22年</a> <time>2026.12.24</time><p class="metric-ev-note">Microsoftの公開OSSの準実験は、費用もレビューの時間も測っていない。中心の開発者の確認と手直しの時間を費用に含める根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">Copilot利用後、マージの件数もマージまでの時間も増加 ― OSS 7,637件・2021〜22年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">公開OSSの準実験は費用を測っていない。議論と確認の時間を費用に含める根拠として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="new_offerings_launched">
+  <summary>
+    <h3>新製品・新機能の投入数</h3>
+    
+    <span class="metric-evidence-count">根拠 4本</span>
+  </summary>
+  <p class="metric-def">対象期間に顧客へ提供を開始し、事前に定めた利用の目標に届いた新製品・新機能の数</p>
+  <p class="metric-meta"><span>単位：件</span><span>頻度：四半期</span><span>集計単位：プロダクト</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note">研究は製品革新を成長の経路と解釈したが、製品革新の指標から売上への関係は直接推定していない。
+</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note">研究が測ったのは企業単位の商標数・製品特許数で、ソフトウェアの機能数ではない。通常の回帰では正の関係があったが、操作変数推定では有意でない列もあったため相関とした。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：価値側のKPI。機能の細分化による水増しを防ぐため、利用の目標（例：公開後90日の利用者数・利用率）と「1件」の単位を四半期以上固定する。費用側の合格した仕事1件当たりの総費用と並べて見て、費用を下げて投入数が減っていないか、投入数を増やして費用が膨らんでいないかを確認する。追加粗利への接続は比較設計で別途確かめる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（4）・記事ごとの補足 3件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減 ― 米国1,052社・2010〜18年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a> <time>2026.12.19</time><p class="metric-ev-note">2026-12-19の利用量観測研究はコミット数を観測し、顧客への投入・利用・事業価値を測っていない。活動と投入の分離を支持する測定設計の参考。現行gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務 ― 通販1社・1日〜2か月の実験</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の越境EC1社の無作為化実験は、生成AIを組み込んだ個々の機能の売上効果を測り、効果が機能ごとに検出なしから16.3%まで開くことを示した。機能の数と売上の関係は測っていないため、value_linkのgradeの追加根拠ではない。数を価値の代わりにせず、機能ごとの比較実験と並べる設計の根拠として登録。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず ― 50万人超・公開された活動の観測</a> <time>2026.12.17</time><p class="metric-ev-note">観測研究では、新規アプリ数の増加に見合う利用の増加が観測されなかった。件数だけでなく利用の目標を置く理由として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-3">
+<div class="metrics-layer-head"><h2>ガードレール</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">KPI（北極星）の改善が品質・完了・予算を犠牲にしていないかを継続監視する指標。KPI（北極星）と必ずセットで見る。</p>
+
+
+<details class="metric-card" id="acceptance_rate">
+  <summary>
+    <h3>合格した課題の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 20本</span>
+  </summary>
+  <p class="metric-def">品質基準に合格した課題数 ÷ 処理を開始した課題数（どちらも重複を除く）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：週次</span><span>集計単位：チーム・サービス×作業種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note">構成間の品質差は統計的に検出されなかった（同等性の証明ではない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html">高いAIエージェントほど正確とは、多くの場合言い切れなかった</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：受入率</p>
+  <p class="metric-sub">注意：品質基準を緩めると上がるため、基準の版を固定して記録する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（20）・記事ごとの補足 18件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-lint-fix-swallowed-errors.html">AIが警告を消した関数に、エラーを握りつぶすバグが残存 ― 仕込んだ335件・7モデルの実験</a> <time>2027.01.02</time><p class="metric-ev-note">研究が測ったのは、警告が消えたのに、AIに見せないテストに合格しない割合である。警告の消滅やCIの合格だけで合格と数えない例として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-token-cap-disclosure-placebo.html">トークンの上限をAIに伝えても、解決率は無関係な1文と同程度 ― 136課題・関数1つの修正の実験</a> <time>2026.12.29</time><p class="metric-ev-note">研究の解決率は公開課題の自動採点によるもので、社内の受入基準とは異なる。上限で止まった課題を分母に残す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html">余分な変更をしないよう指示すると、AIの変更量が減少 ― 公開課題500件・14モデルの実験</a> <time>2026.12.30</time><p class="metric-ev-note">研究の解けた割合は公開課題の自動採点によるもので、社内の受入基準とは異なる。変更を出さずに終わった課題を分母に残す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用も成功も減少 ― 公開課題の記録1,276回での試算</a> <time>2026.12.26</time><p class="metric-ev-note">研究の成功は公開課題の自動採点によるもので、社内の受入基準とは異なる。打ち切った課題を分母に残し、誤って止めた成功を見失わない使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率 ― 公開記録14.7万件での試算</a> <time>2026.12.26</time><p class="metric-ev-note">研究の解決率は公開課題の自動採点によるもので、社内の受入基準とは異なる。途中で止めた課題を分母に残す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、多くの課題で途中から頭打ち ― 開発以外の公開課題5種の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は受入を測っていない。測ったのは公開課題の正答率で、有意差はないが同等性の検定もない。改善と停止の判断に使っていない課題で版を比べる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">起動を確かめるツールを渡すと、AI製アプリはほぼ起動 ― 小さなWebアプリ1,116本の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究の起動率と点数は試験用の採点で、社内の受入基準とは異なる。起動しなかった課題を分母に残す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らず ― 1回の指示で終わる103課題の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究の成功率は試験用課題の自動採点で、社内の受入基準とは異なる。もともと96%を超え、小さな悪化は見逃している可能性がある。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差 ― 公開課題・8モデル・3製品の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究の成功率は公開ベンチマークの自動採点によるもので、社内の受入基準とは異なる。決まりを破って得た合格を除く使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減 ― 公開課題277件・5構成の実験</a> <time>2026.12.24</time><p class="metric-ev-note">研究の合格率は公開ベンチマークの自動採点によるもので、社内の受入基準とは異なる。差の検定はない。打ち切った課題を分母に残す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業時間が短縮 ― OSS 10件・小さな変更124件の実験</a> <time>2026.12.24</time><p class="metric-ev-note">研究は成果の正しさを体系的に評価していない（50件の目視確認のみ）。時間の短縮と並べて悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">AIのPRの取り消しは、人より少ない製品も多い製品も ― 5製品のPR・90日間の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究の取り消しの割合は、マージ済みで履歴を取れたPRだけが分母で、マージされなかったPRを含まない。落ちた分を見失わないために並べる指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html">得点の高いAIモデルでも、マージ率が上がったとは言えなかった ― 297人・19日間の提供停止での比較</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAIモデルの得点と成果の自然実験では、提供停止の分析から取り出したPRの標本の95%を作成者本人がマージしていた。別に、更新の前の週のマージ率も約95%と高かった。台帳の定義（品質基準の合格）とは異なり、作成者以外の承認を条件にしないと差が見えにくいことの例になる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html">高いAIエージェントほど正確とは、多くの場合言い切れなかった ― 48課題中心の公開記録の再分析</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少 ― 公開課題100件ずつの実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">マージしたAIの修正の約1割で、元のエラーが再発 ― テスト修復1社・判定済み172件の事例</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCI自動修復の事例では、マージ（受入）と再発しないことの確定が別の段階として報告され、受入だけでは効いた修正を数えられないことの具体例になる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率 ― 463人・4.5万件の利用記録の観測</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21のサブエージェントへの委任の観測研究は、受入の代わりに開発者の次の発言（失敗報告・拒否がないこと）を判定とし、1回目の解決率と頼み直しを含む解決率を分けて比べた。判定は言語モデルのラベル。1回目と頼み直しを含む値を並べる設計の参考として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず ― 公開Copilotの依頼32万件の記録</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCopilot委任の研究のマージ率（77%）は、決着したPRだけが分母で、台帳の定義（開始した課題が分母）とは異なる。併記の例として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった ― 公開課題・新しい2モデルの実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の単一・複数エージェント構成の対比較実験は、同じ試験課題での正答率・解決率の差を信頼区間付きで比べた。公開ベンチマークの自動採点で、社内の受入基準とは異なる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の655社の研究は、AIエージェント導入後に増えたPRのうちマージされたのは62.7%で、導入前の86.1%より低かったと推定した。数えたのはPRの単位で、課題の受入基準とは異なる。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="rework_rate">
+  <summary>
+    <h3>後で直した課題の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 21本</span>
+  </summary>
+  <p class="metric-def">合格した後に修正か再オープンが起きた課題数 ÷ 合格した課題数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・サービス×作業種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：再修正率</p>
+  <p class="metric-sub">注意：観測期間が短いと過小になるため、受入月コホートで一定期間後に確定させる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（21）・記事ごとの補足 20件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/genai-user-stories-quality-field-and-experiment.html">生成AIを使った開発者の完了ストーリー数は推定18%増 ― 1社201人・2023〜24年の記録</a> <time>2027.01.02</time><p class="metric-ev-note">研究は合格した後の直しを測っておらず、会社のコードの品質も調べられていない。増えた完了件数と並べて悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡</a> <time>2026.12.29</time><p class="metric-ev-note">研究が測ったのはマージ後の行の書き換えの起きやすさで、機能の追加による変更も含み、合格した後の直しだけではない。書き換えの多さが直しの多さを伴うかを並べて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/28/ai-coding-productivity-meta-analysis-lab-field.html">AI開発支援の生産性向上は、企業の研究でははっきりせず ― 14研究の統合（企業は3研究）</a> <time>2026.12.28</time><p class="metric-ev-note">研究は品質も合格した後の直しも統合していない。時間の短縮と並べて悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPR数も多いが、途中で頭打ち ― Microsoftの1.6万人・43週の観測</a> <time>2026.12.26</time><p class="metric-ev-note">研究は、増えたPRのうち手直しの割合を分けていない。PRの増加と並べて手直しを見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、多くの課題で途中から頭打ち ― 開発以外の公開課題5種の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は合格した後の修正を測っていない。採点では見えない悪化を後から見つける使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">起動を確かめるツールを渡すと、AI製アプリはほぼ起動 ― 小さなWebアプリ1,116本の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は合格した後の直しを測っていない。確認をすり抜けた誤りを見つける値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らず ― 1回の指示で終わる103課題の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は合格した後の直しを測っていない。渡す情報を削った後に手戻りが増えていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差 ― 公開課題・8モデル・3製品の実験</a> <time>2026.12.25</time><p class="metric-ev-note">研究は合格した後の直しを測っていない。設定を軽くした後に手戻りが増えていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減 ― 公開課題277件・5構成の実験</a> <time>2026.12.24</time><p class="metric-ev-note">研究は合格した後の直しを測っていない。節約の後に手戻りが増えていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業時間が短縮 ― OSS 10件・小さな変更124件の実験</a> <time>2026.12.24</time><p class="metric-ev-note">研究は合格した後の直しを測っていない。古いAGENTS.mdによる誤りを見つける値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正での書き換えが多め ― OSS 182件・2025〜26年の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのは、是正のコミットで書き換えられた行の起きやすさで、課題単位の後で直した課題の割合ではない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少 ― Javaの151件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">研究は合格した後の直しを測っていない。分母がコード量に左右されない値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">AIのPRの取り消しは、人より少ない製品も多い製品も ― 5製品のPR・90日間の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのは、PRで最も多く変更されたファイルに90日以内に取り消しを示すコミットが加わったPRの割合（人間11.5%、製品別6.1〜14.5%）で、課題の再修正ではない。作業の違いは除けていない。再修正の内訳として取り消しを分けて出す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か ― OSS 117件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">公開OSSの518件の差の差は、合格した後の直しを測っていない。複雑さは増えたと推定されたため、速さと並べて悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中 ― OSS 806件・2024〜25年の観測</a> <time>2026.12.22</time><p class="metric-ev-note">公開OSS 806件の差の差は、合格した後の直しを測っていない。品質の側の結果は静的解析の警告と複雑さで、推定方法によって変わった。完了した課題の数と並べて、導入から3〜6か月目の悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html">得点の高いAIモデルでも、マージ率が上がったとは言えなかった ― 297人・19日間の提供停止での比較</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAIモデルの得点と成果の自然実験では、30日以内に取り消されたPRが0.3%と少なく、取り消し以外の修正は測られていない。モデルの比較で合格した後の修正も並べて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少 ― 公開課題100件ずつの実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">マージしたAIの修正の約1割で、元のエラーが再発 ― テスト修復1社・判定済み172件の事例</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCI自動修復の事例は、断続的な失敗では再発の判定に必要な観測回数を過去の失敗頻度から決める規則を示した（判定待ちを分母から分けて報告）。単一企業・対照群なしの事例。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は確かめられず ― 75人（計画は128人）の実験</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAI支援のコードの引き継ぎの実験は、受け入れテストに通ったコードへの機能追加の時間と品質を比べた。欠陥による再修正は測られていない。改修と欠陥による再修正を分け、作業時間の歯止めとして並べる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">Copilotの登場後、中心の開発者のコミット数は減少 ― MicrosoftのOSS・2020〜22年</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測ったのは、PRを出した後、マージされる前に加えられたコミットの数（PRの件数をそろえて2.4%増）で、合格した後の直しではない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">Copilot利用後、マージの件数もマージまでの時間も増加 ― OSS 7,637件・2021〜22年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究が質の目印にしたのは、マージされたPR1件当たりの課題と不具合の報告の件数（有意な変化なし）で、合格した後の直しではない。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="quality_guardrails">
+  <summary>
+    <h3>悪化させない品質の指標</h3>
+    
+    <span class="metric-evidence-count">根拠 10本</span>
+  </summary>
+  <p class="metric-def">合格した課題の割合、後で直した課題の割合、レビュー見逃し率、重大欠陥、P95所要時間を課題種別・難易度別に並べた指標群</p>
+  <p class="metric-meta"><span>単位：複合</span><span>頻度：週次</span><span>集計単位：チーム・サービス×作業種別×難易度</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note">構成間の品質差は統計的に検出されなかった。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少</a>）</span></dd>
+  
+  </dl>
+  <p class="metric-sub">構成：<a href="#acceptance_rate">合格した課題の割合</a>、<a href="#rework_rate">後で直した課題の割合</a>、<a href="#critical_incident_rate_by_cause">原因別重大障害率</a></p>
+  <p class="metric-sub">以前の名前と別の書き方：品質ガードレール</p>
+  <p class="metric-sub">注意：単一の値に合成しない。レビュー見逃し率・重大欠陥・P95所要時間は根拠が増えたら個別エントリに分ける。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（10）・記事ごとの補足 9件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少 ― 公開課題100件ずつの実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a> <time>2026.12.19</time><p class="metric-ev-note">2026-12-19の利用量観測研究ではコード品質・受入が未測定。活動量だけで経済性を評価できないという計測上の注意を補強する参考根拠であり、品質効果の根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html">セキュリティ検査の規則を絞っても、時間の約半分は減らず ― Java 111件・理想的に絞った場合の実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の選択的セキュリティスキャンのベンチマーク研究（Java公開プロジェクトの過去コミットの再現）は、スキャン方針ごとの警告の見逃し（全量スキャンで警告が出るコミットのうち、警告を出す規則を一つも実行しなかった件数）を選択手法間で比べた。記事では構成要素の「スキャン見逃し率」として使う。脆弱性の見逃しは件数が少なく手法間の差は有意でない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に ― 欠陥を含むPR 75件・5モデルの実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のAIコードレビューの比較実験は、指摘数の上限なしでは指摘の量が検出の増加と混ざること、指摘0件のレビューにも見逃しがありうること（AI監査2者の一致による判定）を示した。PR当たり指摘数・誤指摘の割合・指摘0件の見逃しを並べる設計の参考として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった ― 公開課題・新しい2モデルの実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の単一・複数エージェント構成の対比較実験は、並列の複数構成がP90の実行時間を縮める一方で費用が増えることを示した。所要時間はエージェントの実行時間。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html">「AIで生産性が上がった」という結果は、体感の指標で多め ― 2023年以降の文献45本（集計は27本）</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の系統的レビューでは、コードの品質の結果16件のうち3件が否定的（不具合・修正の増加）だった。時間の短縮と並べる根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務 ― 通販1社・1日〜2か月の実験</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の越境EC1社の無作為化実験は、顧客向けの生成AI機能で売上が増えた業務でも、返品率・高評価の割合が悪化しなかったことを処置群と対照群で比べた。記事では台帳の定義（開発側の指標群）を顧客向け機能に当てはめ、構成要素を返品率・高評価の割合・問い合わせの再発に置き換えて使うと明示した。購入者に限った比較で、開発工程の品質ではないため、gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">AIで作業は短く見えたが、条件をそろえると言い切れなかった ― Google社内96人・2024年の実験</a> <time>2026.12.23</time><p class="metric-ev-note">作業時間の無作為化実験は、コードの品質を調べていない。完了の基準はテストの合格だけである。時間の比較に必ず並べて悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定 ― 3社4,867人・2022〜23年の実験</a> <time>2026.12.17</time><p class="metric-ev-note">3社の実験は、レビューの承認率やビルドの成功率を品質の代理として見た。完了PRの増加と並べて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a> <time>2026.12.17</time><p class="metric-ev-note">16人の実験が測ったのは所要時間で、品質は主な指標ではない。時間の短縮と並べて見る使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="incomplete_rate">
+  <summary>
+    <h3>未完了率</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">作成コホートのうち観測締切時点で未完了の件数 ÷ 作成件数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム×作成月</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：完了済みだけで所要時間を集計すると短く見える偏りを検出する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率 ― 公開記録14.7万件での試算</a> <time>2026.12.26</time><p class="metric-ev-note">研究は未完了率を報告していない。合計の上限で途中で切れたやり直しは、解決に数えていない。上限に達して終わった課題を見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず ― 公開Copilotの依頼32万件の記録</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCopilot委任の研究は、決着したPRだけでマージ率を集計しており、未決着の課題を除くと高く見える偏りの具体例になる。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="budget_overrun_rate">
+  <summary>
+    <h3>運用予算超過率</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">費用上限を超えた評価期間数 ÷ 全評価期間数。課題ごとのP95費用も併記</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・エージェント構成</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html">高いAIエージェントほど正確とは、多くの場合言い切れなかった ― 48課題中心の公開記録の再分析</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a> <time>2026.12.19</time><p class="metric-ev-note">2026-12-19の利用量観測研究はトークン使用量と社内課金単位を扱うが、通貨費用や予算超過を測っていない。課金実績の別計測を提案する参考根拠。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="incident_causing_pr_share">
+  <summary>
+    <h3>障害の原因になったPRの割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">本番障害の原因と特定されたPR数 ÷ 同じ期間にマージされたPR数。変更の大きさと言語の区分ごとに出し、原因が不明の障害の数を並べる</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：半期</span><span>集計単位：リポジトリ×変更の大きさ×言語</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note">Metaの観測では、大きさ・言語・ほかのコードとのつながりなどをそろえると、コード補完AIのコードを含む箇所の割合が高い変更ほど障害がわずかに起きにくい関連があった。そのままの割合は低くなく、効果とは言えない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：件数が少ないので、小さいチームや短い期間では比べない。原因の特定は人の調査による。変更の割合で、稼働時間当たりの件数を見る「原因別重大障害率」とは分母が違う。個人の評価に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず ― 大きさなどをそろえたMeta 1社の観測</a> <time>2027.01.02</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="critical_incident_rate_by_cause">
+  <summary>
+    <h3>原因別重大障害率</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">業務に支障が出た重大障害の件数 ÷ 稼働時間。自社が原因、提供元（基盤の会社など）が原因、不明に分けて集計</p>
+  <p class="metric-meta"><span>単位：件/1,000稼働時間</span><span>頻度：四半期</span><span>集計単位：サービス</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note">根拠記事の研究は障害確率と面談による損失見積もりから期待損失を例示したが、実現損失との照合はない。
+</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：件数が少ないため短期・小単位で判断しない。重大度の基準の版を記録し、原因不明の割合も併記する。負債返済の副作用（提供元が原因の障害の増加）を見つけるために見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html">標準を外れた改変が多いほど、提供元が原因の障害も起きやすい ― ERP導入48社・10年の記録</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-4">
+<div class="metrics-layer-head"><h2>診断</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">KPI（北極星）やガードレールが動いたときに原因の工程・費用を特定するための指標。目標値にしない。</p>
+
+
+<details class="metric-card" id="rewritten_line_share">
+  <summary>
+    <h3>マージ後に書き換えられた行の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">マージから90日以内に変更か削除された行数 ÷ 同じPRで加わった行数。全部の行をまとめた値と、PRごとの割合の平均を並べる。取り込んだ外部のコードと自動生成のファイルは除く</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期</span><span>集計単位：リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note">公開リポジトリの観測では、Devinのコードは数える単位で推定の向きが変わり、どちらも有意ではなかった。Copilotなど4製品をまとめると、多くの測り方で人より書き換えられにくい推定だった。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：書き換えには機能の追加も含まれるので、多いことを質の低さと見なさない。2つの数え方で向きが変われば、差は分からないと報告する。目標にすると必要な手直しを避ける動きが出るため、目標にしない。誰のコードが書き換えられたかを個人の評価に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡</a> <time>2026.12.29</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="largest_pr_line_share">
+  <summary>
+    <h3>大きいPR 5件が占める行の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">期間内に加えた行が多い順に5件のPRの行数 ÷ 同じ期間の全部のPRで加わった行数。AIのPRと人のPRで別々に出す</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期</span><span>集計単位：リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：行で数えた指標が数件のPRで決まっていないかを確かめるための値。良し悪しの値ではなく、高いときは行で数えた値を報告に使わない。研究ではDevinの大きいPR 5件が行の50.2%を占めた。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡</a> <time>2026.12.29</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="inference_cost_per_task">
+  <summary>
+    <h3>課題1件当たりのAI利用料</h3>
+    
+    <span class="metric-evidence-count">根拠 20本</span>
+  </summary>
+  <p class="metric-def">対象期間の全試行（主担当・委譲先・再試行を含む）のモデル課金合計 ÷ 開始した課題数（重複を除く）</p>
+  <p class="metric-meta"><span>単位：円/件</span><span>頻度：週次</span><span>集計単位：エージェント構成×課題種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">構成（根拠：定義）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note">スキル導入・処理の委譲で推論費用が変化した。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">AIが自作したスキルは、費用を増やす場合も</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：課題当たり推論原価、推論原価、課題1件当たりAPI費用</p>
+  <p class="metric-sub">注意：料金表・キャッシュ条件の改定で値が動くため、料金表の版を記録する。単独で目標にすると失敗が増えても下がり得る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（20）・記事ごとの補足 18件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-lint-fix-swallowed-errors.html">AIが警告を消した関数に、エラーを握りつぶすバグが残存 ― 仕込んだ335件・7モデルの実験</a> <time>2027.01.02</time><p class="metric-ev-note">研究はAI利用料をモデルごとの合計と1回当たりで示したが、docstringを読み直させる場合の増え方は示していない。読み直しの分も分子に入れる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-token-cap-disclosure-placebo.html">トークンの上限をAIに伝えても、解決率は無関係な1文と同程度 ― 136課題・関数1つの修正の実験</a> <time>2026.12.29</time><p class="metric-ev-note">研究が測ったのは課金に相当するトークンの計算値で、請求額ではない。上限で失敗が増えても安く見えることの例として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html">余分な変更をしないよう指示すると、AIの変更量が減少 ― 公開課題500件・14モデルの実験</a> <time>2026.12.30</time><p class="metric-ev-note">対応比較実験は、短い指示を足すと1課題当たりの入力トークンが平均15%減ったことを示したが、請求額は示していない。指示の有無で並べて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-early-stop-monitor-cost.html">AIの作業を早めに打ち切ると、費用も成功も減少 ― 公開課題の記録1,276回での試算</a> <time>2026.12.26</time><p class="metric-ev-note">研究は課題当たりの値を示していない。定価での計算で、キャッシュの割引を含まない。監視役のAIの課金も分子に入れ、内訳を分ける使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/26/coding-agent-cold-restart-vs-continue.html">失敗しそうなAIも、一からやり直すより続けるほうが高い解決率 ― 公開記録14.7万件での試算</a> <time>2026.12.26</time><p class="metric-ev-note">研究が測ったのは記録の長さ（トークン）で、キャッシュの割引と請求額を含まない。止めた実行とやり直しの両方を分子に入れる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/self-improving-ai-loop-stopping-token-savings.html">AIの自己改善は、多くの課題で途中から頭打ち ― 開発以外の公開課題5種の実験</a> <time>2026.12.25</time><p class="metric-ev-note">対応比較実験は、自己改善ループの過程のトークンを、途中で止めた場合と予定の回数まで回した場合で比べた（主な5種のうち4種で37.8〜91.6%減）。課題当たりの値も金額も示されていない。改善ループと採点の課金も分子に入れる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/agent-verification-tools-app-launch-cost.html">起動を確かめるツールを渡すと、AI製アプリはほぼ起動 ― 小さなWebアプリ1,116本の実験</a> <time>2026.12.25</time><p class="metric-ev-note">対応比較実験は、1本当たりのトークンの中央値を設定ごとに示した（起動確認21.4万、ツールなし26.2万、シェル61.5万）。金額と、割引料金の扱いは示されていない。自社では請求額で測る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/tool-output-compression-billed-cost.html">コマンド出力を大きく削っても、AIの請求額は減らず ― 1回の指示で終わる103課題の実験</a> <time>2026.12.25</time><p class="metric-ev-note">対応比較実験は提供元の請求額で1回の実行当たりの費用を比べた。台帳の定義（開始した課題が分母）とは分母が違う。トークンの削減率を費用の代わりにしない使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/25/coding-agent-harness-cost-success-benchmark.html">同じAIモデルでも、使う製品によって費用に差 ― 公開課題・8モデル・3製品の実験</a> <time>2026.12.25</time><p class="metric-ev-note">公開ベンチマークの対応比較実験は、同じモデルでも製品により1回の実行当たりの費用が変わること（成功率の差が10ポイント以内と確かめられた36組で中央値1.33倍）を示した。値は料金表での換算で、サブエージェントの分を含む。台帳の定義（開始した課題が分母）とは分母が違う。製品と料金表の版を記録する使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agent-cost-control-from-past-runs.html">過去の作業記録で無駄を省くと、AIの利用費が2〜3割減 ― 公開課題277件・5構成の実験</a> <time>2026.12.24</time><p class="metric-ev-note">公開ベンチマーク277課題の対応比較実験は、仕組み自身が使うAIの料金も課題に割り当てて、課題当たりの平均費用の変化（18.4〜30.9%減）を示した。示されたのは割合だけで金額はない。節約の仕組みの費用も分子に入れる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/agents-md-agent-token-runtime.html">AGENTS.mdがあると、AIの作業時間が短縮 ― OSS 10件・小さな変更124件の実験</a> <time>2026.12.24</time><p class="metric-ev-note">公開OSSの124件の対応比較実験は、トークンの量を測ったが金額は示していない。総量の差に有意の印はなく、総量がキャッシュを二重に数えているかも原文では分からない。入力・キャッシュ・出力を分けて残す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/coding-model-benchmark-gain-merged-work.html">得点の高いAIモデルでも、マージ率が上がったとは言えなかった ― 297人・19日間の提供停止での比較</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAIモデルの得点と成果の自然実験は、モデルの費用を測っていない。モデルを比べるときに費用差の理由を探る内訳として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">AIが自作したスキルは、費用を増やす場合も ― 公開課題・8条件の比較実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/training-free-delegation-agent-cost-efficiency.html">作業の一部を小型モデルに任せると、AIの費用が減少 ― 公開課題100件ずつの実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a> <time>2026.12.19</time><p class="metric-ev-note">2026-12-19の利用量観測研究は課題ごとの消費・成果を対応づけられず、実請求費用も測っていない。分子・分母の整合と全試行の帰属を設計する参考。現行の統制実験gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ci-test-repair-confirmed-fix-cost.html">マージしたAIの修正の約1割で、元のエラーが再発 ― テスト修復1社・判定済み172件の事例</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCI自動修復の事例は診断1回・修復試行1件・マージPR1件当たりのAI利用費を定価換算で報告した（期間途中のモデル変更あり、下限推定）。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率 ― 463人・4.5万件の利用記録の観測</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21のサブエージェントへの委任の観測研究は、委任した依頼の費用を同等の単独の何回分かに換算し（損益分岐は1.36回分）、サブエージェントの使用量は終了時の文脈の大きさからの近似で、記録は委任の54%にとどまった。全試行に委譲先と頼み直しを含める定義の具体例として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず ― 公開Copilotの依頼32万件の記録</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のCopilot委任の観測研究は、課題当たりの出力トークンを依頼の種類別・実行段階別に報告した（記録は課題の71.6%）。課金単位は実行回数のみを数え、作業量を反映しない。金額ではない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に ― 欠陥を含むPR 75件・5モデルの実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のAIコードレビューの比較実験は、失敗した実行を全額で数え、指摘0件やボットのPRを分母に含めると費用の見え方が変わること（ボットのPRが費用の約4割）と、プロンプトキャッシュの有無で設定間の費用差が縮むことを示した。分母を全PRにする設計と請求額・定価換算の併記の参考として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/multi-agent-vs-single-agent-cost.html">AIを複数に分けても、1つで動かすより優れるとは言えなかった ― 公開課題・新しい2モデルの実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の単一・複数エージェント構成の対比較実験は、最適化の予算をそろえた構成間で課題当たり費用（定価換算）を比べ、単一構成がキャッシュにより安くなりやすい一方、キャッシュの効きにくいモデルでは逆転する例も示した。料金表の版とキャッシュ割合を併記する根拠として登録。公開ベンチマークでの比較。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="confirmed_serious_defect_review_cost">
+  <summary>
+    <h3>重大な欠陥1件当たりのAIレビューの費用</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">対象期間のAIレビューの全実行（失敗・再試行・指摘0件・ボットのPRを含む）の課金額 ÷ 保守担当者の抜き取り確認で重大と判断された一意の欠陥数（推定値と区間を併記）</p>
+  <p class="metric-meta"><span>単位：円/件</span><span>頻度：四半期</span><span>集計単位：リポジトリ群×モデル×推論強度</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note">分子は費用だが、見つかった欠陥の数が事業価値（回避損失）につながるかは測られていない。
+</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note">公開ベンチマークとOSSの過去PRの再実行で、推論強度・モデルの違いにより一致・確認済み欠陥1件当たりの費用が変わった。欠陥の確認はLLM判定者2者の一致で、人の確認は論文の著者1人の抜き取り。原文の分母は重大度を問わない欠陥で、重大欠陥に絞った比較は件数が少ない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：確認済み重大欠陥当たりレビュー原価</p>
+  <p class="metric-sub">注意：分母が少ないと大きく振れるため、件数と区間を必ず併記し、目標値にしない。請求額（キャッシュ込み）と定価換算を併記する。指摘0件のレビューも見逃しを含みうるため、悪化させない品質の指標の見逃しの割合と並べて見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に ― 欠陥を含むPR 75件・5モデルの実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="operating_cost">
+  <summary>
+    <h3>運用費用</h3>
+    
+    <span class="metric-evidence-count">根拠 4本</span>
+  </summary>
+  <p class="metric-def">課金実績・ツール・人間の監督・再実行などを含む月間の運用費用</p>
+  <p class="metric-meta"><span>単位：円/月</span><span>頻度：月次</span><span>集計単位：エージェント構成</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">構成（根拠：定義）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：KPI（北極星）の分子の内訳として見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（4）・記事ごとの補足 3件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/18/budget-constrained-agent-selection.html">高いAIエージェントほど正確とは、多くの場合言い切れなかった ― 48課題中心の公開記録の再分析</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html">セキュリティ検査の規則を絞っても、時間の約半分は減らず ― Java 111件・理想的に絞った場合の実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の選択的セキュリティスキャンのベンチマーク研究は、スキャン時間を固定費と規則ごとの費用に分け、選択器（LLM等）の応答時間とAPI料金を1,000コミット当たりで報告した。記事では集計単位をスキャン方針×ツールとし、確認用の全量スキャン費用を含める。金額は選択器の料金のみで、ランナー費用は時間で測られている。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/subagent-delegation-vs-retry-field.html">AIの分担1回より、1つのAIに2回まで頼むほうが高い解決率 ― 463人・4.5万件の利用記録の観測</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21のサブエージェントへの委任の観測研究は、委任した依頼の結果を報告したが（委任した依頼で失敗報告が少なく、修正指示は少なくなかった）、開発者の確認時間は測っていない。人の監督の時間を運用費用に含めて別に測る必要の根拠として登録。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の655社の研究は、請求データが得られた一部の企業について、AIエージェントへの1人当たり月額支出（2026年7月、中央値178ドル・平均808ドル）を記述した。効果の推定とは別の記述で、費用と成果を同じ単位で比べていない。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="wait_time_by_state">
+  <summary>
+    <h3>実作業・待ち時間</h3>
+    
+    <span class="metric-evidence-count">根拠 9本</span>
+  </summary>
+  <p class="metric-def">状態遷移履歴から求めた状態別の経過時間（暦時間）</p>
+  <p class="metric-meta"><span>単位：時間</span><span>頻度：月次</span><span>集計単位：チーム×工程</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note">655社の導入時期の違いを利用した差の差で、AIエージェント導入の12か月後にPRの提出からマージまでの日数が56.1%延び、最初のコメントまでの待ちとレビュー中の時間の両方が延びた。コーディング支援だけの導入では有意な変化はなかった。事業価値への接続は測られていない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：労働時間とは区別する。レビュー・統合・リリースの制約の特定に使う。PRの待ちは、最初の人のコメントまでとその後のマージまでに分けて記録する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（9）・記事ごとの補足 9件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/genai-user-stories-quality-field-and-experiment.html">生成AIを使った開発者の完了ストーリー数は推定18%増 ― 1社201人・2023〜24年の記録</a> <time>2027.01.02</time><p class="metric-ev-note">研究は工程ごとの時間を測っていない。AIに見直させる手順で延びた時間と、レビューで減った時間を分けて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず ― 大きさなどをそろえたMeta 1社の観測</a> <time>2027.01.02</time><p class="metric-ev-note">研究が測ったのは、作成者がレビューを待っていた時間。大きさなどをそろえると、コード補完AIのコードを含む箇所の割合が高い変更ほど短い関連があった。無作為ではなく、gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-vendor-revert-post-merge.html">AIのPRの取り消しは、人より少ない製品も多い製品も ― 5製品のPR・90日間の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究は、人間の最初のレビューまでの待ちを製品どうしで比べた（中央値はClaude Codeが12.6時間、ほかは1〜4時間）。人間のPRとの比較はなく、PRの大きさと製品が重なっている。大きさの区分で分けて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か ― OSS 117件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">公開OSSの518件の差の差は、待ち時間を測っていない。Agarwalらが、速さが伸びない理由の候補に確認と調整の負担を挙げたことから、それを確かめる内訳として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html">セキュリティ検査の規則を絞っても、時間の約半分は減らず ― Java 111件・理想的に絞った場合の実験</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の選択的セキュリティスキャンのベンチマーク研究は、CIのセキュリティスキャンの所要時間（中央値・P90）を実測した。記事ではCI状態のうちスキャン完了までの時間として使う。実際のPRの待ち時間ではなく再現環境の機械時間である。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html">「AIで生産性が上がった」という結果は、体感の指標で多め ― 2023年以降の文献45本（集計は27本）</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の系統的レビューでは、レビュー・承認までの時間の結果が研究によって増加・減少・差なしに分かれた。区間を分けて記録する根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の655社の研究は、リポジトリの多い企業ほどマージまでの延びが大きかったことも示した。待ちとレビュー中を分ける記録の根拠として登録。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">Copilot利用後、マージの件数もマージまでの時間も増加 ― OSS 7,637件・2021〜22年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測ったのは、提出からマージまでの経過時間の平均（8%延びたと推定）で、作業中と待ちには分けていない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず ― 50万人超・公開された活動の観測</a> <time>2026.12.17</time><p class="metric-ev-note">観測研究は工程ごとの待ち時間を測っていない。リリースまでの工程のどこが制約かを自組織で調べる使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="agent_pr_share_by_stratum">
+  <summary>
+    <h3>区分ごとのAIエージェントのPRの割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">変更した行数の3区分と主な言語で分けた区分ごとに、AIエージェントが作成者か共同作成者と記録されたPR数 ÷ 同じ区分のマージされたPR数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期</span><span>集計単位：リポジトリ×変更の大きさ×言語</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note">Metaの観測では、コード補完AIのコードは、行数の多い変更と特定の言語の変更に入りやすかった。エージェントのPRでの偏りは調べていない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：AIを使ったPRと使わないPRを平均で比べてよいかを確かめるための値で、多いほど良いわけではない。目標にしない。エージェントの印がないPRにも、コード補完AIのコードは入りうる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず ― 大きさなどをそろえたMeta 1社の観測</a> <time>2027.01.02</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="per_function_cognitive_complexity">
+  <summary>
+    <h3>関数当たりの認知的複雑度</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">月末時点の既定のブランチにある関数ごとの認知的複雑度の平均（生成コード・テスト・外部からマージしたコードを除く。定義の正本は Engineering Organization の台帳）</p>
+  <p class="metric-meta"><span>単位：点</span><span>頻度：月次</span><span>集計単位：リポジトリ×言語</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：合計値は規模の拡大と混ざるため使わない。目標値にせず、後で直した課題の割合が悪化したときに原因を探る内訳として見る。解析ツールと版を言語ごとに固定する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 3件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少 ― Javaの151件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのは部品どうしの依存関係で、関数の複雑さではない。設計の水準の指標と並べる内訳として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-after-ai-editor-velocity-complexity.html">AIエディタにエージェントを足しても、コミット増は不確か ― OSS 117件・前後6か月の準実験</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのはリポジトリ単位で集計した複雑さ（先のAIの痕跡なし+34.9%、AIエディタを先に使用+42.9%）で、関数当たりの平均ではない。導入前に差が出た月もある。ai_linkのgradeの根拠にはしない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中 ― OSS 806件・2024〜25年の観測</a> <time>2026.12.22</time><p class="metric-ev-note">研究が測ったのはリポジトリ全体の複雑さの合計（+41.6%）で、関数当たりの平均ではない。別の推定方法の1つでは増加が確認できなかった。ai_linkのgradeの根拠にはしない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="architectural_smell_count">
+  <summary>
+    <h3>アーキテクチャスメルの件数</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">月末の既定のブランチで、依存関係の解析ツールが検出した設計上の問題（循環依存・不安定な部品への依存・ハブ・巨大な部品など）の件数。種類別に数え、行数・部品数・1,000行当たりの密度を併記する</p>
+  <p class="metric-meta"><span>単位：件</span><span>頻度：月次</span><span>集計単位：リポジトリ×種類</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note">公開Javaの74リポジトリでは、AIエージェントの導入後6か月までの件数の変化は+1.1%で有意でなかった（p=0.82）。推定の幅は広く、影響がないことの証明ではない。1,000行当たりの密度は6.7%減ったが、行数の増加による。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：目標値にしない。密度だけで報告せず、件数と行数を並べる。合計は数の多い循環依存に左右されるため、種類別に見る。解析ツールの版と規則を固定し、解析に失敗したリポジトリの数を併記する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/23/coding-agent-architecture-smell-density-oss.html">AI導入後、設計の問題はコード量当たりでだけ減少 ― Javaの151件・前後6か月の準実験</a> <time>2026.12.23</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="human_review_coverage">
+  <summary>
+    <h3>人のレビューを受けたPRの割合</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">期間内にマージまたはクローズされたPRのうち、作成者以外の人間のレビューを受けたPR数 ÷ 同じPR数（定義の正本は Engineering Organization の台帳）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム×変更の種類</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：人間レビューの到達率</p>
+  <p class="metric-sub">注意：後で直した課題の割合が悪化したときに原因を探る内訳として見る。目標にすると、読まずに承認するだけで値が上がる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正での書き換えが多め ― OSS 182件・2025〜26年の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究が使ったのは、レビューを受けずにマージされたPRの割合で、人間のレビューに限った値ではない。エージェントの行の書き換えの多さとの関連で、因果ではない。gradeの根拠にはしない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">Copilotの登場後、中心の開発者のコミット数は減少 ― MicrosoftのOSS・2020〜22年</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測ったのは開発者ごとのレビューの件数で、レビューを受けたPRの割合ではない。確認が省かれていないかの歯止めとして登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="prs_created_per_developer">
+  <summary>
+    <h3>1人当たりのPR作成数</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">月内に作成したPRの数 ÷ その月に在籍した開発者の人数（AIが作成したPRも分子に入れ、AIを使っていない人も分母に入れる）</p>
+  <p class="metric-meta"><span>単位：件/人</span><span>頻度：月次</span><span>集計単位：チーム以上</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note">655社の導入時期の違いを利用した差の差で、AIエージェント導入の12か月後に35.7%増えたと推定された。同じ研究で、本番に反映して閉じた課題の数の増加は有意ではなかった。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：活動量であり、成果としても目標としても使わない。必ず、1人当たりの完了した課題の数と並べ、PRだけが増えていないかを見るために使う。PRを細かく分けるだけで増える。個人別に集計しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a> <time>2026.12.21</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="completed_issues_per_developer">
+  <summary>
+    <h3>1人当たりの完了した課題の数</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">本番に反映して閉じた課題の数 ÷ その月に在籍した開発者の人数</p>
+  <p class="metric-meta"><span>単位：件/人</span><span>頻度：月次</span><span>集計単位：チーム以上</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">655社の差の差では、AIエージェント導入後に13.7%増の推定だが、有意ではなかった。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：課題の分け方や閉じる時点が変わると値も変わるため、比べる期間の間に変わっていないかを確かめる。課題の大きさと価値は表さない。後で直した課題の割合と並べて見る。目標にせず、個人別に集計しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/genai-user-stories-quality-field-and-experiment.html">生成AIを使った開発者の完了ストーリー数は推定18%増 ― 1社201人・2023〜24年の記録</a> <time>2027.01.02</time><p class="metric-ev-note">研究が測ったのは、1人が1週間に完了したユーザーストーリーの数で、AIを使うと1.08件（平均の約18%）多いという差の差の推定。本番に反映して閉じた課題の数とは定義が違い、AIを使う人の決め方に偏りが残りうる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a> <time>2026.12.21</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/cursor-adoption-velocity-complexity-oss.html">Cursor導入後のコードの急増は、最初の2か月に集中 ― OSS 806件・2024〜25年の観測</a> <time>2026.12.22</time><p class="metric-ev-note">研究が測ったのは追加行数とコミット数で、完了した課題の数ではない。書いた量の代わりに導入からの時期ごとに並べる使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-5">
+<div class="metrics-layer-head"><h2>検証専用</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">比較群・実験・事前の仮定が必要で、常時ダッシュボードに載せず、介入の検証時（四半期など）にだけ測る指標。</p>
+
+
+<details class="metric-card" id="unrequested_change_rate">
+  <summary>
+    <h3>頼んでいない変更を含む課題の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">依頼から必要と言えない変更を含む課題数 ÷ AIが変更を出した課題数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：指示やモデルを変えるとき</span><span>集計単位：エージェント構成×課題種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note">短い指示を足すと、人の修正が触れていないファイルを変えた修正の割合が、平均28%から11%に下がった（公開課題の値で、この指標とは定義が違う）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html">余分な変更をしないよう指示すると、AIの変更量が減少</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：依頼と差分を見比べる人に、指示の有無を伏せる。必要なテストと、依頼の達成に欠かせない変更は数えない。低いほど良いとは限らず、合格した課題の割合と並べる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2027/01/02/ai-lint-fix-swallowed-errors.html">AIが警告を消した関数に、エラーを握りつぶすバグが残存 ― 仕込んだ335件・7モデルの実験</a> <time>2027.01.02</time><p class="metric-ev-note">研究では、AIがdocstringからエラーの記述を消すことがまれにあった。この指標の割合そのものは測っていない。docstringの書き換えも数える使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html">余分な変更をしないよう指示すると、AIの変更量が減少 ― 公開課題500件・14モデルの実験</a> <time>2026.12.30</time><p class="metric-ev-note">研究が測ったのは、人の修正との行数の比と、人の修正にないファイルを変えた割合である。人の修正がない仕事でも使えるよう、依頼と見比べる形に置き換えて登録。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="incremental_roi">
+  <summary>
+    <h3>増分ROI</h3>
+    
+    <span class="metric-evidence-count">根拠 9本</span>
+  </summary>
+  <p class="metric-def">（増分経済便益 − 増分費用） ÷ 増分費用</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：介入の検証時</span><span>集計単位：介入</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span> <span class="link-note">ROIそのものを測った研究はまだない。記事内の数値は仮想データの計算例。<a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html">標準を外れた改変が多いほど、提供元が原因の障害も起きやすい</a> のROIは実際の保守費とモデル推定のリスク露出額によるシナリオ計算で、観測されたROIではない。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：Incremental ROI</p>
+  <p class="metric-sub">注意：比較群なしで常時算出すると因果を確かめていない値が独り歩きする。介入ごとに算出する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（9）・記事ごとの補足 3件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量 ― 66社7,137人・6か月の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-completed-tasks.html">PR数26%増は、AIを使い始めた人に限った推定 ― 3社4,867人・2022〜23年の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/coding-to-shipping.html">AI導入後のリリース数は、コミット数ほど増えず ― 50万人超・公開された活動の観測</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/ai-investment-firm-growth-product-innovation.html">AI人材を増やした企業の成長、見えなかった費用の削減 ― 米国1,052社・2010〜18年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-enterprise-system-reliability.html">標準を外れた改変が多いほど、提供元が原因の障害も起きやすい ― ERP導入48社・10年の記録</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/21/genai-retail-sales-field-experiments.html">生成AIで売上が増えたのは、5業務中3業務 ― 通販1社・1日〜2か月の実験</a> <time>2026.12.21</time><p class="metric-ev-note">2026-12-21の越境EC1社の無作為化実験は、生成AI機能の売上の増分を比較群つきで推定したが、開発・推論・人の費用を観測しておらず、研究自身が投資収益率を推定できないと述べている。分子の増分便益（売上）の測り方の参考で、ROIの根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-core-developer-review-shift-oss.html">Copilotの登場後、中心の開発者のコミット数は減少 ― MicrosoftのOSS・2020〜22年</a> <time>2026.12.24</time><p class="metric-ev-note">研究は費用も金額の便益も観測しておらず、ROIは推定していない。導入の時期をずらし、層ごとに比べる設計の根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/24/copilot-oss-contribution-coordination-time.html">Copilot利用後、マージの件数もマージまでの時間も増加 ― OSS 7,637件・2021〜22年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究は費用も金額の便益も観測しておらず、ROIは推定していない。確認の側の手当てを、時期をずらして比べる設計の根拠として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="capacity_conversion_rate">
+  <summary>
+    <h3>浮いた時間を別の仕事に回せた割合</h3>
+    
+    <span class="metric-evidence-count">根拠 5本</span>
+  </summary>
+  <p class="metric-def">価値ある活動へ実際に再配分された時間 ÷ 比較で確かめた短縮時間</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：介入の検証時</span><span>集計単位：介入×チーム</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：因果）</span> <span class="link-note">時間削減は示されたが、タスク量・構成の変化は検出されなかった（転換の直接測定ではない）。デンマークの研究では、利用者の一部が新しい作業が生じたと自己申告したが、収入・労働時間への効果は検出されなかった（<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：余力転換率、Capacity Conversion Rate、余力価値転換</p>
+  <p class="metric-sub">注意：再配分先と事業成果の定義を介入前に決める。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（5）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量 ― 66社7,137人・6か月の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html">技術的負債が多い月ほど開発が遅いとは限らなかった ― 1社6コンポーネント・約2年の事例</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">AIで作業は短く見えたが、条件をそろえると言い切れなかった ― Google社内96人・2024年の実験</a> <time>2026.12.23</time><p class="metric-ev-note">作業時間の無作為化実験は、短くなった時間が何に使われたかを扱っていない。時間の短縮を便益とみなす前に確かめる指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず ― デンマーク2.5万人・2024年末までの記録</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="verified_time_saving">
+  <summary>
+    <h3>比較で確かめた時間の短縮率</h3>
+    
+    <span class="metric-evidence-count">根拠 7本</span>
+  </summary>
+  <p class="metric-def">比較対象に対する実測の時間削減率</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：介入の検証時</span><span>集計単位：介入×作業種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：因果）</span> <span class="link-note">研究により削減・増加の両方向の結果がある。行政データ研究の時間削減は自己申告で、総労働時間に対して小さい。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆</a>、<a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：検証済み時間削減率、Verified Time Saving</p>
+  
+  <details class="metric-sources">
+    <summary>根拠記事（7）・記事ごとの補足 5件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/28/ai-coding-productivity-meta-analysis-lab-field.html">AI開発支援の生産性向上は、企業の研究でははっきりせず ― 14研究の統合（企業は3研究）</a> <time>2026.12.28</time><p class="metric-ev-note">14研究のメタ分析（査読前）は、作業時間・コミット数・コードの行数の差を効果量にそろえて統合した。削減率（%）は統合していない。実験室の研究の伸びを企業の見込みに使わず、自社の実際の仕事で測る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず ― デンマーク2.5万人・2024年末までの記録</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html">「AIで生産性が上がった」という結果は、体感の指標で多め ― 2023年以降の文献45本（集計は27本）</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20のAIコーディング支援の生産性研究の系統的レビューは、時間の指標に体感と実測が混在し、結果の向きの集計でしか比べられないことを示した。比較の種類（前後比較か同時期の対照群か）を記録する根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/22/ai-assisted-code-maintainability-handoff.html">AIと書いたコードを別の人が直しても、時間の差は確かめられず ― 75人（計画は128人）の実験</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のAI支援のコードの引き継ぎの実験は、書く工程（AI利用は無作為でない）と、別の人による次の改修（無作為化）の時間を分けて報告した。改修時間の差は有意でなく、書く工程の短縮は因果効果とは主張されていない。工程を分けて測る使い方の根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">AIで作業は短く見えたが、条件をそろえると言い切れなかった ― Google社内96人・2024年の実験</a> <time>2026.12.23</time><p class="metric-ev-note">Googleのエンジニア96人の無作為化実験（査読会議論文）は、AI機能を使う群の課題の作業時間が有意に短いことを示した（p=0.038）。属性を調整した係数は−0.24（95%信頼区間−0.51〜0.03）で約21%の短縮に当たるが、有意ではない。1社・1課題・3時間以内の実験で、評価の対象は同社の社内ツールである。gradeは変えない。</p></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-capacity-conversion.html">AIで減ったメールの時間、増えた跡のない仕事の量 ― 66社7,137人・6か月の実験</a> <time>2026.12.17</time><p class="metric-ev-note">66社の無作為化実験は、メールのアプリの利用時間が割付全員の平均で週約1.37時間減ったと推定した。使わなかった人も含めた全員で比べる使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="perception_gap">
+  <summary>
+    <h3>体感と実測の差</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">体感の削減率 − 実測の削減率</p>
+  <p class="metric-meta"><span>単位：ポイント</span><span>頻度：介入の検証時</span><span>集計単位：介入</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：因果）</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：体感・実測ギャップ、Perception Gap</p>
+  <p class="metric-sub">注意：調査票が必要。体感に基づく投資判断の補正に使う。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a> <time>2026.12.17</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/llm-chatbots-labor-market-null-effects.html">AIで時間が浮いても、収入と労働時間はほぼ動かず ― デンマーク2.5万人・2024年末までの記録</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-coding-productivity-evidence-review.html">「AIで生産性が上がった」という結果は、体感の指標で多め ― 2023年以降の文献45本（集計は27本）</a> <time>2026.12.20</time><p class="metric-ev-note">2026-12-20の系統的レビューでは、肯定的な結果の件数の割合が体感の指標（71.1%）で客観的な指標（54.5%）より高かったが、研究をまたいだ集計で、同じ作業の体感と実測の差ではない。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="payback_point">
+  <summary>
+    <h3>投資回収点</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">累積増分純便益が初期費用（作成・返済・検証・移行・運用費用）を上回るまでの件数または期間</p>
+  <p class="metric-meta"><span>単位：件または月</span><span>頻度：介入の検証時</span><span>集計単位：介入</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note">回収点は研究の数値を用いた本サイトの概算。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">AIが自作したスキルは、費用を増やす場合も</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：改善投資回収件数、投資回収</p>
+  <p class="metric-sub">注意：1件当たり増分純便益が正の場合のみ算出する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/18/coding-agent-behavior-cost-skill-investment.html">AIが自作したスキルは、費用を増やす場合も ― 公開課題・8条件の比較実験</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-economics/2026/12/18/technical-debt-density-lead-time-investment.html">技術的負債が多い月ほど開発が遅いとは限らなかった ― 1社6コンポーネント・約2年の事例</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="miss_cost_break_even">
+  <summary>
+    <h3>見逃し費用の損益分岐点</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">検査（スキャン・テスト等）の実行を減らす方針の変更で、節約した時間 ÷ 増えた見逃し件数。見逃し1件の費用がこの値を超えると方針の変更は全体として損になる</p>
+  <p class="metric-meta"><span>単位：開発者時間/件</span><span>頻度：方針の変更時</span><span>集計単位：検査方針×サービス群</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>事業価値への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI投資との関係</dt>
+    <dd><span class="link-badge">間接（根拠：統制実験）</span> <span class="link-note">過去コミットの再現で、LLM等の選択器の時間を含めた節約と見逃しを同一コミットで比較した（料金は別に報告）。損益分岐点そのものが報告されたのはAIを使わない規則の部分集合（約60時間、区間約23〜272時間）で、LLM選択器については節約と見逃しのみ。見逃しの費用は仮定値（0.5・4・40時間）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html">セキュリティ検査の規則を絞っても、時間の約半分は減らず</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：節約したCI時間と見逃し1件の開発者時間を同じ単位で扱うのは原文の費用モデルの仮定である。見逃し1件の損失額を見積もる代わりに、判断が入れ替わる値を求める。障害で見込まれる損失額（廃止）のように損失額の推定を常時持たない。見逃し件数が少ないと区間が広くなるため点推定だけで判断しない。比較設計（全コミットから一定率で抜き取ったコミットを後から全量スキャン）が必要なため常時監視しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-economics/2026/12/20/selective-sast-scan-cost.html">セキュリティ検査の規則を絞っても、時間の約半分は減らず ― Java 111件・理想的に絞った場合の実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="aliases">
+<div class="metrics-layer-head"><h2>表記の対応表</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">既存記事では同じ指標を別の名前で書いている場合があります。記事本文は公開時のまま残し、ここで正式名に対応づけます。</p>
+<details class="metrics-fold">
+<summary>記事での表記28件と正式名の対応</summary>
+<table class="metrics-alias-table">
+<thead><tr><th>記事での表記</th><th>正式名</th></tr></thead>
+<tbody>
+<tr><td>開発投資の実現純便益</td><td><a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a></td></tr><tr><td>品質調整済み成果単位原価</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>成果単位費用</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>受入成功原価</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>受入品質の変更原価</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>品質調整済み単位原価</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>確定成果単位原価</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>合格した変更1件当たりの費用</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>受け入れた課題1件当たりの費用</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>受入率</td><td><a href="#acceptance_rate">合格した課題の割合</a></td></tr><tr><td>再修正率</td><td><a href="#rework_rate">後で直した課題の割合</a></td></tr><tr><td>品質ガードレール</td><td><a href="#quality_guardrails">悪化させない品質の指標</a></td></tr><tr><td>課題当たり推論原価</td><td><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></td></tr><tr><td>推論原価</td><td><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></td></tr><tr><td>課題1件当たりAPI費用</td><td><a href="#inference_cost_per_task">課題1件当たりのAI利用料</a></td></tr><tr><td>確認済み重大欠陥当たりレビュー原価</td><td><a href="#confirmed_serious_defect_review_cost">重大な欠陥1件当たりのAIレビューの費用</a></td></tr><tr><td>Incremental ROI</td><td><a href="#incremental_roi">増分ROI</a></td></tr><tr><td>余力転換率</td><td><a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a></td></tr><tr><td>Capacity Conversion Rate</td><td><a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a></td></tr><tr><td>余力価値転換</td><td><a href="#capacity_conversion_rate">浮いた時間を別の仕事に回せた割合</a></td></tr><tr><td>検証済み時間削減率</td><td><a href="#verified_time_saving">比較で確かめた時間の短縮率</a></td></tr><tr><td>Verified Time Saving</td><td><a href="#verified_time_saving">比較で確かめた時間の短縮率</a></td></tr><tr><td>体感・実測ギャップ</td><td><a href="#perception_gap">体感と実測の差</a></td></tr><tr><td>Perception Gap</td><td><a href="#perception_gap">体感と実測の差</a></td></tr><tr><td>改善投資回収件数</td><td><a href="#payback_point">投資回収点</a></td></tr><tr><td>投資回収</td><td><a href="#payback_point">投資回収点</a></td></tr><tr><td>実現便益</td><td><a href="#realized_benefit">金額で確認できた便益</a></td></tr><tr><td>人間レビューの到達率</td><td><a href="#human_review_coverage">人のレビューを受けたPRの割合</a></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+</div>
+<aside class="metrics-aside" aria-label="台帳の目次（固定表示）">
+<p class="metrics-aside-title">目次</p>
+<ol>
+<li><a href="#answer">現時点の答え</a></li>
+<li><a href="#premise">金額にできない理由と置き換え</a></li>
+<li><a href="#answer-chain">説明の流れ</a></li>
+<li><a href="#answer-findings">わかったこと</a></li>
+<li><a href="#answer-collection">定義と収集</a></li>
+<li><a href="#answer-design">効果の確かめ方</a></li>
+<li><a href="#answer-visualization">見せ方</a></li>
+<li><a href="#answer-rollout">導入の段階</a></li>
+<li><a href="#answer-gaps">まだ言えないこと</a></li>
+<li><a href="#links">事業価値・AI投資との関係</a></li>
+<li><a href="#layer-1">KGI</a></li><li><a href="#layer-2">KPI（北極星）</a></li><li><a href="#layer-3">ガードレール</a></li><li><a href="#layer-4">診断</a></li><li><a href="#layer-5">検証専用</a></li>
+<li><a href="#aliases">表記の対応表</a></li>
+</ol>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="shell"><a data-icon="topics" href="/engineering-research-hub/topics/">トピック</a> <a data-icon="decisions" href="/engineering-research-hub/decisions/">経営の問い</a> <a data-icon="next" href="/engineering-research-hub/next-step/">チームの次の一手</a> <a data-icon="compare" href="/engineering-research-hub/compare/">同じ問い、違う答え</a> <a data-icon="copyright" href="/engineering-research-hub/copyright/">著作権ポリシー</a> <a class="feed-link" href="/engineering-research-hub/feed.xml">RSS</a></div></footer>
+</body></html>

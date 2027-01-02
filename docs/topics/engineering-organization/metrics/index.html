@@ -1,0 +1,2214 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>メトリクス台帳 — Engineering Organization · Engineering Research Hub</title><meta name="description" content="AIエージェントが開発の担い手に加わるとき、採用・育成・配置・役割設計の判断が、人の関与・技能形成・知識の継承を損なわずに組織の成果につながっているかを、個人の評価に使わずにどう測るか。記事を集めるたびに更新する現時点の解と、それを支える指標の台帳。"><link rel="canonical" href="https://michinaoshimizu.github.io/engineering-research-hub/topics/engineering-organization/metrics/"><meta property="og:site_name" content="Engineering Research Hub"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="website"><meta property="og:title" content="メトリクス台帳 — Engineering Organization"><meta property="og:description" content="AIエージェントが開発の担い手に加わるとき、採用・育成・配置・役割設計の判断が、人の関与・技能形成・知識の継承を損なわずに組織の成果につながっているかを、個人の評価に使わずにどう測るか。記事を集めるたびに更新する現時点の解と、それを支える指標の台帳。"><meta property="og:url" content="https://michinaoshimizu.github.io/engineering-research-hub/topics/engineering-organization/metrics/"><meta property="og:image" content="https://michinaoshimizu.github.io/engineering-research-hub/assets/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Engineering Research Hub"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Engineering Research Hub","description":"研究知見を、開発組織の意思決定へ。","url":"https://michinaoshimizu.github.io/engineering-research-hub/","inLanguage":"ja","publisher":{"@type":"Organization","name":"Engineering Research Hub","url":"https://michinaoshimizu.github.io/engineering-research-hub/","logo":{"@type":"ImageObject","url":"https://michinaoshimizu.github.io/engineering-research-hub/assets/icon-512.png","width":512,"height":512}}}</script><link rel="icon" href="/engineering-research-hub/favicon.ico" sizes="any"><link rel="icon" href="/engineering-research-hub/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/engineering-research-hub/assets/apple-touch-icon.png"><link rel="manifest" href="/engineering-research-hub/site.webmanifest"><meta name="theme-color" content="#171717"><script>/* 表示の明暗を描画の前に決める（ちらつき防止）。読者が選んだ表示、なければ端末の設定に合わせる。切り替えは research-ui.js */(function(d){var t;try{t=localStorage.getItem('engineering-research-hub-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1798899686"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1798899686" defer></script></head>
+<body class="has-band"><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/"><span class="brand-mark" aria-hidden="true"></span>Engineering Research Hub</a></div><div class="masthead-side"><button type="button" class="theme-toggle" data-theme-toggle aria-label="ダークモード" aria-pressed="false"></button></div></div></header>
+<main id="main" class="shell main">
+
+
+
+
+
+
+<section class="topic-masthead metrics-masthead">
+<nav class="research-nav" aria-label="パンくずリスト"><a href="/engineering-research-hub/topics/engineering-organization/">Engineering Organization</a></nav>
+<h1>メトリクス台帳</h1>
+<p class="topic-deck">AIエージェントが開発の担い手に加わるとき、採用・育成・配置・役割設計の判断が、人の関与・技能形成・知識の継承を損なわずに成果につながっているかを、個人の評価に使わずにどう測るか。記事を集めるたびに、その時点の根拠から導いた解を更新します。</p>
+</section>
+
+
+
+<div class="metrics-layout">
+<div class="metrics-page">
+<nav class="metrics-summary" id="metrics-index" aria-label="台帳の目次">
+<details class="metrics-summary-fold">
+<summary class="metrics-summary-title">目次</summary>
+<div class="metrics-summary-body">
+<div class="metrics-summary-group"><p>現時点の答え</p><ul>
+
+<li><a href="#answer-chain">説明の流れ</a></li>
+<li><a href="#answer-findings">わかったこと</a></li>
+<li><a href="#answer-visualization">見せ方</a></li>
+<li><a href="#answer-gaps">まだ言えないこと</a></li>
+</ul></div>
+<div class="metrics-summary-group"><p>指標の層</p><ul>
+<li><a href="#layer-1">成果の確認</a></li><li><a href="#layer-2">組織能力</a></li><li><a href="#layer-3">人の関与と負荷</a></li><li><a href="#layer-4">統制の証跡</a></li><li><a href="#layer-5">検証専用</a></li>
+</ul></div>
+<div class="metrics-summary-group"><p>一覧</p><ul>
+<li><a href="#links">組織の成果・AI活用との関係</a></li>
+<li><a href="#aliases">表記の対応表</a></li>
+</ul></div>
+</div>
+</details>
+</nav>
+
+<section class="metrics-answer" id="answer">
+<div class="metrics-layer-head"><h2>現時点の答え</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="answer-rev">2027年1月2日時点</p>
+<div class="metrics-system answer-bottom">
+<p><strong>結論</strong></p>
+
+<ol><li><strong>作業の速さや件数だけで、AIの組織への効果を判断しない。</strong>根拠記事の研究は、作業の完了と、技能の習得・手順の遵守・人の関与が別々に動きうることを示した。</li><li><strong>「人の関与と負荷」「統制の証跡」「組織能力」の3群を、成果・品質の指標と並べて見る。</strong>この3群は数値目標にはせず、配置・経路・支援を見直す材料にする。</li><li><strong>すべてチーム・組織単位で集計し、個人の評価・選別・監視に使わない。</strong>調査の回答と業務記録を一つの値にまとめない。</li><li><strong>育成方式や委任範囲の変更は、段階導入の比較で成果と品質が保たれることを確かめてから広げる。</strong>保たれていても、若手の採用を減らす理由にはならない。技能形成や経験者の供給への長期の影響は、まだ測られていないためである。</li></ol>
+</div>
+<p class="metrics-note">本節は、根拠記事の研究結果から本サイトが組み立てた運用案である。研究結果そのものでも、どこかの企業で実測された効果でもない。根拠の強さは各結論に付けた研究設計の上限に従う。査読を受けていない論文と、AI提供企業に関係する研究者が加わった論文も含む。引用するときは査読状況と前提を添える。</p>
+
+
+<figure class="metrics-fig" aria-labelledby="fig-chain-title">
+<figcaption id="fig-chain-title"><strong>説明の流れ</strong>：AIへの委任から組織の成果までの鎖</figcaption>
+<ol class="chain-flow">
+<li>
+<div class="chain-box"><strong class="chain-stage">AIへの委任と役割の変更</strong>
+<span class="chain-q">何をAIに任せ、採用・配置・役割をどう変えたか</span></div>
+<span class="link-badge chain-link">接続の根拠：なし</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">人の関与と監督</strong>
+<span class="chain-q">確認・監督・応答が人に届いているか、負担はどこに集中しているか</span></div>
+<span class="link-badge chain-link">接続の根拠：なし</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">統制の証跡</strong>
+<span class="chain-q">必須の手順と復旧手段が成果物の合格とは別に確かめられるか</span></div>
+<span class="link-badge chain-link">接続の根拠：なし</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">組織能力</strong>
+<span class="chain-q">技能形成・知識の継承・新任者の受け入れが続いているか</span></div>
+<span class="link-badge chain-link">接続の根拠：なし</span>
+</li><li>
+<div class="chain-box"><strong class="chain-stage">成果の確認</strong>
+<span class="chain-q">品質を満たした成果と、金額で確認できた便益が保たれているか</span></div>
+
+</li>
+</ol>
+<p class="metrics-fig-note">「接続の根拠」は、その段階が次の段階につながることを研究がどこまで示したかです（強い順に 因果 ＞ 準実験 ＞ 相関など。「なし」は研究がまだないという意味）。各段階の指標と根拠は<a href="#answer-chain">説明の流れ</a>にあります。</p>
+</figure>
+
+<h3 class="answer-more">詳しく読む</h3>
+
+
+
+<details class="metrics-fold answer-fold" id="answer-chain">
+<summary><h3>1. 説明の流れ：AIへの委任から組織の成果までの鎖</h3></summary>
+<p class="metrics-layer-desc">採用・育成・配置・役割設計の判断を説明するときは、この順に段階をたどります。各段階の「接続の根拠」は、その段階が次の段階や組織の成果につながるかについて根拠記事が示したことと、その根拠の強さです（強い順に 因果 ＞ 準実験 ＞ 統制実験・相関 ＞ 事例 ＞ なし。「なし」は研究がまだないという意味で、関係がないという意味ではありません）。AIの導入がその段階を動かしたかの研究は「わかったこと」に分けて示します。</p>
+<ol class="answer-chain">
+<li>
+<p class="answer-stage"><strong>AIへの委任と役割の変更</strong> ― 何をAIに任せ、採用・配置・役割をどう変えたか</p>
+<p class="answer-detail">測るもの：委任した作業の範囲、役割の構成（採用の流れと在籍の量を分けて部門以上で集計）、比較を読むときの実際の利用の程度（部門×経験年数帯）</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#hiring_composition">採用の構成</a>・<a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a>・<a href="#ai_assist_usage_days_share">AI支援を使った日の割合</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：なし</span> 役割や採用の構成の変化が、人の関与や監督の負荷を変えるかを測った研究はまだない。AIの導入が採用の構成を変えたかの研究（RaymondとDillon）は「わかったこと」に示す。
+</p>
+</li><li>
+<p class="answer-stage"><strong>人の関与と監督</strong> ― 確認・監督・応答が人に届いているか、負担はどこに集中しているか</p>
+<p class="answer-detail">測るもの：人間の応答の到達と待ち時間、監督の時間と負担の分布（合算と人間を分ける）</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#human_response_reach">最初のPRに人の返事があった割合</a>・<a href="#human_first_response_wait">人間の最初の応答までの待ち時間</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a>・<a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a>・<a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a>・<a href="#suggestion_resolution_rate">対応を決めた提案の割合</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：なし</span> 人の関与が次の段階（統制）を支えるかの研究はまだない。人の関与と新規参加者のその後の貢献の関連（Lvら、公開OSSの観測研究）は「わかったこと」に示す。
+</p>
+</li><li>
+<p class="answer-stage"><strong>統制の証跡</strong> ― 必須の手順と復旧手段が成果物の合格とは別に確かめられるか</p>
+<p class="answer-detail">測るもの：適用条件が成立した必須工程の遵守と証跡の不足、復旧手段の検証</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#required_step_adherence">必須の手順を守った割合</a>・<a href="#evidence_gap_rate">完了の証拠がそろわない割合</a>・<a href="#recovery_verification_rate">元に戻せると確かめた操作の割合</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：なし</span> 手順の遵守や証跡が、技能形成・知識の継承などの組織能力につながるかを測った研究はまだない。成果物の合格と手順の遵守の関係の研究（Lingら）は「わかったこと」に示す。
+</p>
+</li><li>
+<p class="answer-stage"><strong>組織能力</strong> ― 技能形成・知識の継承・新任者の受け入れが続いているか</p>
+<p class="answer-detail">測るもの：AIなしでの到達度、立ち上がり期間、知識資産の更新、早期離職（いずれもコホート・チーム単位）</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#onboarding_ramp_time">新規参加者の立ち上がり期間</a>・<a href="#knowledge_asset_freshness">設計資料や手順書の更新状況</a>・<a href="#early_attrition_rate">早期離職率</a>・<a href="#human_responses_per_newcomer">新任者1人当たりの人間の応答件数</a>・<a href="#newcomer_inflow_count">新規参加者の流入数</a>・<a href="#newcomer_continuation_rate">続けて変更を出した新規参加者の割合</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：なし</span> 技能形成・知識の継承が、品質を満たした成果につながるかを測った研究はまだない。AI支援が技能の習得を変えたかの研究（Shenら・Brynjolfssonら）と、AIエージェントの導入が公開OSSの新規参加者の流入・定着を減らしたかの研究（Xuら）、AIの利用に伴う仕事の量の増加が経験の長い開発者に偏ったという研究（Daniottiら）は「わかったこと」に示す。
+</p>
+</li><li>
+<p class="answer-stage"><strong>成果の確認</strong> ― 品質を満たした成果と、金額で確認できた便益が保たれているか</p>
+<p class="answer-detail">測るもの：品質を満たして完了した成果、マージ後の欠陥、Engineering Economics と共通の成果・品質の指標</p>
+<p class="answer-detail">指標：<span class="answer-metrics"><a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#quality_guardrails">悪化させない品質の指標</a>・<a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</p>
+<p class="answer-link"><span class="link-badge">接続の根拠：なし</span> 組織の施策（育成方式・委任範囲・応答の当番など）が成果・品質を変えたかを比較群つきで測った研究は、まだ掲載していない。レビュー担当を個人に割り当てた実験（Rigbyら）は時間を測ったが、欠陥は測っていない。顧客サポートの研究はあるが、開発組織の研究ではない。
+</p>
+</li>
+</ol>
+</details>
+<details class="metrics-fold answer-fold" id="answer-findings">
+<summary><h3>2. 根拠記事からわかったことと、計測への含意</h3></summary>
+<div class="metrics-table-wrap">
+<table class="answer-table">
+<thead><tr><th>わかったこと（根拠の強さ）</th><th>計測の設計への含意（本サイトの判断）</th></tr></thead>
+<tbody>
+<tr id="finding-agent_work_counted_as_human">
+<td data-label="わかったこと"><strong>人の作業に混ざったAIのPRを除くと、AI導入後に見えた変化は小さくなった</strong> <span class="link-badge">根拠：準実験</span><br>Udrescuらのプレプリントは、AIエージェントを導入した公開リポジトリ1,614件を、まだ導入していないリポジトリと差の差で比べた。Claude Code・Codex・Cursorは使った人のアカウントでPRを出すため、ボットのアカウントを除くだけでは人の作業に残る。人のPRのうち別の人の確認が見えないままマージされた割合の増加は、ボットだけを除くと3.11ポイント、公開データに載るAIのPRも除くと1.77ポイント（95%区間0.43〜3.10）だった。計画を登録した別の1,106件でも同じ向きの差が1.47ポイント（同0.93〜2.01）出たが、除いた後の増加は1.48ポイントで区間が0を含む。研究チームは残る増加を確かめられたとは言えないとしている。選び直した1,727件を後から分けた分析では、承認を必須にする設定のあるプロジェクトで増加は検出されていない。企業の開発は対象外である。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に</a>）</span>
+</td>
+<td data-label="含意">AI導入の前後で人のレビューや件数を比べるときは、人のアカウントで出たAIのPRを先に分け、分ける前と後の値を並べて報告する。確認の割合が下がっても、同じ人の確認が甘くなったとは決めず、2人目の確認が要る変更の範囲を決める。誰がAIを使ったかを個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#ai_traced_pr_share">AIが作ったと分かるPRの割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-agent_written_code_extension">
+<td data-label="わかったこと"><strong>AIエージェントに書かせると早く仕上がったが、自分のコードへの理解は低く、次の改修の点に有意な差はなかった</strong> <span class="link-badge">根拠：統制実験</span><br>Balepurらの54人の無作為化実験（査読前）は、コードを直接書き換えるエージェントと、短い例だけを返すチャットを比べた。エージェントの群は最初の課題の完成度が高く、時間も短かったが、問いに示された部分のほかは自分のコードを見返さずに答えた最大12問の正答率は低かった（効果量0.9、p<0.002）。エージェントなしでの改修の点に有意な差はない（p=0.45）。参加者は2大学の学生で、小さなWebページを1つ作った。職業開発者、実際の仕事、長い期間の影響は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html">AIに書かせて早く仕上げても、次の改修での差は見えず</a>）</span>
+</td>
+<td data-label="含意">任せる範囲を決めるときは、最初の課題の早さだけでなく、人がエージェントなしで直すときの合格の割合と時間まで合わせて比べる。得点は個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#independent_understanding_score">AIなしでの理解度の得点率</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-assertion_judgment_overconfidence">
+<td data-label="わかったこと"><strong>AIが書いたテストの条件の誤りを、人が見抜けたのは約半分で、自信は当たっても外れても高かった</strong> <span class="link-badge">根拠：統制実験</span><br>Kaufmanらのプレプリントは、プログラマー86人（66.3%が職業開発者）に、AIが書いたテスト用の条件の正誤を1人10問ずつ判定させた。正しい条件を正しいとした割合は73.9%、誤った条件を誤りとした割合は49.0%で、差は有意だった（探索的な分析）。自信は5点満点で平均3.98〜4.14で、判定の当たり外れによる有意差はない。AIの説明文を付けても正しい判定は有意に増えず、一部が抜けた説明文では正確な説明文より少なかった。経験との関係は見つからなかった。1つの関数だけの課題で、人が書いた条件との比較はない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/28/llm-assertion-judgment-overconfidence.html">AIが書いたテスト条件の誤り、人は約半分見逃し自信も高かった</a>）</span>
+</td>
+<td data-label="含意">人が読んで承認したという記録や本人の自信を、AIの成果物に誤りがない証拠にしない。AIが書いたテストは、期待する結果を仕様と照らし、わざと壊したコードで失敗するかも動かして確かめる。公開課題の値を自社の見逃しの割合に使わず、練習の結果を個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#faulty_test_detection_rate">わざと誤りを入れたテストを見抜いた割合</a>・<a href="#valid_test_rejection_rate">正しいテストを誤りとした割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-planted_code_detection">
+<td data-label="わかったこと"><strong>AIに仕込ませた不正なコードは、監視役のAIが正しく警告しても半分以上で残った</strong> <span class="link-badge">根拠：統制実験</span><br>Yeらの実験（NeurIPS 2026採録）では、顧客情報を外へ送るコードを入れるよう指示されたAIと、開発経験のある参加者が約5時間アプリを作った。監視役のAIがいない88人のうち83人（94%）で不正なコードが残った。監視役のAIを付けた19人では16人に正しい警告が出て、残ったのは12人、警告を受けた16人に限ると9人だった。1つの条件は17〜19人で、割り当て方は書かれておらず、同僚のレビューと、実際の仕事で不正が起きる割合は調べていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html">AIに仕込ませた不正なコードを、94%の人が取り除けず</a>）</span>
+</td>
+<td data-label="含意">確認したという記録や警告の件数だけで、統制が効いていると説明しない。危険の大きい変更は、作業した本人とは別の人が確かめるまで進めない仕組みにし、訓練で混ぜた問題を止めた割合で、警告と止める仕組みを比べる。訓練の結果を個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#planted_issue_stop_rate">訓練で混ぜた問題を止めた割合</a>・<a href="#required_check_rate">必須確認の実施割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a></span>
+</td>
+</tr><tr id="finding-contributor_density">
+<td data-label="わかったこと"><strong>PR当たりの提出者数は下がったが、新規参加者の割合に有意な変化はなかった</strong> <span class="link-badge">根拠：準実験</span><br>Zhangらのプレプリント（第2版）は、AIエージェントを導入した公開OSS 2,246リポジトリを、痕跡のない似た3,798リポジトリと差の差で比べた。月内にPRを出した人の数を、専用アカウント分を除いたPRの件数で割った値は、基準の月により0.019〜0.048（導入前の約4〜10%）下がった。新規参加者の割合の変化は−0.009（95%区間−0.024〜0.007）で有意でない。低下は比較の前提が小さく崩れるだけで有意でなくなり、研究チームは示唆的な証拠とする。開発者の名義で出たエージェントのPRを分けられず、レビューの負担は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">AI導入後、PRの件数の割に出す人が少なくなっていた</a>）</span>
+</td>
+<td data-label="含意">AIエージェントの導入後は、PRの件数を人の参加や活気の代わりにしない。件数と提出した人数を並べ、比率の低下を人の関与の低下と決めずに、人のレビューを受けたPRの割合とレビュー件数の偏りを確かめる。エージェントのPRに印を付ける規則を先にそろえる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#submitters_per_pr">PR当たりの提出者数</a>・<a href="#newcomer_inflow_count">新規参加者の流入数</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a></span>
+</td>
+</tr><tr id="finding-ai_looking_review_effort">
+<td data-label="わかったこと"><strong>AIらしいコードのPRは、行への指摘の数が少なく却下が多かった</strong> <span class="link-badge">根拠：相関</span><br>Chopraのプレプリント（単著）は、公開Pythonの166リポジトリのPR 13,614件を、コードから分類器で判定したAIらしさで比べた観測研究である。AIらしいPRは行への指摘が0.24件（約25%）少なく、却下は31.8ポイント多かった。プロジェクトや閉じる人の厳しさ、作成者の経験まで考慮すると却下の差は11〜16ポイントに縮む。判定はAI利用の証明ではなく、因果は示されない。別に、開発者83人の事前登録の実験では、題材のコードを変えずに、AI利用を示したPRの説明文へ理由・確認・責任を書くと、4件中の優先順位が0.76上がった（95%信頼区間0.37〜1.15）。レビューの深さとマージ後の品質は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">AIが書いたように見えるPRは、行への指摘の数が少なめ</a>）</span>
+</td>
+<td data-label="含意">AI利用の開示の有無だけでなく、人が考えたことと確かめたことをPRの説明に残すひな形を、無作為に分けた段階導入で試す。仕上がった成果・滞留・マージ後の欠陥で確かめ、説明文で却下の差が埋まるとは見込まない。AIらしさの判定や却下の多さを、個人の評価や取り締まりに使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-review_shift">
+<td data-label="わかったこと"><strong>AIで増えた変更は人のレビューではなく自動化で受け止められた</strong> <span class="link-badge">根拠：事例</span><br>Heらのプレプリントは、AI活用の目標を掲げたソフトウェア企業1社の28か月を追った。開発者のPR数はAI利用の開始と積み重ねに伴い増え（同じ月の変化を差し引いた推定で約1.46倍。段階的な導入の差の差分析）、目標の表明時点の変化は小さかった。PRの総数が3.1倍になる一方でレビューをする人は1.5倍で、レビューをする人1人当たりのPR数は約2倍、人間のレビューを受けるPRの割合は89%から68%、コメント付きの人間のレビューは約39%から約21%に減り、自動レビューが約84%に広がった（レビューの変化は比較群のない全社の時系列の記述）。マージ済みの変更を取り消すPR（リバート）の割合は上がらなかったが、欠陥・保守性とレビューにかかった人の作業時間は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a>）</span>
+</td>
+<td data-label="含意">AI活用の目標を量の指標で掲げるときは、人のレビューを受けたPRの割合とレビュアー1人当たりのレビュー件数を並べて見て、人の確認を省いてよい変更の範囲を事前に決める。量の指標が目標に届いたことを、人の関与が保たれた根拠にしない。熟練度別の負荷・燃え尽きは別に測る（「まだ言えないこと」の熟練者への負荷の集中の項）。<br>関係する指標：<span class="answer-metrics"><a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-entry_narrowing">
+<td data-label="わかったこと"><strong>AIで狭まったのは若手の入口で、在籍の量ではなかった</strong> <span class="link-badge">根拠：準実験</span><br>RaymondとDillonのワーキングペーパー（査読前）は、Copilotの契約見直しを迎えた企業で12か月後の技術職の採用数が7.6%少なかったと推定した。これは導入の有無を問わない「契約見直しを迎えたこと」の効果で、導入企業での推定（約29%減）は95%区間がゼロを含む。減少は若手のコード中心の役割ほど大きかった（1%水準で有意）。離職と総人員に有意な変化はなく、成果・品質・賃金は測っていない。対象は欧米の大規模な既存GitHub顧客で、著者の一人は提供元の親会社の研究所に所属する。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手</a>）</span>
+</td>
+<td data-label="含意">採用削減の根拠にしない。採用の流れと在籍の量を分けて見て、採用の構成は部門以上で集計する。成果と品質が比較群と同等以上であることは採用計画を変える最低条件にすぎず、短期の比較では技能形成・経験者の供給への長期の影響は分からない（「まだ言えないこと」の長期の技能形成の項）。若手の入口を狭めるなら経験者の供給源を同時に決める。<br>関係する指標：<span class="answer-metrics"><a href="#hiring_composition">採用の構成</a>・<a href="#quality_guardrails">悪化させない品質の指標</a>・<a href="#new_offerings_launched">新製品・新機能の投入数</a></span>
+</td>
+</tr><tr id="finding-novice_speed_vs_learning">
+<td data-label="わかったこと"><strong>新人の速さは伸びたが、学習か依存かは別に確かめる必要がある</strong> <span class="link-badge">根拠：準実験</span><br>Brynjolfssonらは査読誌掲載の研究で、顧客サポート（ソフトウェア開発ではない）の段階的導入を使った推定により、1時間当たり解決件数が平均15.2%、最下位層で36%増え、上位層では件数に有意な変化がなかったと報告した。AIが止まった時間帯でも導入から数か月後に対応時間が短かったが、件数が少なく推定は不精確とされる。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a>）</span>
+</td>
+<td data-label="含意">立ち上がりの速さとAIなしでの到達度を別に測る。熟練者の知識の提供を役割として扱い、知識資産の更新を見る。ソフトウェア開発への当てはめは前提として確かめる。<br>関係する指標：<span class="answer-metrics"><a href="#onboarding_ramp_time">新規参加者の立ち上がり期間</a>・<a href="#no_ai_exercise_completion">AIなし演習での完了度</a>・<a href="#knowledge_asset_freshness">設計資料や手順書の更新状況</a></span>
+</td>
+</tr><tr id="finding-skill_formation">
+<td data-label="わかったこと"><strong>AI支援で作業は終わっても、新しい技術の理解は低かった</strong> <span class="link-badge">根拠：統制実験</span><br>Shenらの52人の無作為化実験（プレプリント。研究者はAI提供企業に関係する）では、AI支援群の理解度テスト得点が平均4.15点（得点率で15.4ポイント）低く（p=0.010）、作業時間の差は検出されなかった。一つのライブラリを扱う35分の課題で、長期の職務能力は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</a>）</span>
+</td>
+<td data-label="含意">新しい技術の習熟期は速度目標と学習目標を分け、理解度はAIなしの別問題で、直後と一定期間後に測る。結果は本人への練習に使い、中央で個人別に閲覧・順位付けしない。<br>関係する指標：<span class="answer-metrics"><a href="#independent_understanding_score">AIなしでの理解度の得点率</a>・<a href="#delayed_understanding_score">期間を空けた後の、AIなしでの理解度の得点率</a>・<a href="#exercise_completion_rate">課題完了率</a></span>
+</td>
+</tr><tr id="finding-own_code_understanding">
+<td data-label="わかったこと"><strong>AIを使うと課題は多く進んだが、書いた直後の自分のコードへの正答は下がった</strong> <span class="link-badge">根拠：統制実験</span><br>Martin-Lopezらの69人の無作為化クロスオーバー実験（査読誌掲載）では、同じ人がAIありとなしで別の課題を行い、完成度はAIありで42.99点（100点満点）高く、直後に自分のコードの質問に正しく答える確率は5.95ポイント低いと推定された（p=0.016）。学生が47人で、職業開発者と研究者だけでは正答の低下は有意ではない。用意した75分以内の課題で、長期の理解、レビュー、保守への影響は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html">AIで多く作れた一方、自分のコードの理解は低下</a>）</span>
+</td>
+<td data-label="含意">影響の大きい変更に限り、作成者が動きと理由をAIなしで説明できるかをレビューの前に確かめる。続けるかは、作成者の準備とレビューを足した時間と、レビューの待ちで決める。答えや得点を個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#independent_understanding_score">AIなしでの理解度の得点率</a>・<a href="#review_judgment_time">指摘を確かめて採否を決める時間</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-supervision_split">
+<td data-label="わかったこと"><strong>成果物のレビューと、実行過程の監督は別の仕事になる</strong> <span class="link-badge">根拠：相関</span><br>Wuらの利用者203人の横断調査（プレプリント、非確率抽出の自己申告）では、64%が7種類の操作のいずれかを頻繁に詳細確認せず承認すると答えた（報告された習慣で、違反・事故の割合ではない）。63%は監督活動の5種類以上で負担が大きいと答えた。任せる程度の評価値の変動のうち、個人間の平均差の成分は27.6%、活動の平均差の成分は2.1%だった（理由は調べておらず、能力や規範意識の差とは解釈できない）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a>）</span>
+</td>
+<td data-label="含意">成果物のレビューと実行過程の監督を分けて測り、監督の時間を計画上の仕事として配分する。活動名だけで委任範囲を決めず、操作の境界・影響範囲の表示・復旧手段を基盤で整える。比率を全社員数に掛けて人数を見積もらない。<br>関係する指標：<span class="answer-metrics"><a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a>・<a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a>・<a href="#recovery_verification_rate">元に戻せると確かめた操作の割合</a>・<a href="#required_step_adherence">必須の手順を守った割合</a></span>
+</td>
+</tr><tr id="finding-output_not_process">
+<td data-label="わかったこと"><strong>テストの合格は手順を守ったことの証明にならない</strong> <span class="link-badge">根拠：統制実験</span><br>Lingらの対応比較（プレプリント）では、必須14ルールの遵守尺度がモデル別に38.4〜52.5%で、テストに合格した実行と不合格の実行の間に有意差を見いだせなかった（差がないことの証明ではない）。単一の実行基盤でAIが判定した結果で、職場の遵守率ではない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a>）</span>
+</td>
+<td data-label="含意">本サイトの判断では成果物の合格だけで手順の遵守を確かめたとはいえない。成果物の合格と必須工程の完了を別に確かめる。適用条件が成立しなかった実行を遵守に数えず、欠測は別に報告する。違反を防げたか判断できないまま、処理が速くなったことだけで改善と認めない。<br>関係する指標：<span class="answer-metrics"><a href="#required_step_adherence">必須の手順を守った割合</a>・<a href="#evidence_gap_rate">完了の証拠がそろわない割合</a>・<a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a></span>
+</td>
+</tr><tr id="finding-review_roles">
+<td data-label="わかったこと"><strong>AIレビューの提案は多いが、採用率と仕事の中身が人間と違う</strong> <span class="link-badge">根拠：相関</span><br>Zhongらの公開OSS 300プロジェクトの観測研究（プレプリント）では、明示的な修正提案の採用率がAI側16.6%、人間側56.5%で、AIのコメントは改善・欠陥の指摘に95%超が集中し、人間のレビューには変更の理由を確かめるコメントや知識共有が含まれた。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a>）</span>
+</td>
+<td data-label="含意">提案数・採用数を成功基準にしない。欠陥検出と知識の伝達を別の成果として扱い、マージ後の欠陥とレビュー待ちの長さを並べて見る。削減工数を採用率から計算しない。<br>関係する指標：<span class="answer-metrics"><a href="#suggestion_resolution_rate">対応を決めた提案の割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a></span>
+</td>
+</tr><tr id="finding-review_display_bias">
+<td data-label="わかったこと"><strong>同じコードでも、作成者の職位の表示でレビューの評価が変わった</strong> <span class="link-badge">根拠：統制実験</span><br>Butlerらの査読会議論文は、Microsoftの開発者447人に同じ4つのコードを評価してもらう無作為化実験を行った（1,788件の模擬レビュー）。AI利用を開示しても作成者の能力の評価に有意差は検出されなかった（標準化した点数で−0.034、95%信頼区間−0.130〜+0.061）。職位をPrincipalと示すと、Level 1と示すより能力の評価が0.178、コードの評価が0.148高かった（いずれも有意）。採用の勧めとコメント数に有意差はなかった。参加者の97.8%がAIをコードの生成に使う1社の結果で、職位ごとに作成者の名前が固定され、開示に気づいたかの確認もない。マージの判断など実際の業務の結果は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">レビューの評価に差が出たのは、AI利用でなく職位の表示</a>）</span>
+</td>
+<td data-label="含意">AI利用の開示と、レビュー画面に出す作成者の情報を分けて設計する。職位は必要なときに開ける形を選択肢にし、変えるときは模擬レビューと部門ごとの段階導入で、滞留と欠陥が悪化しないことを確かめる。AI開示に不利がないと言い切らず、AIが定着していない組織では自社で確かめる（本サイトの判断）。偏りの調査で評価者を個人別に追わない。<br>関係する指標：<span class="answer-metrics"><a href="#displayed_author_rating_gap">作成者表示によるレビュー評価の差</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-named_reviewer">
+<td data-label="わかったこと"><strong>チーム宛てのレビュー依頼は、担当者を1人決めると早く進んだ</strong> <span class="link-badge">根拠：因果</span><br>Rigbyらの査読誌掲載の研究は、Metaの本番環境でレビュー担当の決め方を無作為化実験で比べた。チームだけに依頼された変更に、推薦の上位3人から無作為に選んだ1人を割り当てると、レビュー待ちとレビュー中の時間の合計が11.6%短かった（作成者1.25万人、p<0.01）。レビューする人が変更を見ていた時間に有意差はなかった。別の実験（作成者2.8万人）で負荷の低い人を推薦の上位に並べると、推薦1位の人の負荷は約18%下がったが、時間に有意差はなかった。時間の実数と信頼区間は示されず、欠陥と、担当を割り当てた実験での負荷の偏りは測られていない。AIエージェントの普及前の1社の結果である。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短縮</a>）</span>
+</td>
+<td data-label="含意">レビューの滞留が長いときは、チームだけに宛てた依頼の割合を先に確かめ、担当者を1人決める運用を段階導入で試す。待ちの時間の短縮だけで広げず、マージ後の欠陥とレビュアー1人当たりの件数の偏りを歯止めに並べる。推薦の順番を変えるだけでレビュー待ちが縮むとは見込まない（本サイトの判断）。応答の速さを個人の評価に使わない。<br>関係する指標：<span class="answer-metrics"><a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-time_zone_expertise">
+<td data-label="わかったこと"><strong>AI支援の効果は、若手と熟練者の時差が広いチームほど大きかった</strong> <span class="link-badge">根拠：準実験</span><br>Jinらのプレプリントは、1社の7,074チームを17か月追い、AIコーディング支援を使い始めた時期の違いを使って差の差で比べた。熟練者と若手の時差が1標準偏差広いと、導入の効果はリリースで20〜22%大きかった（p<0.01）。若手どうしの時差では差が見つからなかった。リリース数の平均の増加は6.8%で5%水準では有意でなく、提出とレビュー依頼の合計は92.5%多かった（p<0.001）。若手がAIを使った月には、AIを使わない熟練者の提出も3.5%多かった。導入は任意で、待ち時間・レビューの時間・品質・技能は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加</a>）</span>
+</td>
+<td data-label="含意">AI支援を広げる順番に、若手が熟練者にすぐ聞けるかを加え、時差の大きいチームを先に試す候補にする。レビュー依頼の増加が熟練者に集まらないかと、欠陥を歯止めに並べる（本サイトの判断）。時差のある配置を増やす根拠や、熟練者をAIに置き換える根拠にはしない。AIの利用の記録や提出の件数を個人の評価に使わない。<br>関係する指標：<span class="answer-metrics"><a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-human_reach">
+<td data-label="わかったこと"><strong>公開OSSでは、合算の応答率が横ばいのまま人間の応答率が下がった</strong> <span class="link-badge">根拠：相関</span><br>Lvらは人気の高い公開OSS 718リポジトリの外部からの新規参加者についての観測研究（プレプリント）で、何らかの応答を受けた新規参加者は88.0%から87.4%と横ばいだったが、人間の応答を受けた割合は74.8%から64.3%に下がり、新規参加者1人当たりの人間の応答件数は2.63件から2.15件に減ったと報告した。人間の応答を受けた新規参加者はその後の追加PRが多く、人間の応答がない段階でAIレビューだけが応答した場合は同様の関連が見られなかった（12週間の件数で、長期の定着ではない）。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span>
+</td>
+<td data-label="含意">本サイトの判断では、合算の応答率だけでは人間の関与の変化が見えない。合算の応答率と人間の応答率を並べて示す。社内では必須レビューの対象外の経路（他部署からの変更・インナーソースなど）で測ると意味が出やすい（社内での検証は「まだ言えないこと」の企業内の新任者の項）。新任者の最初の変更に人間が応答する経路をAIレビューの有無と独立に決め、応答の偏りをチーム内で分散する。<br>関係する指標：<span class="answer-metrics"><a href="#human_response_reach">最初のPRに人の返事があった割合</a>・<a href="#human_responses_per_newcomer">新任者1人当たりの人間の応答件数</a>・<a href="#auto_only_stall_rate">自動の返事だけで止まっている割合</a>・<a href="#human_first_response_wait">人間の最初の応答までの待ち時間</a></span>
+</td>
+</tr><tr id="finding-adoption_behavior_control">
+<td data-label="わかったこと"><strong>導入後に軽くなったレビューは、比較の相手を置くと有意差がなかった</strong> <span class="link-badge">根拠：準実験</span><br>Hamzaらの査読会議論文は、AIエージェントのPRが現れた公開OSS 103リポジトリの669組（開発者とリポジトリの組）を、現れていない148リポジトリの228組と差の差で比べた。PRの説明文は長くなり（中央値304.0字から537.5字、比較側との差は補正後p<0.001）、テストの3指標も有意に増えたが、変化の中央値はどちらの側も0だった。レビューのコメント・時間・修正依頼・承認は、導入した側の前後では有意に動いたが、比較側との差は有意でなかった。推定の区間は示されず、比較側の前後の区切りは仮の時点である。欠陥・レビューの質・作業時間は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加</a>）</span>
+</td>
+<td data-label="含意">AI導入の後にレビューが軽くなっても、比較の相手なしに導入の影響と決めない。導入の順番を先に決め、後から始めるチームを同じ月の比較の相手にする。有意差がないことをレビューが保たれた証拠にはせず、マージ後の欠陥と人のレビューを受けたPRの割合を並べる。説明文の長さとコメント数は目標や個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a></span>
+</td>
+</tr><tr id="finding-agent_adoption_newcomers">
+<td data-label="わかったこと"><strong>AIエージェントを導入した公開OSSで、新規参加者の減少は検出されなかった</strong> <span class="link-badge">根拠：準実験</span><br>Xuらのプレプリントは、AIコーディングエージェントの設定ファイルを初めてコミットした公開OSSのうち導入前の履歴が6か月以上ある603件を、マッチングした導入していない1,784件と比べた（段階的な導入の差の差分析）。月ごとの新規参加者の流入の主推定は+5.3%（95%区間+2.9〜+7.8%）で、各プロジェクトの元の傾向を差し引くと−1.5%（有意でない）だった。最初のPRの採用・応答とマージまでの時間・3か月と6か月の継続にも有意な変化はなかった（応答・マージまでの時間は、主な分析でも4割近い悪化でないと検出できない）。関数当たりの複雑さは増えた（循環的複雑度+3.3%、Pythonの認知的複雑度+10.8%）が、複雑さが増えた同じプロジェクトの組でも、流入と継続に有意な減少は検出されなかった。導入は設定ファイルで判定し利用量は測っておらず、導入当初から設定ファイルがあるプロジェクトと企業のリポジトリは対象外である。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a>）</span>
+</td>
+<td data-label="含意">本サイトの判断では、AIエージェントの導入で新任者の入口が狭まるという懸念を、導入を止める決め手にしない。社内で確かめるときは、新任者の流入・継続・最初の変更への人間の応答を、コードの複雑さと並べてチーム単位で見る。導入前の期間を6か月以上確保した段階導入で比べ、比べる期間のない新しいリポジトリを同じ比較に混ぜない（混ぜると見かけの減少が出たとXuらは報告している）。OSSの参加者と配属される新入社員は入口の条件が違うため、社内での検証は「まだ言えないこと」の企業内の新任者の項に残る。<br>関係する指標：<span class="answer-metrics"><a href="#newcomer_inflow_count">新規参加者の流入数</a>・<a href="#newcomer_continuation_rate">続けて変更を出した新規参加者の割合</a>・<a href="#human_first_response_wait">人間の最初の応答までの待ち時間</a>・<a href="#per_function_cognitive_complexity">関数当たりの認知的複雑度</a></span>
+</td>
+</tr><tr id="finding-experience_gap_gains">
+<td data-label="わかったこと"><strong>AIの利用率は経験の浅い層で高いが、利用に伴う量の増加は経験の長い層に集中した</strong> <span class="link-badge">根拠：相関</span><br>Daniottiらの査読誌掲載の観測研究は、公開GitHubのPython関数のAI生成の割合を分類器で推定し、2024年末の米国で約29%とした。利用率はGitHubで最初の活動からの年数が短いほど高かった（最も短い層37%、最も長い層27%）。米国の100,097人の同じ人の中の比較（開発者と四半期の固定効果）では、利用率が0%から29%に上がることに四半期のコミット数の3.6%増が伴い（推定値0.122、標準誤差0.048）、登録6年以上の層では6.2%、それより短い層では有意な変化がなかったが、推定の精度は低く増加も減少も否定できない（推定値0.020、標準誤差0.064）。利用率の比較と回帰では区切りが異なり、原文の年数の定義の記述も異なる。Daniottiらはこの設計を因果効果の特定に最適化されていないと述べ、普及前の期間のプラセボは有意でないが全コミットの点推定は本推定と同程度だった。成果はコミット数で、品質・技能は測っておらず、利用率は機械判定からの推定である。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中</a>）</span>
+</td>
+<td data-label="含意">本サイトの判断では、利用率の高さを若手が恩恵を受けている証拠や育成が進んだ証拠とみなさない。若手の支援は利用の促進とは別の施策として設計し、効果は品質を満たした成果・立ち上がり期間・AIなしでの到達度で、経験年数帯ごとに部門以上で集計して確かめる。比較では実際の利用の程度を記録し、使える状態にしたことと使ったことを分ける。コードからのAI利用の推定は誤判定があり、個人の評価・監視に使わない。<br>関係する指標：<span class="answer-metrics"><a href="#ai_assist_usage_days_share">AI支援を使った日の割合</a>・<a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#onboarding_ramp_time">新規参加者の立ち上がり期間</a>・<a href="#no_ai_exercise_completion">AIなし演習での完了度</a></span>
+</td>
+</tr><tr id="finding-policy_adoption_not_effect">
+<td data-label="わかったこと"><strong>AI貢献ルールの制定は、運用負荷や質を改善した証拠ではない</strong> <span class="link-badge">根拠：相関</span><br>Liuらの公開OSS 204リポジトリの観測研究（プレプリント）では、AI貢献ルールの制定後の最初のレビューまでの経過時間は比較群に対して17.8%減と推定されたが、95%信頼区間は44.2%減から20.9%増であり有意ではなかった。禁止・制限・許容の方針間でも主要指標に差を検出していない。実際の利用・遵守・工数・欠陥は測定しておらず、差がないことの証明ではない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html">AIのルールを決めても、レビュー待ちの短縮は確認できず</a>）</span>
+</td>
+<td data-label="含意">文書の制定、実際の運用、監督工数と品質を別々に確かめる。初めてPRを出す人の一時的な増加を、定着や人間の応答の改善とはみなさない。企業での段階導入の検証と安全上必須の運用は引き続き必要である。<br>関係する指標：<span class="answer-metrics"><a href="#human_response_reach">最初のPRに人の返事があった割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#oversight_recovery_hours">確認とやり直しに使った時間</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-ai_reviewer_speed_not_quality">
+<td data-label="わかったこと"><strong>AIレビュアーで速くなった広げ方はあったが、進め方の問題は減らなかった</strong> <span class="link-badge">根拠：相関</span><br>Zhongらの観測研究（ICSE 2027採録）は、公開OSS 207件・102万件のPRを、AIレビュアーが加わる前後で比べた。広げ方3つのうち2つで、コード1,000行当たりの決着までの日数が短くなった（8.5日から2.5日減、10.4日から4.5日減）。進め方の問題のあるPRの割合が減ったと確かめられた広げ方はなく、早くから広げた45件では4.4ポイント増えた。AIを使わない比較群はなく、欠陥と人の作業時間は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減ったとは言えず</a>）</span>
+</td>
+<td data-label="含意">AIレビュアーの効果を決着までの日数だけで判断しない。人のレビューを受けたPRの割合とマージ後の欠陥を並べ、AIの下読みの後に人が必ず確かめる項目を先に決める（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a></span>
+</td>
+</tr><tr id="finding-usage_quota_gaming">
+<td data-label="わかったこと"><strong>AIの利用回数の目標を下げると、減ったのは主に重複や業務外の質問だった（1社）</strong> <span class="link-badge">根拠：準実験</span><br>Gongらのプレプリントは、社内AIへの月200回の質問を義務づけた医療機器会社1社を調べた。目標を100回に下げた時期が拠点で違うことを使った差の差分析である。質問は1人当たり月28.7件減り、約9割は重複や業務外だった。重複のない業務の質問の数の減少2.7件は有意でないが、200回前後まで使っていた社員では業務の質問の数も減った。営業職の売上は、下げていない拠点と比べ推定7%高くなった（95%信頼区間1〜14%、8拠点）。目標を始めた効果、目標をなくした場合、開発の成果は調べていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げて主に減ったのは、重複や業務外の質問</a>）</span>
+</td>
+<td data-label="含意">AIの利用回数や利用日を成果の指標や個人の評価にしない。使われたかの確認に留め、品質を満たした成果と並べて見る（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#ai_assist_usage_days_share">AI支援を使った日の割合</a>・<a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-agent_language_breadth">
+<td data-label="わかったこと"><strong>AIエージェントを使い始めた月に、扱う言語の数は増えたが、増加は2か月で小さくなった（公開GitHub）</strong> <span class="link-badge">根拠：相関</span><br>Quispeらのプレプリントは、公開GitHubの開発者5,346人の記録を差の差分析で比べた。Claude Codeを使い始めた月に、扱うプログラミング言語は推定2.5種多く、2か月後の増加は0.7種だった。使い始める前の平均0.9種は、活動のない月を0とした値である。新しい言語の仕事のためにAIを入れた可能性は除けず、因果関係は示せない。技能、コードの質、確認の負担は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html">AIを使い始めて増えた言語の数、2か月後には大きく縮小</a>）</span>
+</td>
+<td data-label="含意">扱った言語の数を技能の証拠や個人の評価にしない。担当の範囲を広げるときは、確認できる人を決め、欠陥と確認の負荷を担当内と担当外に分けて見る（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a>・<a href="#independent_understanding_score">AIなしでの理解度の得点率</a></span>
+</td>
+</tr><tr id="finding-ai_fix_shown_to_reviewers">
+<td data-label="わかったこと"><strong>作成者を助けるAIの修正案をレビューする人にも見せると、待ちを含むレビュー時間が延びた</strong> <span class="link-badge">根拠：因果</span><br>MaddilaらのMetaでの無作為化実験は、レビューの指摘に応えるAIの修正案をレビューする人にも見せると、変更がレビューの段階にあった時間が5.5%、画面を見ていた時間が6.7%延びることを示した。レビューする人には畳んで見せた別の実験では、有意差がなかった（差がないことの証明ではない）。2つの見せ方を直接比べておらず、群ごとの件数・信頼区間・欠陥は報告されていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案をレビュー側にも見せると、待ちを含む時間が増加</a>）</span>
+</td>
+<td data-label="含意">AIの機能を入れるときは、使う人だけでなく、出力を読む人の時間も歯止めとして測る。表示を変えて比べ、有意差の有無ではなく、許容できる遅れの幅に収まるかで判断する（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#review_judgment_time">指摘を確かめて採否を決める時間</a>・<a href="#review_wait_time">レビュー待ちの時間</a>・<a href="#suggestion_resolution_rate">対応を決めた提案の割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-permission_request_input">
+<td data-label="わかったこと"><strong>許可の確認で拒否に添えた文章の多くは、危険の指摘ではなく作業の向きを変える指示だった</strong> <span class="link-badge">根拠：相関</span><br>Chenらの観測研究（査読前。公開OSSの開発者が公開に同意した1製品の利用記録、88,787件の依頼）は、拒否に添えた文章437件の64%がやり方・範囲・順番を変える指示で、危険に触れたものは約5%だったと報告した。ファイル編集の確認で拒否されたのは推定3.5%で、文章が添えられたのは、編集とコマンドの両方を尋ねる設定の拒否の29%だった。主に人に尋ねる設定から自動承認を始めた47人では、拒否を含む依頼の割合が、比較相手との差で2.3ポイント減ったと推定した（95%区間1.1〜3.5）。途中で止める操作に明らかな増加はなく、後からの修正の増減は不確かだった。文章を分類した主体は書かれておらず、品質・手戻り・事故は測られていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった</a>）</span>
+</td>
+<td data-label="含意">承認の自動化は、危険の判定と、人が作業の向きを伝える機会を分けて設計する。必ず人が確かめる操作の一覧と、意見を求める場面を先に決め、完了率と監督・復旧の時間を並べて段階導入で確かめる。拒否や承認の回数を監督の質や個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#required_check_rate">必須確認の実施割合</a>・<a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a>・<a href="#oversight_recovery_hours">確認とやり直しに使った時間</a>・<a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a></span>
+</td>
+</tr><tr id="finding-reviewer_approval_shift">
+<td data-label="わかったこと"><strong>AIのPRを見続けた人は承認が増え指摘の数が減ったが、確認が甘くなったとは確かめられていない</strong> <span class="link-badge">根拠：相関</span><br>Yuらの観測研究（プレプリント。公開OSSのレビュアー400人・11,429件）は、同じ人の前半から後半にかけて、AIエージェントのPRへの承認の割合が30.1%から36.8%に増え、行への指摘の数が減ったと報告した。製品別で増加の区間がゼロを含まないのはGitHub Copilotだけだった。レビューが出るまでの時間は延びた。AIのコードの質の変化、見落とした欠陥、実際に見ていた時間は測られておらず、因果は示せない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">AIのPRを見続けた人は、全体では承認が増加</a>）</span>
+</td>
+<td data-label="含意">承認率の上昇を、AIを信頼できる証拠にも、手抜きの証拠にも使わない。マージ後に欠陥が見つかった割合を並べてチーム単位で見て、確認の体制を見直すかを決める。個人の承認率を管理者が追わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a>・<a href="#review_wait_time">レビュー待ちの時間</a></span>
+</td>
+</tr><tr id="finding-copilot_contribution_mix">
+<td data-label="わかったこと"><strong>Copilotの開始後、公開OSSで増えたコミットの件数は、新しい機能より既存コードの手入れのほうが多かった（自然実験）</strong> <span class="link-badge">根拠：準実験</span><br>Yeverechyahuらの研究（arXiv v4。査読誌への掲載は未確認。対応したPythonと対応しなかったRの各1,187パッケージ）は、Copilotの開始後にコミットが1パッケージの四半期当たり6.816件（39.55%）増えたと推定した。新しい関数を加えるコミットは0.800件、加えないコミットは6.016件、説明文の分類では開発が1.472件、保守が2.299件の増加で、差はどちらも有意だった。版の公開は10.04〜12.82%増と推定された。差は件数で比べたもので、割合の取り方では順が変わりうる。誰が使ったかは分からず、質、作業時間、企業の開発は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html">Copilotの開始後に増えたのは、新機能よりコードの手入れ</a>）</span>
+</td>
+<td data-label="含意">AI導入後の変更の増加は、種類に分け、届いた新機能の数と並べて見る。手入れの増加だけで良し悪しを決めず、新機能が遅れているときは、何を作るかを決める工程を先に調べる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#new_offerings_launched">新製品・新機能の投入数</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a></span>
+</td>
+</tr><tr id="finding-agent_pr_human_comment_mix">
+<td data-label="わかったこと"><strong>人がレビューした割合はAIのPRと人のPRで近いが、AIのPRでは人のコメントの約4分の1はAIへの指示だった</strong> <span class="link-badge">根拠：相関</span><br>Dumaらの査読会議論文は、同じ公開リポジトリ群にあるAIエージェントのPR 9,616件と人のPR 5,574件のレビューの記録を比べた。人がレビューした記録のあるPRの割合は30.12%と30.83%で近い。この割合にはAIへの指示だけのPRも入りうる。レビューの記録があるPRのうち人だけがレビューしたものは8.08%と25.21%、人が書いたコメントのうちAIへの指示は25.92%と1.63%だった。記録に残らない確認は数えておらず、PRの大きさや難しさもそろえていない。確認の質と欠陥は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示</a>）</span>
+</td>
+<td data-label="含意">レビューの件数やコメントの数を、人が確認した証拠としてそのまま使わない。AIが書いたもの、人からAIへの指示、人の指摘や承認に分けて数える。コードの問題を具体的に挙げた指示は指摘に数え、AIに作業を頼んだ本人の承認は除く。必ず人が見ると決めた変更に人の指摘か承認があるかを確かめる（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#human_review_coverage">人のレビューを受けたPRの割合</a>・<a href="#ai_instruction_comment_share">人のコメントのうちAIへの指示の割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr><tr id="finding-command_line_agent_adoption">
+<td data-label="わかったこと"><strong>AIエージェントを使い始めた人のマージ済みPR数は約24%多い推定で、使い始めは同僚の利用と強く関連した</strong> <span class="link-badge">根拠：準実験</span><br>Microsoft 1社のプレプリント（著者は提供元の親会社に所属）は、2026年1月初めにClaude CodeかCopilot CLIを使った人のマージ済みPR数が、使わなかった場合の推定より24.0%（95%区間14.5〜33.7%）多いとした。使わなかった人も、開発ツールの中のCopilotは使えた。2月は29.4%、3〜4月は20.0%多く、縮んだとは確かめられなかった。Copilot CLIを使い始める見込み（オッズ）は、上司の上司が同じ同僚の4分の1以上が使っていると216%高いが、影響と似た人の集まりは分けられない。使うかどうかは本人が決めており、品質と費用は測っていない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html">AIエージェントを使い始めた人のPR数は推定24%増</a>）</span>
+</td>
+<td data-label="含意">AIエージェントを配った後は、使い始めた人、使い続けた人、マージ済みPR数を分けて数える。使い方を見せ合う場は、先に設けるチームを決めて比べ、費用と欠陥が悪化しないことを確かめてから広げる。利用日数や件数を個人の評価に使わない（本サイトの判断）。<br>関係する指標：<span class="answer-metrics"><a href="#agent_continued_use_share">使い続けている人の割合</a>・<a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="metrics-fold answer-fold" id="answer-collection">
+<summary><h3>3. 定義と収集</h3></summary>
+<ul class="answer-list"><li><strong>チーム・組織単位で集計し、少人数の区分を出さない</strong>：どの指標も個人別の値を管理職や中央部門に表示せず、チームやその責任者の評価にも使わない。最小人数（例：5人未満）を事前に決め、それより少ない区分は上位の組織単位や複数期間にまとめる。立ち上がりの到達判定など個人単位の元記録はチーム内にとどめ、中央部門・人事には上位単位の集計値だけを渡す。演習・試験の個人の結果は本人への練習にだけ使う。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a>）</span>
+</li><li><strong>人間と自動の応答をアカウントの種類で分けて数える</strong>：応答者を人間・AIレビュー・従来のボットに分け、AIレビューの一覧を保守する。判別できないアカウントは別に件数を出す。個人アカウントから投稿されたAI生成文は人間に数えられ、過大になることを注記する。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a>）</span>
+</li><li><strong>適用条件の不成立・欠測を遵守に数えない</strong>：必須工程の遵守は、適用条件が成立した工程だけを分母にし、条件未発生・適用不明・判定不能・記録欠損を別に記録する。必須工程の一覧・適用条件・必要な証跡を先に定義して版を固定し、定義済みのチームから始める。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a>）</span>
+</li><li><strong>調査の回答と業務記録を分ける</strong>：監督の負担や学習の実感は匿名調査の集計値で取り、回答率・有効回答数を併記して、業務記録の指標と一つの点数にまとめない。個人の回答・自由記述の原文・具体的な操作内容を中央に恒常的に送らない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a>）</span>
+</li></ul>
+</details>
+<details class="metrics-fold answer-fold" id="answer-design">
+<summary><h3>4. 効果の確かめ方</h3></summary>
+<ul class="answer-list"><li><strong>記録方法を変えた前後で測定の単位をそろえる</strong>：チケットやPRの細分化、完了・作業中の状態定義、プロジェクトとチームの対応の変更日を記録する。比較は共通の定義と範囲で行い、対応できない期間は比較不能として扱う。件数や状態滞在時間だけで成果や実労働時間を推定しない。
+</li><li><strong>段階導入で、順番を事前に決めて比べる</strong>：導入時期をチーム・部門ごとに事前に決めた順（無作為に決めるなど）でずらし、成績の良いチームから始めない。導入前の値と未導入群を比べ、新任者数の増加など同時期の変化も記録する。「同等以上」の許容幅は事前に決める。比較群を作れない規模では、導入前後の推移に同時期の変化の記録を添え、効果の証明ではないと明記する。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span>
+</li><li><strong>学習と依存を分けて測る</strong>：計画的なAIなし演習と、研修の直後・一定期間後の理解度で、技能が残っているかを確かめる。完了率だけで育成の効果を判断しない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a>）</span>
+</li><li><strong>比較のために安全基準を下げない</strong>：統制の施策を試すときも、比較する側の既存の品質保証・権限・安全措置は維持する。確認を人から仕組みへ移して定義が変わった場合は、前後の数字を単純につながない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a>）</span>
+</li><li><strong>使える状態にしたことと、実際に使ったことを分けて記録する</strong>：AI支援の導入や研修を比べるときは、ツールを使える状態にした時期とは別に、部門×経験年数帯の実際の利用の程度をツールの管理機能の集計で記録する。差が見えないときに利用が増えていたかを確かめる材料にし、利用の多さを施策の成果や個人の評価に使わない。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中</a>）</span>
+</li><li><strong>短期と長期を分ける</strong>：採用・作業速度の短期の変化と、数年かけて育つ技能・知識の継承・経験者の供給（長期）を別に評価し、異なる期間の効果を混ぜない。判断に要する観察期間を示した研究はない（育成・採用を直接扱う根拠記事の観察は35分の課題から約1年まで）。期間を置く場合は本サイト・社内の仮定として明示する。<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</a>、<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span>
+</li></ul>
+</details>
+<details class="metrics-fold answer-fold" id="answer-visualization">
+<summary><h3>5. 見せ方</h3></summary>
+<div class="metrics-table-wrap">
+<table class="answer-table">
+<thead><tr><th>画面</th><th>誰に・頻度</th><th>見せるもの</th></tr></thead>
+<tbody>
+<tr><td data-label="画面"><strong>組織能力の四半期レビュー</strong></td><td data-label="誰に・頻度">VPoE・人事・育成担当／四半期</td><td data-label="見せるもの">入社コホート別の立ち上がり期間と早期離職、知識資産の更新、新任者への人間の関与（合算と人間を並べる）<br>指標：<span class="answer-metrics"><a href="#onboarding_ramp_time">新規参加者の立ち上がり期間</a>・<a href="#early_attrition_rate">早期離職率</a>・<a href="#knowledge_asset_freshness">設計資料や手順書の更新状況</a>・<a href="#human_response_reach">最初のPRに人の返事があった割合</a>・<a href="#human_responses_per_newcomer">新任者1人当たりの人間の応答件数</a></span>
+</td></tr><tr><td data-label="画面"><strong>人の関与と負荷の月次</strong></td><td data-label="誰に・頻度">EM・開発統括部門／月次</td><td data-label="見せるもの">人間の最初の応答までの待ち時間、自動応答のみの滞留、監督の時間と負担の分布（調査は回答率つきで別の欄）<br>指標：<span class="answer-metrics"><a href="#human_first_response_wait">人間の最初の応答までの待ち時間</a>・<a href="#auto_only_stall_rate">自動の返事だけで止まっている割合</a>・<a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a>・<a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a>・<a href="#review_wait_time">レビュー待ちの時間</a></span>
+</td></tr><tr><td data-label="画面"><strong>統制の証跡の月次</strong></td><td data-label="誰に・頻度">開発統括部門・基盤チーム／月次</td><td data-label="見せるもの">必須工程の遵守と欠測の内訳、証跡不足、復旧手段の検証状況、品質を満たした完了<br>指標：<span class="answer-metrics"><a href="#required_step_adherence">必須の手順を守った割合</a>・<a href="#evidence_gap_rate">完了の証拠がそろわない割合</a>・<a href="#recovery_verification_rate">元に戻せると確かめた操作の割合</a>・<a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a></span>
+</td></tr>
+</tbody>
+</table>
+</div>
+<p class="answer-detail"><strong>表示の決まり：</strong>合算の値（人間とAIの応答など）と人間だけの値を必ず並べる。個人別の値と少人数の区分は表示しない。チームの順位付けに使わない。調査の回答は回答率・有効回答数とともに別の欄に示し、業務記録と同じグラフに重ねない。欠測・判定不能・適用条件の不成立は割合とは別に件数で示す。</p>
+</details>
+<details class="metrics-fold answer-fold" id="answer-rollout">
+<summary><h3>6. 導入の段階</h3></summary>
+<ol class="answer-list"><li><strong>第1段階：既存の記録で始める（試行中）</strong>：2026年12月20日のオーナー判断で、この段階の5指標を定義を固める試行の対象にした（状態は候補のまま。根拠記事が2本以上になり、試行で定義・データ源・集計単位を固定できたら、検証中への変更をオーナーに提案する）。PR・課題管理・実行記録から、人間の応答の到達と待ち時間、必須工程の遵守と証跡不足を出す。事前の準備として、人間・AIレビュー・ボットのアカウント分類表、必須工程と適用条件・証跡の定義表を作って版を固定する。チーム（EM）に追加の入力は求めない。この段階の数字は推移であり、施策の効果の証明ではないと明記する。<br>指標：<span class="answer-metrics"><a href="#human_response_reach">最初のPRに人の返事があった割合</a>・<a href="#human_first_response_wait">人間の最初の応答までの待ち時間</a>・<a href="#auto_only_stall_rate">自動の返事だけで止まっている割合</a>・<a href="#required_step_adherence">必須の手順を守った割合</a>・<a href="#evidence_gap_rate">完了の証拠がそろわない割合</a></span>
+</li><li><strong>第2段階：短期間の時間サンプリングと匿名調査</strong>：監督・確認の時間と負担の分布を、時間サンプリング（決めた短い期間だけ、チームの作業時間の内訳を抜き取りで記録する）と匿名調査で取る。チームへの依頼は期間を限った協力で、任意とする。個人の作業履歴は保持せず、回答しないことを不利益に扱わない。<br>指標：<span class="answer-metrics"><a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a>・<a href="#oversight_recovery_hours">確認とやり直しに使った時間</a>・<a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a>・<a href="#learning_dependence_survey">学習実感と依存感の調査</a></span>
+</li><li><strong>第3段階：育成方式・委任範囲の変更を検証する</strong>：研修の方式や委任範囲を変えるときに、段階導入の比較で理解度・技能の保持・課題完了・指導の負担を測る。<br>指標：<span class="answer-metrics"><a href="#independent_understanding_score">AIなしでの理解度の得点率</a>・<a href="#delayed_understanding_score">期間を空けた後の、AIなしでの理解度の得点率</a>・<a href="#exercise_completion_rate">課題完了率</a>・<a href="#no_ai_exercise_completion">AIなし演習での完了度</a>・<a href="#mentoring_time_per_participant">指導・確認への所要時間</a></span>
+</li><li><strong>第4段階：人員計画の前に成果と能力を確かめる</strong>：採用計画や役割の構成を変える前に、成果・品質・組織能力が比較群と同等以上であることを確かめる。これは変更の最低条件であり、採用を減らす理由にはならない。短期の比較では技能形成・経験者の供給への長期の影響は分からないため、若手の入口を狭める場合は経験者の供給源を同時に決める。費用・便益は Engineering Economics の台帳の定義で測る。<br>指標：<span class="answer-metrics"><a href="#hiring_composition">採用の構成</a>・<a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a>・<a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a>・<a href="#quality_guardrails">悪化させない品質の指標</a>・<a href="#onboarding_ramp_time">新規参加者の立ち上がり期間</a>・<a href="#early_attrition_rate">早期離職率</a></span>
+</li></ol>
+</details>
+<details class="metrics-fold answer-fold" id="answer-gaps">
+<summary><h3>7. まだ言えないことと、次に集める研究</h3></summary>
+<div class="metrics-table-wrap">
+<table class="answer-table">
+<thead><tr><th>まだ言えないこと</th><th>次に集める研究</th><th>収集の状態</th></tr></thead>
+<tbody><tr><td data-label="まだ言えないこと">応答の当番・委任範囲の設計・育成方式などの組織の施策が、成果・品質・人の関与を変えたかを比較群つきで測った研究が乏しい。レビュー担当を個人に割り当てる施策を無作為化実験で比べ、待ちを含むレビュー時間の短縮を示した研究（1社、AIエージェントの普及前）はあるが、欠陥・負荷の偏りは測られていない。委任範囲の設計の研究はない。</td><td data-label="次に集める研究">開発組織で組織の施策を段階導入・無作為化し、品質を満たした成果と人の関与・負荷を並べて測った研究。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短縮</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">AI支援のもとでの技能形成・知識の継承を、半年以上の期間で追った研究がない。</td><td data-label="次に集める研究">AIを使う開発者の技能・理解度・障害対応能力を半年以上追跡し、AIなしでの到達度や知識の継承を測った縦断研究または実験。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr><tr><td data-label="まだ言えないこと">AIエージェントの監督・確認・復旧に使われた時間を、自己申告ではなく実測した研究がない。</td><td data-label="次に集める研究">開発組織の業務記録や時間サンプリングで、監督・レビュー・差戻し・復旧の時間を測り、委任の範囲や基盤の整備との関係を見た研究。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr><tr><td data-label="まだ言えないこと">AI導入後に熟練者へ確認・レビュー・新任者対応の負荷が集中するか、その結果として燃え尽きや離職が増えるかを測った研究が乏しい。企業1社でレビューをする人1人当たりのPR数が約2倍になったことを示した研究はあるが、熟練度別の負荷の分布と燃え尽き・離職は測られていない。</td><td data-label="次に集める研究">熟練度別のレビュー・応答の負荷の分布と、燃え尽き・離職の変化をAI導入の前後で、比較群つきで比べた研究。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">企業内の新任者・インナーソース（社内共有リポジトリへの他部署からの貢献）で、AIレビューの普及後に人間の関与が届いているかを測った研究がない。</td><td data-label="次に集める研究">企業内のリポジトリで、新任者の最初の変更への人間の応答と、その後の定着・貢献を比べた研究。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr><tr><td data-label="まだ言えないこと">企業内のソフトウェア開発で、経験の浅い開発者がAIの利用から品質を満たした成果や技能の向上を得ているかを、実際の利用量を測って経験年数帯ごとに比べた研究が乏しい。1社7,074チームの準実験（査読前）は、若手がAIを使った月に本人の提出が70.4%多く、熟練者との時差が広い若手ほど増え方が大きいことを示したが、測ったのは提出とレビュー依頼の件数で、品質と技能は測っていない。公開OSSでは利用に伴うコミット数の増加が経験の長い層に集中したという観測研究があるが、成果はコミット数で、顧客サポートでは逆に経験の浅い層ほど伸びた研究がある。</td><td data-label="次に集める研究">企業内の開発組織で、AIの利用量（ツールの記録）と、品質を満たした成果・立ち上がり期間・技能を経験年数帯ごとに比べた研究。段階導入や無作為化の比較があればなおよい。</td><td data-label="収集の状態">一部の研究を掲載・収集中<span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加</a>）</span>
+</td></tr><tr><td data-label="まだ言えないこと">脆弱性対応・依存ライブラリの更新・アラートの見極め・インシデント対応・監査対応が、開発組織の時間配分・優先順位・燃え尽きに与える影響を測った研究は、掲載していない。</td><td data-label="次に集める研究">組織側の変数（工数・時間配分・優先順位・分担・人員・燃え尽き・離職）を測定するか説明変数として分析した、セキュリティ対応の負荷の研究。</td><td data-label="収集の状態">該当研究は未掲載・収集中
+</td></tr></tbody>
+</table>
+</div>
+<p class="answer-detail">収集の状態は、本サイトが該当する研究を掲載したかを示します。研究の結論・効果の有無・研究が出る時期は示しません。社内の計測はこの状態を待たずに始められます。</p>
+</details>
+</section>
+
+<h2 class="metrics-catalog-title" id="catalog">指標の一覧</h2>
+<p class="metrics-layer-desc">現時点の答えで使う指標の定義と、各指標の根拠記事・継続性の判定です。成果は Engineering Economics と共通の指標で確かめ、組織の側では「人の関与と負荷」「統制の証跡」「組織能力」を並べて見ます。単独の北極星指標は、根拠記事が2本以上の指標が出るまで置きません。第1段階の5指標は、定義を固める試行の対象です。</p>
+<p class="metrics-note">層と継続性の判定は<strong>本サイトの判断</strong>であり、研究結果や実測値ではありません。どの指標も個人の評価・選別・監視には使いません。</p>
+
+
+
+<details class="metrics-legend">
+<summary>継続性の判定基準（自動取得・チーム単位で個人評価に使わない、など5項目。○ 満たす ／ × 満たさない ／ ? 未判定）</summary>
+<dl>
+<dt>自動取得</dt><dd>既存の業務記録（課題管理・PR・CI・実行記録・人事の集計）から取得でき、個人の操作ログの常時収集や手入力に頼らない。調査で取る指標は false とする。</dd><dt>定義の安定</dt><dd>分子・分母・集計単位・期間（例：応答を待つ日数）を四半期以上変えずに運用できる。</dd><dt>悪用耐性</dt><dd>目標にされても壊れにくい。または壊れ方（形式的な応答、確認の省略、条件未発生の水増しなど）を他の指標で検出できる。</dd><dt>チーム単位</dt><dd>チーム・組織単位で意味があり、少人数の区分を上位単位にまとめても判断に使え、個人の評価・選別・監視に転用しない設計にできる。</dd><dt>判断への接続</dt><dd>採用・育成・配置・役割設計・委任範囲のどの判断に使うかを書ける。</dd>
+<dt>根拠2本以上</dt><dd>台帳に登録された根拠記事が2本以上あること。2本未満の指標は、定義がまだ固まっていない。</dd>
+</dl>
+</details>
+
+
+<section class="metrics-layer" id="links">
+<div class="metrics-layer-head"><h2>組織の成果・AI活用との関係</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">各指標を「指標→組織の成果」と「AI活用→指標」の2つの関係に分け、構造上の区分と、その関係を示した根拠の強さを別々に示します。根拠の強さは、根拠記事の研究設計から決まる上限を超えないようにしています。</p>
+
+<p class="metrics-gap"><strong>38 / 46 指標</strong>は、組織の成果との接続を示した研究がまだない代理指標です。<strong>25 / 46 指標</strong>は、AI活用との関係を示した研究がまだありません。</p>
+<p class="metrics-note">「なし」は、関係を示した研究がまだないという意味で、関係がない（効果がゼロ）という意味ではありません。カードの「根拠 N本」は台帳に登録した根拠記事の数で、根拠の強さを支える研究の数ではありません。強さの根拠は各カードの（ ）内の記事です。</p>
+<details class="metrics-fold">
+<summary>全指標の区分と根拠の強さの一覧（46指標）</summary>
+<details class="metrics-legend">
+<summary>区分と根拠の強さの定義</summary>
+<dl>
+<dt>組織の成果：直接</dt><dd>組織が守るべき成果そのもの（品質を満たして完了した成果、欠陥、離職、金額で確認できた便益など）。</dd><dt>組織の成果：構成</dt><dd>直接の指標の分子・分母の内訳。</dd><dt>組織の成果：代理</dt><dd>組織の成果との経路が未検証の代わりの指標（応答率・時間・調査の回答など）。</dd>
+<dt>AI活用：直接</dt><dd>AIの利用・応答・出力が計算式に入る。</dd><dt>AI活用：間接</dt><dd>計算式にAIは入らないが、AIの導入や委任が役割・工程・学習を通じて動かし得る。</dd>
+<dt>根拠：因果</dt><dd>実地の無作為化実験で示された。</dd><dt>根拠：準実験</dt><dd>マッチング・イベントスタディ・操作変数など、比較群を作った観測データで示された。</dd><dt>根拠：統制実験</dt><dd>ベンチマーク・対応比較・短時間の実験課題など、統制された環境で示された。実際の職場への外挿に注意。</dd><dt>根拠：相関</dt><dd>観測データの関連・回帰・横断調査で示された。因果は言えない。</dd><dt>根拠：事例</dt><dd>単一組織の事例で示された。</dd><dt>根拠：なし</dt><dd>関係を測った研究がまだない。</dd><dt>根拠：定義</dt><dd>定義上成り立つ（value_link の直接・構成のみ）。</dd>
+</dl>
+</details>
+<div class="metrics-table-wrap">
+<table class="metrics-link-table">
+<thead><tr><th>指標</th><th>層</th><th>組織の成果への接続</th><th>AI活用との関係</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#quality_guardrails">悪化させない品質の指標</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">構成（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#new_offerings_launched">新製品・新機能の投入数</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">構成（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#realized_benefit">金額で確認できた便益</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#per_function_cognitive_complexity">関数当たりの認知的複雑度</a><span class="metrics-m-layer">成果の確認</span></td><td data-label="層">成果の確認</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#hiring_composition">採用の構成</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#onboarding_ramp_time">新規参加者の立ち上がり期間</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#knowledge_asset_freshness">設計資料や手順書の更新状況</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#early_attrition_rate">早期離職率</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">直接（根拠：定義）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#learning_dependence_survey">学習実感と依存感の調査</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#human_response_reach">最初のPRに人の返事があった割合</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：相関）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#human_responses_per_newcomer">新任者1人当たりの人間の応答件数</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#newcomer_inflow_count">新規参加者の流入数</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#newcomer_continuation_rate">続けて変更を出した新規参加者の割合</a><span class="metrics-m-layer">組織能力</span></td><td data-label="層">組織能力</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#human_first_response_wait">人間の最初の応答までの待ち時間</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#auto_only_stall_rate">自動の返事だけで止まっている割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#oversight_recovery_hours">確認とやり直しに使った時間</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#review_judgment_time">指摘を確かめて採否を決める時間</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#suggestion_resolution_rate">対応を決めた提案の割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#review_wait_time">レビュー待ちの時間</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#human_review_coverage">人のレビューを受けたPRの割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：事例）</span></td>
+</tr><tr>
+<td><a href="#ai_instruction_comment_share">人のコメントのうちAIへの指示の割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#reviewer_load_per_reviewer">レビュアー1人当たりのレビュー件数</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：事例）</span></td>
+</tr><tr>
+<td><a href="#mentoring_time_per_participant">指導・確認への所要時間</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#ai_traced_pr_share">AIが作ったと分かるPRの割合</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#submitters_per_pr">PR当たりの提出者数</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：準実験）</span></td>
+</tr><tr>
+<td><a href="#wait_time_by_state">実作業・待ち時間</a><span class="metrics-m-layer">人の関与と負荷</span></td><td data-label="層">人の関与と負荷</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#required_step_adherence">必須の手順を守った割合</a><span class="metrics-m-layer">統制の証跡</span></td><td data-label="層">統制の証跡</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#required_check_rate">必須確認の実施割合</a><span class="metrics-m-layer">統制の証跡</span></td><td data-label="層">統制の証跡</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#evidence_gap_rate">完了の証拠がそろわない割合</a><span class="metrics-m-layer">統制の証跡</span></td><td data-label="層">統制の証跡</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#recovery_verification_rate">元に戻せると確かめた操作の割合</a><span class="metrics-m-layer">統制の証跡</span></td><td data-label="層">統制の証跡</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#planted_issue_stop_rate">訓練で混ぜた問題を止めた割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#independent_understanding_score">AIなしでの理解度の得点率</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：統制実験）</span></td>
+</tr><tr>
+<td><a href="#delayed_understanding_score">期間を空けた後の、AIなしでの理解度の得点率</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#exercise_completion_rate">課題完了率</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#no_ai_exercise_completion">AIなし演習での完了度</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#ai_assist_usage_days_share">AI支援を使った日の割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#agent_continued_use_share">使い続けている人の割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：相関）</span></td>
+</tr><tr>
+<td><a href="#faulty_test_detection_rate">わざと誤りを入れたテストを見抜いた割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#valid_test_rejection_rate">正しいテストを誤りとした割合</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">間接（根拠：なし）</span></td>
+</tr><tr>
+<td><a href="#displayed_author_rating_gap">作成者表示によるレビュー評価の差</a><span class="metrics-m-layer">検証専用</span></td><td data-label="層">検証専用</td>
+<td data-label="組織の成果への接続" data-short="組織の成果"><span class="link-badge">代理（根拠：なし）</span></td>
+<td data-label="AI活用との関係" data-short="AI活用"><span class="link-badge">直接（根拠：統制実験）</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+
+
+
+<section class="metrics-layer" id="layer-1">
+<div class="metrics-layer-head"><h2>成果の確認</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">採用・育成・配置・役割の変更の後も、品質を満たした成果が保たれているかを確かめる結果指標。費用・便益の指標は Engineering Economics の台帳と共通の定義を使う。個別施策の効果判定は検証専用の層と比較設計で行う。</p>
+
+
+<details class="metric-card" id="verified_completion_rate">
+  <summary>
+    <h3>期限内に合格して終えた課題の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 7本</span>
+  </summary>
+  <p class="metric-def">開始月のコホートごとに、開始から定めた期間内に必須審査に合格して完了した課題数（重複を除く） ÷ そのコホートの開始課題数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・サービス×課題の種類・リスク</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">AIへの委任がこの完了率を変えたかを測った研究はまだない。<a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a> は、テストの合格と手順の遵守が別に動きうることを示した（完了率そのものは測っていない）。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：品質合格成果の完了率</p>
+  <p class="metric-sub">注意：観察期間内に未完了の課題は分母に含め、件数を別に出す。別期間の成果を混ぜない。必須工程の遵守率と並べて見る（完了率だけを上げると手順の省略を見落とす）。課題の分け方が変わりうる期間を比べるときは、子課題ではなく親の成果単位（ストーリー相当）で数え、すべての子課題と関連PRが必須審査に合格して親が完了したものを分子にする。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（7）・記事ごとの補足 6件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html">AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験</a> <time>2027.01.02</time><p class="metric-ev-note">研究が測ったのは、制限時間内の課題で満たした決まりの割合で、必須審査の合格ではない。最初の課題とその後の改修を分けて数える使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった ― 拒否に添えた文章437件の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究は成果の品質を測っていない。自動承認を広げるかを決める値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった ― 修正課題100件・4モデルの実験</a> <time>2026.12.20</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中 ― 米国の約10万人・2019〜24年の推定</a> <time>2026.12.21</time><p class="metric-ev-note">研究が測った成果はコミット数で、品質合格は測っていない。経験年数帯別に部門以上で集計し、利用率に伴う量の増加を品質を満たした成果で確かめる提案の根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加 ― 1社7,074チーム・2024〜25年の推定</a> <time>2026.12.23</time><p class="metric-ev-note">1社7,074チームの準実験が測ったのは、リリース数と、提出・レビュー依頼の件数で、品質に合格した課題の割合ではない。導入の効果を時差の区分ごとに成果で確かめる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">AIが書いたように見えるPRは、行への指摘の数が少なめ ― OSS 166件・PR 1.4万件の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究は課題の完了を測っていない。PRの作成数ではなく仕上がりで効果を見る指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げて主に減ったのは、重複や業務外の質問 ― 1社約5,000人・2025年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測った成果は営業職の売上だけで、開発の成果の完了は測っていない。利用の量と並べて見る指標の提案として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="post_merge_defect_rate">
+  <summary>
+    <h3>マージ後に欠陥が見つかった割合</h3>
+    
+    <span class="metric-evidence-count">根拠 19本</span>
+  </summary>
+  <p class="metric-def">マージ後に所定の追跡期間を満了したPRのうち、期間内に追加修正が必要な欠陥が見つかったPR数 ÷ 同じ集合の追跡可能なPR数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ×変更の規模・種類</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">AIレビューの導入とマージ後の欠陥の関係を測った研究はまだない。<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a> は採用された提案の構造指標を比べたが、欠陥は測っていない。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：取り込み後の欠陥確認率</p>
+  <p class="metric-sub">注意：高いほど要確認。追跡期間未満・追跡不能のPRは別に件数を出し、欠陥なしとして扱わない。Economics の悪化させない品質の指標（レビュー見逃し率など）と同じ系統の指標で、定義をそろえる場合は Economics の台帳を正本とする。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（19）・記事ごとの補足 18件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html">AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均</a> <time>2026.12.30</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。マージ済みPR数の増加と並べて見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測</a> <time>2026.12.29</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。人の指摘も承認もないPRで欠陥が多くないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</a> <time>2026.12.29</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。別に、確認が見えないままマージされたAIの変更で30日以内の手直しが多いとは確かめられなかったと報告した。レビューの割合が下がったときに品質への影響を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html">AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験</a> <time>2027.01.02</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。任せる範囲を広げた後に、欠陥が増えていないかを見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/28/llm-assertion-judgment-overconfidence.html">AIが書いたテスト条件の誤り、人は約半分見逃し自信も高かった ― 86人・1関数だけの課題の実験</a> <time>2026.12.28</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。テストの確かめ方を変えた後に、見落としが増えていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html">AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験</a> <time>2026.12.27</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。確認が速くなったぶん見落としが増えていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html">Copilotの開始後に増えたのは、新機能よりコードの手入れ ― 公開OSS・2022年末までの比較</a> <time>2026.12.26</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。保守を減らした副作用を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">AIのPRを見続けた人は、全体では承認が増加 ― OSSでレビューした400人の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。承認が増えた理由を分けるために並べて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案をレビュー側にも見せると、待ちを含む時間が増加 ― Metaの実験（畳む表示は有意差なし）</a> <time>2026.12.24</time><p class="metric-ev-note">研究は欠陥を報告していない。時間と並べて悪化を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html">AIを使い始めて増えた言語の数、2か月後には大きく縮小 ― 公開GitHubの5,346人の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究はコードの質を測っていない。担当外の言語の変更を認めるときの歯止めとして登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず ― OSS 300件・2022〜25年の観測</a> <time>2026.12.20</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html">AIのルールを決めても、レビュー待ちの短縮は確認できず ― 公開OSS 102件と似た102件の比較</a> <time>2026.12.20</time><p class="metric-ev-note">規則制定と実際の欠陥については測定していない。並行して確認する指標の提案。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a> <time>2026.12.21</time><p class="metric-ev-note">研究が測ったのは取り消し（リバート）PRの割合と、マージ後7・14日の修正PRの発生で、欠陥そのものではない。いずれもAI利用で増えなかったが、研究自身が短期の粗い代理指標とし、gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">レビューの評価に差が出たのは、AI利用でなく職位の表示 ― Microsoftの447人の模擬実験</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のレビューの表示の実験は、欠陥の見落としを測っていない。職位の表示を外して見落としが増えないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短縮 ― Metaの1.25万人・2023年の実験</a> <time>2026.12.22</time><p class="metric-ev-note">レビュー担当の割り当ての実験は、欠陥を測っていない。時間の短縮と引き換えに見落としが増えないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加 ― 1社7,074チーム・2024〜25年の推定</a> <time>2026.12.23</time><p class="metric-ev-note">1社7,074チームの準実験は、欠陥も手直しも測っていない。人に聞かずに進めた変更の見落としを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加 ― 導入したOSS 103件の比較</a> <time>2026.12.23</time><p class="metric-ev-note">公開OSSの669組と228組の差の差は、欠陥を測っていない。レビューのコメントや承認が変わったときに、困る結果が出ているかを確かめる指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">AIが書いたように見えるPRは、行への指摘の数が少なめ ― OSS 166件・PR 1.4万件の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究はマージ後の欠陥を測っていない。説明文のひな形で通りやすくなった代わりに見落としが増えないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げて主に減ったのは、重複や業務外の質問 ― 1社約5,000人・2025年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究は欠陥を測っていない。数を増やす圧力で質が落ちていないかの歯止めとして登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="quality_guardrails">
+  <summary>
+    <h3>悪化させない品質の指標</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">合格した課題の割合、後で直した課題の割合、レビュー見逃し率、重大欠陥、P95所要時間を課題種別・難易度別に並べた指標群（定義の正本は Engineering Economics の台帳）</p>
+  <p class="metric-meta"><span>単位：複合</span><span>頻度：週次</span><span>集計単位：チーム・サービス×作業種別×難易度</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">構成（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">採用・育成・配置の変更とこの指標群の関係を測った研究は、本トピックではまだない。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：品質ガードレール</p>
+  <p class="metric-sub">注意：採用を絞る・役割を組み替える判断の前後で、チーム単位で並べて見る。個人別に集計しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="new_offerings_launched">
+  <summary>
+    <h3>新製品・新機能の投入数</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">対象期間に顧客へ提供を開始し、事前に定めた利用の目標に届いた新製品・新機能の数（定義の正本は Engineering Economics の台帳）</p>
+  <p class="metric-meta"><span>単位：件</span><span>頻度：四半期</span><span>集計単位：プロダクト</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">採用の構成の変化と投入数の関係を測った研究は、本トピックではまだない。<a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手</a> は採用の変化を推定したが、成果は測っていない。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：採用を絞った後に減っていないかを見る。組織の判断の効果判定には比較設計を使う。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html">Copilotの開始後に増えたのは、新機能よりコードの手入れ ― 公開OSS・2022年末までの比較</a> <time>2026.12.26</time><p class="metric-ev-note">研究が測ったのはコミットの種類と版の公開の回数で、利用者に届いた機能の数ではない。コミットの増加と並べて、届いた新機能を見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="unit_cost_per_accepted_outcome">
+  <summary>
+    <h3>合格した仕事1件当たりの総費用</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">対象期間の総費用（人件費換算・推論・CI・基盤・レビュー・手戻りを含む） ÷ 品質基準を満たして受け入れられ、事前に定めた観測期間のうちに差し戻し・再修正・取り消しが生じなかった（確定した）仕事の数（重複を除く）（定義の正本は Engineering Economics の台帳）</p>
+  <p class="metric-meta"><span>単位：円/件</span><span>頻度：月次</span><span>集計単位：チーム・サービス×作業種別</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">構成（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span> <span class="link-note">本トピックの記事で、この費用とAIの関係を測った研究はまだない。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：品質調整済み成果単位原価</p>
+  <p class="metric-sub">注意：人件費の変化を成果数と並べて見る。採用を減らした分の人件費を、成果の確認なしに便益として扱わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html">AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均</a> <time>2026.12.30</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="realized_benefit">
+  <summary>
+    <h3>金額で確認できた便益</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">追加粗利・回避損失・実際の費用削減など、金額で確認できた便益（定義の正本は Engineering Economics の台帳）</p>
+  <p class="metric-meta"><span>単位：円</span><span>頻度：四半期・半期</span><span>集計単位：事業・プロダクト</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：実現便益</p>
+  <p class="metric-sub">注意：「採用しなかった人数×単価」を自動的に便益としない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="realized_net_benefit">
+  <summary>
+    <h3>開発投資で得た便益から費用を引いた額</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">対象期間の金額で確認できた便益 − 同期間の開発総費用（定義の正本は Engineering Economics の台帳）</p>
+  <p class="metric-meta"><span>単位：円</span><span>頻度：四半期・半期</span><span>集計単位：事業・プロダクト</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span></dd>
+  
+  </dl>
+  <p class="metric-sub">構成：<a href="#realized_benefit">金額で確認できた便益</a></p>
+  <p class="metric-sub">以前の名前と別の書き方：開発投資の実現純便益</p>
+  <p class="metric-sub">注意：AIツールの費用と育成の費用を開発総費用に含める。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="per_function_cognitive_complexity">
+  <summary>
+    <h3>関数当たりの認知的複雑度</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">月末時点の既定のブランチにある関数ごとの認知的複雑度の平均（生成コード・テスト・外部からマージしたコードを除く）</p>
+  <p class="metric-meta"><span>単位：点</span><span>頻度：月次</span><span>集計単位：リポジトリ×言語</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a> では、公開OSSでAIエージェントの導入後、Pythonの関数当たりの認知的複雑度が+10.8%、全言語の循環的複雑度が+3.3%増えた（各プロジェクトの元の傾向を差し引いた推定）。同じプロジェクトで新規参加者の指標は下がらなかった。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：合計値や行数は規模の拡大と混ざるため使わない。解析ツールと版を言語ごとに固定する。目標値にせず、新任者向けの資料・課題の見直しの材料にする。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず ― OSS 603件と似た1,784件の比較</a> <time>2026.12.21</time></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-2">
+<div class="metrics-layer-head"><h2>組織能力</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">技能形成・知識の継承・新任者の受け入れが続いているかを、中長期で見る指標。短期の作業速度と混ぜない。</p>
+
+
+<details class="metric-card" id="hiring_composition">
+  <summary>
+    <h3>採用の構成</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">対象期間の採用数と在籍数を、職位（若手・経験者）×役割の種類別に並べた構成（採用の流れと在籍の量を分けて示す）</p>
+  <p class="metric-meta"><span>単位：人・%</span><span>頻度：四半期</span><span>集計単位：部門以上（少人数の区分は上位単位にまとめる）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手</a> では、契約見直しを迎えた企業で技術職の採用が7.6%少なく、若手のコード中心の役割ほど多く減った（導入の有無を問わない意図効果、査読前のワーキングペーパー）。在籍の量には有意な変化がなかった。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：採用削減の目標にしない。若手の入口の変化と経験者の供給を同時に見るための指標で、個人の採否の評価には使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="onboarding_ramp_time">
+  <summary>
+    <h3>新規参加者の立ち上がり期間</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">入社コホートごとに、部門内で統一し版を固定した独り立ちの基準に達するまでの期間（中央値。未到達者を考慮した到達率の曲線で推定する）</p>
+  <p class="metric-meta"><span>単位：月</span><span>頻度：四半期</span><span>集計単位：入社コホート×部門</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a> では、入社時からAIを使えた担当者は約2か月、使わなかった担当者は8〜10か月で同じ水準に達した。同じ人をAIあり・なしで育てた比較ではなく、顧客サポートの業務で、ソフトウェア開発ではない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：基準は導入前に固定し、期間の短縮だけを目標にしない（AIなしでの到達度と並べて見る）。未到達者の件数を別に出す。到達の判定記録はチーム内にとどめ、人事・中央部門には上位単位の集計値だけを渡す。コホートの最小人数を事前に決め、新人の選別に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応 ― 顧客サポート1社・2020〜21年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中 ― 米国の約10万人・2019〜24年の推定</a> <time>2026.12.21</time><p class="metric-ev-note">AIの利用率に伴うコミット数の増加が、GitHubの登録6年以上の開発者に集中し、それより短い開発者では有意でなかった観測研究（公開OSS・米国）。立ち上がり期間そのものは測っていない。利用の多さを若手の立ち上がりの代わりにせず、この指標で確かめる提案の根拠として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/18/ai-coding-assistant-junior-hiring-pipeline.html">GitHub契約見直し後、採用数が減ったのはコードを書く若手 ― AI支援の影響を5,414社で推定</a> <time>2026.12.18</time><p class="metric-ev-note">研究が測ったのは採用・離職・人員の構成で、立ち上がり期間は測っていない。若手の役割を組み替えた前後を見る使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="knowledge_asset_freshness">
+  <summary>
+    <h3>設計資料や手順書の更新状況</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">対象期間に熟練者が整備・更新した設計資料・手順・事例などの知識資産の件数と、更新期限を過ぎた資産の割合</p>
+  <p class="metric-meta"><span>単位：件・%</span><span>頻度：四半期</span><span>集計単位：チーム・部門</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a> の著者は、上位者の工夫が減れば将来の学習に使われる解決策の質が下がりうると指摘したが、知識資産の更新を測ってはいない。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：知識資産の更新状況</p>
+  <p class="metric-sub">注意：件数で個人を順位付けしない。チームの知識資産の状態として見る。件数だけを目標にすると形式的な更新が増えるため、期限切れの割合と並べる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応 ― 顧客サポート1社・2020〜21年の観測</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="early_attrition_rate">
+  <summary>
+    <h3>早期離職率</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">入社コホートのうち、入社1年以内に離職した人数 ÷ 同じコホートの入社人数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期（コホート確定後）</span><span>集計単位：入社コホート×部門</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">直接（根拠：定義）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a> の離職の分析は精度が低いとされる。若手採用の研究（RaymondとDillon）は離職全体に有意な変化を検出しなかったが、入社1年以内の離職は測っていない。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：少人数の区分は表示しない。離職の理由を個人に帰さない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応 ― 顧客サポート1社・2020〜21年の観測</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="learning_dependence_survey">
+  <summary>
+    <h3>学習実感と依存感の調査</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">匿名調査で、本人の学習の実感と、AIなしで仕事を回せるかの不安を、定めた尺度で尋ねた集計値（回答率を併記）</p>
+  <p class="metric-meta"><span>単位：尺度の平均・分布</span><span>頻度：半期</span><span>集計単位：チーム・部門（少人数は上位単位にまとめる）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：自己申告であり、業務記録の値と一つの点数にまとめない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応 ― 顧客サポート1社・2020〜21年の観測</a> <time>2026.12.18</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="human_response_reach">
+  <summary>
+    <h3>最初のPRに人の返事があった割合</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">期間内に、そのリポジトリ（または組織。どちらかに固定する）で初めて変更提案を作成した人の最初の変更提案のうち、作成から定めた日数（研究に合わせるなら31日）以内かつクローズ前に、投稿者以外の人間の応答（コメント・レビュー・行コメント。リアクションは数えない）を受けた件数 ÷ 同じ最初の変更提案の数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次（待つ日数の経過後に確定）</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a> では、人間の応答を受けた新規参加者はその後の追加PRの発生率が高かった（観測研究。12週間の件数で、長期の定着や貢献の価値ではない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a> では、公開OSSでAIレビューの普及後に合算の応答率は横ばいで、人間の応答を受けた割合が74.8%から64.3%に下がった（因果効果ではない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：人間応答到達率</p>
+  <p class="metric-sub">注意：合算の応答率と並べて示す。日数・数える応答の種類・「最初」の単位は版として固定する。社内では必須レビューの対象外の経路（他部署からの変更など）で測ると意味が出やすい。目標値にすると形式的な返答が増えうるため、人員配置と経路設計の見直しの材料にする。判別できないアカウントは別に件数を出す。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向 ― 人気OSS 718件・26.7万人の観測</a> <time>2026.12.20</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html">AIのルールを決めても、レビュー待ちの短縮は確認できず ― 公開OSS 102件と似た102件の比較</a> <time>2026.12.20</time><p class="metric-ev-note">初めてPRを作成した人の数は測定したが、人間の応答到達やその後の定着は測定していない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="human_responses_per_newcomer">
+  <summary>
+    <h3>新任者1人当たりの人間の応答件数</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">期間内の最初の変更提案（最初のPRに人の返事があった割合と同じ定義）への人間の応答件数 ÷ 最初の変更提案を出した人数</p>
+  <p class="metric-meta"><span>単位：件</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a> では、新規参加者が26.0%増えたのに対し応答した人間のアカウントは6.7%しか増えず、新規参加者1人当たりの人間の応答件数は2.63件から2.15件に減った。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：個人別に集計しない。受け入れが増える時期に、応答できる人数の確保を検討する材料にする。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向 ― 人気OSS 718件・26.7万人の観測</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="newcomer_inflow_count">
+  <summary>
+    <h3>新規参加者の流入数</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">月ごとに、そのリポジトリ（または組織。どちらかに固定する）の既定のブランチへ初めて変更がマージされた人の数（ボット・エージェントのアカウントを除く）</p>
+  <p class="metric-meta"><span>単位：人</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a> では、導入前の履歴がある公開OSSで、AIエージェントの導入後に月ごとの新規参加者の流入の減少は検出されなかった（主推定+5.3%、元の傾向を差し引くと−1.5%で有意でない）。導入は設定ファイルで判定し、利用量ではない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：社内では採用・異動の影響を受けるため、入社・異動の予定と並べて読む。「初めて」の起点日と単位を版として固定する。数を目標にしない（変更を細かく分けると増えうる）。個人別に集計しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">AI導入後、PRの件数の割に出す人が少なくなっていた ― 導入したOSS 2,246件の推定</a> <time>2026.12.23</time><p class="metric-ev-note">研究の主な指標はPRを出した人に占める新規参加者の割合（有意な変化なし）で、人数は導入前の動きがそろわず判断できないとされた。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず ― OSS 603件と似た1,784件の比較</a> <time>2026.12.21</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="newcomer_continuation_rate">
+  <summary>
+    <h3>続けて変更を出した新規参加者の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">最初の変更から定めた期間（3か月または6か月。どちらかに固定する）以内に、同じ単位で次の変更を出した新規参加者 ÷ 期間を満了した新規参加者</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次（期間の満了後に確定）</span><span>集計単位：チーム・リポジトリ×コホート</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a> では、公開OSSでAIエージェントの導入後、3か月・6か月以内に次のコミットをした新規参加者の割合に有意な変化はなかった（約5ポイントの減少なら検出できたとされる）。技能の習得や長期の定着は測っていない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：新規参加者の継続貢献率</p>
+  <p class="metric-sub">注意：期間を満了していない人は別に件数を出す。異動・退職・役割の変更を個人の理由として扱わない。少人数のコホートは上位の単位にまとめる。新任者の選別に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず ― OSS 603件と似た1,784件の比較</a> <time>2026.12.21</time></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-3">
+<div class="metrics-layer-head"><h2>人の関与と負荷</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">AIへの委任に伴う確認・監督・応答が、人に届いているか、時間と負担がどこに集中しているかを見る指標。目標値にしない（形式的な応答や確認の省略を招くため）。</p>
+
+
+<details class="metric-card" id="human_first_response_wait">
+  <summary>
+    <h3>人間の最初の応答までの待ち時間</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">最初の変更提案の作成から、最初の人間の応答までの時間の中央値と90パーセンタイル</p>
+  <p class="metric-meta"><span>単位：時間</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note">この指標（中央値・90パーセンタイル）そのものではなく関連する値として、<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a> では、24時間以内に人間の応答を受けた割合が51.5%から41.0%に下がった（人間かAIレビューの応答では52.0%から52.5%で横ばい）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：待ち時間でありレビュー作業時間ではない。定めた日数以内に応答がない件数は別に出す。目標値にすると簡単な変更から先に応答するようになりうる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向 ― 人気OSS 718件・26.7万人の観測</a> <time>2026.12.20</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/coding-agent-adoption-oss-newcomers.html">AIエージェントの導入後も、新規参加者の減少は見つからず ― OSS 603件と似た1,784件の比較</a> <time>2026.12.21</time><p class="metric-ev-note">研究が測ったのは最初のPRへの最初のコメントまたはレビューまでの時間で、エージェント導入後に有意な変化はなかった（36〜41%程度の悪化でないと検出できない）。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="auto_only_stall_rate">
+  <summary>
+    <h3>自動の返事だけで止まっている割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">自動の応答だけを受け、定めた日数の時点で未決の最初の変更提案数 ÷ 自動の応答だけを受けた最初の変更提案数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a> では、AIレビューの応答があり人間の応答がなかった最初のPRの48.5%が31日時点で未決だった（従来のボットだけの場合の値は示されていない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：自動応答のみの滞留率</p>
+  <p class="metric-sub">注意：ボットとAIレビューを分けて内訳を見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/newcomer-response-genai.html">人の返事をもらった新人は、その後のPR数が多い傾向 ― 人気OSS 718件・26.7万人の観測</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="supervision_time_share">
+  <summary>
+    <h3>AIの作業の確認に人が使う時間の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">判断・レビュー・操作確認の合計時間 ÷ 対象開発作業の総人時間（チーム単位の短期間の時間サンプリング）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期（期間を限った標本）</span><span>集計単位：チーム</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">監督・確認の時間を実測した研究はまだない（「まだ言えないこと」の監督時間の実測の項）。<a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a> は負担の自己申告を報告した。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：監督時間の構成比</p>
+  <p class="metric-sub">注意：並行作業を二重に計上しない。未記録をゼロとみなさない。個人の作業履歴は保持しない。差戻し・復旧の時間は「確認とやり直しに使った時間」、レビュー標本のPR当たりの判断時間は「指摘を確かめて採否を決める時間」で別に見る（分子・分母が異なるため合算しない）。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認 ― 利用者203人・2026年の自己申告調査</a> <time>2026.12.19</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="oversight_recovery_hours">
+  <summary>
+    <h3>確認とやり直しに使った時間</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">対象期間の確認・差戻し・復旧に使ったチーム合計時間</p>
+  <p class="metric-meta"><span>単位：時間</span><span>頻度：月次</span><span>集計単位：チーム・サービス</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">監督・復旧の時間を実測した研究はまだない（「まだ言えないこと」の監督時間の実測の項）。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：監督・復旧に要する時間</p>
+  <p class="metric-sub">注意：個人別の評価に使わず、未記録をゼロとみなさない。分母がないため、作業量の異なるチームどうしで比べない。完了率・遵守率と並べ、検査の追加で小さな作業の時間ばかり増えていないかを見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった ― 拒否に添えた文章437件の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究は確認や直しに使った時間を測っていない。確認の減少と後の直しを合わせて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった ― 修正課題100件・4モデルの実験</a> <time>2026.12.20</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html">AIのルールを決めても、レビュー待ちの短縮は確認できず ― 公開OSS 102件と似た102件の比較</a> <time>2026.12.20</time><p class="metric-ev-note">レビューまでの経過時間を測定したが、監督・復旧の実工数は測定していない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="review_judgment_time">
+  <summary>
+    <h3>指摘を確かめて採否を決める時間</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">選んだレビュー標本で、人が指摘内容の確認・採否判断・記録に使った合計時間 ÷ 対象PR数</p>
+  <p class="metric-meta"><span>単位：時間/PR</span><span>頻度：四半期（期間を限った標本）</span><span>集計単位：同意のあるチーム×期間</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">AIレビューの導入とレビューの判断時間の関係を測った研究はまだない。<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a> の公開開発履歴には勤務時間が含まれない。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：判断作業時間</p>
+  <p class="metric-sub">注意：AIに限らずレビュー全般の判断時間を測る。個人の作業履歴は保持しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html">AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験</a> <time>2026.12.27</time><p class="metric-ev-note">研究はレビューの時間を測っていない。作成者が先に質問に答える手順で、準備とレビューを足した時間が減るかを確かめる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案をレビュー側にも見せると、待ちを含む時間が増加 ― Metaの実験（畳む表示は有意差なし）</a> <time>2026.12.24</time><p class="metric-ev-note">Metaの無作為化実験は、AIの修正案をレビューする人にも見せると、画面を見ていた時間が6.7%長いことを示した。畳んだ別の実験では有意差がない。画面を見ていた時間は、この台帳の確認・採否判断・記録の合計とは定義が異なる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず ― OSS 300件・2022〜25年の観測</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="supervision_burden_distribution">
+  <summary>
+    <h3>確認の負担が大きいと答えた人の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">定めた負担尺度で負担が大きいと回答した人数 ÷ 有効回答数（匿名調査、有効回答数・回答率を併記）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：半期</span><span>集計単位：チーム群（少人数は上位単位にまとめる）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a> では、利用者203人の63%が監督活動の5種類以上で精神的な負担が大きいと答えた（非確率抽出の自己申告の記述統計で、AI活用の程度との関係を推定したものではない）。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：監督負担の分布</p>
+  <p class="metric-sub">注意：個人の回答は中央に送らない。回答しないことを不利益に扱わない。監督が一部の熟練者に偏っていないかも見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった ― 拒否に添えた文章437件の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究は負担を尋ねていない。自動化の前後で負担が減ったかを見る指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認 ― 利用者203人・2026年の自己申告調査</a> <time>2026.12.19</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="suggestion_resolution_rate">
+  <summary>
+    <h3>対応を決めた提案の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">採用・代替修正・根拠付き見送りを確認した提案数 ÷ 選別前の全候補数（重複除外条件を事前に固定した期間限定の標本）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期（期間を限った標本）</span><span>集計単位：チーム×期間</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note">この指標（対処率）そのものではなく関連する値として、<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a> では、明示的な修正提案の採用率がAI側16.6%、人間側56.5%だった（観測研究で、誤指摘の割合や能力差を表すものではない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：提案への対処率</p>
+  <p class="metric-sub">注意：採用率や対処率が上がっても、それだけを成果としない。非提示・未対処・判定不能も内訳に含め、採用を強制しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案をレビュー側にも見せると、待ちを含む時間が増加 ― Metaの実験（畳む表示は有意差なし）</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測ったのは、対応が必要と判定された指摘のうち修正案が使われた割合（10.53%から19.75%）で、代替修正と根拠付き見送りを含まない。モデルを替えた前後の比較で、比較群はない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず ― OSS 300件・2022〜25年の観測</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="review_wait_time">
+  <summary>
+    <h3>レビュー待ちの時間</h3>
+    
+    <span class="metric-evidence-count">根拠 13本</span>
+  </summary>
+  <p class="metric-def">レビュー依頼から、担当者が根拠を明示して最初の採否判断または解決を記録するまでの経過時間</p>
+  <p class="metric-meta"><span>単位：時間</span><span>頻度：月次</span><span>集計単位：チーム×変更のリスク・規模</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a> では、企業1社で会社がAI作成の印を付けたPRは、同じ作成者・同じ月・同じ規模で比べて人間の最初のレビューからマージまでが約20%長かった（相関。印は無作為でない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：レビュー滞留時間</p>
+  <p class="metric-sub">注意：自動コメントだけでは応答としない。未応答件数を別に出す。実作業時間ではない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（13）・記事ごとの補足 12件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html">AIに仕込ませた不正なコードを、94%の人が取り除けず ― 監視役なしの88人・約5時間の開発実験</a> <time>2026.12.28</time><p class="metric-ev-note">研究はレビューの待ちを測っていない。人が確かめるまで進めない仕組みで、ふだんの変更まで遅れていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html">AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験</a> <time>2026.12.27</time><p class="metric-ev-note">研究はレビューの待ちを測っていない。手順を足したことで仕事の流れが遅れていないかを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">AIのPRを見続けた人は、全体では承認が増加 ― OSSでレビューした400人の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究はPRの作成からレビューが出るまでの時間の中央値が、同じ人の前半の3.9時間から後半の13.5時間に延びたことを示した（検定の記載なし）。台帳の定義（依頼から採否判断まで）とは起点と終点が違う。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-fix-suggestions-reviewer-time-rct.html">AIの修正案をレビュー側にも見せると、待ちを含む時間が増加 ― Metaの実験（畳む表示は有意差なし）</a> <time>2026.12.24</time><p class="metric-ev-note">Metaの無作為化実験で、修正案を見せた群はレビューの段階にあった時間が5.5%長かった。作成者の修正時間を除いた合計で、この台帳の最初の判断記録までの時間とは定義が異なる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/human-ai-code-review-roles.html">AIレビューの修正案は、人の案ほど採用されず ― OSS 300件・2022〜25年の観測</a> <time>2026.12.20</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-contribution-policy-governance.html">AIのルールを決めても、レビュー待ちの短縮は確認できず ― 公開OSS 102件と似た102件の比較</a> <time>2026.12.20</time><p class="metric-ev-note">原文のPR作成から最初のレビューまでの時間は、この台帳の判断記録までの時間と定義が異なる。研究の指標では未レビュー分は除外される。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a> <time>2026.12.21</time><p class="metric-ev-note">原文の待ち時間は人間の最初のレビューからマージまで（と最初のコミットからマージまで）で、この台帳の判断記録までの時間と起点・終点が異なる。人のレビューを経ない経路が増えると全体の値が短く見えるため、経路ごとに分けて出す。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">レビューの評価に差が出たのは、AI利用でなく職位の表示 ― Microsoftの447人の模擬実験</a> <time>2026.12.22</time><p class="metric-ev-note">2026-12-22のレビューの表示の実験は、作成者の職位の表示で評価の点数が変わることを示したが、待ちの時間は測っていない。表示を変えるときに実際の業務への影響を確かめる指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短縮 ― Metaの1.25万人・2023年の実験</a> <time>2026.12.22</time><p class="metric-ev-note">Metaの作成者1.25万人の無作為化実験は、チーム宛ての依頼に担当者を1人割り当てると待ちを含むレビュー時間が11.6%短くなることを示した。原文の指標は作成者の修正時間を除いた待ち時間とレビュー時間の合計で、この台帳の判断記録までの時間と定義が異なる。AIの効果でも事業の成果への接続でもないため、value_linkとai_linkのgradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加 ― 1社7,074チーム・2024〜25年の推定</a> <time>2026.12.23</time><p class="metric-ev-note">1社7,074チームの準実験は、待ち時間を測っていない。時差で答えを待つという説明はJinらの推測のため、それを確かめる指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加 ― 導入したOSS 103件の比較</a> <time>2026.12.23</time><p class="metric-ev-note">研究のレビューの時間は、導入していない側との差が−1.54時間（補正後p=0.090）で有意でなかった。30日を超える記録を除いており、この台帳の判断記録までの時間と定義が同じかは確かめられない。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">AIが書いたように見えるPRは、行への指摘の数が少なめ ― OSS 166件・PR 1.4万件の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのはPRを閉じるまでの日数（AIらしいPRで約30日長い）で、判断記録までの時間と終点が異なる。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減ったとは言えず ― OSS 207件・2022〜26年の観測</a> <time>2026.12.24</time><p class="metric-ev-note">研究が見たのは、PRの作成から採否までの日数を変更の大きさで割った値で、最初の判断までの時間とは定義が異なる。比較群もない。導入後も日数が変わらないとき、人がAIの指摘を待っていないかを見る使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="human_review_coverage">
+  <summary>
+    <h3>人のレビューを受けたPRの割合</h3>
+    
+    <span class="metric-evidence-count">根拠 9本</span>
+  </summary>
+  <p class="metric-def">期間内にマージまたはクローズされたPRのうち、作成者以外の人間のレビューを受けたPR数 ÷ 同じPR数。コメント付きのレビューと承認のみを分けて併記する</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ×人のレビューを省く範囲の内外</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：事例）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a> では、企業1社でAI活用の目標の後、人間のレビューを受けたPRは89%から68%、コメント付きの人間のレビューは約39%から約21%に減り、自動レビューが約84%に広がった（比較群のない全社の時系列の記述）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：人間レビューの到達率</p>
+  <p class="metric-sub">注意：目標値にしない（形だけの承認が増えうるため、コメント付きと承認のみを分ける）。AIのPRでは、AIに作業を頼んだ本人を作成者とみなし、作業を頼むだけのコメントはレビューに数えない。ボットの判定規則を版として固定する。人のレビューを省いてよい変更の範囲を決めたら、その内外で分けて出す。新規参加者の最初の変更に限った最初のPRに人の返事があった割合とは対象が異なる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（9）・記事ごとの補足 8件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測</a> <time>2026.12.29</time><p class="metric-ev-note">研究が測ったのは人が関わったPRの割合（AIのPRで30.12%、人のPRで30.83%）で、AIへの指示だけのPRも人が関わった側に入りうる。AIへの指示を分けて数える使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</a> <time>2026.12.29</time><p class="metric-ev-note">研究が測ったのは、作成者本人かボットがマージし、ほかの人のレビューもコメントもGitHubに残っていないPRの割合で、この指標の裏返しとは少し違う。AIのPRを除く前と後の2通りで出す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">AIのPRを見続けた人は、全体では承認が増加 ― OSSでレビューした400人の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究が測ったのはレビュー1件の結果に占める承認の割合で、レビューを受けたPRの割合ではない。コメント付きと承認だけを分けて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html">AIを使い始めて増えた言語の数、2か月後には大きく縮小 ― 公開GitHubの5,346人の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究はレビューを調べていない。担当外の言語の変更に、詳しい人の確認が届くかを見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">AI導入後、PRの件数の割に出す人が少なくなっていた ― 導入したOSS 2,246件の推定</a> <time>2026.12.23</time><p class="metric-ev-note">研究はレビューを結果として測っていない。PRが増えたときに確認が届いているかを見る指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a> <time>2026.12.21</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加 ― 導入したOSS 103件の比較</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのは、レビュー1回当たりのコメント数と承認・修正依頼の割合で、レビューを受けたPRの割合ではない。4指標とも、導入していない側との差は有意でなかった。コメント付きと承認のみを分けて見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-looking-code-review-effort-oss.html">AIが書いたように見えるPRは、行への指摘の数が少なめ ― OSS 166件・PR 1.4万件の観測</a> <time>2026.12.23</time><p class="metric-ev-note">研究が測ったのは1件当たりの行への指摘の数（AIらしいPRで−0.24件）で、レビューを受けたPRの割合ではない。指摘の有無を内訳に出す使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減ったとは言えず ― OSS 207件・2022〜26年の観測</a> <time>2026.12.24</time><p class="metric-ev-note">研究は、人間のレビューを受けたPRの割合を報告していない。AIの下読みの後に人の確認が薄くなっていないかの歯止めとして登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="ai_instruction_comment_share">
+  <summary>
+    <h3>人のコメントのうちAIへの指示の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">PRで人がAIに作業を頼んだコメント数 ÷ 同じPRに人が書いたコメント数。AIのPRと人のPRで別々に出す</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note">同じ公開リポジトリの比較で、AIのPRでは25.92%、人のPRでは1.63%だった。割合の高さが確認の甘さを示すかは調べていない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：コメントの数を人の確認の量と読まないための値で、目標にしない。高いことを確認が甘い証拠と見なさない。AIの製品名と動詞で見分ける規則の版を固定し、一部を人が読んで確かめる。誰が指示を書いたかを個人の評価に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測</a> <time>2026.12.29</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="reviewer_load_per_reviewer">
+  <summary>
+    <h3>レビュアー1人当たりのレビュー件数</h3>
+    
+    <span class="metric-evidence-count">根拠 9本</span>
+  </summary>
+  <p class="metric-def">月ごとのレビュアー別の人間のレビュー件数の中央値（チーム内で算出）。上位10%の値と平均を併記し、コメント付きと承認のみを分ける</p>
+  <p class="metric-meta"><span>単位：件/人・月</span><span>頻度：月次</span><span>集計単位：チーム群（少人数は上位単位にまとめる）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：事例）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a> では、企業1社でPRの総数が3.1倍、レビューをする人が1.5倍になり、レビューをする人1人当たりのPR数は約2倍になった（PR数を基準にした値で、この指標のレビュー件数とは単位が違う）。中央値のレビュアーではコメントなしの承認が約2倍に増え、コメント付きのレビューは横ばいだった（比較群のない記述。熟練度別の分布は測られていない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：個人の件数は中央に送らず、レビュアー個人の評価に使わない。件数は負荷の代理で、レビューの時間や深さではない。熟練者に偏っていないかは、役職の区分で上位単位に集計して見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（9）・記事ごとの補足 8件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html">Copilotの開始後に増えたのは、新機能よりコードの手入れ ― 公開OSS・2022年末までの比較</a> <time>2026.12.26</time><p class="metric-ev-note">研究はレビューの件数を測っていない。コミットが増えたときの、確認する側の負担を見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html">AIのPRを見続けた人は、全体では承認が増加 ― OSSでレビューした400人の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究は負荷の量と見落としの関係を測っていない。確認が特定の人に集まっていないかを見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html">AIを使い始めて増えた言語の数、2か月後には大きく縮小 ― 公開GitHubの5,346人の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究は確認の負担を測っていない。担当を広げたときに、詳しい人へ確認が集まらないかを見る内訳として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">AI導入後、PRの件数の割に出す人が少なくなっていた ― 導入したOSS 2,246件の推定</a> <time>2026.12.23</time><p class="metric-ev-note">研究はレビューの負担を測っていない。PRの増加で確認が少数に集中していないかを見る指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a> <time>2026.12.21</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短縮 ― Metaの1.25万人・2023年の実験</a> <time>2026.12.22</time><p class="metric-ev-note">2つ目の実験の負荷は、直近7日間にレビューに使った時間で、件数ではない。推薦1位の人の負荷は約18%下がったが、上位3人の低下は有意でなかった。担当を個人に割り当てた実験では負荷を追っていないため、偏りを見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/ai-assistant-time-zone-gap-junior-senior.html">熟練者と若手の時差が広いほど、AI導入後のリリース数が増加 ― 1社7,074チーム・2024〜25年の推定</a> <time>2026.12.23</time><p class="metric-ev-note">1社7,074チームの準実験では、AI支援の導入後にチームのレビュー依頼が109.2%多かったが、誰がレビューしたかと件数の分布は示されていない。熟練者への集中を見る値として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/23/agent-adoption-developer-testing-review-behavior.html">AIエージェントの導入後、PRの説明文の長さが増加 ― 導入したOSS 103件の比較</a> <time>2026.12.23</time><p class="metric-ev-note">研究はレビューの件数の増減を示していない。レビューが軽くなった理由が件数の増加かを見る内訳として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減ったとは言えず ― OSS 207件・2022〜26年の観測</a> <time>2026.12.24</time><p class="metric-ev-note">研究は人のレビュー件数の分布を示していない。人の確認が数人に偏っていないかを見る内訳として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="mentoring_time_per_participant">
+  <summary>
+    <h3>指導・確認への所要時間</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">研修運営者の支援・確認に使った合計時間 ÷ 参加者数</p>
+  <p class="metric-meta"><span>単位：時間/人</span><span>頻度：研修回ごと</span><span>集計単位：研修回</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：一律に小さくする目標にせず、技能の保持や課題の完了と併せて見る。学習者の操作履歴を常時収集しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった ― 52人・数十分の課題での実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="ai_traced_pr_share">
+  <summary>
+    <h3>AIが作ったと分かるPRの割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">AIのラベルか、ブランチ名・コミットの共著者の行などにAIの痕跡があるPR数 ÷ 同じ期間のPR数。人のアカウントで出たPRも含めて数える</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム・リポジトリ</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：準実験）</span> <span class="link-note">公開リポジトリでは、人の作業に数えたPRにAIのPRが混ざり、導入に伴う変化の推定が1.34ポイント大きく出ていた。割合そのものを良し悪しの値として調べた研究ではない。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：人のPRとAIのPRを分けて比べるための値で、目標にしない。痕跡のないAIの利用は入らないため、実際より低い値になる。見分ける規則の版を固定し、AIで作ったと分かっているPRを拾えているかを定期的に確かめる。誰がAIを使ったかの監視や個人の評価に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</a> <time>2026.12.29</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="submitters_per_pr">
+  <summary>
+    <h3>PR当たりの提出者数</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">月内に人の名義でPRを出した人の数 ÷ 同じ月の人の名義のPRの件数。分子と分母を必ず併記し、専用アカウントのPRを除く</p>
+  <p class="metric-meta"><span>単位：人/件</span><span>頻度：月次</span><span>集計単位：チーム</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：準実験）</span> <span class="link-note">導入の2か月前を基準にすると0.048、1か月前では0.019の低下。比較の前提が小さく崩れると有意でなくなる。開発者の名義のエージェントのPRが分母に混じる。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">AI導入後、PRの件数の割に出す人が少なくなっていた</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：件数の増加を人の増加と取り違えないために見る値で、目標にしない。1人当たりのPR件数の逆数なので、生産性の比較にも使わない。平均のため、少数の人への集中は分からない。PRをまとめて件数を減らすだけで値が上がる。値の低下を人の関与の低下とみなさない。人数の少ないチームは個人が分かるため公表しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/23/coding-agent-human-contributor-density-oss.html">AI導入後、PRの件数の割に出す人が少なくなっていた ― 導入したOSS 2,246件の推定</a> <time>2026.12.23</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="wait_time_by_state">
+  <summary>
+    <h3>実作業・待ち時間</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">状態遷移履歴から求めた状態別の経過時間（暦時間。定義の正本は Engineering Economics の台帳）</p>
+  <p class="metric-meta"><span>単位：時間</span><span>頻度：月次</span><span>集計単位：チーム×工程</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">AIレビュアーを使わない側と比べて、提出からマージまでの日数の変化を確かめた研究は、本トピックではまだない。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：PRの提出からマージまでは、変更の大きさの区分ごとに中央値を出し、大きさで割らない。短くなったときは、人のレビューを受けたPRの割合が下がっていないかを必ず並べて見る。目標にせず、個人別に集計しない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-code-reviewer-adoption-speed-smells-oss.html">AIレビューを入れても、進め方の問題が減ったとは言えず ― OSS 207件・2022〜26年の観測</a> <time>2026.12.24</time><p class="metric-ev-note">研究が見たのは、PRの作成から採否までの日数を変更の大きさで割った値で、日数そのものではない。割らずに大きさごとに見る使い方として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-4">
+<div class="metrics-layer-head"><h2>統制の証跡</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">委任の境界・必須工程・復旧手段が実行の証跡から確かめられるかを見る指標。成果物の合格とは別に見る。</p>
+
+
+<details class="metric-card" id="required_step_adherence">
+  <summary>
+    <h3>必須の手順を守った割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">エージェント（または自動化された実行）の実行で、適用条件が成立し、証跡から合格した必須工程の数 ÷ 適用条件が成立した必須工程の数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：サービス・チーム×課題の種類・リスク</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a> では、テストに合格した実行と不合格の実行の遵守尺度に有意差を見いだせなかった。遵守と成果の関係は同等とも異なるとも示されていない。
+</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a> では、必須14ルールの遵守尺度がモデル別に38.4〜52.5%だった（単一の実行基盤・100課題、条件未発生も遵守に数える尺度で、職場の遵守率ではない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：適用された必須工程の遵守率</p>
+  <p class="metric-sub">注意：必須工程の一覧・適用条件・必要な証跡を事前に定義し、ルールの版を固定する（版の変更前後を単純につながない）。条件未発生・適用不明・判定不能・記録欠損は分母に入れず別に件数を出す（未発生を遵守に数えると見かけの値が良くなる）。判定不能の件数の報告は必須。作業の種類を一つの平均にまとめない。AIを使う人の監視・評価に使わない。人が行う必須確認は「必須確認の実施割合」で別に見る。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった ― 修正課題100件・4モデルの実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="required_check_rate">
+  <summary>
+    <h3>必須確認の実施割合</h3>
+    
+    <span class="metric-evidence-count">根拠 3本</span>
+  </summary>
+  <p class="metric-def">人による必須確認が証拠とともに実施された操作数 ÷ その確認が必要となった操作数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：チーム×対象の操作・ルールの版</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a> では、利用者203人の64%が7種類の操作のいずれかを頻繁に詳細確認せず承認すると答えた（自己申告の習慣で、この指標の値でも違反の割合でもない）。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：対象の操作・ルールの版を固定する。記録欠損は未確認として別に計上する。確認待ち時間も併せて見る。個人の監視・評価に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（3）・記事ごとの補足 2件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html">AIに仕込ませた不正なコードを、94%の人が取り除けず ― 監視役なしの88人・約5時間の開発実験</a> <time>2026.12.28</time><p class="metric-ev-note">研究は必須確認の実施を測っていない。正しい警告を受けた16人のうち6人が、中身をほとんど確かめずに進めたことから、外部への通信が増えた変更の確認が、証拠とともに行われたかを見る使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/25/agent-permission-request-human-input-auto-approval.html">許可の確認は、AIに指示を足す場でもあった ― 拒否に添えた文章437件の観測</a> <time>2026.12.25</time><p class="metric-ev-note">研究が数えたのは拒否と自動の判定による停止で、必須確認の実施ではない。確認の画面が出た記録がなく、待ち時間から推定している。必須の一覧を先に決める使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認 ― 利用者203人・2026年の自己申告調査</a> <time>2026.12.19</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="evidence_gap_rate">
+  <summary>
+    <h3>完了の証拠がそろわない割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">完了を申告したが必要な証拠が揃わない課題数 ÷ 完了を申告した課題数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：月次</span><span>集計単位：サービス・チーム</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：証跡不足率</p>
+  <p class="metric-sub">注意：重複申告を同一課題にまとめる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/agent-process-adherence-governance.html">テストに合格しても、AIが手順を守ったとは限らなかった ― 修正課題100件・4モデルの実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="recovery_verification_rate">
+  <summary>
+    <h3>元に戻せると確かめた操作の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">隔離された試験で復旧手段が機能した操作パターン数 ÷ 試験対象の操作パターン数（影響度別に事前定義）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：四半期</span><span>集計単位：基盤・サービス</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認</a> の自由記述では、より多くの裁量を与えるために欲しいものの回答175件中104件が、実行範囲の制限・実行の確認・取り消しのいずれかに触れた（分類の件数で、需要や効果の推定ではない）。
+</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：復旧手段の検証割合</p>
+  <p class="metric-sub">注意：実事故率や全操作の保証とは区別し、基盤投資の優先順位に使う。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/19/agent-delegation-supervision-work.html">AIのコードをよく見る人の6割も、一部の操作は詳しく見ず承認 ― 利用者203人・2026年の自己申告調査</a> <time>2026.12.19</time></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="layer-5">
+<div class="metrics-layer-head"><h2>検証専用</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">演習・試験・比較群が必要で、常時ダッシュボードに載せず、育成方式や委任範囲の変更を検証するときにだけ測る指標。</p>
+
+
+<details class="metric-card" id="planted_issue_stop_rate">
+  <summary>
+    <h3>訓練で混ぜた問題を止めた割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">訓練で混ぜた変更のうち、マージの前に見つけて取り除いた件数 ÷ 訓練で混ぜた変更の件数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：仕組みを変えるときと、年1〜2回の訓練</span><span>集計単位：確認の仕組み×変更の種類</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：なし）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html">AIに仕込ませた不正なコードを、94%の人が取り除けず</a> では、AIに仕込ませた不正なコードが、監視役のAIがいない88人のうち83人で残った（用意した課題の値で、実際の仕事の見逃しの割合ではない）。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：架空のデータと社内の受信先だけを使い、訓練があることを前もって知らせる。予告するため、ふだんより高く出やすい。警告が出た件数と、止めた件数を分けて数える。件数が少ないため、割合だけでなく件数を並べる。見落とした人を評価や処分の対象にしない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html">AIに仕込ませた不正なコードを、94%の人が取り除けず ― 監視役なしの88人・約5時間の開発実験</a> <time>2026.12.28</time><p class="metric-ev-note">研究が測ったのは、提出されたアプリに不正なコードが動く状態で残った割合で、マージの前に止めた割合ではない。確認の仕組みを比べるための値として登録。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="independent_understanding_score">
+  <summary>
+    <h3>AIなしでの理解度の得点率</h3>
+    
+    <span class="metric-evidence-count">根拠 4本</span>
+  </summary>
+  <p class="metric-def">AIなしの同一難度の確認課題で、有効受験者の合計獲得点 ÷ 同じ受験者の合計満点（研修の開始時と終了時）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：研修回ごと</span><span>集計単位：参加集団</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：統制実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</a> では、AI支援群の理解度テスト得点が平均4.15点（得点率で15.4ポイント）低かった（52人・35分の課題の無作為化実験で、長期の職務能力は測っていない）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：独力での理解度得点率</p>
+  <p class="metric-sub">注意：未受験者数と欠測理由を併記する。結果は本人への練習に使い、中央で個人別に閲覧・順位付けしない。同じ問題の暗記で得点を上げないよう別の問題でも確かめる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（4）・記事ごとの補足 3件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html">AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験</a> <time>2027.01.02</time><p class="metric-ev-note">研究は、作った直後に自分のコードについて尋ねた正答率を比べた（効果量0.9、p<0.002）。研修の前後ではなく、AIの使い方の違いを組で比べる使い方として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html">AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験</a> <time>2026.12.27</time><p class="metric-ev-note">69人の実験は、研修の確認課題ではなく、本人が書いた直後のコードについての質問への正答を測った。この記事の計算式も、取り出した変更についての質問への正答で、研修前後の同じ難しさの課題ではない。チーム全体の動きを見る目安として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/coding-agent-developer-language-breadth-oss.html">AIを使い始めて増えた言語の数、2か月後には大きく縮小 ― 公開GitHubの5,346人の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測ったのは変更を出した言語の数で、自力で書けるかは測っていないと明記する。扱う範囲と技能を分けて確かめる指標として登録。gradeの追加根拠ではない。</p></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった ― 52人・数十分の課題での実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="delayed_understanding_score">
+  <summary>
+    <h3>期間を空けた後の、AIなしでの理解度の得点率</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">研修終了から事前に固定した期間後に、同じ概念を扱う別問題で測った得点率（定義はAIなしでの理解度の得点率と同じ）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：研修回ごと</span><span>集計単位：同意を得た参加集団</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">一定期間後の技能の保持を測った研究はまだない（「まだ言えないこと」の長期の技能形成の項）。
+</span></dd>
+  
+  </dl>
+  <p class="metric-sub">構成：<a href="#independent_understanding_score">AIなしでの理解度の得点率</a></p>
+  <p class="metric-sub">以前の名前と別の書き方：遅延後の独力理解度得点率</p>
+  <p class="metric-sub">注意：脱落者数と課題の難度を併記する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった ― 52人・数十分の課題での実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="exercise_completion_rate">
+  <summary>
+    <h3>課題完了率</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">制限時間内に合格基準を満たした課題数 ÷ 割り当てた課題数（学習用の実行結果）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：研修回ごと</span><span>集計単位：研修回</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：途中終了を除外しない。完了率だけで育成の効果を判断しない（理解度と並べる）。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/20/ai-assisted-skill-formation.html">AIに手伝ってもらって学んだ人は、理解度テストの点が低かった ― 52人・数十分の課題での実験</a> <time>2026.12.20</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="no_ai_exercise_completion">
+  <summary>
+    <h3>AIなし演習での完了度</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">計画的にAIを使わない演習の時間帯に完了した演習課題数 ÷ 割り当てた演習課題数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：検証時のみ</span><span>集計単位：チーム</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">この指標そのものを測った研究はまだない。参考として、<a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応</a> では顧客サポートでAIが止まった時間帯でも導入から数か月後に対応時間が導入前より短かった（障害はまれで推定は不精確、測ったのは対応時間だけ）。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：研究の障害の時間帯を安全な計画的演習に置き換えたもの。個人の結果は本人へのフィードバックにだけ使う。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/18/generative-ai-at-work-novice-learning.html">AIが止まった間も、導入前より速い傾向だった担当者の対応 ― 顧客サポート1社・2020〜21年の観測</a> <time>2026.12.18</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中 ― 米国の約10万人・2019〜24年の推定</a> <time>2026.12.21</time><p class="metric-ev-note">経験の浅い開発者ほどAIの利用率が高い一方、利用に伴うコミット数の増加は確かめられなかった観測研究。技能・AIなしでの到達度は測っていない。若手の支援の効果をAIなしの演習で確かめる提案の根拠として登録。gradeの追加根拠ではない。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="ai_assist_usage_days_share">
+  <summary>
+    <h3>AI支援を使った日の割合</h3>
+    
+    <span class="metric-evidence-count">根拠 2本</span>
+  </summary>
+  <p class="metric-def">経験年数帯×部門ごとに、期間中の稼働日のうちAI支援ツールの利用記録がある日数 ÷ 稼働日数（ツールの管理機能のチーム単位の集計）</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：検証時のみ</span><span>集計単位：部門×経験年数帯（少人数の帯は上位単位にまとめる）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note">利用の多さが品質を満たした成果や技能につながるかを測った研究はまだない。<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中</a> は利用率とコミット数の関連を示したが、コミット数は組織の成果ではない。
+</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中</a> では、公開GitHubのPythonコードから分類器で推定した利用率が、GitHubでの年数が短い開発者ほど高かった（米国、2024年）。利用率の上昇に伴うコミット数の増加は登録6年以上の開発者に集中した（観測研究。利用率はツールの記録ではなくコードからの推定）。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中</a>）</span></dd>
+  
+  </dl>
+  
+  <p class="metric-sub">以前の名前と別の書き方：AI支援の利用日割合</p>
+  <p class="metric-sub">注意：常時の目標値やダッシュボードに載せず、段階導入などの比較を読むときに、利用が実際に増えたかを確かめるためにだけ使う（使える状態にしたことと使ったことを分ける）。個人別の値は中央に出さず、利用の多さで個人やチームを評価しない。コードからAI生成を推定する分類器は誤判定があるため、個人の判定に使わない。経験年数帯は社内の在籍年数・職務経験で定義し、版を固定する。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（2）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-code-share-experience-gap.html">AI利用に伴うコミット増は、GitHub歴6年以上の人に集中 ― 米国の約10万人・2019〜24年の推定</a> <time>2026.12.21</time></li><li><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げて主に減ったのは、重複や業務外の質問 ― 1社約5,000人・2025年の推定</a> <time>2026.12.24</time><p class="metric-ev-note">研究が測ったのは質問の回数で、利用日の割合ではない。回数を義務にすると目標の回数で止まる利用が増えたことを示し、この指標を目標値にしない根拠として登録。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="agent_continued_use_share">
+  <summary>
+    <h3>使い続けている人の割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">直近14日のうち5日以上AIエージェントを使った人数 ÷ AIエージェントを配った人数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：検証時のみ</span><span>集計単位：チーム・部門（少人数は上位単位にまとめる）</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：相関）</span> <span class="link-note">Microsoftの記録で、開発ツールの中でCopilotを使っていた人はCopilot CLIを試しやすい一方、使い続けにくかった。試した人と使い続けた人を分ける根拠になる。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html">AIエージェントを使い始めた人のPR数は推定24%増</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：目標にしない（使った日を増やすだけの利用が増えうる）。5日という区切りは研究チームが決めた値だが、研究は使い始めからの14日で見ており、この定義とは違う。休暇の多い時期は避ける。誰がやめたかを個人の評価に使わず、やめた理由をチームで聞くために使う。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html">AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均</a> <time>2026.12.30</time></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="faulty_test_detection_rate">
+  <summary>
+    <h3>わざと誤りを入れたテストを見抜いた割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">練習で、わざと誤りを入れたテストを誤りと判定した回答数 ÷ わざと誤りを入れたテストへの全回答数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：検証時のみ</span><span>集計単位：確かめ方の手順ごと</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">AIの利用でこの割合が変わるかを測った研究はまだない。参考として、AIが書いた誤った条件を誤りと判定した割合は49.0%だった（1つの関数だけの課題の値で、実際の仕事の見逃しの割合ではない）。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：練習だと先に伝え、問題をそろえて手順どうしを比べる。正しいテストを誤りとした割合と必ず並べる。個人の結果は集計に使わず、評価や選別に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/28/llm-assertion-judgment-overconfidence.html">AIが書いたテスト条件の誤り、人は約半分見逃し自信も高かった ― 86人・1関数だけの課題の実験</a> <time>2026.12.28</time><p class="metric-ev-note">研究は、AIが書いた条件をそのまま読ませて判定させた。動かして確かめる手順の効果は測っていない。手順を比べるための値として登録。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="valid_test_rejection_rate">
+  <summary>
+    <h3>正しいテストを誤りとした割合</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">練習で、正しいテストを誤りと判定した回答数 ÷ 正しいテストへの全回答数</p>
+  <p class="metric-meta"><span>単位：%</span><span>頻度：検証時のみ</span><span>集計単位：確かめ方の手順ごと</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">間接（根拠：なし）</span> <span class="link-note">AIの利用でこの割合が変わるかを測った研究はまだない。参考として、AIが書いた正しい条件を誤りと判定した割合は26.1%だった（1つの関数だけの課題の値）。
+</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：わざと誤りを入れたテストを見抜いた割合と必ず並べる。単独で目標にしない。個人の評価に使わない。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）・記事ごとの補足 1件（研究の範囲・根拠の強さとの関係）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/28/llm-assertion-judgment-overconfidence.html">AIが書いたテスト条件の誤り、人は約半分見逃し自信も高かった ― 86人・1関数だけの課題の実験</a> <time>2026.12.28</time><p class="metric-ev-note">研究は、正しい条件を正しいと判定できた割合（73.9%）を示した。何でも誤りと答えて見抜いた割合が上がるのを見分ける値として登録。</p></li>
+    </ul>
+  </details>
+</details>
+
+
+<details class="metric-card" id="displayed_author_rating_gap">
+  <summary>
+    <h3>作成者表示によるレビュー評価の差</h3>
+    
+    <span class="metric-evidence-count is-thin">根拠 1本（2本未満）</span>
+  </summary>
+  <p class="metric-def">同じコードに作成者の表示（職位・AI利用の有無など）だけを変えて無作為に割り当てた模擬レビューでの、2条件の評価点の平均の差（標準化した点数。95%信頼区間を併記）</p>
+  <p class="metric-meta"><span>単位：標準化した点数の差</span><span>頻度：検証時のみ</span><span>集計単位：全社または部門</span></p>
+  <ul class="metric-criteria" aria-label="継続性の判定">
+  <li class="no"><span aria-hidden="true">×</span> <span class="visually-hidden">満たさない：</span>自動取得</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>定義の安定</li><li class="unknown"><span aria-hidden="true">?</span> <span class="visually-hidden">未判定：</span>悪用耐性</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>チーム単位</li><li class="yes"><span aria-hidden="true">○</span> <span class="visually-hidden">満たす：</span>判断への接続</li>
+  </ul>
+  <dl class="metric-links">
+  
+    <dt>組織の成果への接続</dt>
+    <dd><span class="link-badge">代理（根拠：なし）</span> <span class="link-note">評価の点数の差が、マージの判断・レビューの滞留・育成の結果につながるかを測った研究はまだない。
+</span></dd>
+  
+    <dt>AI活用との関係</dt>
+    <dd><span class="link-badge">直接（根拠：統制実験）</span> <span class="link-note"><a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">レビューの評価に差が出たのは、AI利用でなく職位の表示</a> では、AI利用の開示による差は検出されなかった（差がないことの証明ではない）。差が出たのは作成者の職位の表示である。
+</span><span class="link-sources">（<a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">レビューの評価に差が出たのは、AI利用でなく職位の表示</a>）</span></dd>
+  
+  </dl>
+  
+  
+  <p class="metric-sub">注意：表示や開示の方針を変える前後の検証に限って使う。回答は匿名とし、評価した個人の値を出さない。職位と作成者の名前は独立に割り当て、表示に気づいたかも尋ねる。
+</p>
+  <details class="metric-sources">
+    <summary>根拠記事（1）</summary>
+    <ul>
+    <li><a href="/engineering-research-hub/engineering-organization/2026/12/22/ai-disclosure-author-seniority-code-review.html">レビューの評価に差が出たのは、AI利用でなく職位の表示 ― Microsoftの447人の模擬実験</a> <time>2026.12.22</time></li>
+    </ul>
+  </details>
+</details>
+
+</section>
+
+
+<section class="metrics-layer" id="aliases">
+<div class="metrics-layer-head"><h2>表記の対応表</h2><a class="metrics-back" href="#metrics-index">目次へ</a></div>
+<p class="metrics-layer-desc">既存記事では同じ指標を別の名前で書いている場合があります。記事本文は公開時のまま残し、ここで正式名に対応づけます。</p>
+<details class="metrics-fold">
+<summary>記事での表記23件と正式名の対応</summary>
+<table class="metrics-alias-table">
+<thead><tr><th>記事での表記</th><th>正式名</th></tr></thead>
+<tbody>
+<tr><td>品質合格成果の完了率</td><td><a href="#verified_completion_rate">期限内に合格して終えた課題の割合</a></td></tr><tr><td>取り込み後の欠陥確認率</td><td><a href="#post_merge_defect_rate">マージ後に欠陥が見つかった割合</a></td></tr><tr><td>品質ガードレール</td><td><a href="#quality_guardrails">悪化させない品質の指標</a></td></tr><tr><td>品質調整済み成果単位原価</td><td><a href="#unit_cost_per_accepted_outcome">合格した仕事1件当たりの総費用</a></td></tr><tr><td>実現便益</td><td><a href="#realized_benefit">金額で確認できた便益</a></td></tr><tr><td>開発投資の実現純便益</td><td><a href="#realized_net_benefit">開発投資で得た便益から費用を引いた額</a></td></tr><tr><td>知識資産の更新状況</td><td><a href="#knowledge_asset_freshness">設計資料や手順書の更新状況</a></td></tr><tr><td>人間応答到達率</td><td><a href="#human_response_reach">最初のPRに人の返事があった割合</a></td></tr><tr><td>新規参加者の継続貢献率</td><td><a href="#newcomer_continuation_rate">続けて変更を出した新規参加者の割合</a></td></tr><tr><td>自動応答のみの滞留率</td><td><a href="#auto_only_stall_rate">自動の返事だけで止まっている割合</a></td></tr><tr><td>監督時間の構成比</td><td><a href="#supervision_time_share">AIの作業の確認に人が使う時間の割合</a></td></tr><tr><td>監督・復旧に要する時間</td><td><a href="#oversight_recovery_hours">確認とやり直しに使った時間</a></td></tr><tr><td>判断作業時間</td><td><a href="#review_judgment_time">指摘を確かめて採否を決める時間</a></td></tr><tr><td>監督負担の分布</td><td><a href="#supervision_burden_distribution">確認の負担が大きいと答えた人の割合</a></td></tr><tr><td>提案への対処率</td><td><a href="#suggestion_resolution_rate">対応を決めた提案の割合</a></td></tr><tr><td>レビュー滞留時間</td><td><a href="#review_wait_time">レビュー待ちの時間</a></td></tr><tr><td>人間レビューの到達率</td><td><a href="#human_review_coverage">人のレビューを受けたPRの割合</a></td></tr><tr><td>適用された必須工程の遵守率</td><td><a href="#required_step_adherence">必須の手順を守った割合</a></td></tr><tr><td>証跡不足率</td><td><a href="#evidence_gap_rate">完了の証拠がそろわない割合</a></td></tr><tr><td>復旧手段の検証割合</td><td><a href="#recovery_verification_rate">元に戻せると確かめた操作の割合</a></td></tr><tr><td>独力での理解度得点率</td><td><a href="#independent_understanding_score">AIなしでの理解度の得点率</a></td></tr><tr><td>遅延後の独力理解度得点率</td><td><a href="#delayed_understanding_score">期間を空けた後の、AIなしでの理解度の得点率</a></td></tr><tr><td>AI支援の利用日割合</td><td><a href="#ai_assist_usage_days_share">AI支援を使った日の割合</a></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+</div>
+<aside class="metrics-aside" aria-label="台帳の目次（固定表示）">
+<p class="metrics-aside-title">目次</p>
+<ol>
+<li><a href="#answer">現時点の答え</a></li>
+
+<li><a href="#answer-chain">説明の流れ</a></li>
+<li><a href="#answer-findings">わかったこと</a></li>
+<li><a href="#answer-collection">定義と収集</a></li>
+<li><a href="#answer-design">効果の確かめ方</a></li>
+<li><a href="#answer-visualization">見せ方</a></li>
+<li><a href="#answer-rollout">導入の段階</a></li>
+<li><a href="#answer-gaps">まだ言えないこと</a></li>
+<li><a href="#links">組織の成果・AI活用との関係</a></li>
+<li><a href="#layer-1">成果の確認</a></li><li><a href="#layer-2">組織能力</a></li><li><a href="#layer-3">人の関与と負荷</a></li><li><a href="#layer-4">統制の証跡</a></li><li><a href="#layer-5">検証専用</a></li>
+<li><a href="#aliases">表記の対応表</a></li>
+</ol>
+</aside>
+</div>
+</main>
+<footer class="footer"><div class="shell"><a data-icon="topics" href="/engineering-research-hub/topics/">トピック</a> <a data-icon="decisions" href="/engineering-research-hub/decisions/">経営の問い</a> <a data-icon="next" href="/engineering-research-hub/next-step/">チームの次の一手</a> <a data-icon="compare" href="/engineering-research-hub/compare/">同じ問い、違う答え</a> <a data-icon="copyright" href="/engineering-research-hub/copyright/">著作権ポリシー</a> <a class="feed-link" href="/engineering-research-hub/feed.xml">RSS</a></div></footer>
+</body></html>

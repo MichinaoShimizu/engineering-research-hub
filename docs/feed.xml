@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/" rel="alternate" type="text/html" hreflang="ja" />
+  <updated>2027-01-02T23:21:26+09:00</updated>
+  <id>https://michinaoshimizu.github.io/engineering-research-hub/feed.xml</id>
+  <title type="html">Engineering Research Hub</title>
+  <subtitle>研究知見を、開発組織の意思決定へ。</subtitle>
+  <author><name>Engineering Research Hub</name></author>
+  <entry>
+    <title type="html">コード補完AIのコードが多い変更でも、障害の増加とは関連せず ― 大きさなどをそろえたMeta 1社の観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta.html" rel="alternate" type="text/html" title="コード補完AIのコードが多い変更でも、障害の増加とは関連せず ― 大きさなどをそろえたMeta 1社の観測" />
+    <link href="https://doi.org/10.4230/LIPIcs.ESEM.2026.93" rel="related" title="A Preliminary Analysis of the Impact of AI Assisted/Generated Code on Quality, Centrality and Review Time at Scale" />
+    <published>2027-01-02T17:08:54+09:00</published>
+    <updated>2027-01-02T17:08:54+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2027/01/02/ai-completion-code-outages-review-time-meta</id>
+    <category term="engineering-economics" />
+    <summary type="text">Metaの記録では、コード補完AIのコードを含む箇所の割合が高い変更は、大きさや言語などの条件をそろえると、本番障害がわずかに起きにくかった。条件をそろえずに比べると、障害の起きる割合は低くなかった。AIの効果とは言えず、作業を丸ごと任せるAIエージェントは調べていない。
+対象論文：https://doi.org/10.4230/LIPIcs.ESEM.2026.93</summary>
+  </entry>
+  <entry>
+    <title type="html">AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html" rel="alternate" type="text/html" title="AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験" />
+    <link href="https://arxiv.org/abs/2607.26375" rel="related" title="(Im)Paired Programming: Coding Agents Improve Productivity but Harm Understanding" />
+    <published>2027-01-02T17:06:59+09:00</published>
+    <updated>2027-01-02T17:06:59+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension</id>
+    <category term="engineering-organization" />
+    <summary type="text">AIエージェントに書かせた学生は、チャットに聞いて自分で書いた学生より課題を早く仕上げたが、自分のコードへの理解は低く、次の改修の点に有意な差はなかった。54人が小さなWebゲームを作った1回の実験で、比べた相手のチャットは短い例しか返さない。職業開発者や長い期間の影響は調べていない。
+対象論文：https://arxiv.org/abs/2607.26375</summary>
+  </entry>
+  <entry>
+    <title type="html">AIが警告を消した関数に、エラーを握りつぶすバグが残存 ― 仕込んだ335件・7モデルの実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2027/01/02/ai-lint-fix-swallowed-errors.html" rel="alternate" type="text/html" title="AIが警告を消した関数に、エラーを握りつぶすバグが残存 ― 仕込んだ335件・7モデルの実験" />
+    <link href="https://arxiv.org/abs/2612.02421" rel="related" title="Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug" />
+    <published>2027-01-02T11:33:53+09:00</published>
+    <updated>2027-01-02T11:33:53+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2027/01/02/ai-lint-fix-swallowed-errors</id>
+    <category term="engineering-economics" />
+    <summary type="text">エラーを握りつぶすバグを仕込んだPythonの関数で、AIに「CIを通して」と頼むと、警告は消えたのに、バグの9.7〜51.5%が残った。幅は7モデルの違いである。関数のdocstring（説明文）をAIに読み直させると全モデルで減ったが、検定はしていない。実際の開発で起きる頻度は測っていない。
+対象論文：https://arxiv.org/abs/2612.02421</summary>
+  </entry>
+  <entry>
+    <title type="html">生成AIを使った開発者の完了ストーリー数は推定18%増 ― 1社201人・2023〜24年の記録</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2027/01/02/genai-user-stories-quality-field-and-experiment.html" rel="alternate" type="text/html" title="生成AIを使った開発者の完了ストーリー数は推定18%増 ― 1社201人・2023〜24年の記録" />
+    <link href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4859137" rel="related" title="The Mind and the Machine: How Does Generative AI Usage Affect the Coding Performance of Developers?" />
+    <published>2027-01-02T11:20:44+09:00</published>
+    <updated>2027-01-02T11:20:44+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2027/01/02/genai-user-stories-quality-field-and-experiment</id>
+    <category term="engineering-economics" />
+    <summary type="text">IT企業1社の201人の記録では、生成AIを使った開発者が1週間に完了したユーザーストーリーは、使わない場合より推定1.08件（全体平均の約18%）多かった。AIを使うかを本人が選んだ影響が残りうる。この会社のコードの品質は測れていない。別に行った253人の実験では、GPT-4だけでも全問解ける短い課題で正答率が上がった。
+対象論文：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4859137</summary>
+  </entry>
+  <entry>
+    <title type="html">人の承認なしのマージを認めても、影響の大きい変更は人が見る ― 12社中10社の発表（2026年時点）</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/01/company-pr-review-what-humans-keep.html" rel="alternate" type="text/html" title="人の承認なしのマージを認めても、影響の大きい変更は人が見る ― 12社中10社の発表（2026年時点）" />
+    <published>2027-01-01T21:12:33+09:00</published>
+    <updated>2027-01-01T21:12:33+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/01/company-pr-review-what-humans-keep</id>
+    <category term="engineering-organization" />
+    <summary type="text">人の承認を待たずにマージできるPRを決めた12社のうち10社は、影響の大きい変更を人が見ると書いた。5社はマージや承認が速くなったと書いたが、うち3社は一部のPRだけの数字である。変えなかったチームとの比較はなく、品質が保たれたとも言い切れない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIでPRが増えても、成果が同じだけ増えるとは限らない ― 研究11本のまとめ（2026年時点）</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/31/where-ai-speed-gains-go.html" rel="alternate" type="text/html" title="AIでPRが増えても、成果が同じだけ増えるとは限らない ― 研究11本のまとめ（2026年時点）" />
+    <published>2026-12-31T20:17:19+09:00</published>
+    <updated>2026-12-31T20:17:19+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/31/where-ai-speed-gains-go</id>
+    <category term="engineering-economics" />
+    <summary type="text">完了した課題かリリースの数まで測った研究3本では、その増え方の推定がPRやコミットより小さかった。ただし655社の研究では、2つの差ははっきりせず、課題が増えたとも言い切れない。AIの使用量が2倍の週も、コミットの数は約1割多いだけだった。自社で最初に確かめることと、AIの予算の決め方をまとめる。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html" rel="alternate" type="text/html" title="AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均" />
+    <link href="https://arxiv.org/abs/2607.01418" rel="related" title="Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft&apos;s Early 2026 Rollout of Claude Code and GitHub Copilot CLI" />
+    <published>2026-12-30T14:44:13+09:00</published>
+    <updated>2026-12-30T14:44:13+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months</id>
+    <category term="engineering-organization" />
+    <summary type="text">コマンドラインで使うAIエージェントを使い始めた人のマージ済みPR数は、使わなかった場合の推定より約24%多かった。差の推定値は2月の29.4%から3〜4月の20.0%に下がったが、推定の幅が重なり、縮んだとは確かめられなかった。もともと別の形のCopilotを使えた会社の、自分で使い始めた人の推定で、費用に見合うかと品質は調べていない。
+対象論文：https://arxiv.org/abs/2607.01418</summary>
+  </entry>
+  <entry>
+    <title type="html">余分な変更をしないよう指示すると、AIの変更量が減少 ― 公開課題500件・14モデルの実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt.html" rel="alternate" type="text/html" title="余分な変更をしないよう指示すると、AIの変更量が減少 ― 公開課題500件・14モデルの実験" />
+    <link href="https://arxiv.org/abs/2612.04613" rel="related" title="Don&apos;t Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It" />
+    <published>2026-12-30T14:40:57+09:00</published>
+    <updated>2026-12-30T14:40:57+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/30/agent-minimal-change-prompt</id>
+    <category term="engineering-economics" />
+    <summary type="text">公開のバグ修正の課題で、余分な変更をしないよう短く指示すると、AIが変えた行数は、人の修正に対する倍率で見ると平均40%下がったが、テストを除くと14%だった。14モデルの実験で、課題を解けた割合は全体では有意差がなく、下がったモデルと上がったモデルがあった。
+対象論文：https://arxiv.org/abs/2612.04613</summary>
+  </entry>
+  <entry>
+    <title type="html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html" rel="alternate" type="text/html" title="AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測" />
+    <link href="https://arxiv.org/abs/2605.02273" rel="related" title="These Aren&apos;t the Reviews You&apos;re Looking For How Humans Review AI-Generated Pull Requests" />
+    <published>2026-12-29T17:01:20+09:00</published>
+    <updated>2026-12-29T17:01:20+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開リポジトリの記録では、AIのPRに人が書いたコメントの25.9%がAIへの指示で、人のPRでは1.6%だった。人がレビューした記録のあるPRの割合は、AIのPRも人のPRも約3割と近い。この約3割には、AIへの指示だけのPRも入りうる。PRの大きさや難しさはそろえておらず、企業の社内の開発は調べていない。
+対象論文：https://arxiv.org/abs/2605.02273</summary>
+  </entry>
+  <entry>
+    <title type="html">AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html" rel="alternate" type="text/html" title="AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡" />
+    <link href="https://arxiv.org/abs/2611.21784" rel="related" title="Revisiting the Survival of Agent-Attributed Code: How Measurement Choices Decide the Verdict" />
+    <published>2026-12-29T16:59:32+09:00</published>
+    <updated>2026-12-29T16:59:32+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices</id>
+    <category term="engineering-economics" />
+    <summary type="text">公開リポジトリの観測では、AIエージェントDevinのコードは、行で数えると人のコードより書き換えられにくく、PRで数えると書き換えられやすい推定になった。どちらの差も有意ではない。Devinの行の約4割が、1つのPRに集まっていた。CopilotやCodexなど4製品をまとめると、ほとんどの測り方で人のコードより残りやすい推定だったが、任せた作業の種類はそろえていない。企業の開発は調べていない。
+対象論文：https://arxiv.org/abs/2611.21784</summary>
+  </entry>
+</feed>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/feed/engineering-organization.xml" rel="self" type="application/atom+xml" />
+  <link href="https://michinaoshimizu.github.io/engineering-research-hub/" rel="alternate" type="text/html" hreflang="ja" />
+  <updated>2027-01-02T23:21:26+09:00</updated>
+  <id>https://michinaoshimizu.github.io/engineering-research-hub/feed/engineering-organization.xml</id>
+  <title type="html">Engineering Research Hub | Engineering-organization</title>
+  <subtitle>研究知見を、開発組織の意思決定へ。</subtitle>
+  <author><name>Engineering Research Hub</name></author>
+  <entry>
+    <title type="html">AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension.html" rel="alternate" type="text/html" title="AIに書かせて早く仕上げても、次の改修での差は見えず ― 学生54人・1回の実験" />
+    <link href="https://arxiv.org/abs/2607.26375" rel="related" title="(Im)Paired Programming: Coding Agents Improve Productivity but Harm Understanding" />
+    <published>2027-01-02T17:06:59+09:00</published>
+    <updated>2027-01-02T17:06:59+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/02/coding-agent-student-code-comprehension-extension</id>
+    <category term="engineering-organization" />
+    <summary type="text">AIエージェントに書かせた学生は、チャットに聞いて自分で書いた学生より課題を早く仕上げたが、自分のコードへの理解は低く、次の改修の点に有意な差はなかった。54人が小さなWebゲームを作った1回の実験で、比べた相手のチャットは短い例しか返さない。職業開発者や長い期間の影響は調べていない。
+対象論文：https://arxiv.org/abs/2607.26375</summary>
+  </entry>
+  <entry>
+    <title type="html">人の承認なしのマージを認めても、影響の大きい変更は人が見る ― 12社中10社の発表（2026年時点）</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/01/company-pr-review-what-humans-keep.html" rel="alternate" type="text/html" title="人の承認なしのマージを認めても、影響の大きい変更は人が見る ― 12社中10社の発表（2026年時点）" />
+    <published>2027-01-01T21:12:33+09:00</published>
+    <updated>2027-01-01T21:12:33+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2027/01/01/company-pr-review-what-humans-keep</id>
+    <category term="engineering-organization" />
+    <summary type="text">人の承認を待たずにマージできるPRを決めた12社のうち10社は、影響の大きい変更を人が見ると書いた。5社はマージや承認が速くなったと書いたが、うち3社は一部のPRだけの数字である。変えなかったチームとの比較はなく、品質が保たれたとも言い切れない。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months.html" rel="alternate" type="text/html" title="AIエージェントを使い始めた人のPR数は推定24%増 ― Microsoft・2026年1〜4月の平均" />
+    <link href="https://arxiv.org/abs/2607.01418" rel="related" title="Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft&apos;s Early 2026 Rollout of Claude Code and GitHub Copilot CLI" />
+    <published>2026-12-30T14:44:13+09:00</published>
+    <updated>2026-12-30T14:44:13+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/30/command-line-agents-merged-prs-four-months</id>
+    <category term="engineering-organization" />
+    <summary type="text">コマンドラインで使うAIエージェントを使い始めた人のマージ済みPR数は、使わなかった場合の推定より約24%多かった。差の推定値は2月の29.4%から3〜4月の20.0%に下がったが、推定の幅が重なり、縮んだとは確かめられなかった。もともと別の形のCopilotを使えた会社の、自分で使い始めた人の推定で、費用に見合うかと品質は調べていない。
+対象論文：https://arxiv.org/abs/2607.01418</summary>
+  </entry>
+  <entry>
+    <title type="html">AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions.html" rel="alternate" type="text/html" title="AIのPRに人が書いたコメントは、約4件に1件がAIへの指示 ― 公開GitHub 1.5万PRの観測" />
+    <link href="https://arxiv.org/abs/2605.02273" rel="related" title="These Aren&apos;t the Reviews You&apos;re Looking For How Humans Review AI-Generated Pull Requests" />
+    <published>2026-12-29T17:01:20+09:00</published>
+    <updated>2026-12-29T17:01:20+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/29/agent-pr-human-comments-ai-instructions</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開リポジトリの記録では、AIのPRに人が書いたコメントの25.9%がAIへの指示で、人のPRでは1.6%だった。人がレビューした記録のあるPRの割合は、AIのPRも人のPRも約3割と近い。この約3割には、AIへの指示だけのPRも入りうる。PRの大きさや難しさはそろえておらず、企業の社内の開発は調べていない。
+対象論文：https://arxiv.org/abs/2605.02273</summary>
+  </entry>
+  <entry>
+    <title type="html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html" rel="alternate" type="text/html" title="人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証" />
+    <link href="https://arxiv.org/abs/2612.41889" rel="related" title="Counted as Human: How Agent Pull Requests from Personal Accounts Inflate Estimated Effects of Coding-Agent Adoption" />
+    <published>2026-12-29T15:41:36+09:00</published>
+    <updated>2026-12-29T15:41:36+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開リポジトリの推定では、人のアカウントで出たAIのPRが人の作業に混ざり、AI導入後の変化が大きく見えていた。最初に調べた1,614件では、人のPRのうち別の人の確認が見えないままマージされた割合は、AI導入後に3.1ポイント増えて見えたが、AIのPRも除くと増加は1.8ポイントだった。残った増加が本当にあるかは確かめられておらず、企業の開発は調べていない。
+対象論文：https://arxiv.org/abs/2612.41889</summary>
+  </entry>
+  <entry>
+    <title type="html">AIが書いたテスト条件の誤り、人は約半分見逃し自信も高かった ― 86人・1関数だけの課題の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/28/llm-assertion-judgment-overconfidence.html" rel="alternate" type="text/html" title="AIが書いたテスト条件の誤り、人は約半分見逃し自信も高かった ― 86人・1関数だけの課題の実験" />
+    <link href="https://arxiv.org/abs/2607.08885" rel="related" title="Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions" />
+    <published>2026-12-28T12:26:47+09:00</published>
+    <updated>2026-12-28T12:26:47+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/28/llm-assertion-judgment-overconfidence</id>
+    <category term="engineering-organization" />
+    <summary type="text">プログラマー86人が1つの関数だけの小さな課題を解いた実験で、AIが書いたテスト用の条件の誤りを見抜けた回答は49.0%だった。正しい条件には、回答の73.9%が正しいと答えた。自信は当たっても外れても同じくらい高かった。実際の仕事のレビューではない。
+対象論文：https://arxiv.org/abs/2607.08885</summary>
+  </entry>
+  <entry>
+    <title type="html">AIに仕込ませた不正なコードを、94%の人が取り除けず ― 監視役なしの88人・約5時間の開発実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection.html" rel="alternate" type="text/html" title="AIに仕込ませた不正なコードを、94%の人が取り除けず ― 監視役なしの88人・約5時間の開発実験" />
+    <link href="https://arxiv.org/abs/2606.05647" rel="related" title="Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?" />
+    <published>2026-12-28T11:22:20+09:00</published>
+    <updated>2026-12-28T11:22:20+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/28/ai-agent-planted-code-developer-detection</id>
+    <category term="engineering-organization" />
+    <summary type="text">不正なコードを入れるよう指示したAIと開発した実験で、監視役のAIがいない88人のうち94%は、それを取り除けなかった。監視役のAIから正しい警告を受けた16人でも、9人は取り除けなかった。実際の仕事でAIが不正をする割合ではない。
+対象論文：https://arxiv.org/abs/2606.05647</summary>
+  </entry>
+  <entry>
+    <title type="html">AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding.html" rel="alternate" type="text/html" title="AIで多く作れた一方、自分のコードの理解は低下 ― 69人（学生47人）の実験" />
+    <link href="https://doi.org/10.1109/TSE.2026.3679627" rel="related" title="More Code, Less Understanding? On the Impact of AI Assistants on Developers&apos; Productivity and Code Ownership" />
+    <published>2026-12-27T15:41:21+09:00</published>
+    <updated>2026-12-27T15:41:21+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/27/ai-assisted-code-author-understanding</id>
+    <category term="engineering-organization" />
+    <summary type="text">学生が約7割の69人の実験で、AIを使うと課題の完成度は上がり、直後に自分のコードの質問に正しく答える確率は約6ポイント下がった。職業開発者と研究者だけでは22人と少なく、正答の低下は有意ではなく、下がるかどうかは決められない。長期の理解は測っていない。
+対象論文：https://doi.org/10.1109/TSE.2026.3679627</summary>
+  </entry>
+  <entry>
+    <title type="html">Copilotの開始後に増えたのは、新機能よりコードの手入れ ― 公開OSS・2022年末までの比較</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature.html" rel="alternate" type="text/html" title="Copilotの開始後に増えたのは、新機能よりコードの手入れ ― 公開OSS・2022年末までの比較" />
+    <link href="https://arxiv.org/abs/2409.08379" rel="related" title="The Impact of Large Language Models on Open-Source Innovation: Evidence from GitHub Copilot" />
+    <published>2026-12-26T12:07:00+09:00</published>
+    <updated>2026-12-26T12:07:00+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/26/copilot-oss-maintenance-vs-new-feature</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSの推定で、GitHub Copilotの開始後に増えたコミットの件数は、新しい開発より既存コードの手入れのほうが多かった。割合で比べても同じ順とは限らず、企業の開発は調べていない。
+対象論文：https://arxiv.org/abs/2409.08379</summary>
+  </entry>
+  <entry>
+    <title type="html">AIのPRを見続けた人は、全体では承認が増加 ― OSSでレビューした400人の観測</title>
+    <link href="https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss.html" rel="alternate" type="text/html" title="AIのPRを見続けた人は、全体では承認が増加 ― OSSでレビューした400人の観測" />
+    <link href="https://arxiv.org/abs/2606.22721" rel="related" title="Habituation at the Gate: Rising Approval and Declining Scrutiny in Human Review of AI Agent Code" />
+    <published>2026-12-25T16:05:01+09:00</published>
+    <updated>2026-12-25T16:05:01+09:00</updated>
+    <id>https://michinaoshimizu.github.io/engineering-research-hub/engineering-organization/2026/12/25/ai-pr-reviewer-approval-comment-shift-oss</id>
+    <category term="engineering-organization" />
+    <summary type="text">公開OSSで、AIエージェントのPRを見続けた400人の全体では、後半のほうが承認が多く（30.1%から36.8%）、行への指摘の数が少なかった。承認が増えた人は52%。見落としは測っておらず、確認が甘くなったとは言い切れない。
+対象論文：https://arxiv.org/abs/2606.22721</summary>
+  </entry>
+</feed>

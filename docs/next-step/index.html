@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>チームの次の一手 · Engineering Research Hub</title><meta name="description" content="AIを入れた後のチームの数字を6つの場面に分け、先に調べることと変えることを、研究の結果とあわせてまとめた一覧。"><link rel="canonical" href="https://michinaoshimizu.github.io/engineering-research-hub/next-step/"><meta property="og:site_name" content="Engineering Research Hub"><meta property="og:locale" content="ja_JP"><meta property="og:type" content="website"><meta property="og:title" content="チームの次の一手"><meta property="og:description" content="AIを入れた後のチームの数字を6つの場面に分け、先に調べることと変えることを、研究の結果とあわせてまとめた一覧。"><meta property="og:url" content="https://michinaoshimizu.github.io/engineering-research-hub/next-step/"><meta property="og:image" content="https://michinaoshimizu.github.io/engineering-research-hub/assets/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Engineering Research Hub"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Engineering Research Hub","description":"研究知見を、開発組織の意思決定へ。","url":"https://michinaoshimizu.github.io/engineering-research-hub/","inLanguage":"ja","publisher":{"@type":"Organization","name":"Engineering Research Hub","url":"https://michinaoshimizu.github.io/engineering-research-hub/","logo":{"@type":"ImageObject","url":"https://michinaoshimizu.github.io/engineering-research-hub/assets/icon-512.png","width":512,"height":512}}}</script><link rel="icon" href="/engineering-research-hub/favicon.ico" sizes="any"><link rel="icon" href="/engineering-research-hub/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/engineering-research-hub/assets/apple-touch-icon.png"><link rel="manifest" href="/engineering-research-hub/site.webmanifest"><meta name="theme-color" content="#171717"><script>/* 表示の明暗を描画の前に決める（ちらつき防止）。読者が選んだ表示、なければ端末の設定に合わせる。切り替えは research-ui.js */(function(d){var t;try{t=localStorage.getItem('engineering-research-hub-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script><link rel="stylesheet" href="/engineering-research-hub/assets/editorial.css?v=1798899686"><link type="application/atom+xml" rel="alternate" href="https://michinaoshimizu.github.io/engineering-research-hub/feed.xml" title="Engineering Research Hub" /><script src="/engineering-research-hub/assets/research-ui.js?v=1798899686" defer></script></head>
+<body class="has-band"><a class="skip" href="#main">本文へ</a><header class="masthead"><div class="shell masthead-inner"><div class="brandline"><a class="brand" href="/engineering-research-hub/"><span class="brand-mark" aria-hidden="true"></span>Engineering Research Hub</a></div><div class="masthead-side"><button type="button" class="theme-toggle" data-theme-toggle aria-label="ダークモード" aria-pressed="false"></button></div></div></header>
+<main id="main" class="shell main"><section class="topic-masthead">
+<h1>チームの次の一手</h1>
+<p class="compare-lead">AIを入れた後のチームの数字を6つの場面に分け、先に調べることと、次に変えることをまとめました。</p>
+</section>
+<div class="decision-layout">
+<div class="compare-page decision-page">
+<p class="ns-rules">数字はチームでまとめて見て、個人の評価や、チームの順位付けには使わないでください。</p>
+<nav aria-label="場面の一覧" id="signals" class="decision-index">
+<h2 class="decision-area">いまのチームに近い場面を選ぶ</h2>
+<ol class="dq-list"><li><div><a href="#done">PRは増えたのに、完了した課題が増えない</a><p class="decision-short">コードを書いた後の待ち時間を、工程ごとに測る</p></div></li><li><div><a href="#review">マージは速くなったのに、人のレビューが減っている</a><p class="decision-short">人のレビューがないままマージしたPRを確かめる</p></div></li><li><div><a href="#cost">AIの利用料は増えたのに、成果が増えない</a><p class="decision-short">利用料の合計だけでなく、何に使ったかを見る</p></div></li><li><div><a href="#feeling">速くなった実感はあるのに、数字に出ない</a><p class="decision-short">同じ種類の作業で、AIを使う場合と使わない場合の時間を比べる</p></div></li><li><div><a href="#usage">AIの利用は増えたのに、PRの伸びが止まった</a><p class="decision-short">使いたいのに使えない人が残っているかを確かめる</p></div></li><li><div><a href="#rework">マージした後の手直しが増えた</a><p class="decision-short">作業の種類ごとに、バグ修正が入ったPRの割合を比べる</p></div></li></ol>
+</nav>
+<details class="decision-legend"><summary>この一覧の読み方</summary>
+<p>手順の10件や30件は、見当を付けるための目安です。結論を出すには足りません。何かを変えたら、変える前と後を、できればまだ変えていないチームとも比べてください。</p>
+<p>図は、それぞれ研究1本の数字です。棒の長さは、同じ図の中だけで比べてください。「言い切れない」は、偶然のばらつきと区別できなかったという意味で、差がないと確かめた結果ではありません。</p>
+<p>「比較群のある観測」は、導入した側としていない側などを実際の記録で比べた研究です。「観測・調査」からは、原因とは言えません。どの研究も、自社で同じ結果になるとは限りません。</p></details>
+
+<section class="compare-group decision" aria-labelledby="done">
+<h2 id="done">PRは増えたのに、完了した課題が増えない</h2>
+<p class="decision-lead">コードを書いた後の待ち時間を、工程ごとに測る</p>
+
+<figure class="dq-figure"><figcaption>AIエージェントを導入した後の伸び<span class="dq-figure-kind"><span>比較群のある観測</span><span><span class="visually-hidden">、</span>査読前</span></span></figcaption>
+
+<dl class="dq-meter"><div><dt>1人当たりのPR作成</dt><dd><span class="dq-value">+35.7%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:71.4%"></span></span></dd></div><div><dt>完了した課題の数</dt><dd><span class="dq-value">+13.7%</span><span class="dq-weak">増えたとは言い切れない</span><span class="dq-track" aria-hidden="true"><span class="dq-bar dq-bar-weak" style="margin-left:0%;width:27.4%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。比較相手を含む655社の記録からの推定。PR作成は導入から12か月後の値。<a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">この研究の記事</a></p></figure>
+<div class="ns-first"><h3>最初に調べること <span class="site-voice-label">本サイトの提案</span></h3>
+<ol class="ns-steps"><li><strong>並べる</strong><p>直近にリリースした変更10件と、2週間以上止まっているPRを並べます。</p></li><li><strong>時刻を書く</strong><p>PRの提出、作成者以外の人の最初の反応、マージ、リリースの時刻を書きます。AIの自動コメントは、人の反応に数えません。</p></li><li><strong>いちばん長い間隔を見つける</strong><p>下の図のA、B、Cのうち、どこが長いかを見ます。</p></li></ol>
+<ol class="ns-flow" aria-label="間隔の測り方"><li>PRの提出</li><li><span class="ns-gap">A</span>人の最初の反応</li><li><span class="ns-gap">B</span>マージ</li><li><span class="ns-gap">C</span>リリース</li></ol></div>
+<h3 class="decision-sub">分かったことと、次に変えること <span class="site-voice-label">本サイトの提案</span></h3>
+<dl class="ns-branches"><div><dt>A：人が最初に反応するまでが長い</dt><dd>チーム宛てのレビュー依頼が多ければ、担当者1人への依頼に変える。依頼が一部の人に偏らないかも見る</dd></div><div><dt>B：反応があってからマージまでが長い</dt><dd>PRを小さく分ける。それでも長ければ、レビューを任せられる人を増やす。どちらも、下の研究では効果を確かめていない</dd></div><div><dt>C：マージしてからリリースまでが長い</dt><dd>自動テスト、承認、リリース作業のどこで待っているかを調べ、いちばん長い所から直す</dd></div><div><dt>どの間隔も長くない</dt><dd>課題に結び付かないPRが増えていないか、課題を完了とする基準が変わっていないかを確かめる</dd></div></dl>
+
+<details class="research-fold decision-fold"><summary><h3>研究の結果（2件）</h3></summary>
+<ul class="decision-evidence ns-evidence"><li>
+<p class="decision-kind"><span>比較群のある観測</span>ワーキングペーパー（査読前）</p>
+<p class="decision-finding">655社の記録では、AIエージェントの導入から12か月後、1人当たりのPR作成数は35.7%増え、PRの提出からマージまでの日数は1.99日延びたと推定された。完了した課題の数は13.7%増の推定だが、増えたとは言い切れない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/21/ai-agent-adoption-firm-review-bottleneck.html">AIでPR数は増えたが、完了したタスクも増えたかは不確か ― 655社・2021〜26年の記録</a></p></li><li>
+<p class="decision-kind"><span>無作為化実験</span>査読誌掲載</p>
+<p class="decision-finding">Metaでチーム宛ての依頼に担当者を1人割り当てると、待ちを含むレビュー時間は11.6%短くなった。AIエージェントの普及前の結果で、欠陥の見落としと、担当者への負荷の偏りは測っていない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/22/reviewer-individual-assignment-bystander.html">レビュー担当を1人に決めると、待ちを含む時間が短縮 ― Metaの1.25万人・2023年の実験</a></p></li></ul></details>
+<p class="decision-next"><a href="#signals">場面の一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="review">
+<h2 id="review">マージは速くなったのに、人のレビューが減っている</h2>
+<p class="decision-lead">人のレビューがないままマージしたPRを確かめる</p>
+
+<figure class="dq-figure"><figcaption>人のレビューを受けたPRの割合<span class="dq-figure-kind"><span>観測・調査</span><span><span class="visually-hidden">、</span>査読前</span><span><span class="visually-hidden">、</span>棒の枠の右端が100%</span></span></figcaption>
+
+<dl class="dq-meter"><div><dt>PR数の目標を立てる前</dt><dd><span class="dq-value">89%</span><span class="dq-track dq-track-whole" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:89.0%"></span></span></dd></div><div><dt>目標から10か月後</dt><dd><span class="dq-value">68%</span><span class="dq-track dq-track-whole" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:68.0%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。PR数の倍増を目標にした1社の記録。比べる相手はなく、AIが原因とは確かめていない。<a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">この研究の記事</a></p></figure>
+<div class="ns-first"><h3>最初に調べること <span class="site-voice-label">本サイトの提案</span></h3>
+<ol class="ns-steps"><li><strong>期間を2つ選ぶ</strong><p>先月と、AIを広げる前の1か月にマージしたPRを集めます。</p></li><li><strong>3つに分ける</strong><p>「作成者以外の人のコメントが付いたもの」「人の承認だけのもの」「人のレビューがないもの」に分けます。人のアカウントで出たAIのPRは、分かる範囲で別に数えます。</p></li><li><strong>割合を比べる</strong><p>3つの割合が、2つの期間でどう変わったかを見ます。</p></li></ol>
+</div>
+<h3 class="decision-sub">分かったことと、次に変えること <span class="site-voice-label">本サイトの提案</span></h3>
+<dl class="ns-branches"><div><dt>人が見るべき変更に、レビューのないPRがある</dt><dd>必ず人が見る変更の範囲をチームで決め、その範囲だけ、人の承認がないとマージできない設定を試す</dd></div><div><dt>承認だけのPRの割合が増えた</dt><dd>レビューする人1人当たりのPRの数を確かめ、多すぎれば、PRを出す量を抑えるか担当を分ける</dd></div><div><dt>どの割合も変わっていない</dt><dd>レビューの体制は変えずに、マージした後の手直しが増えていないかを見る</dd></div></dl>
+
+<details class="research-fold decision-fold"><summary><h3>研究の結果（2件）</h3></summary>
+<ul class="decision-evidence ns-evidence"><li>
+<p class="decision-kind"><span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">PR数の倍増を目標にした1社では、人のレビューを受けたPRの割合が89%から68%に下がった。最初のコミットからマージかクローズまでの時間（長いほうから1割の境目の値）は、人がコメントしたPRに限ると、導入前の約63時間に対し約73時間だった。比べる相手はなく、AIが原因とは確かめていない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/21/ai-mandate-review-load-shift.html">AIでPR倍増を狙った会社で、人のレビューを受けた割合が低下 ― 1社802人・28か月の追跡</a></p></li><li>
+<p class="decision-kind"><span>比較群のある観測</span>プレプリント（査読前）</p>
+<p class="decision-finding">公開リポジトリでは、作成者とは別の人の確認が見えないままマージされた人のPRの割合が、AIエージェントの導入後に増えたと推定された。ただし、人のアカウントで出たAIのPRが混ざると、増加は実際より大きく見えた。別のリポジトリだけで調べると、増えたとは言い切れなかった。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/29/agent-prs-counted-as-human-adoption-effect.html">人のPRに混ざったAIのPRで、AI導入後の変化が過大に ― 公開リポジトリ2,720件で検証</a></p></li></ul></details>
+<p class="decision-next"><a href="#signals">場面の一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="cost">
+<h2 id="cost">AIの利用料は増えたのに、成果が増えない</h2>
+<p class="decision-lead">利用料の合計だけでなく、何に使ったかを見る</p>
+
+<p class="ns-study">研究の結果（観測・調査、査読前）：JetBrainsの404人の5週間の記録で同じ人の週どうしを比べると、AIの使用量が2倍の週はコミット数が約10%多かった。使用量が原因とは言えない。品質や利益は測っていないので、費用に見合うかもこの結果からは決められない。<a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">この研究の記事</a></p>
+<div class="ns-first"><h3>最初に調べること <span class="site-voice-label">本サイトの提案</span></h3>
+<ol class="ns-steps"><li><strong>課題を10件選ぶ</strong><p>AIに任せた直近の課題を選びます。</p></li><li><strong>使い方を並べる</strong><p>使ったモデルと設定、最初の依頼の後に頼み直した回数を並べます。課題ごとの利用料が分かれば、それも足します。</p></li><li><strong>課題のほかの使い道を聞く</strong><p>課題のほかに何に使ったかは、チームに聞きます。</p></li></ol>
+</div>
+<h3 class="decision-sub">分かったことと、次に変えること <span class="site-voice-label">本サイトの提案</span></h3>
+<dl class="ns-branches"><div><dt>頼み直しが多い</dt><dd>修正を頼むときに、変える箇所と期待する動きを書く。効果は検証されていないので、今までの頼み方と比べる</dd></div><div><dt>料金の高いモデルや、深く考えさせる設定をいつも使っている</dt><dd>同じ種類の課題を安い設定でも試し、マージできた課題1件当たりの費用と、その後の手直しを比べる</dd></div><div><dt>課題のほかの使い道が多い</dt><dd>無駄と決めずに、調査や計画など、続けたい使い方をチームで決める</dd></div></dl>
+
+<details class="research-fold decision-fold"><summary><h3>研究の結果（3件）</h3></summary>
+<ul class="decision-evidence ns-evidence"><li>
+<p class="decision-kind"><span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">JetBrainsの404人の5週間の記録では、同じ人の週どうしを比べると、AIの使用量が2倍の週でも、コミット数は約10%多いだけだった。使用量が原因とは言えない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/19/ai-token-spend-investment-measurement.html">AIの使用量が2倍の週も、コミット数は約1割多いだけ ― JetBrainsの404人・5週間の観測</a></p></li><li>
+<p class="decision-kind"><span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">公開リポジトリでCopilotに任せた課題のうち、追加のやり取りがあったのは29.3%だった。その課題では、AIが書き出した量の57%が追加のやり取りから生じた。金額の割合ではない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/20/copilot-delegation-cost.html">AIに任せた課題の約3割は、一度の依頼で済まず ― 公開Copilotの依頼32万件の記録</a></p></li><li>
+<p class="decision-kind"><span>条件をそろえた試験</span>プレプリント（査読前）</p>
+<p class="decision-finding">AIレビューの試験では、深く考えさせる設定にすると、欠陥1件当たりの費用は5モデルすべてで増えた。見つけた欠陥が増えたと言えたのは1モデルだった。指摘を1件のPRにつき2件までに限った結果で、コードを書く作業では調べていない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/20/ai-reviewer-cost-per-bug.html">AIレビューに深く考えさせると、欠陥1件の発見が割高に ― 欠陥を含むPR 75件・5モデルの実験</a></p></li></ul></details>
+<p class="decision-next"><a href="#signals">場面の一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="feeling">
+<h2 id="feeling">速くなった実感はあるのに、数字に出ない</h2>
+<p class="decision-lead">同じ種類の作業で、AIを使う場合と使わない場合の時間を比べる</p>
+
+<figure class="dq-figure"><figcaption>AIで作業時間はどう変わったか<span class="dq-figure-kind"><span>無作為化実験</span><span><span class="visually-hidden">、</span>査読前</span></span></figcaption>
+<p class="ns-axis" aria-hidden="true"><span>← 短くなった</span><span>長くなった →</span></p>
+<dl class="dq-meter"><div><dt>始める前の予想</dt><dd><span class="dq-value">−24%</span><span class="dq-track dq-track-both" aria-hidden="true"><span class="dq-bar dq-bar-left" style="margin-left:10.0%;width:40.0%"></span></span></dd></div><div><dt>終えた後の実感</dt><dd><span class="dq-value">−20%</span><span class="dq-track dq-track-both" aria-hidden="true"><span class="dq-bar dq-bar-left" style="margin-left:16.67%;width:33.33%"></span></span></dd></div><div><dt>記録からの推定</dt><dd><span class="dq-value">+19%</span><span class="dq-track dq-track-both" aria-hidden="true"><span class="dq-bar" style="margin-left:50%;width:31.67%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。公開ソフトウェア（OSS）の熟練した開発者16人が、2025年前半のツールを使った実験。推定の幅は広く、差がごく小さい可能性も残る。研究チームは、今のAIの影響を反映していないと注意している。<a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">この研究の記事</a></p></figure>
+<div class="ns-first"><h3>最初に調べること <span class="site-voice-label">本サイトの提案</span></h3>
+<ol class="ns-steps"><li><strong>先に予想を書く</strong><p>協力してくれる人と、同じ種類の小さな作業を10件選び、AIなしでかかりそうな時間を先に書きます。</p></li><li><strong>AIを使うかを偶然で決める</strong><p>作業ごとに、硬貨の表裏などで決めます。</p></li><li><strong>時間と実感を記録する</strong><p>指示、待ち、確認、手直しにかかった時間を分けて書き、AIで何分縮んだと感じたかも記録します。人の名前は残しません。</p></li></ol>
+</div>
+<h3 class="decision-sub">分かったことと、次に変えること <span class="site-voice-label">本サイトの提案</span></h3>
+<dl class="ns-branches"><div><dt>感じた短縮と、記録した時間がずれている</dt><dd>実感を効果の報告に使わず、件数を増やして時間を比べる</dd></div><div><dt>指示や確認、手直しに時間がかかっている</dt><dd>任せる作業の種類を変えて、もう一度比べる</dd></div><div><dt>件数を増やしても、AIを使った作業のほうが短い</dt><dd>手直しが増えていなければ、その種類の作業から広げる</dd></div></dl>
+
+<details class="research-fold decision-fold"><summary><h3>研究の結果（2件）</h3></summary>
+<ul class="decision-evidence ns-evidence"><li>
+<p class="decision-kind"><span>無作為化実験</span>プレプリント（査読前）</p>
+<p class="decision-finding">2025年前半のツールを使った実験では、熟練した公開ソフトウェア（OSS）の開発者16人は、AIで作業時間が20%減ったと感じていたが、記録からの推定では19%長かった。研究チームは、今のAIの影響を反映していないと注意している。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/17/ai-investment-perception-gap.html">AIで速くなったという実感は、作業時間の記録と逆 ― 熟練開発者16人・2025年前半の実験</a></p></li><li>
+<p class="decision-kind"><span>無作為化実験</span>査読会議論文</p>
+<p class="decision-finding">Googleのエンジニア96人が2024年に同じ課題に取り組んだ実験では、参加者の違いを調整すると、AIを使う群の作業時間は約21%短いと推定されたが、短くなったとは言い切れない。調整しない比較では差があり、分析の方法で結論が分かれた。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/ai-features-enterprise-task-time-rct.html">AIで作業は短く見えたが、条件をそろえると言い切れなかった ― Google社内96人・2024年の実験</a></p></li></ul></details>
+<p class="decision-next"><a href="#signals">場面の一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="usage">
+<h2 id="usage">AIの利用は増えたのに、PRの伸びが止まった</h2>
+<p class="decision-lead">使いたいのに使えない人が残っているかを確かめる</p>
+
+<figure class="dq-figure"><figcaption>Copilotを使わなかった週より、PR数がどれだけ多いか<span class="dq-figure-kind"><span>観測・調査</span><span><span class="visually-hidden">、</span>査読前</span></span></figcaption>
+
+<dl class="dq-meter"><div><dt>利用が少ない週（1〜41回）</dt><dd><span class="dq-value">+21.0%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:42.0%"></span></span></dd></div><div><dt>中くらいの週（42〜164回）</dt><dd><span class="dq-value">+39.4%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:78.8%"></span></span></dd></div><div><dt>多い週（165回以上）</dt><dd><span class="dq-value">+40.5%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:81.0%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。Microsoftで、同じ人の週どうしを、作業時間をそろえて比べた推定。一部のリポジトリの大きいPRや、利用した日数で分けた推定では伸び続けた。利用を促せばPR数が増えるとは示していない。<a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">この研究の記事</a></p></figure>
+<div class="ns-first"><h3>最初に調べること <span class="site-voice-label">本サイトの提案</span></h3>
+<ol class="ns-steps"><li><strong>使えなかった場面を聞く</strong><p>使いたいのに使えなかった場面を、チームに聞きます。使った回数を人ごとに並べる必要はありません。</p></li><li><strong>理由で分ける</strong><p>設定や権限が理由か、使い方が分からないのかを分けます。</p></li></ol>
+</div>
+<h3 class="decision-sub">分かったことと、次に変えること <span class="site-voice-label">本サイトの提案</span></h3>
+<dl class="ns-branches"><div><dt>設定や権限が理由で使えない</dt><dd>設定の誤りなら直す。会社の決まりなら、管理する部門に使いたい場面を伝える</dd></div><div><dt>使い方が分からない</dt><dd>使えている人が、実際の作業を見せながらチームに伝える</dd></div><div><dt>使えない人は残っていない</dt><dd>利用量の目標は置かず、レビューやリリースの待ち時間を、「PRは増えたのに、完了した課題が増えない」の手順で調べる</dd></div></dl>
+
+<details class="research-fold decision-fold"><summary><h3>研究の結果（2件）</h3></summary>
+<ul class="decision-evidence ns-evidence"><li>
+<p class="decision-kind"><span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">Microsoftで同じ人の週どうしを、作業時間をそろえて比べると、Copilotを使わなかった週よりPR数は、利用が中くらいの週で39.4%、多い週で40.5%多かった。一部のリポジトリの大きいPRや、利用した日数で分けた推定では伸び続けた。利用を促せばPR数が増えるとは示していない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/26/copilot-usage-intensity-pr-output-plateau.html">Copilotを多く使う週はPR数も多いが、途中で頭打ち ― Microsoftの1.6万人・43週の観測</a></p></li><li>
+<p class="decision-kind"><span>比較群のある観測</span>プレプリント（査読前）</p>
+<p class="decision-finding">中国の医療機器会社では、社内AIへの質問の目標を月200回から100回に下げると、質問が1人当たり月28.7件減り、その約9割は重複か業務外と推定された。200回前後まで使っていた社員では、業務の質問も減った。コードを書くツールと、目標をなくした場合は調べていない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-organization/2026/12/24/ai-usage-quota-reduction-gaming-sales.html">AI利用の目標を下げて主に減ったのは、重複や業務外の質問 ― 1社約5,000人・2025年の推定</a></p></li></ul></details>
+<p class="decision-next"><a href="#signals">場面の一覧へ戻る</a></p>
+</section>
+
+<section class="compare-group decision" aria-labelledby="rework">
+<h2 id="rework">マージした後の手直しが増えた</h2>
+<p class="decision-lead">作業の種類ごとに、バグ修正が入ったPRの割合を比べる</p>
+
+<figure class="dq-figure"><figcaption>マージから180日までに、バグ修正で書き換えられた行の割合<span class="dq-figure-kind"><span>観測・調査</span><span><span class="visually-hidden">、</span>査読前</span><span><span class="visually-hidden">、</span>棒の右端は5%</span></span></figcaption>
+
+<dl class="dq-meter"><div><dt>AIエージェントの行</dt><dd><span class="dq-value">4.0%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:80.0%"></span></span></dd></div><div><dt>人の行</dt><dd><span class="dq-value">2.7%</span><span class="dq-track" aria-hidden="true"><span class="dq-bar" style="margin-left:0%;width:54.0%"></span></span></dd></div></dl>
+<p class="dq-figure-note">研究の結果。公開リポジトリ182件の記録。どちらも、大半の行はバグ修正で書き換えられていない。任せた作業の難しさはそろえていない。<a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">この研究の記事</a></p></figure>
+<div class="ns-first"><h3>最初に調べること <span class="site-voice-label">本サイトの提案</span></h3>
+<ol class="ns-steps"><li><strong>PRを選ぶ</strong><p>3か月前の1か月にマージしたPRから、多ければ30件ほどを無作為に選びます。</p></li><li><strong>分ける</strong><p>作業の種類と、AIに任せたかどうかで分けます。</p></li><li><strong>バグ修正の割合を出す</strong><p>変えたファイルの履歴を見て、その後にバグ修正が入ったPRの割合を出します。分からないものは担当者に聞きます。機能の追加による書き換えは数えません。</p></li></ol>
+</div>
+<h3 class="decision-sub">分かったことと、次に変えること <span class="site-voice-label">本サイトの提案</span></h3>
+<dl class="ns-branches"><div><dt>AIに任せた、特定の種類の作業で割合が高い</dt><dd>難しい作業をAIに多く任せていないかを確かめる。そうでなければ、その種類だけ任せる範囲を狭める</dd></div><div><dt>AIに任せたかどうかで、割合が変わらない</dt><dd>入ったバグ修正を読み、テストで防げたものからテストを足す</dd></div><div><dt>AIに任せたPRを見分けられない</dt><dd>これから出すPRに、AIに任せたことが分かる印を付ける</dd></div></dl>
+
+<details class="research-fold decision-fold"><summary><h3>研究の結果（2件）</h3></summary>
+<ul class="decision-evidence ns-evidence"><li>
+<p class="decision-kind"><span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">公開リポジトリ182件では、180日までにバグ修正で書き換えられた行は、AIエージェントの行で4.0%、人の行で2.7%だった。理由を問わない書き換え全体では、差があるとは言い切れない。任せた作業の難しさはそろえていない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/23/agentic-code-post-merge-corrective-maintenance.html">AIが書いた行は、人の行よりバグ修正での書き換えが多め ― OSS 182件・2025〜26年の観測</a></p></li><li>
+<p class="decision-kind"><span>観測・調査</span>プレプリント（査読前）</p>
+<p class="decision-finding">公開リポジトリ215件では、Devinのコードの書き換えの起きやすさは、行で数えるかPRで数えるかで推定の向きが変わり、どちらも人のコードと差があるとは言い切れない。Copilotなど4製品をまとめると、多くの測り方で人のコードより残りやすい推定だった。任せた作業の種類はそろえていない。</p>
+<p class="compare-link"><a href="/engineering-research-hub/engineering-economics/2026/12/29/agent-code-survival-measurement-choices.html">AIのコードの残りやすさは、数え方で推定が逆になる製品も ― OSS 215件・5か月以上の追跡</a></p></li></ul></details>
+<p class="decision-next"><a href="#signals">場面の一覧へ戻る</a></p>
+</section>
+
+</div>
+<aside class="metrics-aside dq-aside" aria-label="場面の目次（固定表示）"><p class="metrics-aside-title">場面</p><ol><li><a href="#done">PRは増えたのに、完了した課題が増えない</a></li><li><a href="#review">マージは速くなったのに、人のレビューが減っている</a></li><li><a href="#cost">AIの利用料は増えたのに、成果が増えない</a></li><li><a href="#feeling">速くなった実感はあるのに、数字に出ない</a></li><li><a href="#usage">AIの利用は増えたのに、PRの伸びが止まった</a></li><li><a href="#rework">マージした後の手直しが増えた</a></li></ol></aside>
+</div>
+</main>
+<footer class="footer"><div class="shell"><a data-icon="topics" href="/engineering-research-hub/topics/">トピック</a> <a data-icon="decisions" href="/engineering-research-hub/decisions/">経営の問い</a> <a data-icon="next" href="/engineering-research-hub/next-step/" aria-current="page">チームの次の一手</a> <a data-icon="compare" href="/engineering-research-hub/compare/">同じ問い、違う答え</a> <a data-icon="copyright" href="/engineering-research-hub/copyright/">著作権ポリシー</a> <a class="feed-link" href="/engineering-research-hub/feed.xml">RSS</a></div></footer>
+</body></html>

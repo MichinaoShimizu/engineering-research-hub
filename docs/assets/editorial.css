@@ -1,0 +1,1398 @@
+/* Engineering Research Hub: single stylesheet for every page (articles included).
+   One layer: the stacked theme layers and their dead overrides were removed; design tokens live in :root below.
+   Add new rules here instead of appending override layers or !important. */
+/* Sticky compact header. Only the brand and the theme button: Decisions and Topics are reached from the footer. Header height: 53px (one row at every width) */
+:root{--ink:#343b38;--ink-2:#49504d;--muted:#575e5b;--subtle:#7e8582;--line:#e0e3e1;--line-strong:#c4c9c6;--term:#0b6470;--term-line:#3f7f88;--band:#08303a;--band-ink:#fafbfa;--band-ink-2:#c3dade;--band-accent:#7fd0da;--band-soft:#21444d;--band-warn:#debc78;--band-warn-soft:#3d3418;--band-quiet:#8ba7ad;--band-field:#133e48;--synthesis-band:#14264a;--synthesis-band-ink-2:#c8cfde;--synthesis-band-quiet:#939caf;--synthesis-band-soft:#36415a;--field-ink:#d4d8d6;--field-ink-2:#b6bbb9;--field-muted:#a3a9a5;--field-border:#7e8481;--field-rule:#484e4b;--field-box:#181b1a;--field-soft:#232826;--paper:#fafbfa;--soft:#f0f2f1;--accent:#0b6470;--trust:#4b5488;--fit:#76456b;--accent-line:#a0c5c9;--accent-soft:#e9f3f4;--site-card:#e3f0f2;--site-card-quiet:#f2f6f6;--fair:#505f25;--fair-soft:#eff3e3;--warn:#785310;--warn-line:#d1ab64;--warn-soft:#faf3e3;--danger:#893d3a;--danger-soft:#fbebeb;--highlight:#feedac;--editorial:#343b38;--editorial-line:#c4c9c6;--editorial-soft:#f0f2f1;--editorial-note:#f0f2f1;--disabled:#aeb6b2;--tip-line:rgba(255,255,255,.16);--edge:rgba(0,0,0,.18);--shadow:0 1px 2px rgba(8,48,58,.12),0 8px 24px rgba(8,48,58,.14);--press-1:rgba(0,0,0,.035);--press-2:rgba(0,0,0,.07);--icon-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23575e5b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 1.75H3.5v12.5h9V5zM9.25 1.75V5h3.25M6 8.25h4M6 11h4'/%3E%3C/svg%3E");--icon-external:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b6470' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 11.75l7.5-7.5M5.5 4.25h6.25v6.25'/%3E%3C/svg%3E");--icon-internal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b6470' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.75 8h10.5M9 3.75 13.25 8 9 12.25'/%3E%3C/svg%3E");--header-h:53px;--pin:var(--header-h);--font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif}
+/* 暗い表示（2026-12-27、サイトオーナーの依頼）。<html data-theme="dark"> は _layouts/default.html の先頭のスクリプトと、ヘッダーのボタン（research-ui.js）が付ける。
+   色は必ず上の変数で指定し、#fff などを各規則に直書きしない（暗い表示で白く残る）。塗りつぶしの上の文字は、両方の表示で反転する --paper を使う。印刷は常に明るい表示。 */
+@media screen{
+  :root[data-theme="dark"]{color-scheme:dark;--ink:#d4d8d6;--ink-2:#b6bbb9;--muted:#9da39f;--subtle:#7e8481;--line:#323735;--line-strong:#484e4b;--term:#7fd0da;--term-line:#548f97;--band:#0f2a32;--band-ink:#e0ebec;--band-ink-2:#a9c6ca;--band-accent:#7fd0da;--band-soft:#283f46;--band-warn:#debc78;--band-warn-soft:#3d3418;--band-quiet:#829fa4;--band-field:#1b3a43;--synthesis-band:#1a2a48;--synthesis-band-ink-2:#b5bed2;--synthesis-band-quiet:#97a0b2;--synthesis-band-soft:#38435e;--paper:#181b1a;--soft:#232826;--accent:#7fd0da;--trust:#b0bdf8;--fit:#e4acd7;--accent-line:#3f777d;--accent-soft:#1b2c2e;--site-card:#1c3034;--site-card-quiet:#1d2425;--fair:#b8ca8c;--fair-soft:#282c1d;--warn:#debc78;--warn-line:#7f683a;--warn-soft:#2f2819;--danger:#efa3a3;--danger-soft:#362323;--highlight:#594911;--editorial:#d4d8d6;--editorial-line:#484e4b;--editorial-soft:#272c2a;--editorial-note:#272c2a;--disabled:#59615d;--tip-line:rgba(0,0,0,.2);--edge:rgba(255,255,255,.2);--shadow:0 1px 2px rgba(4,12,14,.4),0 8px 24px rgba(4,12,14,.5);--press-1:rgba(255,255,255,.05);--press-2:rgba(255,255,255,.1);--icon-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239da39f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 1.75H3.5v12.5h9V5zM9.25 1.75V5h3.25M6 8.25h4M6 11h4'/%3E%3C/svg%3E");--icon-external:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237fd0da' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 11.75l7.5-7.5M5.5 4.25h6.25v6.25'/%3E%3C/svg%3E");--icon-internal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237fd0da' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.75 8h10.5M9 3.75 13.25 8 9 12.25'/%3E%3C/svg%3E")}
+  /* トピックの色は要素の style 属性（_includes/tag-style.html）で渡すため、ここだけ !important で暗い表示の値に替える */
+  :root[data-theme="dark"] [style*="--tag-fg-dark"]{--tag-fg:var(--tag-fg-dark)!important;--tag-bg:var(--tag-bg-dark)!important;--tag-border:var(--tag-border-dark)!important}
+}
+/* デザインの決まりの正本は docs/design-system.md。ずれは tests/test_design_system.py が止める。
+   文字サイズは6段だけを使う（全ページ）。1 補足・札・一覧の要約、2 副題・資料、3 本文・一覧の題名、4 小見出し・導入・狭い画面の一覧の題名、5 章の見出し、6 ページの題名。
+   章は罫線を引かず、字の大きさと余白で分ける（2026-12-27、サイトオーナーの判断）。罫線は2段：--rule-2 まとまり、--rule-3 表の行。 */
+:root{--fs-1:0.875rem;--fs-2:0.9375rem;--fs-3:1.0625rem;--fs-4:1.25rem;--fs-5:1.875rem;--fs-6:2.875rem;
+  --lh-1:1.4;--lh-2:1.5;--lh-3:1.65;--lh-4:1.8;--ls-text:.02em;--ls-title:0em;
+  --r-1:4px;--r-2:8px;--r-3:12px;--move:.15s ease-out;--glass:76%;--glass-blur:saturate(1.8) blur(14px);
+  --tap:44px;--tap-row:28px;
+  --rule-2:1px solid var(--line-strong);--rule-3:1px solid var(--line)}
+@media (max-width:960px){:root{--tap-row:44px}}
+@media (max-width:640px){:root{--fs-3:1rem;--fs-4:1.1875rem;--fs-5:1.625rem;--fs-6:2.0625rem}}
+/* トップのキャッチだけの明朝体（2026-12-27、サイトオーナーの判断）。Noto Serif JP Bold から、キャッチの17文字だけを抜き出した（SIL Open Font License、assets/fonts/OFL.txt）。
+   キャッチの文を変えたら、docs/design-system.md の手順で作り直す。 */
+@font-face{font-family:"Catch Serif";src:url("fonts/catch-serif.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+3001,U+3002,U+306E,U+3078,U+3092,U+5B9A,U+601D,U+610F,U+6C7A,U+767A,U+77E5,U+7814,U+7A76,U+7D44,U+7E54,U+898B,U+958B}
+/* 太字は600。iPhone の標準の書体は700だと画数の多い漢字が潰れて見える（2026-12-27、サイトオーナーの指摘）。strong などの標準の太さ（700）もそろえる */
+:where(h1,h2,h3,h4,h5,h6,strong,b,th){font-weight:600}
+/* 見出しの初めの値。ブラウザ標準の大きさ・行間・余白（文字の段や余白の段にない値）が残らないようにする */
+:where(h1,h2,h3,h4,h5,h6){margin:0 0 12px;line-height:var(--lh-1)}
+:where(h2){font-size:var(--fs-5);margin-bottom:24px}:where(h3){font-size:var(--fs-4)}:where(h4){font-size:var(--fs-3)}
+.metrics-layer-head h2,.topic-scope h2{font-size:var(--fs-4);margin-bottom:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink-2);font:var(--fs-2)/var(--lh-4) var(--font)}
+a{color:var(--term);text-underline-offset:4px}
+/* 文字色は役割で3段（2026-12-21、サイトオーナーの指摘で整理）：見出し・リンク --ink（背景に対して約12:1）、本文・本文に準じる補足 --ink-2（約8:1）、日付・目次などの案内 --muted（約6.4:1。2026-12-27、コントラストが強すぎるというサイトオーナーの指摘で、前の2つと背景を和らげた。2026-12-21、一覧の小さな文字を読みやすくするため #666 から濃くした）。真っ黒（#000〜#1f1f1f）は使わない。一覧の札・枠も同じ考え方で、最上位の点数の札は --ink-2、カードの枠と要約の上の線は淡い線にする */
+/* 太さは3段：本文 400、日付・区分・入力欄などの控えめなラベル 500、見出し・強調・選択中 600 */
+h1,h2,h3,h4,h5,h6{color:var(--ink)}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shell{margin:auto;width:min(1040px,calc(100% - 48px))}
+.masthead-inner{display:flex;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none}
+.main{min-height:65vh}
+.standard-page{max-width:800px}
+.standard-page h2{margin-top:64px}
+.standard-page{font-size:var(--fs-3)}
+.standard-page h3{font-size:var(--fs-4)}
+.standard-page li{margin:12px 0}
+.topic-masthead{padding-bottom:4px}
+/* RSS・台帳のリンクを1行に並べる。トピックの説明は折りたたまず、その下に常時表示する */
+.topic-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-bottom:12px}
+.topic-scope{margin:0 0 12px;padding:0}
+.topic-about{margin:0 0 12px}
+.topic-about>summary{cursor:pointer;font-size:var(--fs-1);font-weight:600;color:var(--muted);padding:4px 0;min-height:var(--tap-row)}
+.topic-about>summary:hover{color:var(--ink)}
+.topic-about>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topic-about[open]>summary{margin-bottom:8px}
+/* トピックのRSS・台帳・紹介文は、一覧の後に置く（2026-12-31、サイトオーナーの判断） */
+.topic-foot{max-width:680px;margin-top:64px;padding-top:16px;border-top:1px solid var(--line)}
+
+.research-nav{font-size:var(--fs-1);color:var(--muted)}
+/* 値を縦に見比べる表（短い3列の表と4列以上の表）と、目盛りの横の値は、数字の幅をそろえる。文を並べた表に当てると「1」の前後が空くので当てない */
+:where(.research-body .is-compact,.research-body tr:has(>:nth-child(4))) td:not(:first-child),:where(.dq-meter,.dq-zoom) dd{font-variant-numeric:tabular-nums}
+.research-body td,.research-body th{border:1px solid var(--line);padding:8px;text-align:left}
+.footer{padding:32px 0;font-size:var(--fs-1);border:0}
+.footer .shell{display:flex;flex-wrap:wrap;gap:0 16px}
+.skip{position:absolute;left:-9999px;font-size:var(--fs-2)}
+.skip:focus{left:10px;top:10px;background:var(--paper);z-index:30}
+img,svg{max-width:100%}
+pre{overflow:auto}
+.research-header h1{line-height:var(--lh-1)!important}
+.hub-hero h1{max-width:920px}
+.hub-hero p{max-width:680px}
+.hub-topics{display:grid}
+.hub-topic{color:var(--ink-2);text-decoration:none;transition:background var(--move)}
+.hub-topic p{color:var(--muted)}
+.masthead{border:0;border-bottom:1px solid var(--line)}
+.brand{font:600 var(--fs-3)/var(--lh-1) var(--font);letter-spacing:0}
+.brand br{display:none}
+.brand br:after{content:" "}
+.main{padding:64px 0 80px}
+
+.hub-hero{border-bottom:1px solid var(--line)}
+.hub-hero h1,.standard-page h1,.topic-masthead h1{font:600 var(--fs-6)/var(--lh-1) var(--font);letter-spacing:0;word-break:auto-phrase;margin:12px 0 24px}
+.hub-hero p{color:var(--muted)}
+/* トピックの日本語の説明は意味を伝える主文として、見出しのすぐ下に濃い文字で置く */
+.topic-deck{font-size:var(--fs-4);line-height:var(--lh-3);color:var(--ink-2);margin:-8px 0 12px}
+.topic-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0}
+/* トピックのページ：最初の記事カードまでを詰める（上余白・見出しの余白・節見出しの余白） */
+.main:has(>.topic-masthead),.main:has(>.research-article){padding-top:32px}
+.topic-masthead .research-nav{margin:-12px 0 0}
+.topic-masthead h1{margin:0 0 12px}
+.hub-topic-title{font:600 var(--fs-4)/var(--lh-1) var(--font);letter-spacing:0}
+
+.subscribe-link{font-size:var(--fs-1);font-weight:500}
+.research-header h1{font-weight:600}
+.research-body th{background:var(--soft)}
+.footer{background:var(--paper);color:var(--muted);border-top:1px solid var(--line)}
+.footer a{color:var(--ink)}
+@media (max-width:640px){
+  .shell{width:calc(100% - 32px)}
+  .main{padding:32px 0 48px}
+}
+/* Story meta row: allow wrapping on narrow screens. */
+
+/* Topic selection ratings */
+.topic-rating{color:var(--ink);font-size:var(--fs-1);line-height:var(--lh-2);text-align:left}
+.topic-rating-compact{margin:8px 0 12px;padding:8px 0;border-top:1px solid var(--line)}
+.rating-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.rating-label{font-size:var(--fs-1);line-height:var(--lh-1);font-weight:600;color:var(--muted)}
+.rating-numeric{display:inline-flex;align-items:baseline;gap:2px;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+.rating-numeric strong{font-size:var(--fs-5);line-height:1;font-weight:600;color:var(--ink);letter-spacing:0}
+.rating-themes{display:flex;flex-wrap:wrap;list-style:none;margin:8px 0 0;padding:0;gap:0}
+.rating-themes li{color:var(--muted);font-size:var(--fs-1);line-height:var(--lh-1);margin:0}
+.topic-rating-detail{font-size:var(--fs-1);margin:16px 0 0;border:1px solid var(--line-strong);background:var(--paper);border-radius:var(--r-2)}
+.rating-details>summary{cursor:pointer;padding:12px 16px;list-style:none;border-radius:var(--r-2)}
+.rating-details[open]>summary{border-radius:var(--r-2) var(--r-2) 0 0}
+.rating-details>summary:hover{background:var(--soft)}
+.rating-details>summary::-webkit-details-marker{display:none}
+.topic-rating-detail .rating-summary{align-items:center;column-gap:8px}
+.topic-rating-detail .rating-numeric{margin-left:0}
+.rating-expand{font-size:var(--fs-2);line-height:1;color:var(--muted);flex:none;margin-left:auto}
+.rating-panel{padding:12px 16px 16px;border-top:1px solid var(--line-strong)}
+.rating-rule{font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted);margin:0 0 12px}
+/* スコアを作る2つの点（信頼度と適合度） */
+.rating-parts{margin:0 0 12px;border-top:1px solid var(--line)}
+.rating-parts>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rating-parts dt{font-size:var(--fs-1);line-height:var(--lh-2);font-weight:600;color:var(--ink-2)}
+.rating-parts dd{margin:0;font-size:var(--fs-1);line-height:var(--lh-2);font-variant-numeric:tabular-nums;color:var(--ink)}
+.rating-parts .rating-part-note{grid-column:1/-1;font-family:inherit;line-height:var(--lh-3);color:var(--muted)}
+.rating-note strong{font-weight:600;color:var(--ink-2)}
+.rating-note{margin:12px 0 0;font-size:var(--fs-1);line-height:var(--lh-3)}
+.topic-rating-unrated{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;color:var(--muted)}
+.topic-rating-unrated p{flex-basis:100%;font-size:var(--fs-1);margin:0}
+/* Research catalog: consistent two-column comparison on desktop and mobile. */
+.research-catalog [hidden]{display:none!important}
+.catalog-toolbar{align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.catalog-filters{flex-wrap:wrap}
+.catalog-filters button{appearance:none;font:inherit;font-size:var(--fs-1);line-height:var(--lh-1);border:1px solid var(--line-strong);color:var(--ink-2);background:var(--paper);padding:8px 12px;cursor:pointer;min-height:var(--tap)}
+.catalog-filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.catalog-filters button:hover:not([aria-pressed="true"]){background:var(--soft)}
+.catalog-filters button:focus-visible,.catalog-sort-label select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.catalog-sort-label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.catalog-sort-label select{font:inherit;background:var(--paper);border:1px solid var(--subtle);color:var(--ink);border-radius:var(--r-1);padding:8px 8px;min-height:var(--tap)}
+/* 件数は JS が書き込む。1行分の高さを先に確保し、一覧が押し下げられないようにする。 */
+.catalog-result-count{margin:8px 0 0;min-height:1.6em;line-height:var(--lh-3);font-size:var(--fs-1);color:var(--muted);font-variant-numeric:tabular-nums}
+/* 「論文分析」「AI×開発以外の研究」の段 */
+.top-rated{margin:0 0 64px}
+/* 一覧の段の見出し。10本ずつ送る段は、右端に送るボタンを置く */
+.list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--tap)}
+.list-heading[hidden]{display:none}
+.list-heading h2{margin:0;font-size:var(--fs-4);font-weight:600;line-height:var(--lh-1);letter-spacing:0;color:var(--ink);display:flex;flex:1;align-items:center;gap:16px}
+/* 2文字の見出しでも段の切れ目が分かるよう、見出しの右に細い線を引く（2027-01-01、サイトオーナーの判断） */
+.list-heading h2::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+.top-rated-note{flex:none;margin:0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted)}
+/* どの記事にも点がない枠なので、点の場所を空けない */
+.study-slides .top-rated-score{display:none}
+.study-slides .top-rated-pages{margin-top:12px}
+.top-rated-page{box-sizing:border-box;list-style:none;margin:0;padding:0 12px}
+.top-rated-pages{margin:0 -12px}
+:is(.top-rated li,.research-related li,.catalog-card){position:relative;display:flex;gap:8px;line-height:var(--lh-2)}
+/* 題名を行の主役にする：スマホは20px、2列に並ぶ幅は1行に収まる字数を優先して16px（2026-12-31、サイトオーナーの判断） */
+:is(.top-rated li,.research-related li,.catalog-card) .top-rated-body a{font-weight:600;color:var(--ink);letter-spacing:var(--ls-title);text-decoration:none;word-break:auto-phrase;overflow-wrap:anywhere}
+:is(.top-rated li,.research-related li,.catalog-card) .title-main{margin-bottom:4px;font-size:var(--fs-4);line-height:var(--lh-2)}
+/* スコアは題名と同じ大きさの青緑の数字にし、題名の1行目にそろえる（2026-12-31、サイトオーナーの判断。大きい数字が題名より先に目に入っていた） */
+.top-rated-score{flex:none;width:calc(var(--fs-1)*3);padding:12px 0;font-size:var(--fs-4);font-weight:500;line-height:var(--lh-2);color:var(--accent);font-variant-numeric:tabular-nums}
+.top-rated-score .score-band{font:inherit;color:inherit}
+/* 点のない記事は、「対象外」を灰色の小さな文字で題名の1行目の高さに出す（2026-12-29、サイトオーナーの判断） */
+.top-rated-score .score-none{display:block;font:400 var(--fs-1)/calc(var(--fs-4)*var(--lh-2)) var(--font);letter-spacing:0;color:var(--muted);white-space:nowrap}
+@media (min-width:961px){
+  :is(.top-rated li,.research-related li,.catalog-card) .title-main,.top-rated-score{font-size:var(--fs-3)}
+  .top-rated-score .score-none{font:400 var(--fs-1)/calc(var(--fs-3)*var(--lh-2)) var(--font)}
+}
+/* 信頼度順・適合度順では、左の数字が何の点かを色でも分ける（2026-12-28、サイトオーナーの指示） */
+.catalog-card [data-part="trust"]{color:var(--trust)}
+.catalog-card [data-part="fit"]{color:var(--fit)}
+/* 副題の後に、論文の著者を同じ行で続ける。入らないときは著者ごと次の行に送る */
+:is(.top-rated,.research-related,.catalog-card) .title-sub{display:inline;margin-right:12px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.row-author{display:inline-block;color:var(--muted);overflow-wrap:anywhere}
+/* 題名の下に、論文の著者と公開日、記事の公開日を並べる（2026-12-28、サイトオーナーの指示） */
+.top-rated-body{flex:1;min-width:0;padding:12px 0;font-size:var(--fs-1);line-height:var(--lh-3)}
+.top-rated-dates{display:flex;flex-wrap:wrap;gap:0 16px;margin:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.top-rated-dates>*{word-break:keep-all}
+/* 日付を1つだけ出す枠では、副題の次の行に、著者と日付を続ける（2026-12-31、サイトオーナーの判断） */
+.study-slides .title-sub{display:block;margin-right:0}
+.study-slides .row-author{margin-right:12px}
+.study-slides .top-rated-dates{display:inline-flex}
+/* 「特集」の段：題名と答えの文で読ませ、スコアの列がある「論文分析」と形を変える。題名は「論文分析」の見出しと同じ大きさにする（2027-01-01、サイトオーナーの判断）。段の見出しは読み上げだけに残す（2027-01-02、同） */
+.synthesis-list{margin:0 0 64px}
+.synthesis-list ul{list-style:none;margin:0;padding:0;display:grid;gap:32px 40px}
+.synthesis-list li{position:relative}
+.synthesis-list h3{margin:0;font-size:var(--fs-4);font-weight:600;line-height:var(--lh-2);letter-spacing:var(--ls-title);word-break:auto-phrase;overflow-wrap:anywhere}
+.synthesis-list h3 a{color:var(--ink);text-decoration:none}
+.synthesis-list h3 a::after{content:"";position:absolute;inset:-8px -12px;border-radius:var(--r-2);transition:background-color var(--move)}
+.synthesis-list h3 a:hover::after{background:var(--press-1)}
+.synthesis-list h3 a:active::after{background:var(--press-2)}
+.synthesis-list h3 a:focus-visible{outline:0}
+.synthesis-list h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.synthesis-list h3 a::after{transition:none}}
+@media (min-width:961px){.synthesis-list ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.synthesis-answer{word-break:auto-phrase;margin:8px 0 0;font-size:var(--fs-3);line-height:var(--lh-4);letter-spacing:var(--ls-text);color:var(--ink-2)}
+.synthesis-basis{margin:8px 0 0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted)}
+/* 10本ずつ横に送る（2026-12-27、サイトオーナーの指示）。JS が使えないときは送らず、全ページを縦に並べる */
+@media (scripting:enabled){
+  .top-rated-pages{position:relative;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .top-rated-pages::-webkit-scrollbar{display:none}
+  .top-rated-page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+}
+.top-rated-nav{display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:4px;margin-right:-16px;font-size:var(--fs-1);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.top-rated-nav[hidden]{display:none}
+.top-rated-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-2);background:none;color:var(--accent);cursor:pointer}
+.top-rated-nav button::before{--icon:url("icons/chevron-right.svg")}
+.top-rated-nav button[data-top-rated-step="-1"]::before{--icon:url("icons/chevron-left.svg")}
+.top-rated-nav button[aria-disabled=true]{color:var(--disabled);cursor:default}
+.top-rated-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* 1列で縦に長い幅では、読み終えた所（一覧の下）にも送るボタンを置く。スマホは下だけにする（2026-12-31、サイトオーナーの判断） */
+.top-rated-pages{scroll-margin-top:64px}
+.top-rated-nav-end{flex-wrap:wrap;gap:0 12px;margin:12px 0 0}
+.top-rated-nav-end button{display:flex;align-items:center;gap:8px;width:auto;padding:0 8px;font-family:var(--font);font-size:var(--fs-1);font-weight:600}
+.top-rated-nav-end button[data-top-rated-step="1"]{flex-direction:row-reverse}
+/* 先がないボタンは隠す。キーボードで押した直後は、位置を見失わないよう残す */
+.top-rated-nav-end button[aria-disabled=true]:not(:focus-visible){visibility:hidden}
+@media (max-width:640px){.list-heading .top-rated-nav{display:none}}
+@media (min-width:961px){.top-rated-nav-end{display:none}}
+@media (min-width:961px){
+  .top-rated-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:40px}
+}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+/* 検索・絞り込み・並び替えの結果：行の形は .top-rated と同じ部品（_includes/study-row.html） */
+.catalog-card{min-width:0}
+.catalog-card h3{display:inline;margin:0;font-size:inherit;line-height:var(--lh-3)}
+/* Theme lists read as plain text: a middle dot between items (hidden from assistive tech where supported). */
+.rating-themes li+li::before{content:"・"}
+.catalog-ranked-note,.catalog-empty{color:var(--muted);font-size:var(--fs-1);font-weight:500;margin:0 0 12px}
+.catalog-empty{margin:24px 0}
+.catalog-empty p{margin:0 0 12px}
+.catalog-result-count:focus{outline:none}
+/* 件数と「クリア」（検索・絞り込み・並び替え中だけ出す） */
+.catalog-status{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.catalog-status .catalog-result-count{word-break:keep-all;overflow-wrap:anywhere}
+.catalog-status button{flex:none;min-height:var(--tap);margin-top:8px;padding:8px 16px;font:inherit;font-size:var(--fs-1);color:var(--ink-2);background:var(--paper);border:1px solid var(--subtle);border-radius:var(--r-2);cursor:pointer}
+.catalog-status button:hover{background:var(--soft)}
+.catalog-status button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 本文検索の索引を読み込めなかったときの案内と再試行 */
+.catalog-index-error{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-2);background:var(--soft)}
+.catalog-index-error p{flex:1 1 260px;min-width:0;margin:0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--ink-2)}
+.catalog-index-error button{font:inherit;font-size:var(--fs-1);min-height:var(--tap);background:var(--paper);color:var(--accent);border:1px solid var(--line-strong);padding:8px 16px;border-radius:var(--r-2);cursor:pointer}
+.catalog-index-error button[aria-disabled="true"]{color:var(--muted);cursor:default}
+.catalog-index-error button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:640px){
+  .catalog-toolbar{gap:8px;margin-bottom:16px}
+  .catalog-filters button{font-size:var(--fs-1);min-height:var(--tap);padding:8px 8px}
+}
+/* Home cards: distinguish publication topic from research type and rating themes. */
+.catalog-topics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;list-style:none;padding:0;margin:0;min-width:0}
+/* トピックの印はタイトルより弱く：枠線なし・地色のみ・12px */
+.catalog-topics li{min-width:0;max-width:100%;font-size:var(--fs-1);font-weight:500;line-height:var(--lh-1);color:var(--tag-fg,var(--ink-2));background:var(--tag-bg,var(--soft));border:0;border-radius:var(--r-1);padding:4px 8px;overflow-wrap:anywhere}
+.catalog-topics li[data-topic="announcement"],.catalog-topics li[data-topic="uncategorized"]{color:var(--muted);background:var(--soft);border-color:var(--line-strong)}
+/* Discovery controls: accessible labels, compact two-column cards, no colour-only status. */
+.catalog-toolbar{display:block;padding:0 0 12px}
+.catalog-search-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.catalog-search-row label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:var(--fs-1);font-weight:500;color:var(--muted)}
+.catalog-search-row input,.catalog-search-row select{width:100%;min-width:0;min-height:var(--tap);border:1px solid var(--subtle);border-radius:var(--r-2);background:var(--paper);color:var(--ink);padding:8px 12px;font:inherit;font-size:var(--fs-1);box-sizing:border-box}
+.catalog-search-row input:focus-visible,.catalog-search-row select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.catalog-filters button{border-radius:var(--r-2)}
+.catalog-empty button{font:inherit;font-size:var(--fs-1);background:var(--paper);color:var(--accent);border:1px solid var(--subtle);padding:8px 24px;border-radius:var(--r-2);cursor:pointer}
+@media (max-width:640px){
+  .catalog-search-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog-search-label{grid-column:1/-1}
+  .catalog-search-row input,.catalog-search-row select{font-size:var(--fs-3);padding:8px 12px}
+  .catalog-sort-label{max-width:100%;white-space:normal}
+  .catalog-sort-label select{max-width:100%;min-width:0}
+}
+/* 要約のうち、題名が伝える結果の1か所（front matter の highlights）。太字だけで示し、色は敷かない（2027-01-01、サイトオーナーの判断） */
+.key-mark{color:var(--ink);font-weight:600}
+/* 用語の説明 */
+.term-help{position:relative;z-index:2}
+/* 言葉そのものを押すと説明が開く（2026-12-27、サイトオーナーの判断。丸い「?」をやめた）。リンクの実線と見分けられるよう点線にし、触れたとき・開いたときは実線と地色にする。
+   点線は太さ1pxの控えめな青緑（2027-01-01、サイトオーナーの判断。2pxの濃い青緑は、本文や題名の下の情報より先に目に入った）。
+   本文の語は、文の途中で折り返せるよう span role="button"（research-ui.js）。文中の語は WCAG 2.5.8 の24pxの対象外で、札・点数・指標は余白で24pxを確保する。 */
+.term-help-btn{appearance:none;display:inline-block;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--term-line);text-decoration-thickness:1px;text-underline-offset:5px}
+.term-help-btn:is(:hover,[aria-expanded="true"]){text-decoration-style:solid;text-decoration-color:var(--term);background:var(--soft)}
+.term-help-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-1)}
+.term-inline-word{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.term-help-btn:has(.review-badge-note){text-decoration:none}
+.term-help-btn :is(.review-badge-note,.review-badge-note~.review-badge-kind){text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--term-line);text-decoration-thickness:1px;text-underline-offset:5px}
+.term-help-btn:is(:hover,[aria-expanded="true"]) :is(.review-badge-note,.review-badge-kind){text-decoration-style:solid;text-decoration-color:var(--term)}
+.is-metrics .term-help-btn::before{inset:-10px 0}
+.term-help-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:min(300px,calc(100vw - 24px));padding:12px 12px;border-radius:var(--r-3);background:var(--ink);color:var(--soft);font-size:var(--fs-1);font-weight:400;line-height:var(--lh-3);letter-spacing:0;text-align:left;white-space:normal;box-shadow:var(--shadow);visibility:hidden;opacity:0;transition:opacity var(--move);pointer-events:none;z-index:50}
+.term-help:hover .term-help-tip,.term-help:focus-within .term-help-tip,.term-help.is-open .term-help-tip{visibility:visible;opacity:1}
+/* 非表示中のツールチップは fixed にしてページ幅の計算から外す（スマホでの横スクロール防止） */
+.term-help:not(:hover):not(:focus-within):not(.is-open) .term-help-tip{position:fixed;left:0;top:0;bottom:auto;transform:none}
+.term-help-tip.is-placed{position:fixed;left:0;top:0;bottom:auto;transform:none}
+.term-help-item{display:block}
+.term-help-item+.term-help-item{margin-top:8px;padding-top:8px;border-top:1px solid var(--tip-line)}
+.term-help-item strong{display:block;font-weight:600;color:var(--accent-soft);margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){
+  .term-help-tip{transition:none}
+}
+@media print{
+  .term-help-tip{display:none}
+  .term-help-btn,.term-help-btn :is(.review-badge-note,.review-badge-kind){text-decoration:none!important}
+}
+/* トピック別メトリクス台帳（_layouts/topic-metrics.html） */
+.metrics-layout{display:block}
+.metrics-page{max-width:680px;min-width:0}
+.metrics-masthead .topic-deck{font-size:var(--fs-3);line-height:var(--lh-3);max-width:920px}
+.metrics-aside{display:none}
+@media (min-width:961px){
+  .metrics-layout{display:grid;grid-template-columns:minmax(0,680px) 240px;column-gap:clamp(32px,6vw,80px);justify-content:space-between;align-items:start}
+  /* 右の固定目次を出す幅では、本文側の目次を出さない。 */
+  .metrics-summary{display:none}
+  .metrics-aside{display:block;margin-top:24px;position:sticky;top:calc(var(--header-h) + 24px);font-size:var(--fs-1);line-height:var(--lh-2);border-left:1px solid var(--line);padding-left:16px}
+  .metrics-aside-title{font-weight:600;color:var(--ink-2);margin:0 0 8px}
+  .metrics-aside ol{list-style:none;margin:0;padding:0}
+  .metrics-aside li{margin:0}
+  .metrics-aside a{display:flex;justify-content:space-between;gap:8px;min-height:var(--tap-row);padding:4px 0;color:var(--ink-2);text-decoration:none}
+  .metrics-aside a:hover{text-decoration:underline}
+  .metrics-aside a span{color:var(--muted);font-variant-numeric:tabular-nums}
+  .metrics-back{display:none}
+}
+.metrics-note{font-size:var(--fs-1);color:var(--muted)}
+.metrics-page code{font-size:var(--fs-1);background:var(--soft);padding:2px 4px;border-radius:var(--r-1)}
+.metrics-summary{margin:24px 0 16px;scroll-margin-top:calc(var(--header-h) + 16px)}
+.metrics-summary-title{display:inline-flex;align-items:center;min-height:var(--tap-row);margin:0;font-size:var(--fs-2);font-weight:600;color:var(--ink-2);cursor:pointer}
+.metrics-summary-body{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:8px}
+.metrics-summary-group>p{margin:0 0 8px;font-size:var(--fs-1);color:var(--muted)}
+.metrics-summary ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.metrics-summary li{margin:0}
+.metrics-summary a{display:flex;gap:8px;align-items:center;min-height:var(--tap-row);border:1px solid var(--line);border-radius:var(--r-2);padding:4px 12px;color:var(--ink);text-decoration:none;font-size:var(--fs-1);background:var(--paper)}
+.metrics-summary a:hover{border-color:var(--line-strong);background:var(--soft)}
+.metrics-summary a span{font-weight:600;font-variant-numeric:tabular-nums}
+.metrics-legend{font-size:var(--fs-1);color:var(--muted);margin:8px 0}
+.metrics-legend summary{cursor:pointer}
+.metrics-legend[open]{background:var(--soft);border-radius:var(--r-3);padding:8px 12px;color:var(--ink-2)}
+.metrics-legend dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12px 0}
+.metrics-legend dt{font-weight:600}
+.metrics-legend dd{margin:0;color:var(--muted)}
+.metrics-layer-desc{color:var(--muted);font-size:var(--fs-2);margin-top:-4px}
+/* 上下の余白は見出しの行に持たせ、カードの端まで押せるようにする */
+.metric-card{border:1px solid var(--line);border-radius:var(--r-2);background:var(--paper);padding:0 16px;margin:8px 0;scroll-margin-top:calc(var(--header-h) + 16px)}
+.metric-card:target{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.metric-card>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 8px;padding:12px 0;cursor:pointer;list-style:none}
+.metric-card>summary::-webkit-details-marker{display:none}
+.metric-card>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.metric-card[open]{padding-bottom:12px}
+.metric-card[open]>summary{padding-bottom:8px}
+.metric-card h3{font-size:var(--fs-3);margin:0;letter-spacing:var(--ls-title);flex:1 1 auto}
+/* 指標のカードには枠があるので、中の札に枠を付けない。本数はただの文字、読み違えを防ぐ「2本未満」と状態だけを地の色の札にする */
+.metric-status,.metric-evidence-count{font-size:var(--fs-1);color:var(--muted);white-space:nowrap}
+.metric-status,.metric-evidence-count.is-thin{border-radius:var(--r-1);padding:2px 8px;background:var(--soft)}
+.metric-evidence-count.is-thin{color:var(--warn);background:var(--warn-soft)}
+.metric-def{margin:8px 0 8px;font-size:var(--fs-2);line-height:var(--lh-3)}
+.metric-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--fs-1);color:var(--muted);margin:0 0 8px}
+.metric-criteria{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 8px}
+.metric-criteria li{margin:0;font-size:var(--fs-1);border-radius:var(--r-1);padding:2px 8px;white-space:nowrap}
+.metric-criteria .yes{background:var(--accent-soft);color:var(--accent)}
+.metric-criteria .no{background:var(--danger-soft);color:var(--danger)}
+.metric-criteria .unknown{background:var(--soft);color:var(--muted)}
+.metric-sub{font-size:var(--fs-1);color:var(--muted);margin:4px 0;line-height:var(--lh-3)}
+.metric-sources{font-size:var(--fs-1);margin-top:8px}
+.metric-sources summary{cursor:pointer;color:var(--muted)}
+.metric-sources ul{margin:8px 0 0;padding-left:24px}
+.metric-sources li{margin:4px 0}
+.metric-sources time{color:var(--muted);font-size:var(--fs-1);margin-left:4px}
+.metric-ev-note{margin:4px 0 8px;color:var(--muted);line-height:var(--lh-3)}
+.metrics-alias-table{border-collapse:collapse;font-size:var(--fs-1);width:100%}
+.metrics-alias-table th,.metrics-alias-table td{border:1px solid var(--line);padding:8px 8px;text-align:left}
+.metrics-alias-table th{background:var(--soft)}
+@media (max-width:640px){
+  .metric-card{padding-inline:12px}
+  .metrics-legend dl{grid-template-columns:1fr}
+  .metrics-legend dd{margin-bottom:8px}
+}
+.metrics-layer{scroll-margin-top:calc(var(--header-h) + 16px)}
+.metrics-layer-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.metrics-back{font-size:var(--fs-1);color:var(--muted);white-space:nowrap}
+.metrics-gap{border:1px solid var(--warn-line);background:var(--warn-soft);padding:8px 12px;font-size:var(--fs-2);border-radius:var(--r-2)}
+.metrics-table-wrap{overflow-x:auto;margin:12px 0}
+.metrics-link-table{border-collapse:collapse;font-size:var(--fs-1);width:100%;min-width:560px}
+.metrics-link-table th,.metrics-link-table td{border:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+.metrics-link-table th{background:var(--soft);white-space:nowrap}
+.metrics-link-table td:nth-child(2){color:var(--muted);white-space:nowrap}
+.link-badge{font-size:var(--fs-1);font-weight:600;color:var(--ink-2)}
+.metric-links{display:grid;grid-template-columns:max-content 1fr;gap:8px 12px;margin:8px 0;font-size:var(--fs-1)}
+.metric-links dt{color:var(--muted);font-weight:600}
+.metric-links dd{margin:0;line-height:var(--lh-3)}
+.link-note{color:var(--muted)}
+.link-sources{color:var(--muted);font-size:var(--fs-1)}
+@media (max-width:640px){
+  .metric-links{grid-template-columns:1fr}
+  .metric-links dd{margin-bottom:8px}
+}
+.metrics-system{background:var(--editorial-soft);padding:12px 16px;border-radius:var(--r-3);font-size:var(--fs-2);margin:16px 0}
+.metrics-system p{margin:0}
+/* トップ再構成（2026-12-18）：トピックを先頭に、絞り込みを折りたたみ、テーマをトピック別に */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hub-topic-section{margin:8px 0 40px}
+
+.hub-topics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.hub-topic{display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.hub-topic-title{margin:0;font-size:var(--fs-4);line-height:var(--lh-1)}
+.hub-topic-title a:hover{text-decoration:underline}
+.hub-topic-desc{margin:0;color:var(--ink-2);font-size:var(--fs-2)}
+.hub-topic-themes{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0;padding:0}
+.hub-topic-themes li{font-size:var(--fs-1);line-height:var(--lh-1)}
+.hub-topic-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:auto 0 0;padding-top:8px;font-size:var(--fs-1);font-weight:600}
+.catalog-search-row{display:flex;align-items:center;gap:12px}
+.catalog-search-row .catalog-search-label{flex:1;display:block}
+.catalog-options{border-radius:var(--r-2)}
+.catalog-options>summary{cursor:pointer;font-size:var(--fs-1);font-weight:600}
+.catalog-options[open]>summary{border-bottom:1px solid var(--line)}
+/* research-catalog.js の読み込み失敗時（onerror で data-unavailable を付与）：操作欄を無効に見せる。寸法は変えない。 */
+.catalog-toolbar[data-unavailable] input,.catalog-toolbar[data-unavailable] .catalog-options{background:var(--soft)}
+.catalog-toolbar[data-unavailable] .catalog-options>summary{color:var(--muted);cursor:default}
+.catalog-options-active{margin-left:8px;font-weight:600;color:var(--paper);background:var(--accent);border-radius:var(--r-1);padding:2px 8px}
+.catalog-select-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* 選択欄が2つ（トピックのページ）のときは2列で幅を埋める */
+.catalog-select-row:has(>label:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog-select-row label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:var(--fs-1);font-weight:500;color:var(--muted)}
+.catalog-select-row select{width:100%;min-height:var(--tap);border:1px solid var(--subtle);border-radius:var(--r-2);background:var(--paper);color:var(--ink);padding:8px 8px;font:inherit;font-size:var(--fs-1);text-overflow:ellipsis}
+.catalog-filters{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.catalog-filters .theme-all{align-self:flex-start}
+.theme-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+@media (max-width:640px){
+  .hub-topics{grid-template-columns:1fr}
+  .catalog-grid{grid-template-columns:1fr}
+  /* 最初から開いておくので、狭い画面でも3つを1行に並べて高さを抑える。長い選択肢は欄の中では途中まで見える */
+  .catalog-select-row{gap:8px}
+  .catalog-select-row select{font-size:var(--fs-3)}
+}
+.catalog-select-row .catalog-sort-label{align-items:stretch;justify-content:flex-start;text-align:left;margin:0;width:auto}
+
+/* トップのトピックカードは配色なし（トピック色はタグのみに使う） */
+.hub-topic{border-top-width:1px}
+.hub-topic-title a{text-decoration:none;color:var(--ink)}
+.hub-topic-themes li{color:var(--muted)}
+.hub-topic-links a{color:var(--ink)}
+/* 全文検索：本文の該当箇所 */
+.catalog-card-snippet{margin:8px 0 0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--ink-2);background:var(--soft);padding:4px 8px}
+.catalog-card-snippet-label{font-size:var(--fs-1);font-weight:600;color:var(--muted);margin-right:8px}
+.catalog-card-snippet mark{background:var(--highlight);color:inherit;padding:0 2px}
+/* スコアの点数は、地色も太字も付けず、題名より控えめな数字だけで示す（2026-12-26、サイトオーナーの判断） */
+.score-band,.rating-numeric strong.score-band{font-size:var(--fs-1);font-weight:400;letter-spacing:0;line-height:var(--lh-2);color:var(--muted)}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap-row)}
+.brand-mark{flex:none;display:block;width:22px;height:22px;background:var(--accent);-webkit-mask:url("brand-mark.svg") center/contain no-repeat;mask:url("brand-mark.svg") center/contain no-repeat;forced-color-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.brand .brand-mark{width:28px;height:28px}
+/* アイコン。形は assets/icons/（16マス、線1.5、端と角は丸）。大きさは3段：文のすぐ横は12px、行の端・名前の前・ボタンの中は16px、ヘッダーは20px。
+   どれも飾りで、名前は文字か aria-label が持つ。矢印も、記号の文字や枠線では描かない */
+.theme-toggle::before,.feed-link::before,.catalog-options>summary::after,.research-toc>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.metrics-fold>summary::after,.metric-card>summary::after,.metrics-summary-fold>summary::after,.topic-about>summary::after,.decision-legend>summary::after,.rating-expand::after,.research-fold>summary::after,.q-fold>summary::after,.catalog-search-label::after,.top-rated-nav button::before,.research-nav a::before,.metrics-back::after,.related-more a:not(.feed-link)::after,.table-scroll-hint::after,.ns-branches dd::before,.dq-list>li::after{content:"";flex:none;display:inline-block;width:16px;height:16px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;forced-color-adjust:none}
+@media (forced-colors:active){.theme-toggle::before,.feed-link::before,.catalog-options>summary::after,.research-toc>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.metrics-fold>summary::after,.metric-card>summary::after,.metrics-summary-fold>summary::after,.topic-about>summary::after,.decision-legend>summary::after,.rating-expand::after,.research-fold>summary::after,.q-fold>summary::after,.catalog-search-label::after,.top-rated-nav button::before,.research-nav a::before,.metrics-back::after,.related-more a:not(.feed-link)::after,.table-scroll-hint::after,.ns-branches dd::before,.dq-list>li::after{background:CanvasText}}
+.feed-link::before{--icon:url("icons/feed.svg");margin-right:4px;vertical-align:-.15em}
+.metrics-back::after,.related-more a:not(.feed-link)::after,.table-scroll-hint::after{--icon:url("icons/arrow-right.svg");width:12px;height:12px;margin-left:4px;vertical-align:-.05em}
+.metrics-back::after{--icon:url("icons/arrow-up.svg")}
+/* 外部リンクの矢印。直前の語と一緒に折り返すよう、語結合子(U+2060)を持つ inline の疑似要素に背景画像で描く。
+   mask と background-color の組み合わせはモバイル WebKit で inline にマスクが効かず塗りの箱が露出するため使わない（#47）。色は SVG に直書きするので、--muted・--term・--band-ink-2・--band-quiet を変えたら同じ値に直す（tests/test_design_system.py が確かめる）。 */
+.research-body a[href^="http"]:not([href*="michinaoshimizu.github.io/engineering-research-hub"])::after,a.article-source-title[href^="http"]::after,.research-article .research-paper a[href^="http"]::after{content:"\2060";display:inline;padding-left:calc(12px + .25em);background:var(--icon-external) right center/12px 12px no-repeat}
+/* 本サイトの記事のカードは右向きの矢印。同じ描き方で、行き先の違いを向きで示す。「関連する研究」は題名の a::after がカード全面の当たり判定なので、題名の span に付ける */
+.research-article .link-card-site .link-card-title a::after,.research-related .title-main::after{content:"\2060";display:inline;padding-left:calc(12px + .25em);background:var(--icon-internal) right center/12px 12px no-repeat}
+/* リンクの名前と、本サイトの解釈・試算の札の前に付けるアイコン。見出しの前には付けない（docs/design-system.md「アイコン」）。印刷では塗りが出ないので付けない */
+@media screen{
+  .footer a[data-icon]::before,.topic-links a[data-icon]::before,.hub-topic-links a::before,.editorial-note-label::before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-.15em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;forced-color-adjust:none}
+}
+[data-icon="topics"]{--icon:url("icons/grid.svg")}
+[data-icon="decisions"]{--icon:url("icons/building.svg")}
+[data-icon="next"]{--icon:url("icons/flag.svg")}
+[data-icon="compare"]{--icon:url("icons/compare.svg")}
+[data-icon="copyright"]{--icon:url("icons/copyright.svg")}
+[data-icon="metrics"]{--icon:url("icons/gauge.svg")}
+.editorial-note-label{--icon:url("icons/comment.svg")}
+.editorial-note-label.is-estimate{--icon:url("icons/calculator.svg")}
+.catalog-options>summary,.research-toc>summary,.metrics-legend>summary,.metric-sources>summary,.metrics-fold>summary,.metrics-summary-fold>summary,.topic-about>summary,.decision-legend>summary{list-style:none}
+.catalog-options>summary::-webkit-details-marker,.research-toc>summary::-webkit-details-marker,.metrics-legend>summary::-webkit-details-marker,.metric-sources>summary::-webkit-details-marker,.metrics-fold>summary::-webkit-details-marker,.metrics-summary-fold>summary::-webkit-details-marker,.topic-about>summary::-webkit-details-marker,.decision-legend>summary::-webkit-details-marker{display:none}
+.catalog-options>summary::after,.research-toc>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.metrics-fold>summary::after,.metric-card>summary::after,.metrics-summary-fold>summary::after,.topic-about>summary::after,.decision-legend>summary::after,.rating-expand::after{--icon:url("icons/chevron-down.svg");width:12px;height:12px;margin-left:4px;vertical-align:-.05em;transition:transform var(--move)}
+/* 右端に置く矢印は、どの欄でも16pxにそろえる */
+.answer-fold>summary::after,.research-evaluation .rating-expand::after{flex:none;width:16px;height:16px;margin-left:0}
+details[open]>summary::after,.rating-details[open] .rating-expand::after{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){
+  .catalog-options>summary::after,.research-toc>summary::after,.metrics-legend>summary::after,.metric-sources>summary::after,.metrics-fold>summary::after,.metric-card>summary::after,.metrics-summary-fold>summary::after,.topic-about>summary::after,.decision-legend>summary::after,.rating-expand::after{transition:none}
+}
+html{scroll-padding-top:var(--header-h)}
+.masthead{position:sticky;top:0;z-index:20;background:var(--paper);transition:transform var(--move)}
+/* 記事を読み進めている間（research-ui.js が .is-reading を付ける）。--pin は、画面の上端に付ける部品の位置 */
+.is-reading{--pin:0px}
+.is-reading .masthead{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.masthead,.reading-progress,.research-contents{transition:none!important}}
+.masthead-inner{flex-direction:row;align-items:center;gap:16px;padding:4px 0}
+.brandline{display:flex;align-items:center;min-width:0}
+/* 明るい表示と暗い表示の切り替え。押せる範囲は44px、アイコンは「押すと変わる先」（月＝暗くする、太陽＝明るくする）。JS が無いときは出さない。
+   アイコンは CSS に埋め込む（別ファイルだと、初めて押したときに読み込みが終わるまで消える） */
+.masthead-side{display:flex;align-items:center;gap:2px}
+.theme-toggle{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 -12px 0 0;padding:0;border:0;border-radius:var(--r-2);background:none;color:var(--ink-2);cursor:pointer}
+.theme-toggle::before{width:20px;height:20px;--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 9.6A5.9 5.9 0 0 1 6.4 2.5a5.9 5.9 0 1 0 7.1 7.1z'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] .theme-toggle::before{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='2.75'/%3E%3Cpath d='M8 1.25v1M8 13.75v1M1.25 8h1M13.75 8h1M3.23 3.23l.7.7M12.07 12.07l.7.7M3.23 12.77l.7-.7M12.07 3.93l.7-.7'/%3E%3C/svg%3E")}
+@media (hover:hover){.theme-toggle:hover{color:var(--ink);background:var(--soft)}}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (scripting:none){.theme-toggle{display:none}}
+.term-help:hover,.term-help:focus-within,.term-help.is-open{z-index:30}
+/* Anchor targets on the metrics page and standard pages (About) stop 24px below the header, like article headings (scroll-padding-top already adds the header height) */
+.metrics-page [id],.standard-page [id]{scroll-margin-top:24px}
+@media (max-width:640px){
+  .masthead-inner{align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+  .brand{font-size:var(--fs-3);gap:8px}
+  .brand .brand-mark{width:24px;height:24px}
+}
+@media (max-height:539px){
+  /* Short viewports (landscape phones, 400% zoom): do not pin the header (keep a pinned header <= ~15% of the viewport height) */
+  :root{--header-h:0px}
+  .masthead{position:static}
+}
+@media print{
+  .masthead{position:static}
+}
+/* Standard-page section headings use the same sans family as the h1 */
+.standard-page h2{font:600 var(--fs-5)/var(--lh-1) var(--font);letter-spacing:0}
+.standard-page h2~h3{font-size:var(--fs-4)}
+/* Long-form reading view: comfortable measure with optional desktop navigation. */
+.research-article{max-width:800px;margin:0 auto;color:var(--ink-2);line-height:var(--lh-4)}
+.research-article [hidden]{display:none!important}
+:where(.research-article) .research-nav{font-size:var(--fs-1);color:var(--muted);margin-bottom:24px;overflow-wrap:anywhere}
+/* 1つ上のページへ戻るリンク。左向きの印を付け、押せる高さは44px */
+.research-nav{display:flex;flex-wrap:wrap;column-gap:24px}
+.research-nav a{display:inline-flex;align-items:center;gap:4px;min-height:var(--tap);font-weight:500;color:var(--term);text-decoration:none}
+.research-nav a::before{--icon:url("icons/chevron-left.svg");margin-left:-4px}
+.research-nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.research-header{border-bottom:0;padding-bottom:0;margin-bottom:24px}
+.research-header h1{letter-spacing:0;margin:0 0 16px;overflow-wrap:anywhere}
+/* 論文の情報。対象論文のカードの中で、項目名と値の左端をそろえて1行ずつ並べる。641px以上では「誰が・いつ」と「種類・査読状況」の2列にする。まとめ記事の「種類」も同じ形で題名の下に出す */
+.research-paper-facts{display:grid;gap:4px 24px;margin:12px 0 0;color:var(--ink-2);font-size:var(--fs-1);line-height:var(--lh-3);letter-spacing:0}
+.research-paper-facts>div{display:grid;grid-template-columns:5em minmax(0,1fr);column-gap:12px}
+.research-header>.research-paper-facts>div{grid-template-columns:auto minmax(0,1fr)}
+.research-paper-facts dt{color:var(--muted);white-space:nowrap}
+.research-paper-facts dd{margin:0;word-break:auto-phrase;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.research-paper-facts .term-help-btn{display:inline;text-align:left}
+@media (min-width:641px){.research-paper-facts:not(.research-header *,.link-card-facts){grid-template:repeat(2,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column}}
+/* 出典と「次に何を読むか」などのカードも同じ列にする（2027-01-02、サイトオーナーの判断）。短い「著者・公開」だけを横に並べ、長くなる値は1行を使う */
+@media (min-width:641px){.link-card-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.link-card-facts>.link-card-wide{grid-column:1/-1}}
+.link-card-facts>.link-card-wide dd{word-break:normal}
+/* 掲載日は、どの幅でも副題の下に出す */
+.research-published{margin:0;color:var(--muted);font-size:var(--fs-1);line-height:var(--lh-2);font-variant-numeric:tabular-nums}
+/* 対象論文のカード。どの幅でも要約の直後に出す（2027-01-02、サイトオーナーの判断） */
+.research-article .research-paper>.link-cards{margin:0}
+.research-article .research-summary>.research-paper{margin:24px 0 16px}
+.research-article .research-paper .link-card-by{color:var(--muted)}
+.research-header time{font-size:var(--fs-1);color:var(--muted);opacity:1}
+/* Source identity: the original work, not the Hub article's publication metadata. */
+.article-source{margin:0 0 var(--section-gap);min-width:0}
+.article-source-list{list-style:none;margin:0;padding:8px 0 0}
+.article-source-list>li+li{margin-top:24px}
+/* 原題の左の文書アイコン。折り返した原題はアイコンの下に回り込ませない。「PDF」の文字はリンク先がPDFファイルのときだけ入る。 */
+.article-source-heading{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-items:start}
+.article-source-icon{display:block;margin-top:-2px;color:var(--muted)}
+.article-source-icon-label{fill:var(--muted)}
+.article-source-icon text{fill:var(--paper);font:700 10px/1 Arial,Helvetica,sans-serif;letter-spacing:.3px}
+.article-source-title{display:block;font-size:var(--fs-3);font-weight:600;line-height:var(--lh-2);color:var(--ink);overflow-wrap:anywhere}
+a.article-source-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.article-source-meta{margin:2px 0 0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted);overflow-wrap:anywhere}
+/* 著者などの補足情報は、項目名（左）と値（右）の表にする。折りたたまない（2026-12-23、サイトオーナーの判断）。 */
+.article-source-table{width:100%;margin:16px 0 0;border-collapse:collapse;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--ink-2)}
+.article-source-table th,.article-source-table td{border:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+.article-source-table th{width:6.5em;background:var(--soft);font-weight:600;white-space:nowrap}
+.article-source-table td{overflow-wrap:anywhere}
+.article-source-design strong{font-weight:600}
+.article-source-design-detail{color:var(--muted)}
+/* 冒頭の「対象論文（対象資料）」「ほかの問いと結果」の見出しは、本文の見出し（.research-body h2）と同じ大きさ・太さにそろえる。大きさを変えるときは本文の見出しとまとめて変える。 */
+/* 節の間隔（2026-12-23、サイトオーナーの指摘）：冒頭の節と本文の h2 の前を --section-gap、h3 の前を --subsection-gap にそろえる。見出しの下より上を広く取り、節の切れ目を見分けやすくする。 */
+.research-article{--section-gap:80px;--subsection-gap:48px}
+@media (max-width:640px){.research-article{--section-gap:64px;--subsection-gap:40px}}
+.research-summary{border:0;padding:0;margin:8px 0 var(--section-gap)}
+.article-source>h2,.research-summary h2{margin:0 0 24px;padding:0;border:0;font:600 var(--fs-5)/var(--lh-1) var(--font);letter-spacing:0}
+.article-source>h2,.research-summary h2{color:var(--ink)}
+.article-source+.research-summary,.research-evaluation+.research-summary{margin-top:0}
+/* 対象論文とスコアは「どこまで信じてよいか」の1まとまりなので、間を節の間隔より詰める（2026-12-23、サイトオーナーの判断）。 */
+.article-source:has(+.research-evaluation){margin-bottom:24px}
+.research-summary>section+section{margin-top:var(--section-gap)}
+.research-summary p{margin:0}
+.research-summary p+p{margin-top:12px}
+/* 冒頭の導入（2026-12-25、サイトオーナーの判断）：問いと結果を見出しで分けず、1段落の文章にする。見出しは読み上げのために残して隠す（位置の基準は節に置く） */
+/* 目次のない記事（お知らせ）では、帯のすぐ下に本文が来るため間を空ける */
+.research-article:not(:has(>.research-contents:not([hidden]))) .research-summary{margin-top:40px}
+.research-lead{position:relative}
+.research-lead>h2{margin:-1px;padding:0;border:0}
+/* 要約は本文と同じ大きさ。題名の答えだけを太字で目立たせる（2027-01-01、サイトオーナーの判断） */
+.research-lead>.lead-text{color:var(--ink)}
+.research-lead>.lead-text+p{margin-top:16px}
+/* 要約の図と、まとめ記事の図（2027-01-02、サイトオーナーの判断）。細い枠の上の線に、タイトルを乗せる。部品は _includes/figure-parts.html */
+.lead-figure{container-type:inline-size;position:relative;isolation:isolate;margin:24px 0;padding:0 8px 12px;border:1px solid transparent;border-top:0}
+.lead-figure::before{content:"";position:absolute;z-index:-1;inset:calc(var(--fs-1)*var(--lh-1)/2) -1px -1px;border:1px solid var(--line-strong);border-radius:var(--r-2)}
+.lead-figure>figcaption{box-sizing:border-box;width:fit-content;max-width:calc(100% - 16px);margin:0 auto 16px;padding:0 8px;background:var(--paper);color:var(--ink);font-size:var(--fs-1);font-weight:600;line-height:var(--lh-1);text-align:center;text-wrap:balance}
+.lead-figure>svg,.research-body .lead-figure>svg[viewBox]{display:block;width:100%;max-width:calc(var(--fs-3)*320/15);height:auto;margin:0 auto;overflow:visible;font-family:inherit}
+/* 枠が広いときは、字の大きさを変えずに、左右の列を外へ動かし、帯と横線を伸ばす。rem なので、文字を拡大して枠に入らなくなると元の並びに戻る */
+@container (min-width:36rem){
+  .lf-out-l{transform:translateX(-80px)}
+  .lf-out-l-half{transform:translateX(-40px)}
+  .lf-out-l-third{transform:translateX(-27px)}
+  .lf-out-r{transform:translateX(80px)}
+  .lf-out-r-half{transform:translateX(40px)}
+  .lf-out-r-third{transform:translateX(27px)}
+  .lf-band>rect{x:-70px;width:460px}
+  .lf-stretch{transform:translateX(-80px) scaleX(1.5)}
+  .lf-span-first{transform:translateX(-59px)}
+  .lf-span-last{transform:translateX(57px)}
+}
+.lead-figure-parts{position:absolute;width:0;height:0}
+.lead-figure text{fill:var(--ink-2)}
+.lead-figure .lf-strong{fill:var(--ink);font-weight:600}
+:is(.lf-off,.lf-object,.lf-top,.lf-shade,.lf-hair,.lf-edge,.lf-fine,.lf-arrow,.lf-open,.lf-line){stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lf-off{fill:var(--soft);stroke:var(--subtle)}
+.lf-object{fill:var(--paper);stroke:var(--ink-2)}
+.lf-pick{--pick-fill:var(--site-card);--pick-line:var(--term)}
+.lf-top{fill:var(--pick-fill,var(--paper));stroke:var(--pick-line,var(--ink-2))}
+.lead-figure{--hair:var(--ink-2)}
+:root[data-theme="dark"] .lead-figure{--hair:var(--subtle)}
+.lf-ghost{opacity:.5}
+.lf-hair{fill:var(--hair);stroke:var(--hair)}
+.lf-shade{fill:var(--line-strong);stroke:var(--ink-2)}
+.lf-eye{fill:var(--ink-2)}
+:is(.lf-edge,.lf-fine){fill:none;stroke:var(--ink-2)}
+.lf-arrow{fill:none;stroke:var(--subtle)}
+.lf-open{fill:var(--paper);stroke:var(--ink-2);stroke-dasharray:4 4}
+.lf-line{fill:none;stroke:var(--line-strong)}
+:is(.lf-fine,.lf-line){stroke-width:1}
+.lf-fill{fill:var(--term)}
+/* まとめ記事の図：左右にそろえる字と、同じ点から開く2本の線（作業の量、成果、確かでない成果） */
+.lead-figure .lf-start{text-anchor:start}
+.lead-figure .lf-end{text-anchor:end}
+:is(.lf-grow,.lf-grow-pick){fill:none;stroke:var(--subtle);stroke-width:3;stroke-linecap:round}
+.lf-grow-pick{stroke:var(--term)}
+.lf-maybe{stroke-dasharray:1 6}
+.lf-grey{fill:var(--line-strong)}
+.lead-figure .lf-on-fill,.lf-on-fill{fill:var(--paper);font-weight:600}
+.research-summary p+.summary-other{margin-top:16px}
+.summary-other{font-size:var(--fs-2);line-height:var(--lh-4);color:var(--muted)}
+/* 2組目以降の問いと結果。問いを太字、結果をそのすぐ下に置き、組の間は組の中より広く空ける */
+.research-more dl{margin:0}
+.research-more dt{color:var(--ink);font-weight:600;line-height:var(--lh-3)}
+.research-more dd{margin:4px 0 24px;color:var(--ink-2);line-height:var(--lh-4)}
+/* 本サイトが書いた文と示す札は「実務への応用」の見出しだけに付ける（2026-12-27、サイトオーナーの判断）。文は太字にせず、左線・囲み・地色も足さない。要約には札を付けない */
+.research-body h2.section-editorial{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.site-voice-label{border-radius:var(--r-1);padding:2px 8px;background:var(--editorial-soft);color:var(--editorial);font-weight:600;font-size:var(--fs-1);line-height:var(--lh-2);white-space:nowrap}
+.research-evaluation{margin-bottom:var(--section-gap)}
+.research-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;margin:0;border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden}
+.research-facts>div{padding:12px 16px;min-width:0}
+.research-facts>div+div{border-left:1px solid var(--line)}
+.research-facts dt{color:var(--muted);font-size:var(--fs-1);font-weight:500;line-height:var(--lh-1);margin-bottom:4px}
+.research-facts dd{font-size:var(--fs-1);font-weight:600;line-height:var(--lh-3);margin:0;overflow-wrap:anywhere}
+.topic-rating-detail{margin-top:8px}
+/* スコアカード（記事詳細）：「科学的品質の認定ではない」旨は見出し横の「?」で示す。
+   パネル末尾の「閉じる」は JS が有効なときだけ出す（開いた内訳で目次・本文が押し下げられたときに戻りやすくする）。 */
+.rating-heading{display:flex;flex-direction:column;gap:2px;min-width:0}
+.topic-rating-detail .rating-label{word-break:keep-all;overflow-wrap:anywhere}
+.rating-close{display:block;margin:12px 0 0 auto;min-height:var(--tap-row);padding:2px 8px;border:1px solid var(--line-strong);border-radius:var(--r-2);background:var(--paper);color:var(--ink-2);font:inherit;font-size:var(--fs-1);cursor:pointer}
+.rating-close[hidden]{display:none}
+.rating-close:hover{background:var(--soft)}
+.rating-close:focus-visible,.rating-details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 狭い画面：見出し｜合計点／項目点。カード全体が内訳の開閉ボタン。
+   項目点の扱いは上の「うち」の注記を参照。 */
+@media (max-width:640px){
+  .rating-details>summary{padding:8px 12px}
+  .topic-rating-detail .rating-summary{gap:2px 8px}
+  .topic-rating-detail .rating-heading{flex:1 1 calc(100% - 84px)}
+  .topic-rating-detail .rating-numeric{flex:none}
+}
+.research-reading{min-width:0}
+.research-contents{margin:0 0 var(--section-gap);background:var(--paper)}
+.research-toc{font-size:var(--fs-1);line-height:var(--lh-2);padding:0 8px}
+.research-toc summary{color:var(--ink-2);font-weight:600;cursor:pointer;padding:12px 0}
+.research-toc ol{list-style:none;padding:0 0 12px;margin:0}
+.research-toc li{margin:0 0 2px}
+.research-toc li.toc-subsection{padding-left:12px;font-size:var(--fs-1)}
+/* Block links with a 24px minimum target (WCAG 2.5.8); padding replaces the
+   former list-item gap, so the vertical rhythm stays about the same. */
+.research-toc a{display:block;box-sizing:border-box;min-height:var(--tap-row);padding:2px 0;color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
+.research-toc a:hover{text-decoration:underline}
+.research-toc a:focus-visible,.research-toc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.research-body{min-width:0;overflow-wrap:break-word}
+.research-body h2,.research-body h3,.article-source>h2,.research-summary h2{scroll-margin-top:24px}
+.research-body h2{font-size:var(--fs-5);line-height:var(--lh-1);font-weight:600;margin:var(--section-gap) 0 24px;letter-spacing:0}
+.research-body h2:first-child{margin-top:0}
+/* 文節で折ると1つのまとまりが14字になる見出しがある。1行に14字入れ、最後の1字だけが次の行に落ちないようにする */
+@media (max-width:640px){.research-body h2{font-size:min(var(--fs-5),calc((100vw - 32px)/14.2))}}
+.research-body h3{font-size:var(--fs-4);font-weight:600;line-height:var(--lh-1);margin:var(--subsection-gap) 0 12px}
+/* 幅の狭いスマホでは章の見出しが縮むので、小見出しも一段下げて、章との差を保つ */
+@media (max-width:360px){.research-body h3{font-size:var(--fs-3)}}
+/* 小見出しの下の線（2027-01-02、サイトオーナーの依頼）：灰色の細い線の左端だけを青緑で太くする。「6つの問い」の小見出しも同じ形にする。
+   記事の中では --accent が墨なので、青緑は --term を使う */
+.research-body h3{padding-bottom:12px;background:linear-gradient(var(--term),var(--term)) 0 100%/40px 3px no-repeat,linear-gradient(var(--line-strong),var(--line-strong)) 0 calc(100% - 1px)/100% 1px no-repeat}
+/* 章の見出しの上の線（2027-01-02、サイトオーナーの判断）：短く太い青緑の線で章の始まりを示し、線が下にある小見出しと見分ける。隠した見出し「要約」には引かない */
+.research-body h2,.research-related h2,.article-source>h2,.research-more h2{padding-top:24px;background:linear-gradient(var(--term),var(--term)) 0 0/40px 6px no-repeat}
+.research-body strong{font-weight:600}
+.research-body table:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.research-body table{display:block;overflow-x:auto;line-height:var(--lh-3);max-width:100%;margin:24px 0;border-collapse:collapse}
+.research-body table th,.research-body table td{padding:8px;vertical-align:top}
+/* 図は枠を付けず、本文の左端にそろえる。幅340で描いた14pxの字が、PCでも本文より大きくならない幅で止める（2027-01-02、サイトオーナーの判断） */
+.research-body svg[viewBox]{display:block;width:100%;height:auto;max-width:390px;margin:24px 0}
+/* 棒の長さだけを割合で描き、本文の幅いっぱいに伸びる図（viewBox を付けない）。字は伸びず、PCで16pxにする（2027-01-02、サイトオーナーの判断） */
+.research-body svg[width="100%"]:not([viewBox]){display:block;margin:24px 0}
+@media (min-width:641px){.research-body svg[width="100%"]:not([viewBox]) :is(text,tspan){font-size:var(--fs-2)}}
+.research-body a{overflow-wrap:anywhere}
+.research-body pre{overflow-x:auto;max-width:100%;white-space:pre}
+.research-related{margin-top:var(--section-gap)}
+.research-related h2{font-size:var(--fs-5);line-height:var(--lh-1);margin:0 0 24px;letter-spacing:0}
+.research-related ul{list-style:none;margin:0 0 16px;padding:0}
+/* 行の形は「論文分析」（.top-rated）と同じ。記事の中では --accent が墨なので、数字の色は --term で青緑にする */
+.research-related .top-rated-score{color:var(--term)}
+/* 記事の最後の行き先は、トピックの全記事とRSSを1行に並べる（2026-12-31、サイトオーナーの判断） */
+.related-more{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin:0;font-size:var(--fs-2);line-height:var(--lh-2)}
+.related-more a{font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--line-strong);text-decoration-thickness:1px;text-underline-offset:4px}
+.related-more .feed-link{font-weight:400;color:var(--ink-2)}
+.related-more a:hover{text-decoration-color:currentColor}
+.table-scroll-hint{margin:24px 0 -12px;font-size:var(--fs-1);color:var(--muted)}
+@media (min-width:961px){
+  .research-article{max-width:1040px}
+  .research-contents{position:sticky;top:calc(var(--header-h,0px) + 24px);max-height:calc(100vh - var(--header-h,0px) - 48px);overflow:auto;border-left:var(--rule-3);padding-left:8px}
+  .research-body{max-width:680px}
+}
+@media (max-width:640px){
+  :where(.research-article) .research-nav{margin-bottom:16px}
+  .research-facts{grid-template-columns:1fr}
+  .research-facts>div{padding:12px 12px}
+  .research-facts>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+/* 読みやすさの調整（2026-12-19）：行長を和文で約40〜44字に収め、段落の区切りを行間より明確にする。
+   和欧間の自動スペース（text-autospace）と禁則の厳格化（line-break:strict）は対応ブラウザでのみ効き、非対応でも表示は崩れない。 */
+.research-body{font-size:var(--fs-3);line-height:var(--lh-4);letter-spacing:var(--ls-text);line-break:strict;text-autospace:normal;font-kerning:normal}
+.research-body p{margin:0 0 24px}
+.research-body ol:not(.review-steps),.research-body ul:not([class]){padding-left:24px}
+/* 箇条書きは、直前の文とひとまとまりに見せる（2026-12-29） */
+.research-body p:has(+ol:not(.review-steps)),.research-body p:has(+ul:not([class])){margin-bottom:12px}
+.research-body li{margin:8px 0;line-height:var(--lh-4)}
+.research-body li>p{margin-bottom:8px}
+.research-body h2+h3{margin-top:24px}
+/* 見出しは文節で折り返す（word-break:auto-phrase、対応ブラウザのみ）。 */
+.research-body h2,.research-body h3,.article-source>h2,.research-summary h2,.research-header h1{word-break:auto-phrase}
+.research-header h1{font-size:var(--fs-6)!important;line-height:var(--lh-2)}
+/* 記事の題名は本文より広く取り、スマホでは1行に12字入る大きさにする（2026-12-27、サイトオーナーの指示） */
+@media (max-width:640px){.research-header h1{font-size:max(var(--fs-4),min(var(--fs-6),calc((100vw - 32px)/12.4)))!important}}
+.research-summary{font-size:var(--fs-3);line-height:var(--lh-4);letter-spacing:var(--ls-text);text-autospace:normal;line-break:strict}
+.research-body table{font-size:var(--fs-2);letter-spacing:0}
+@media (min-width:961px){
+  .research-article>.research-header,.research-article>.research-nav,.research-article>.research-summary,.research-article>.article-source,.research-article>.research-evaluation,.research-article>.research-related{margin-left:0;max-width:680px}
+  .research-article>.research-header.research-header{grid-column:1/-1;max-width:920px}
+  .research-article>.research-header>:not(h1){max-width:680px}
+}
+/* 広い画面でも、題名は本文の列より少し広いところで折る */
+@media (min-width:1104px){.research-article>.research-header.research-header{max-width:776px}}
+@media (max-width:640px){
+  .research-body{font-size:var(--fs-3);line-height:var(--lh-4)}
+  .research-summary{font-size:var(--fs-3)}
+  /* 狭い画面では列を潰さず横スクロールにする（各列の文字幅 8.5文字以上）。続きがあることを、端の影と表の上の案内（research-ui.js が、はみ出す表にだけ付ける）で示す。 */
+  .research-body table{font-size:var(--fs-1);background:linear-gradient(to right,var(--paper) 30%,transparent) left/32px 100% no-repeat local,linear-gradient(to left,var(--paper) 30%,transparent) right/32px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,var(--edge),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,var(--edge),transparent) right/12px 100% no-repeat scroll}
+  .research-body td{background:transparent}
+  .research-body table th,.research-body table td{min-width:calc(8.5em + 20px)}
+  /* 3列の表は1行ずつ縦に積み、横スクロールなしで読めるようにする（research-ui.js が列名を data-label に入れる。JS が無いときは横スクロール） */
+  .research-body table.is-compact{display:table;width:100%;overflow:visible;background:none}
+  .research-body table.is-compact th,.research-body table.is-compact td{min-width:0;overflow-wrap:anywhere}
+  .research-body table.is-compact :is(th,td):not(:first-child){min-width:min(4.5em + 18px,26vw)}
+  .research-body table.is-stacked{overflow:visible;background:none;font-size:var(--fs-2);line-height:var(--lh-3)}
+  .research-body .is-stacked thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .research-body .is-stacked tbody,.research-body .is-stacked tr,.research-body .is-stacked td{display:block}
+  .research-body .is-stacked tr{border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden}
+  .research-body .is-stacked tr+tr{margin-top:12px}
+  .research-body .is-stacked td{min-width:0;border:0;padding:8px 12px;overflow-wrap:anywhere}
+  .research-body .is-stacked td:first-child{padding-block:8px;background:var(--soft);font-size:var(--fs-2);font-weight:600}
+  .research-body .is-stacked td:last-child{padding-bottom:12px}
+  .research-body .is-stacked td[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-1);font-weight:600;color:var(--muted)}
+}
+
+/* 「実務への応用」の指標：名前だけを並べ、計算式と注意点は「?」で出す（research-ui.js が .is-metrics を付ける）。印刷では3列の表のまま */
+@media screen{
+  .research-body table.is-metrics{display:table;width:100%;overflow:visible;background:none;margin:0 0 24px;font-size:var(--fs-2);line-height:var(--lh-2)}
+  .research-body .is-metrics :is(th,td):not(:first-child){display:none}
+  .research-body .is-metrics :is(th,td){min-width:0;border:0;padding:12px 0;background:none}
+  .research-body .is-metrics thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* 本文の箇条書きと同じ印と字下げ（2026-12-27、サイトオーナーの判断）。印は、上の余白12pxと行の高さから、語の1行目の中央に置く */
+  .research-body .is-metrics td:first-child{position:relative;padding-left:24px;color:var(--ink)}
+  .research-body .is-metrics td:first-child::before{content:"";position:absolute;left:8px;top:calc(12px + .5lh - 3px);width:6px;height:6px;border-radius:50%;background:currentColor}
+}
+@media print{.metrics-heading{display:none}}
+
+/* 記事詳細の情報設計（2026-12-19）
+   色は役割で使う：青緑(--accent)=サイトの色と操作できるもの、注意色(--warn)=査読前の資料だけ（限界の節は欠陥と読まれないよう無彩色）、無彩色の札と灰色の地(--editorial)=本サイトの提案・解釈（色を付けない。2026-12-27、サイトオーナーの判断）、トピック色=トピックタグ。
+   どの区別も文字ラベルを併記し、色だけで伝えない。 */
+.review-badge-unreviewed>.review-badge-note{color:var(--warn);font-weight:600}
+.review-badge-note{margin-right:4px}
+/* 査読状況の行（_includes/article-source.html）。縦幅を抑えるため、文字と段階の図を横に並べ、幅が足りないときだけ図を次の行へ送る。 */
+.review-status{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.review-status-label{display:inline-flex;align-items:center}
+/* 査読の段階の図（_includes/review-steps.html）。印と段階名を1行に並べる。現在地は、色だけでなく、輪の付いた丸と太字の段階名で示す（「ここ」の文字は 2026-12-23、サイトオーナーの判断で外した）。 */
+.review-steps{--step:var(--ink-2);display:flex;margin:0;padding:0;list-style:none}
+.review-steps>li{display:flex;align-items:center;margin:0;line-height:1.125rem;white-space:nowrap;color:var(--muted)}
+.review-steps>li:not(:first-child)::before{content:"";width:12px;margin:0 4px;border-top:2px solid var(--step)}
+.review-steps-mark{box-sizing:border-box;width:10px;height:10px;margin-right:4px;border:2px solid var(--step);border-radius:50%;background:var(--step)}
+.is-current>.review-steps-mark{width:14px;height:14px;box-shadow:inset 0 0 0 2px var(--paper)}
+.is-current>.review-steps-name{color:var(--step);font-weight:600}
+@media (max-width:360px){
+  .review-steps>li:not(:first-child)::before{width:6px;margin:0 2px}
+  .review-steps-mark{margin-right:2px}
+}
+/* 「実務への応用」の節全体（_layouts/post.html が section で包む）：本サイトの節であることは見出しの文字ラベル「本サイトの提案」で示す。左の帯は引かない（2026-12-22、サイトオーナーの判断）。 折りたたまず、常に表示する（2026-12-27、サイトオーナーの指示）。 */
+.research-editorial-section{margin:var(--section-gap) 0}
+/* 「次の一手」の場面へのリンク（根拠に使っている記事だけ。_layouts/post.html）。指標表の注意書きの後に、小さく1行で置く */
+@media print{.research-article .next-step-link{display:none}}
+.research-fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:12px;cursor:pointer;list-style:none;border:1px solid var(--line-strong);border-radius:var(--r-2);background:var(--paper);padding:12px 16px}
+/* 記事ページの開閉する欄（確認した範囲と注記・スコア・目次）は罫線だけにそろえる（2026-12-26、サイトオーナーの判断）。枠と角丸はマップの欄だけに残る */
+.research-fold[open]>summary{margin-bottom:24px}
+.research-fold>summary::-webkit-details-marker{display:none}
+.research-fold>summary::after{--icon:url("icons/chevron-down.svg");color:var(--muted)}
+.research-fold>summary:hover{background:var(--soft)}
+.research-fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.research-fold>summary{border:0;padding:0}.research-fold>summary::after{display:none}}
+/* 本サイト（旧表記：本メディア）の試算の注記（「（本サイトの試算）」）を本文中で見つけやすいラベルにする。文言はそのまま。 */
+/* 研究の解説の節の「本サイトの解釈」「本サイトの試算」の段落（_layouts/post.html が表示時に付ける）。ラベルは本文の文字（太字の導入句）で、色と枠は補助。 */
+/* 研究の解説の節の「本サイトの解釈」「本サイトの試算」：灰色の地で、研究の事実と取り違えないようにする（左線は引かない。2026-12-22、サイトオーナーの判断）。
+   研究の事実より目立たせないよう、地は --editorial-soft より一段薄く、文字は本文よりわずかに小さく控えめな色。 */
+.research-body p.editorial-note{background:var(--editorial-note);border-radius:var(--r-3);padding:16px;font-size:var(--fs-3);line-height:var(--lh-4);color:var(--ink-2)}
+.editorial-note-label{color:var(--editorial)}
+.estimate-flag{display:inline-block;border-radius:var(--r-1);padding:0 4px;margin:0 2px;background:var(--editorial-soft);color:var(--editorial);font-size:var(--fs-1);font-weight:600;line-height:var(--lh-2);white-space:nowrap;vertical-align:.08em}
+/* デスクトップ：目次を記事の先頭から右列に置き、本文と並べて追従させる（目次は記事の直下の要素。_layouts/post.html）。 */
+@media (min-width:961px){
+  .research-article{display:grid;grid-template-columns:minmax(0,680px) 240px;column-gap:clamp(32px,6vw,80px);justify-content:space-between;align-items:start}
+  .research-article>*{grid-column:1}
+  .research-article>.research-contents{grid-column:2;grid-row:3 / span 40;align-self:start;margin:48px 0 0}
+  .research-article>.research-summary{margin-top:48px}
+}
+/* 末尾の出典節（2026-12-19）：本文より一段控えめな資料欄。見出し（h2）・太字ラベル・リンクの強さは本文と同じに保つ。
+   文字は14px（13px未満にしない）、色は --ink-2（白背景で約11:1）。--subtle は4.5:1未満のため使わない。折りたたみ・非表示にしない（印刷でも表示）。 */
+.research-references{margin-top:var(--section-gap)}
+/* 出典は別の欄なので、前の章の下の余白と重なって二重に空かないようにする */
+.research-reading:has(+.research-reading) .research-editorial-section{margin-bottom:0}
+.research-body .research-references p,.research-body .research-references li{font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+.research-body .research-references p{margin-bottom:16px}
+.research-body .research-references li{margin:8px 0}
+.research-body .research-references :is(p,li)>strong,.research-body .research-references :is(p,li)>a{color:var(--ink)}
+
+/* ホーム冒頭の掲載実績 */
+.hub-topic-themes a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;line-height:var(--lh-2)}
+.hub-topic-themes a:hover{color:var(--ink);text-decoration-color:currentColor}
+/* 狭い画面：記事の目次を見出しバーとして要約の後からヘッダー直下に固定し、読書中もいつでも開けるようにする */
+@media (max-width:960px){
+  /* 折りたたみの枠（スコア）と見分けられるよう、枠ではなく下の線だけの細いバーにする。 */
+  .research-contents{position:sticky;top:var(--pin);transition:top var(--move);z-index:5;margin-bottom:24px;border-bottom:var(--rule-3)}
+  .research-article .research-summary:has(+.research-contents:not([hidden])){margin:32px 0 0}
+  .research-article .research-summary+.research-contents{margin-bottom:48px}
+  .research-article .research-summary:not(:has(.research-paper))+.research-contents{margin-top:24px}
+  .research-toc{padding:0}
+  .research-toc summary{padding:8px 0}
+  .research-contents .research-toc[open]{max-height:calc(100vh - var(--header-h,0px) - 24px);overflow:auto}
+  .research-body h2,.research-body h3,.article-source>h2,.research-summary h2{scroll-margin-top:64px}
+}
+/* トピックカードは全体を押せるようにする（タイトルのリンクをカード全面に広げ、カード内の他のリンクは前面に出す） */
+.hub-topic{position:relative}
+.hub-topic-title a::after{content:"";position:absolute;inset:0}
+.hub-topic-title a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-topic-themes a,.hub-topic-links a{position:relative;z-index:1}
+.metrics-m-layer{display:none}
+.metrics-fold{margin:12px 0}
+.metrics-fold>summary{cursor:pointer;font-size:var(--fs-2);font-weight:600;color:var(--ink-2);min-height:var(--tap-row);padding:8px 0}
+.metrics-fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 台帳の表：スマホでは1指標を2行に積む（末尾に置き、上の nowrap 指定より優先する） */
+@media (max-width:640px){
+  .metric-card h3{flex-basis:100%}
+  .metrics-link-table{min-width:0}
+  .metrics-link-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .metrics-link-table,.metrics-link-table tbody{display:block;width:auto}
+  .metrics-link-table tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:1px solid var(--line);padding:8px 0}
+  .metrics-link-table tr:last-child{border-bottom:1px solid var(--line)}
+  .metrics-link-table td{display:block;border:0;padding:0;white-space:normal}
+  .metrics-link-table td:first-child{font-weight:600;font-size:var(--fs-2)}
+  .metrics-link-table td:first-child{flex-basis:100%}
+  .metrics-link-table td:nth-child(2){display:none}
+  .metrics-m-layer{display:inline;margin-left:8px;font-weight:400;font-size:var(--fs-1);color:var(--muted)}
+  .metrics-link-table td[data-short]::before{content:attr(data-short) " ";color:var(--muted);font-size:var(--fs-1)}
+}
+/* トップページ：最初の画面に記事を出す（ヒーローを圧縮） */
+.main:has(>.hub-hero){padding-top:32px}
+.hub-hero{padding:0 0 24px}
+.hub-hero h1{font-size:var(--fs-6);margin:0 0 8px}
+.hub-hero p{margin:0;font-size:var(--fs-3);line-height:var(--lh-3)}
+.catalog-search-row input{font-weight:400}
+/* iPhone と iPad は、16px未満の入力欄に触れると画面を拡大する */
+@media (max-width:960px){.catalog-search-row input,.catalog-select-row select{font-size:var(--fs-3)}}
+@media (max-width:640px){
+  .hub-hero p{font-size:var(--fs-1);line-height:var(--lh-3)}
+  .catalog-search-row{flex-wrap:wrap;gap:4px 12px}
+  .catalog-search-row .catalog-search-label{flex-basis:100%}
+}
+/* メトリクス台帳：現時点の解 */
+.metrics-answer{scroll-margin-top:calc(var(--header-h) + 16px);margin:8px 0 40px}
+.metrics-answer h3{font-size:var(--fs-3);margin:24px 0 8px;letter-spacing:0;scroll-margin-top:calc(var(--header-h) + 16px)}
+.answer-rev{font-size:var(--fs-1);color:var(--muted);margin:4px 0}
+
+.answer-bottom ol{margin:8px 0 0;padding-left:24px}
+.answer-bottom li{margin:8px 0;color:var(--ink-2)}
+.answer-bottom li>strong{display:block;font-size:var(--fs-2);color:var(--ink)}
+.metrics-premise h4{font-size:var(--fs-2);margin:16px 0 8px}
+.premise-lead{font-size:var(--fs-2);margin:0 0 8px}
+.premise-reasons ul{margin:4px 0 0;padding-left:24px}
+.premise-reasons ul li{margin:4px 0}
+.premise-script-label{margin:16px 0 4px}
+.premise-script{margin:0 0 4px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-2);background:var(--soft)}
+.premise-script p{margin:0}
+.answer-chain{padding-left:24px;margin:8px 0}
+.answer-chain>li{padding:0;margin:0 0 24px}
+.answer-chain p{margin:2px 0}
+.answer-stage{font-size:var(--fs-2)}
+.answer-detail{font-size:var(--fs-2);color:var(--ink-2)}
+.answer-link{font-size:var(--fs-2);margin-top:4px!important}
+.answer-table{border-collapse:collapse;width:100%;font-size:var(--fs-2)}
+.answer-table th,.answer-table td{border:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+.answer-table th{background:var(--soft)}
+/* 幅のある画面で、短い項目名の1列目が1文字ずつ縦に折れないよう最小幅を確保する（スマホは下の規則で縦に積む） */
+@media (min-width:641px){
+  .answer-table th:first-child,.answer-table td:first-child{min-width:7.5em}
+  .answer-table-stages th:first-child,.answer-table-stages td:first-child{min-width:8.5em}
+  .answer-table-stages th:last-child,.answer-table-stages td:last-child{min-width:10.5em}
+}
+.answer-list{font-size:var(--fs-2);padding-left:24px}
+.answer-list li{margin:8px 0}
+/* 台帳の冒頭：結論のすぐ下に図を置き、詳細は見出しだけを並べて畳む（2026-12-22、サイトオーナーの判断） */
+.metrics-fig{margin:24px 0;padding:0}
+.metrics-fig>figcaption{font-size:var(--fs-2);color:var(--ink-2);margin:0 0 8px}
+.metrics-fig-note{font-size:var(--fs-1);color:var(--muted);margin:8px 0 0;line-height:var(--lh-3)}
+/* 接続の根拠は、2つの段階をつなぐ矢印の横に置く */
+.chain-flow{list-style:none;margin:0;padding:0;max-width:640px}
+.chain-box{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line-strong);border-radius:var(--r-2);padding:12px}
+.chain-link{position:relative;display:block;padding:8px 0 8px 36px}
+.chain-link::before{content:"";position:absolute;left:18px;top:4px;bottom:6px;width:2px;background:var(--muted)}
+.chain-link::after{content:"";position:absolute;left:15px;bottom:6px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.chain-stage{font-size:var(--fs-2);line-height:var(--lh-1)}
+.chain-q{font-size:var(--fs-1);line-height:var(--lh-3);color:var(--ink-2);flex:1 1 auto}
+.chain-flow .link-badge{word-break:keep-all}
+.answer-more{font-size:var(--fs-3);margin:32px 0 4px}
+.answer-fold{margin:0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-h) + 16px)}
+.answer-fold:last-of-type{border-bottom:1px solid var(--line)}
+.answer-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;min-height:var(--tap-row)}
+.answer-fold>summary h3{margin:0;font-size:var(--fs-2);font-weight:600;color:var(--ink)}
+.answer-fold[open]{padding-bottom:16px}
+.answer-fold:target>summary h3{text-decoration:underline}
+.metrics-answer>.metrics-layer-head h2{font-size:var(--fs-5)}
+.metrics-catalog-title{font-size:var(--fs-5);line-height:var(--lh-1);margin-top:64px;scroll-margin-top:calc(var(--header-h) + 16px)}
+@media (max-width:640px){
+  .answer-table thead{display:none}
+  .answer-table,.answer-table tbody,.answer-table tr,.answer-table td{display:block;width:auto}
+  .answer-table tr{border:1px solid var(--line);border-radius:var(--r-2);margin:0 0 8px}
+  .answer-table td{border:0;border-top:1px solid var(--line)}
+  .answer-table td:first-child{border-top:0}
+  .answer-table td::before{content:attr(data-label);display:block;font-size:var(--fs-1);color:var(--muted)}
+}
+/* 長い記事の現在位置（2026-12-20）：research-ui.js が目次の「いま読んでいる節」に aria-current="location" を付け、
+   読み進んだ量を固定ヘッダーの下端の細い帯（3px）で示す。帯は装飾（aria-hidden）で、色だけに頼る情報はない（現在の節は太字と左線でも示す）。 */
+.reading-progress{position:fixed;left:0;right:0;top:var(--pin);transition:top var(--move);height:3px;z-index:20;pointer-events:none}
+.reading-progress-bar{display:block;height:100%;background:var(--term);transform-origin:0 50%;transform:scaleX(0)}
+.research-toc a[aria-current="location"]{color:var(--ink);text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+/* 狭い画面：閉じた目次バーに、いま読んでいる節の名前を出す（広い画面では目次が常に見えるため出さない） */
+.research-toc>summary{display:flex;align-items:center;min-width:0}
+.research-toc-label{flex:none}
+.research-toc-current{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;color:var(--muted)}
+.research-toc-current::before{content:"·";margin:0 8px}
+.research-toc>summary::after{flex:none}
+@media (min-width:961px){.research-toc-current,.toc-jump{display:none}}
+/* 狭い画面では、固定した目次の帯の右端から「実務への応用」へ直接移れるようにする（2026-12-31、サイトオーナーの判断。PCは目次がいつも見えている） */
+@media (max-width:960px){
+  .toc-jump{position:absolute;top:0;right:0;display:flex;align-items:center;min-height:var(--tap);font-size:var(--fs-1);font-weight:600;color:var(--ink-2);text-decoration:none}
+  .toc-jump:hover{color:var(--ink);text-decoration:underline}
+  .toc-jump:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .research-toc:has(+.toc-jump)>summary{padding-right:8em}
+}
+/* 320px 前後では「記事の目次」が節名の幅を取るため、節名が出ている間だけ見た目から外す（読み上げには残す） */
+@media (max-width:360px){
+  .research-toc-label:has(+ .research-toc-current:not([hidden])){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .research-toc-current::before{content:none}
+}
+/* 文字組み：text-wrap の balance・pretty は使わない（2026-12-20、サイトオーナーの指摘）。行を早めに折り返して右端に余白が目立つため。 */
+@media print{.reading-progress{display:none}}
+/* 記事タイトルの主題と副題（_includes/title-parts.html）。副題には研究の答え・条件が入るため、一段小さく軽くするが、色は --ink-2 より薄くしない。 */
+.title-main,.title-sub{display:block}
+.title-sub{color:var(--ink-2);font-weight:500;word-break:auto-phrase}
+/* 題名・見出しは文節で折る。word-break:auto-phrase のないブラウザでは、assets/research-ui.js が切れ目を入れてこのクラスを付ける */
+.keep-unit{white-space:nowrap}
+.phrase-split.phrase-split,.phrase-split :is(.title-main,.title-sub){word-break:keep-all;overflow-wrap:anywhere}
+/* 指標と数字の短い箇条書き・指標の名前は、読点・コロン・括弧の切れ目で折る（対象は assets/research-ui.js が選ぶ） */
+.clause-wrap{word-break:keep-all;overflow-wrap:anywhere}
+.clause-wrap .term-help-tip{word-break:normal}
+.research-header .title-sub{margin-top:8px;font-weight:400;font-size:var(--fs-4);line-height:var(--lh-3);letter-spacing:0}
+@media (max-width:640px){.research-header .title-sub{margin-top:4px}}
+
+/* 同じ問い、違う答え（compare.md）：短い答え → 測ったもの → 対象の順に、列をそろえて見比べる。狭い画面では項目名を出して縦に並べる */
+.compare-page{font-size:var(--fs-3)}
+.compare-lead,.topic-deck{word-break:auto-phrase}
+.compare-lead{max-width:920px;margin:0;font-size:var(--fs-3)}
+/* 行のどこを押しても開く一覧の、右端の矢印 */
+.dq-list>li::after{--icon:url("icons/chevron-right.svg");position:absolute;right:0;top:50%;color:var(--muted);transform:translateY(-50%)}
+.compare-answers{display:flex;flex-wrap:wrap;gap:4px 24px;margin:4px 0 0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--ink-2)}
+/* 押すと開く問いの一覧（「同じ問い、違う答え」と「経営の問い」）：閉じた行に問いと短い答えを出す */
+.q-list{border-top:var(--rule-2)}
+.q-fold{border-bottom:1px solid var(--line)}
+.q-fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:0 16px;padding:12px 0;cursor:pointer;list-style:none}
+.q-fold>summary::-webkit-details-marker{display:none}
+.q-fold>summary>*{grid-column:1}
+.q-fold>summary h2{margin:0;font:600 var(--fs-3)/var(--lh-3) var(--font);letter-spacing:0}
+.q-fold>summary::after{--icon:url("icons/chevron-down.svg");grid-column:2;grid-row:1/span 2;color:var(--muted);transition:transform var(--move)}
+.q-fold>summary:hover h2{text-decoration:underline;text-decoration-thickness:1px}
+.q-fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.q-fold-body{padding:4px 0 40px}
+@media (prefers-reduced-motion:reduce){.q-fold>summary::after{transition:none}}
+.compare-group{margin-top:64px}
+.compare-group :is(h2,h3),.q-fold :is(h2,h3),.decision-lead,.metrics-page :is(h2,h3){word-break:auto-phrase}
+.compare-group h2{font:600 var(--fs-5)/var(--lh-1) var(--font);letter-spacing:0;margin:0;scroll-margin-top:calc(var(--header-h) + 20px)}
+.compare-axis{margin:4px 0 12px;font-size:var(--fs-2);color:var(--ink-2)}
+.compare-axis strong{color:var(--editorial)}
+.compare-studies{list-style:none;margin:0;padding:0;border-top:var(--rule-2)}
+.compare-studies>li{padding:16px 0;border-bottom:1px solid var(--line)}
+.compare-studies h3{margin:0;font-size:var(--fs-3);font-weight:600;line-height:var(--lh-1);letter-spacing:0}
+.compare-result{margin:4px 0 0;font-size:var(--fs-2);line-height:var(--lh-3)}
+.compare-link{margin:8px 0 0;font-size:var(--fs-1);line-height:var(--lh-3)}
+.compare-studies dl{margin:8px 0 0;font-size:var(--fs-2);line-height:var(--lh-3)}
+.compare-studies dl>div+div{margin-top:8px}
+.compare-studies dt{font-size:var(--fs-1);font-weight:500;color:var(--muted)}
+.compare-studies dd{margin:0}
+.compare-kind{display:block;font-size:var(--fs-1);color:var(--muted)}
+.compare-columns{display:none}
+@media (min-width:961px){
+  .compare-columns,.compare-studies>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:0 24px}
+  .compare-columns{padding:0 0 8px;font-size:var(--fs-1);font-weight:500;color:var(--muted)}
+  .compare-studies>li{grid-template-rows:auto 1fr}
+  .compare-studies dl{display:contents}
+  .compare-studies dl>div{grid-row:1/span 2}
+  .compare-studies dl>div:first-child{grid-column:2}
+  .compare-studies dl>div:last-child{grid-column:3}
+  .compare-link{grid-column:1;grid-row:2;margin-top:8px}
+  .compare-studies dl>div,.compare-studies dl>div+div{margin:4px 0 0}
+  .compare-studies dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+.compare-reading{margin-top:12px;padding:12px 16px;background:var(--editorial-soft);border-radius:var(--r-3)}
+.compare-reading h3{margin:0 0 4px;font-size:var(--fs-2)}
+.compare-reading .site-voice-label{margin-left:8px}
+.compare-reading p{margin:0;font-size:var(--fs-2);line-height:var(--lh-4)}
+
+/* 次の一手（next-step.md）：枠と一覧は「経営の問い」と共通。ここは調べることの欄と、変えることの表だけ */
+.ns-rules{margin:0;font-size:var(--fs-2);line-height:var(--lh-4);color:var(--ink-2)}
+.ns-first{margin:16px 0 0;padding:12px 16px;background:var(--editorial-soft);border-radius:var(--r-3)}
+.ns-first h3{margin:0 0 4px;font-size:var(--fs-2)}
+.ns-steps{list-style:none;counter-reset:step;margin:8px 0 0;padding:0}
+.ns-steps>li{counter-increment:step;position:relative;padding:0 0 16px 40px}
+.ns-steps>li:last-child{padding-bottom:0}
+.ns-steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ink-2);color:var(--paper);font-size:var(--fs-1);font-weight:600;line-height:24px;text-align:center}
+.ns-steps>li:not(:last-child)::after{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line-strong)}
+.ns-steps strong{display:block;font-size:var(--fs-3);line-height:1.5rem}
+.ns-steps p{margin:4px 0 0;font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+.ns-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 4px;padding:0}
+.ns-flow>li{position:relative;padding:32px 2px 0;font-size:var(--fs-1);font-weight:600;line-height:var(--lh-2);text-align:center;word-break:auto-phrase}
+.ns-flow>li::before{content:"";position:absolute;top:6px;left:50%;width:12px;height:12px;transform:translateX(-50%);border-radius:50%;background:var(--ink-2);z-index:1}
+.ns-flow>li+li::after{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--line-strong)}
+.ns-gap{position:absolute;top:0;left:0;z-index:1;padding:0 4px;background:var(--editorial-soft);font-size:var(--fs-3);line-height:1.5rem;transform:translateX(-50%)}
+.ns-axis{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0;color:var(--ink-2)}
+.ns-axis span{font-size:var(--fs-1);line-height:var(--lh-2)}
+.ns-axis span:first-child{text-align:right;padding-right:8px}
+.ns-axis span:last-child{padding-left:8px}
+.ns-branches{margin:8px 0 0;border-top:var(--rule-2)}
+.ns-branches>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.ns-branches dt{font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+.ns-branches dd{margin:4px 0 0;padding-left:24px;position:relative;font-size:var(--fs-3);font-weight:600;line-height:var(--lh-3)}
+.ns-branches dd::before{--icon:url("icons/arrow-right.svg");position:absolute;left:0;top:calc((1lh - 16px)/2);color:var(--term)}
+@media (min-width:641px){.ns-axis{margin-left:calc(15em + 8.5em + 24px)}.ns-branches>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 24px}.ns-branches dd{margin:0}}
+/* 経営の問い（decisions.md）：答え → 図 → 説明の例 → 言い過ぎになる説明 → 先に決めること → 根拠。
+   図は墨1色。棒の端に数字を書き、有意でない結果は斜線と文字で示す（色だけに頼らない）。根拠の種類は文字で示す。 */
+.decision-layout{display:block}
+.decision-page{max-width:800px;min-width:0}
+.dq-aside{display:none}
+@media (min-width:1104px){
+  .decision-layout{display:grid;grid-template-columns:minmax(0,760px) 240px;justify-content:space-between;align-items:start}
+  .dq-aside{display:block;margin-top:24px}
+  .dq-aside a{justify-content:flex-start;gap:8px;padding:4px 0}
+}
+.decision-index{scroll-margin-top:calc(var(--header-h) + 8px)}
+.decision-page .decision-area{margin:24px 0 8px;font:600 var(--fs-2)/var(--lh-1) var(--font);color:var(--muted)}
+.dq-list{list-style:none;margin:0;padding:0;border-top:var(--rule-2)}
+.dq-list>li{position:relative;padding:12px 32px 12px 0;border-bottom:1px solid var(--line)}
+.dq-list a{font-size:var(--fs-3);font-weight:600;letter-spacing:0;word-break:auto-phrase;line-height:var(--lh-3);text-decoration:none}
+.dq-list a::after{content:"";position:absolute;inset:0}
+.dq-list>li:hover a{text-decoration:underline;text-decoration-thickness:1px}
+.decision-short{display:block;margin:2px 0 0;font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+.decision-legend{margin:4px 0 0;font-size:var(--fs-2);line-height:var(--lh-3)}
+.decision-legend>summary{padding:4px 0;cursor:pointer}
+.decision-legend p{margin:8px 0 0}
+.decision-legend dl{margin:0}
+.decision-legend dl>div{margin-top:8px}
+.decision-legend dt{font-weight:600}
+.decision-legend dd{margin:0}
+.decision-notes{margin:16px 0 0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted)}
+.decision:not(.q-fold){margin-top:80px}
+.decision h2{margin-top:0;padding-top:0;border-top:0}
+.decision-lead{margin:12px 0 0;font-size:var(--fs-4);font-weight:600;line-height:var(--lh-1);color:var(--ink)}
+.decision-answer{margin:8px 0 0;font-size:var(--fs-3);line-height:var(--lh-4)}
+.dq-figure{margin:24px 0 0;padding:12px 0 12px;border-top:var(--rule-2);border-bottom:1px solid var(--line)}
+.dq-figure figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;font-size:var(--fs-2);font-weight:600;line-height:var(--lh-3);color:var(--ink)}
+.dq-figure-kind{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-1);font-weight:500;color:var(--muted)}
+.dq-meter{margin:8px 0 0}
+.dq-meter>div{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px;padding:4px 0}
+.dq-meter dt{font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+.dq-meter dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.dq-value{font-size:var(--fs-4);font-weight:600;line-height:var(--lh-2);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+@media (max-width:640px){.dq-value{white-space:normal;word-break:keep-all}}
+.dq-weak{font-size:var(--fs-1);font-weight:600;color:var(--ink-2)}
+.dq-track{flex:1 0 100%;display:block;height:10px;margin-top:2px;border-left:1px solid var(--muted)}
+.dq-track-whole{border-left:0;border-radius:var(--r-1);background:var(--line)}
+.dq-track-whole .dq-bar:not(.dq-bar-range){border-radius:var(--r-1) 0 0 var(--r-1)}
+.dq-bar{display:block;height:10px;border-radius:0 var(--r-1) var(--r-1) 0;background:var(--ink-2)}
+.dq-bar-range{border-radius:var(--r-1)}
+.dq-track-both{border-left:0;background:linear-gradient(var(--muted),var(--muted)) center/1px 100% no-repeat}
+.dq-bar-left{border-radius:var(--r-1) 0 0 var(--r-1)}
+.dq-bar-weak{background:repeating-linear-gradient(135deg,var(--ink-2) 0 2px,transparent 2px 5px);outline:1px solid var(--ink-2);outline-offset:-1px}
+@media (min-width:641px){
+  .dq-meter>div{grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center}
+  .dq-meter dd{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:0 12px}
+  .dq-weak{grid-column:2;grid-row:2;margin-top:2px}
+  .dq-track{grid-column:2;grid-row:1;margin:0}
+  .dq-meter dd:not(:has(.dq-track)){display:block}
+}
+.dq-figure-note{margin:8px 0 0;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted)}
+.dq-figure-note a{white-space:nowrap}
+.dq-zoom{margin:8px 0 0}
+.dq-zoom dt{font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink)}
+.dq-zoom dt span{display:block;color:var(--ink-2)}
+.dq-zoom dd{display:block;margin:0}
+.dq-zoom .dq-track{height:24px;margin-top:4px}
+.dq-zoom .dq-bar{height:24px}
+.dq-zoom-lines svg{display:block;width:100%;height:32px;margin:4px 0}
+.dq-zoom-lines path{fill:none;stroke:var(--subtle);stroke-dasharray:3 3}
+.dq-zoom-warn{margin:8px 0 0;font-size:var(--fs-2);font-weight:600;line-height:var(--lh-3);color:var(--ink)}
+.ns-study{margin:16px 0 0;font-size:var(--fs-2);line-height:var(--lh-4);color:var(--ink-2)}
+.ns-study a{white-space:nowrap}
+.decision .decision-script{margin-top:24px}
+.dq-script-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+.dq-script-head h3{margin:0}
+.dq-copy{flex:none;white-space:nowrap;font:500 var(--fs-1)/var(--lh-2) var(--font);color:var(--editorial);background:var(--paper);border:1px solid var(--editorial-line);border-radius:var(--r-2);padding:4px 8px;min-height:var(--tap-row);cursor:pointer}
+.dq-copy:hover{background:var(--editorial-soft)}
+.dq-copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.decision .decision-script p{font-size:var(--fs-3);line-height:var(--lh-4)}
+.decision .decision-script .dq-script-note{margin-top:8px;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--editorial)}
+.decision-avoid{margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-2);font-size:var(--fs-2);line-height:var(--lh-4)}
+.decision-avoid h3{margin:0 0 4px;font-size:var(--fs-2)}
+.decision-avoid p{margin:0}
+.decision-avoid .decision-claim{font-weight:600}
+.decision-sub{margin:24px 0 4px;font-size:var(--fs-3)}
+.decision .decision-fold{margin:24px 0 0}
+.decision-fold>summary h3{margin:0;font-size:var(--fs-3)}
+/* 根拠の内訳は見出しの下の行に置く（開閉の矢印の列に入ると、1文字ずつ縦に並ぶ） */
+.research-fold>summary:has(.research-fold-note){row-gap:0}
+.research-fold>summary .research-fold-note{grid-column:1;grid-row:2;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted)}
+.research-fold>summary:has(.research-fold-note)::after{grid-column:2;grid-row:1/span 2}
+.decision-fold[open]>summary{margin-bottom:4px}
+.decision-evidence{list-style:none;margin:0;padding:0}
+.decision-evidence li{padding:12px 0;border-bottom:1px solid var(--line)}
+.decision-evidence p{margin:0}
+.decision-kind{font-size:var(--fs-1);color:var(--muted)}
+.decision-kind>span{margin:0 8px 0 0;color:var(--ink-2);font-weight:600}
+.decision-evidence .decision-finding{margin-top:4px;font-size:var(--fs-2);line-height:var(--lh-3)}
+.decision-evidence .decision-basis{margin-top:2px;font-size:var(--fs-1);line-height:var(--lh-3);color:var(--muted)}
+.decision-evidence .compare-link{margin-top:4px}
+.decision-prepare{margin:0;padding-left:24px;font-size:var(--fs-3);line-height:var(--lh-4)}
+.decision-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:12px 0 0;font-size:var(--fs-2);line-height:var(--lh-3)}
+.decision-next a{padding:4px 0}
+/* 強制カラー（ハイコントラスト）では背景色が消えるため、棒をシステム色で描く */
+@media (forced-colors:active){
+  .dq-bar{background:CanvasText}
+  .dq-bar-weak{background:Canvas;border:1px dashed CanvasText;outline:0}
+  .dq-track-whole{border:1px solid CanvasText}
+}
+/* 印刷：問い1つを1枚の資料にする */
+@media print{.masthead,.footer,.dq-aside,.dq-copy,.decision-next{display:none}.decision{break-before:page;border-top:0;margin-top:0;padding-top:0}.q-fold>summary::after,.rating-close{display:none}.decision-script,.decision-avoid,.dq-figure,.decision-evidence li{break-inside:avoid}.dq-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* トップと一覧の配置：最初の画面に記事を出し、テーマを1回で選べるようにする */
+.topic-masthead h1{font-size:var(--fs-6);margin-bottom:12px}
+.catalog-toolbar{--options-w:11rem;--field-h:52px;position:relative}
+/* 検索と「絞り込み」を1つの欄に入れ、細い縦線で分ける（2026-12-27、サイトオーナーの判断）。開いた中身は検索の下に全幅で出す */
+.catalog-search-row{margin:0}
+.catalog-search-row input{height:var(--field-h);padding-left:40px;padding-right:calc(var(--options-w) + 8px);border-radius:var(--r-3)}
+/* 検索欄の虫めがね（2026-12-27、サイトオーナーの依頼）。欄の名前は読み上げ用の文字で伝えるので、飾りとして置く。押すと入力欄に入る */
+.catalog-search-row .catalog-search-label{position:relative}
+.catalog-search-label::after{--icon:url("icons/search.svg");position:absolute;left:16px;top:18px;color:var(--muted);pointer-events:none}
+.catalog-search-row input:placeholder-shown{text-overflow:ellipsis}
+/* 空のときは消去ボタンの場所を取らず、狭い画面でも案内の文字を最後まで出す */
+.catalog-search-row input:placeholder-shown::-webkit-search-cancel-button{display:none}
+.catalog-search-row input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:640px){.catalog-search-row input::placeholder{font-size:var(--fs-1)}}
+.catalog-options{border:0;background:none}
+.catalog-options>summary{position:relative;display:flex;align-items:center;justify-content:center;width:var(--options-w);height:var(--field-h);margin:calc(-1*var(--field-h)) 0 0 auto;padding:0 8px;border:0;border-radius:var(--r-3);color:var(--ink);white-space:nowrap}
+.catalog-options>summary::before{content:"";position:absolute;left:0;top:16px;width:1px;height:20px;background:var(--line-strong)}
+.catalog-options>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.catalog-options[open]>summary{border:0}
+.catalog-options>*:not(summary){margin:12px 0 0}
+.catalog-options[open] .catalog-options-active{display:none}
+.catalog-options-active{position:absolute;top:-10px;right:8px;margin:0;font-size:var(--fs-1);line-height:var(--lh-2)}
+.catalog-toolbar[data-unavailable] .catalog-options{background:none}
+.catalog-toolbar{border-bottom:0;padding-bottom:0;margin-bottom:32px}
+.catalog-filters button:disabled:not([aria-pressed="true"]){color:var(--muted);background:var(--soft);border-color:var(--line);cursor:default}
+/* トピックのページ：テーマを一覧の入口として検索の上に出す */
+.catalog-toolbar>.catalog-filters{flex-direction:row;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.catalog-toolbar>.catalog-filters .theme-group{display:contents}
+.catalog-toolbar>.catalog-filters .theme-group[hidden]{display:none}
+.catalog-toolbar>.catalog-filters button{min-height:var(--tap);padding:8px 12px}
+@media (max-width:640px){
+  .catalog-options-more{display:none}
+  .catalog-toolbar{--options-w:6.5rem}
+  /* テーマは横に送れる1行にし、最初の画面に記事の題名を入れる（2026-12-31、サイトオーナーの判断）。上下の4pxは、キーボードで選んだときの枠の分 */
+  .catalog-toolbar>.catalog-filters{position:relative;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin:12px -16px -4px;padding:4px 16px;scroll-padding-inline:16px;scrollbar-width:none}
+  .catalog-toolbar>.catalog-filters::-webkit-scrollbar{display:none}
+  .catalog-toolbar>.catalog-filters button{flex:none;padding:8px 8px}
+  .main:has(>.hub-hero),.main:has(>.topic-masthead){padding-top:16px}
+}
+/* トップの先頭：キャッチのすぐ下に検索と一覧を置き、最初の画面に記事の題名まで入れる */
+@media (min-width:961px){
+  .hub-hero{border:0}
+  .topic-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+  .topic-masthead>*{grid-column:1/-1}
+  .topic-masthead>.topic-deck{grid-column:1;margin-bottom:12px}
+  .topic-masthead>.topic-actions{grid-column:2;align-self:start}
+}
+@media (max-width:640px){
+  .hub-hero{padding-bottom:16px;border:0}
+  /* 読点で折って2行にし、2行目の11字を画面の幅に収める。Safari は行末の句点を詰めないので、11字分より少し広く見込む（2026-12-27、サイトオーナーの判断。1行に収める表示を改めた） */
+  .hub-hero h1{font-size:min(var(--fs-6),calc((100vw - 32px)/11.2));word-break:keep-all}
+  .topic-masthead h1{font-size:min(var(--fs-6),calc((100vw - 32px)/7))}
+  .topic-about{margin-bottom:8px}
+  .catalog-result-count{margin-top:8px}
+}
+/* 一覧とトピックは、枠でも罫線でも区切らず、余白で分ける（2026-12-27、サイトオーナーの判断。2026-12-26 からは罫線で区切っていた）。 */
+/* 一覧のカードと「論文分析」は、行のどこを押しても記事を開く。文字と罫線は見出しの左右とそろえ、押せる範囲と地色だけを左右に12px広げる（2026-12-26、サイトオーナーの判断） */
+:is(.catalog-card,.top-rated li,.research-related li) .top-rated-body a::after{content:"";position:absolute;inset:0 -12px;border-radius:var(--r-2);transition:background-color var(--move)}
+:is(.catalog-card,.top-rated li,.research-related li) .top-rated-body a:hover::after{background:var(--press-1)}
+:is(.catalog-card,.top-rated li,.research-related li) .top-rated-body a:active::after{background:var(--press-2)}
+:is(.catalog-card,.top-rated li,.research-related li) .top-rated-body a:focus-visible{outline:0}
+:is(.catalog-card,.top-rated li,.research-related li) .top-rated-body a:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){:is(.catalog-card,.top-rated li,.research-related li) .top-rated-body a::after{transition:none}}
+/* 数字と日付は本文の書体のまま、数字の幅だけをそろえる（2027-01-01、サイトオーナーの判断。等幅の書体をやめた） */
+.rating-numeric{font-variant-numeric:tabular-nums}
+.catalog-topics li,.catalog-topics li[data-topic="announcement"],.catalog-topics li[data-topic="uncategorized"]{background:none;padding:0;font-weight:600}
+.hub-topics{gap:24px 40px}
+.hub-topic{border:0;border-radius:0;padding:12px 0}
+.hub-topic:hover{background:none}
+.hub-topic-title a::after{border-radius:0}
+/* 書誌を出典にまとめられない記事では、対象論文の欄を出典の前に置く。 */
+.research-article>.article-source{margin-top:var(--section-gap)}
+/* 記事ページで色を付ける札は、査読前（黄）だけにする。本サイトの見解の札は無彩色（2026-12-27、サイトオーナーの判断）。見出し・リンク・操作の色は墨にそろえる（2026-12-26、サイトオーナーの判断）。 */
+.research-article{--accent:var(--ink);--accent-line:var(--line-strong);--accent-soft:var(--soft)}
+/* 出典の節：いつも見せるのは書誌と照合した版だけ。査読状況・研究設計・掲載先は、閉じた欄の先頭に置く */
+.research-body .references-citation{list-style:none;margin:0;padding:0}
+.research-body .references-citation>li{margin:0;overflow-wrap:anywhere}
+.source-facts{margin:0;font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+.source-version{scroll-margin-top:80px}
+.source-facts>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 8px}
+.source-facts>div+div{margin-top:8px}
+.source-facts dt{color:var(--muted)}
+.source-facts dd{margin:0;overflow-wrap:anywhere}
+/* 出典の2項目め以降（確認した範囲と注記）は閉じて出す（2026-12-26、サイトオーナーの指示）。スコアの行と見た目をそろえる */
+.references-notes>.source-facts{margin-bottom:16px}
+.research-reading:has(.references-notes)+.research-evaluation{margin-top:0}
+.research-reading:has(.references-notes)+.research-evaluation .topic-rating-detail:first-of-type{border-top:0}
+.references-notes>summary{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-size:var(--fs-2);line-height:var(--lh-3);color:var(--ink-2)}
+/* スコアは末尾に小さく1行で置く */
+.research-reading+.research-evaluation{margin:24px 0 0}
+.research-evaluation .topic-rating-detail{border:0;border-block:1px solid var(--line);border-radius:0;margin:0}
+.research-evaluation .topic-rating-detail+.topic-rating-detail{border-top:0}
+.research-evaluation .rating-details>summary{padding:8px 0;border-radius:0}
+.research-evaluation .topic-rating-detail .rating-summary{flex-wrap:nowrap;align-items:baseline;gap:8px}
+.research-evaluation .topic-rating-detail .rating-heading{flex:none;padding:0}
+@media (max-width:360px){.research-evaluation .topic-rating-detail .rating-summary{gap:4px}.research-evaluation .rating-expand::after{margin-left:0}}
+.hub-hero h1{font-family:"Catch Serif",var(--font)}
+/* 記事の題名も明朝体（2026-12-27、サイトオーナーの判断）。題名は毎日増えるので書体データは作らず、端末の明朝体を使う。副題と見出しはゴシック体 */
+.research-header h1,.topic-masthead h1{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Yu Mincho",serif}
+.research-header .title-sub{font-family:var(--font)}
+/* 帯（2026-12-27、サイトオーナーの判断）：トップの先頭（ヘッダー・題名・紹介・検索）と、記事の先頭（ヘッダー・題名・論文・査読状況）を、サイトの色の全幅の面に置く。
+   帯の上の部品は、下の変数の置き換えだけで色が変わる（各部品に帯用の色を書かない）。横は border-image の張り出しで画面の端まで塗る（横にはみ出さない）。印刷では塗らない。 */
+/* まとめ記事の帯だけは紺にする（2027-01-01、サイトオーナーの判断）。帯の色の変数を置き換えるだけで、部品ごとの色は書かない */
+.synthesis-page{--band:var(--synthesis-band);--band-ink-2:var(--synthesis-band-ink-2);--band-quiet:var(--synthesis-band-quiet);--band-soft:var(--synthesis-band-soft)}
+@media screen{
+  .has-band :is(.masthead,.hub-hero,.topic-masthead,.research-nav,.research-header){--paper:var(--band);--ink:var(--band-ink);--ink-2:var(--band-ink-2);--muted:var(--band-ink-2);--accent:var(--band-accent);--term:var(--band-accent);--term-line:var(--band-quiet);--soft:var(--band-soft);--accent-soft:var(--band-soft);--line-strong:var(--band-ink-2);--warn:var(--band-warn);--warn-soft:var(--band-warn-soft);--tip-line:var(--edge);--icon-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c3dade' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 1.75H3.5v12.5h9V5zM9.25 1.75V5h3.25M6 8.25h4M6 11h4'/%3E%3C/svg%3E");--icon-external:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c3dade' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 11.75l7.5-7.5M5.5 4.25h6.25v6.25'/%3E%3C/svg%3E")}
+  .has-band .masthead{border-bottom-color:transparent}
+  .has-band .main{padding-top:0}
+  .has-band :is(.hub-hero,.topic-masthead,.research-nav,.research-header),:is(.hub-hero,.topic-masthead)+section .catalog-toolbar{color:var(--ink-2);background:var(--band);border-image:linear-gradient(var(--band) 0 0) fill 0//0 100vw}
+  /* 高さに端数が出る幅で、上下の面の継ぎ目に地の色の線が出ないよう1px重ねる */
+  .has-band .hub-hero{padding:64px 0 40px;border-image-outset:1px 100vw}
+  .has-band .topic-masthead{padding:40px 0;border-image-outset:1px 100vw}
+  .has-band .topic-masthead:has(>.research-nav){padding-top:0}
+  .has-band .topic-masthead>.research-nav{margin-bottom:12px}
+  .has-band .topic-masthead+section>.research-catalog>.catalog-toolbar .catalog-filters button:not([aria-pressed="true"]){background:none;border-color:var(--line-strong)}
+  .has-band .topic-masthead :is(.topic-actions,.topic-about){margin:0;padding-bottom:0}
+  .has-band .topic-masthead .topic-about{margin-top:12px}
+  .has-band .topic-masthead+:not(section:has(.catalog-toolbar)){margin-top:40px}
+  .has-band .research-nav{margin:0;padding:12px 0 4px;border-image-outset:1px 100vw}
+  .has-band .research-header{margin:0;padding:0 0 32px;border-image-outset:0 100vw}
+  :is(.hub-hero,.topic-masthead)+section .catalog-toolbar{margin-bottom:64px;padding-bottom:64px}
+  :is(.hub-hero,.topic-masthead)+section :is(.catalog-result-count,.catalog-select-row label){color:var(--band-ink-2)}
+  /* 検索と絞り込みの欄は、明るい表示でも暗い表示と同じ見た目にする（2026-12-27、サイトオーナーの判断）。暗い表示では、もとの変数がこの色になっている */
+  :root:not([data-theme="dark"]) :is(.hub-hero,.topic-masthead)+section .catalog-toolbar{color-scheme:dark;--ink:var(--field-ink);--ink-2:var(--field-ink-2);--muted:var(--field-muted);--subtle:var(--field-border);--line-strong:var(--field-rule);--paper:var(--field-box);--soft:var(--field-soft);--accent:var(--band-accent)}
+  :is(.hub-hero,.topic-masthead)+section :is(.catalog-search-row input,.catalog-select-row select){border-color:transparent;background:var(--band-field)}
+  :is(.hub-hero,.topic-masthead)+section .catalog-toolbar :focus-visible{outline-color:var(--band-ink)}
+  :is(.hub-hero,.topic-masthead)+section .catalog-search-row input:focus-visible,:is(.hub-hero,.topic-masthead)+section .catalog-options>summary:focus-visible{outline-color:var(--band-accent)}
+}
+/* 掲載日と、要約のない記事で帯の上に出す対象論文のカードは、題名より控えめな濃さにする（2026-12-27、サイトオーナーの判断） */
+@media screen{
+  .has-band :is(.research-header .research-paper,.research-published){--ink:var(--band-quiet);--ink-2:var(--band-quiet);--muted:var(--band-quiet);color:var(--band-quiet);--icon-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238ba7ad' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 1.75H3.5v12.5h9V5zM9.25 1.75V5h3.25M6 8.25h4M6 11h4'/%3E%3C/svg%3E");--icon-external:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238ba7ad' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 11.75l7.5-7.5M5.5 4.25h6.25v6.25'/%3E%3C/svg%3E")}
+  .has-band .research-paper-facts .term-help{color:var(--ink-2)}
+  .has-band :is(.research-header .research-paper) a:is(:hover,:focus-visible){color:var(--band-ink)}
+}
+@media screen and (max-width:960px){
+  .has-band .research-header{padding-bottom:24px}
+  .has-band .hub-hero{padding:24px 0}
+  .has-band .topic-masthead{padding:24px 0}
+  :is(.hub-hero,.topic-masthead)+section .catalog-toolbar{margin-bottom:40px;padding-bottom:32px}
+}
+/* スマホの記事は、最初の画面で「どこまで信じてよいか」まで読めるよう、題名のまわりの余白を詰める（2026-12-31、サイトオーナーの判断） */
+@media (max-width:640px){
+  .has-band .research-nav{padding:0}
+  .has-band .topic-masthead{padding-bottom:8px}
+  .has-band .topic-masthead>.research-nav{margin-bottom:0}
+  .has-band .research-header{padding-bottom:16px}
+  .research-article .research-summary:has(+.research-contents:not([hidden])){margin-top:24px}
+  .research-lead>.lead-text+p{margin-top:12px}
+}
+/* 押せる大きさ（docs/design-system.md の「押せる大きさ」）。ボタンと入力欄は --tap、文の外のリンクと開閉の行は --tap-row。余白で広げ、字は大きくしない */
+.footer a,.topic-links a,.hub-topic-links a,.hub-topic-themes a,.related-more a,.compare-link a,.decision-next a,.topic-scope li>a{display:inline-block;padding-block:4px}
+.metric-sub a,.answer-metrics a,.link-card-title a,.link-card-note a,.link-card-facts a,td>a{padding-block:4px}
+:is(.topic-about,.references-notes,.decision-legend,.metrics-fold,.metrics-legend,.metric-sources)>summary,.research-toc>summary,.research-evaluation .rating-summary{box-sizing:border-box;min-height:var(--tap-row)}
+:is(.topic-about,.decision-legend,.metrics-fold,.metrics-legend,.metric-sources)>summary{display:flex;align-items:center}
+/* 文の中の、押すと説明が開く言葉。行の高さを変えずに、触れる範囲だけを28px以上に広げる */
+.term-help-btn{position:relative}
+.term-help-btn::before{content:"";position:absolute;inset:-4px 0}
+.skip:focus{padding:12px 16px}
+@media (max-width:960px){
+  .footer a,.topic-links a,.hub-topic-links a,.hub-topic-themes a,.related-more a,.compare-link a,.decision-next a,.topic-scope li>a,.metrics-back{display:inline-block;padding-block:12px}
+  .related-more,.topic-links,.hub-topic-links{row-gap:0}
+  /* 触れる範囲を広げた分だけ、見た目の間隔が開かないように詰める */
+  .hub-topic-themes,.topic-links{margin-block:-8px}
+  .hub-topic-links{margin-bottom:-8px;padding-top:0}
+  .compare-link,.decision-evidence .compare-link{margin:-4px 0 -8px}
+  .research-toc a{display:flex;align-items:center}
+}
+/* 押した瞬間が分かるようにする（一覧の行は --press-2） */
+:is(button,summary):active{opacity:.7}
+/* 端末で「コントラストを上げる」を選んだ人にだけ、文字と線を濃くする。ふだんの濃さの上限（サイトオーナーの指摘）は変えない */
+@media screen and (prefers-contrast:more){
+  :root,:root[data-theme="dark"]{--ink-2:var(--ink);--muted:var(--ink);--subtle:var(--ink);--line-strong:var(--ink)}
+}
+/* すりガラス（2027-01-01、サイトオーナーの判断）：文字が下をくぐるヘッダーと、狭い画面の目次の帯だけに使う。一覧・本文・欄には使わない。
+   ヘッダーは、先頭の帯の上では帯の色、地の色の上（research-ui.js が .on-paper を付ける）では地の色のガラスにする。
+   ガラスは下へ30px長く作って切り落とす（Chromium は、ガラスの下端の近くだけ文字をぼかさずに出すため）。
+   ぼかせないブラウザ、透明を減らす設定、コントラストを上げる設定、ヘッダーを固定しない低い画面では、今までどおり塗りつぶす。 */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+@media screen and (min-height:540px) and (not (prefers-reduced-transparency:reduce)) and (not (prefers-contrast:more)){
+  body.has-band{background:linear-gradient(var(--band) 0 0) top/100% var(--header-h) no-repeat var(--paper)}
+  .has-band .masthead{background:none}
+  .has-band .masthead.on-paper{--paper:inherit;--ink:inherit;--ink-2:inherit;--accent:inherit;--soft:inherit;border-bottom-color:var(--line)}
+  .has-band .masthead::before{content:"";position:absolute;inset:0 0 -31px;z-index:-1;clip-path:inset(0 0 30px);background:color-mix(in srgb,var(--paper) var(--glass),transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+}
+@media screen and (min-height:540px) and (max-width:960px) and (not (prefers-reduced-transparency:reduce)) and (not (prefers-contrast:more)){
+  .research-contents:not(:has(.research-toc[open])){background:none}
+  .research-contents:not(:has(.research-toc[open]))::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;clip-path:inset(0 0 30px);background:color-mix(in srgb,var(--paper) var(--glass),transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+}
+}
+/* リンクのカード（2027-01-02、サイトオーナーの判断）。並べて載せるリンクは、1件を1枚にする。上から、だれの・いつの（補足）、題名、説明。
+   カードのどこを押しても題名のリンクが開き、上の行と説明の中のリンクはそれぞれの先を開く。文の途中のリンクには使わない。 */
+.research-article .link-cards{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:8px}
+.research-article .link-cards>.link-card{position:relative;margin:0;padding:12px 16px;border:var(--rule-3);border-radius:var(--r-2);overflow-wrap:anywhere}
+.research-article .link-cards p{margin:0}
+.research-article .link-card .link-card-by>a::before{content:"";position:absolute;inset:-12px 0 -8px}
+.research-article .link-card p:is(.link-card-by,.link-card-note){font-size:var(--fs-1);line-height:var(--lh-3);color:var(--ink-2)}
+.research-article .link-card p.link-card-by{display:flex;flex-wrap:wrap;gap:0 12px;margin-bottom:4px}
+.research-article .link-card p.link-card-title{font-size:var(--fs-3);font-weight:600;line-height:var(--lh-2);word-break:auto-phrase}
+.research-article .link-card .link-card-title em{font-style:normal}
+.research-article .link-card .link-card-title a{color:var(--term);text-decoration:none}
+.research-article .link-card .link-card-title+p.link-card-note{margin-top:4px}
+.research-article .link-card .link-card-title a::before{content:"";position:absolute;inset:0;border-radius:var(--r-2);transition:background-color var(--move)}
+.research-article .link-card .link-card-title a:hover::before{background:var(--press-1)}
+.research-article .link-card .link-card-title a:active::before{background:var(--press-2)}
+.research-article .link-card .link-card-title a:focus-visible{outline:0}
+.research-article .link-card .link-card-title a:focus-visible::before{outline:2px solid var(--accent);outline-offset:-2px}
+.research-article .link-card :is(.link-card-by,.link-card-note,.link-card-facts) :is(a,button){position:relative;z-index:1}
+/* 外の資料（論文・発表）は枠と文書アイコン、本サイトの記事は薄い青緑の地で分ける（2027-01-02、サイトオーナーの判断）。地の色が出ない設定と印刷では、どちらも枠になる */
+/* 著者の名前が長くて折れても、アイコンだけが1行に残らないよう、左の余白の中に置く */
+.research-article .link-card:not(.link-card-site) p.link-card-by{position:relative;padding-left:24px}
+.research-article .link-card:not(.link-card-site) .link-card-by::before{content:"";position:absolute;left:0;top:calc((1lh - 16px)/2);width:16px;height:16px;background:var(--icon-paper) center/16px 16px no-repeat}
+.research-article .link-cards>.link-card-site{border-color:transparent;background:var(--site-card)}
+.research-article .research-header .link-cards>.link-card{border-color:var(--soft)}
+@media print{.research-article .link-cards>.link-card-site,.research-related li{border-color:var(--line)}}
+/* 記事末尾の「関連する研究」も同じカードにする。中の並び（左にスコア、右に題名）は一覧と同じ */
+.research-related ul{display:grid;gap:8px}
+.research-related li{padding:0 16px;border:1px solid transparent;border-radius:var(--r-2);background:var(--site-card-quiet)}
+.research-related li .top-rated-body a{color:var(--term)}
+.research-related li .top-rated-body a::after{inset:0}
+@media (prefers-reduced-motion:reduce){.research-article .link-card .link-card-title a::before{transition:none}}
